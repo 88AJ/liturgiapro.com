@@ -27,6 +27,8 @@ CLAUDE.md
 *.doc
 *.docx
 *.pdf
+!public/subsidios/*.pdf
+!dist/subsidios/*.pdf
 *.zip
 *.ppl
 *.ppt

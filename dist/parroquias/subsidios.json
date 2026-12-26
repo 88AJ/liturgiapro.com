@@ -1,0 +1,25 @@
+{
+  "actualizado": "2026-12-26",
+  "subsidios": [
+    {
+      "id": "misa-24-diciembre-2026",
+      "titulo": "La Natividad del Señor · Misa Vespertina de la Vigilia",
+      "fecha": "24 de diciembre de 2026 · 6:00 p.m.",
+      "categoria": "Subsidio de Misa",
+      "descripcion": "Textos completos de la Misa de Nochebuena, Bendición del Belén Parroquial y oración para bendecir el nacimiento en familia antes de la cena.",
+      "archivo": "/subsidios/misa-24-diciembre-2026.pdf",
+      "paginas": 29,
+      "destacado": true
+    },
+    {
+      "id": "misa-imposicion-albas-2026",
+      "titulo": "Misa de Imposición de Albas · Jóvenes Servidores al Altar",
+      "fecha": "23 de diciembre de 2026 · 6:00 p.m.",
+      "categoria": "Subsidio Litúrgico",
+      "descripcion": "Guion completo de la Eucaristía y Rito de Bendición e Imposición de Albas, Fajines y Crucifijos para los nuevos monaguillos de San Pedro Apóstol.",
+      "archivo": "/subsidios/misa-imposicion-albas-2026.pdf",
+      "paginas": 11,
+      "destacado": false
+    }
+  ]
+}
