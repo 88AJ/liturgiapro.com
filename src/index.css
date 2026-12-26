@@ -141,7 +141,7 @@
 .sembrando-hero {
   position: relative;
   overflow: hidden;
-  min-height: clamp(490px, 76vh, 760px);
+  min-height: clamp(440px, 70vh, 720px);
   background: #0d1119;
   border-bottom: 4px solid #b7893d;
 }
@@ -154,7 +154,7 @@
   pointer-events: none;
   background:
     radial-gradient(circle at 14% 18%, rgba(200, 168, 107, 0.24), transparent 42%),
-    linear-gradient(155deg, rgba(18, 15, 22, 0.84), rgba(45, 36, 54, 0.72));
+    linear-gradient(160deg, rgba(16, 13, 20, 0.78) 0%, rgba(36, 28, 44, 0.76) 55%, rgba(14, 12, 18, 0.88) 100%);
 }
 
 .sembrando-hero-media {
@@ -165,7 +165,7 @@
   overflow: hidden;
   background-color: #0d1119;
   background-size: cover;
-  background-position: center;
+  background-position: center 30%;
 }
 
 .sembrando-hero-video {
@@ -176,9 +176,9 @@
   height: 56.25vw;
   min-width: 100%;
   min-height: 100%;
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%) scale(1.22);
   border: 0;
-  opacity: 0.9;
+  opacity: 0.88;
 }
 
 .sembrando-surface {

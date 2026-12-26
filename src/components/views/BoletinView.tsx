@@ -110,6 +110,7 @@ interface AvisosPayload {
   avisoDestacado?: {
     titulo: string;
     detalle: string;
+    imagen?: string;
   };
   horariosEspeciales?: {
     titulo: string;
@@ -220,9 +221,10 @@ const FALLBACK_PARISH: ParishConfig = {
 const FALLBACK_AVISOS: AvisosPayload = {
   actualizado: '2026-12-26',
   avisoDestacado: {
-    titulo: 'Oficina Parroquial Cerrada · Viernes 1 de enero de 2027',
+    titulo: 'Oficina Parroquial Cerrada · 31 de diciembre y 1 de enero del 2027',
     detalle:
-      'Con motivo de la Solemnidad de Santa María, Madre de Dios y el inicio del Año Nuevo, la oficina parroquial permanecerá cerrada el viernes 1 de enero de 2027. Retomamos horario habitual el sábado 2 de enero (9:00 a.m. a 1:00 p.m.).',
+      'La Parroquia San Pedro Apóstol les desea Feliz Año Nuevo. Que Dios bendiga sus hogares, les conceda salud, alegría y paz en este nuevo año. La oficina parroquial permanecerá cerrada los días 31 de diciembre y 1 de enero del 2027.',
+    imagen: '/avisos/oficina-cerrada-ano-nuevo-2027.jpg',
   },
   horariosEspeciales: {
     titulo: 'Misas de Año Nuevo (Templo Parroquial y Capillas)',
@@ -231,24 +233,27 @@ const FALLBACK_AVISOS: AvisosPayload = {
       {
         fecha: 'Jueves 31 de diciembre · Víspera de Año Nuevo',
         items: [
-          'Templo Parroquial San Pedro Apóstol: 8:00 a.m. y 6:00 p.m. (Misa de Acción de Gracias de Fin de Año)',
+          '8:00 a.m. · Templo Parroquial San Pedro Apóstol',
           '4:00 p.m. · Capilla Nuestra Señora de Fátima (El Cerrito)',
+          '6:00 p.m. · Templo Parroquial San Pedro Apóstol (Acción de Gracias)',
           '7:00 p.m. · Capilla San Judas Tadeo (Allende, N.L.)',
         ],
       },
       {
-        fecha: 'Viernes 1 de enero de 2027 · Solemnidad de Santa María, Madre de Dios (Precepto)',
+        fecha: 'Viernes 1 de enero del 2027 · Santa María, Madre de Dios (Precepto)',
         items: [
-          'Templo Parroquial San Pedro Apóstol: 8:00 a.m., 10:00 a.m., 12:00 p.m. y 6:00 p.m.',
+          '10:00 a.m. · Templo Parroquial San Pedro Apóstol',
+          '12:00 p.m. · Templo Parroquial San Pedro Apóstol',
           '4:30 p.m. · Capilla El Señor de la Misericordia (Allende, N.L.)',
+          '6:00 p.m. · Templo Parroquial San Pedro Apóstol',
         ],
       },
     ],
   },
   avisos: [
-    'Oficina Parroquial Cerrada el viernes 1 de enero de 2027 por la Solemnidad de Santa María, Madre de Dios (Año Nuevo).',
-    'Misas de Año Nuevo en el Templo Parroquial: Jueves 31 de diciembre (8:00 a.m. y 6:00 p.m.) y Viernes 1 de enero de 2027 (Precepto: 8:00 a.m., 10:00 a.m., 12:00 p.m. y 6:00 p.m.).',
-    'Misas de Año Nuevo en Capillas: Jueves 31 de diciembre a las 4:00 p.m. en Ntra. Sra. de Fátima (El Cerrito) y 7:00 p.m. en San Judas Tadeo; Viernes 1 de enero a las 4:30 p.m. en El Señor de la Misericordia.',
+    'Oficina Parroquial Cerrada los días jueves 31 de diciembre y viernes 1 de enero del 2027. ¡Feliz Año Nuevo lleno de bendiciones!',
+    'Misas del jueves 31 de diciembre: 8:00 a.m. (Parroquia), 4:00 p.m. (Capilla Ntra. Sra. de Fátima), 6:00 p.m. (Parroquia) y 7:00 p.m. (Capilla San Judas Tadeo).',
+    'Misas del viernes 1 de enero del 2027 (igual que el 25 de diciembre): 10:00 a.m., 12:00 p.m. y 6:00 p.m. en la Parroquia, y 4:30 p.m. en Capilla El Señor de la Misericordia.',
     'Intenciones de Misa y Sacramentos en Oficina Parroquial (Zaragoza y Morelos S/N) o al teléfono 826 268 4887.',
   ],
 };
@@ -473,7 +478,11 @@ export const BoletinView: React.FC<BoletinViewProps> = ({
   const beuronImg = parish.arte?.beuronDefault || '/arte/default_beuron.jpg';
 
   return (
-    <div className="sembrando-shell min-h-screen pb-16 print:pb-0">
+    <div
+      className={`sembrando-shell min-h-screen pb-16 print:pb-0 ${
+        !isStandaloneParishioner ? 'rounded-2xl overflow-hidden' : ''
+      }`}
+    >
       {/* ==================================================================
           HERO CINEMATOGRÁFICO (SOLO PANTALLA · ESTILO PASCUA-2026)
          ================================================================== */}
@@ -483,37 +492,38 @@ export const BoletinView: React.FC<BoletinViewProps> = ({
           className="sembrando-hero-media"
           style={{ backgroundImage: `url('${temploImg}')` }}
         >
+          {/* Video solo en pantallas medianas/grandes para evitar controles de pausa en iPhone/móvil */}
           <iframe
             src={PARISH_HERO_VIDEO_URL}
             title="Parroquia San Pedro Apóstol, Allende Nuevo León"
-            className="sembrando-hero-video"
+            className="sembrando-hero-video hidden md:block"
             allow="autoplay; encrypted-media; picture-in-picture"
             referrerPolicy="strict-origin-when-cross-origin"
           />
         </div>
 
         {/* Barra superior flotante con los 3 escudos + navegación */}
-        <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 flex flex-wrap items-center justify-between gap-4">
+        <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 pt-5 pb-3 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <img
               src={parish.logos.parroquia}
               alt="Logo Parroquia San Pedro Apóstol"
-              className="h-14 w-14 rounded-full bg-white p-1.5 object-contain shadow-lg ring-2 ring-[#d5b47d]/60"
+              className="h-12 w-12 sm:h-14 sm:w-14 rounded-full bg-white p-1.5 object-contain shadow-lg ring-2 ring-[#d5b47d]/60 shrink-0"
             />
-            <div>
-              <p className="text-[11px] uppercase tracking-[0.22em] text-[#f0d8a8] font-bold">
+            <div className="min-w-0">
+              <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#f0d8a8] font-bold">
                 Parroquia
               </p>
-              <p className="text-lg sm:text-xl font-black uppercase leading-tight tracking-wide [text-shadow:0_2px_10px_rgba(0,0,0,0.75)]">
+              <p className="text-base sm:text-xl font-black uppercase leading-tight tracking-wide [text-shadow:0_2px_10px_rgba(0,0,0,0.75)]">
                 San Pedro Apóstol
               </p>
-              <p className="text-[11px] uppercase tracking-[0.14em] text-[#efe2c7]">
+              <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.12em] text-[#efe2c7]">
                 Allende, N.L. · Arquidiócesis de Monterrey
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3">
             <nav
               aria-label="Navegación del boletín"
               className="hidden lg:flex items-center gap-5 text-xs uppercase tracking-[0.13em] font-bold text-[#fff4dc] [text-shadow:0_1px_8px_rgba(0,0,0,0.85)]"
@@ -537,25 +547,25 @@ export const BoletinView: React.FC<BoletinViewProps> = ({
               ))}
             </nav>
 
-            <div className="hidden sm:flex items-center gap-2">
+            <div className="flex items-center gap-2">
               <img
                 src={parish.logos.arquidiocesis}
                 alt="Arquidiócesis de Monterrey"
-                className="h-11 w-11 rounded-full bg-white/95 p-1 object-contain shadow-md"
+                className="h-9 w-9 sm:h-11 sm:w-11 rounded-full bg-white/95 p-1 object-contain shadow-md"
               />
               <img
                 src={parish.logos.jubileo250}
                 alt="Año Jubilar 250 Años"
-                className="h-11 w-11 rounded-full bg-white/95 p-1 object-contain shadow-md"
+                className="h-9 w-9 sm:h-11 sm:w-11 rounded-full bg-white/95 p-1 object-contain shadow-md"
               />
             </div>
           </div>
         </div>
 
-        {/* Contenido monumental del Hero */}
-        <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 pb-12 pt-4 sm:pt-8">
-          <div className="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#151822]/75 border border-[#d5b47d]/55 text-[#f7e2b6] text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.16em] backdrop-blur-sm">
-            <span className="w-2 h-2 rounded-full bg-[#d5b47d]" />
+        {/* Contenido monumental del Hero (fluido en iPhone y escritorio) */}
+        <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 pb-9 sm:pb-12 pt-3 sm:pt-6">
+          <div className="inline-flex flex-wrap items-center gap-1.5 sm:gap-2 px-3 py-1.5 rounded-full bg-[#151822]/78 border border-[#d5b47d]/55 text-[#f7e2b6] text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.14em] backdrop-blur-sm">
+            <span className="w-2 h-2 rounded-full bg-[#d5b47d] shrink-0" />
             <span>Boletín Parroquial Semanal</span>
             <span className="opacity-60">·</span>
             <span>
@@ -563,23 +573,23 @@ export const BoletinView: React.FC<BoletinViewProps> = ({
             </span>
           </div>
 
-          <h1 className="sembrando-fancy text-6xl sm:text-7xl md:text-8xl font-bold leading-[0.9] mt-4 uppercase tracking-wide text-white [text-shadow:0_6px_26px_rgba(0,0,0,0.65)]">
+          <h1 className="sembrando-fancy text-[clamp(2.35rem,11vw,5.6rem)] font-bold leading-[0.94] mt-3.5 uppercase tracking-wide text-white [text-shadow:0_6px_26px_rgba(0,0,0,0.65)] max-w-full">
             {sembrando.nombre}
           </h1>
 
-          <p className="text-lg sm:text-2xl font-bold text-[#f3d69a] mt-3 [text-shadow:0_2px_10px_rgba(0,0,0,0.8)]">
+          <p className="text-base sm:text-2xl font-bold text-[#f3d69a] mt-2.5 leading-snug [text-shadow:0_2px_10px_rgba(0,0,0,0.8)]">
             {sembrando.edicion.domingo_etiqueta} · {sembrando.edicion.titulo_liturgico}
           </p>
 
-          <p className="text-sm sm:text-base md:text-lg font-medium max-w-3xl mt-2 text-[#f1e7d4]/95 [text-shadow:0_1px_8px_rgba(0,0,0,0.85)]">
+          <p className="text-sm sm:text-base md:text-lg font-medium max-w-3xl mt-2 text-[#f1e7d4]/95 leading-relaxed [text-shadow:0_1px_8px_rgba(0,0,0,0.85)]">
             Carta de tus sacerdotes, intención de oración del Papa, formación de la Iglesia en México y la Arquidiócesis de Monterrey, horarios oficiales de Misas y avisos de nuestra comunidad.
           </p>
 
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="mt-5 flex flex-wrap gap-2.5 sm:gap-3">
             <button
               type="button"
               onClick={() => scrollToSection('pagina-4')}
-              className="inline-flex items-center gap-2 bg-[#b7893d] text-[#1f1b22] px-5 py-3 rounded-xl text-sm font-black uppercase tracking-wide shadow-lg hover:bg-[#cca052] transition cursor-pointer"
+              className="inline-flex items-center gap-2 bg-[#b7893d] text-[#1f1b22] px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-black uppercase tracking-wide shadow-lg hover:bg-[#cca052] transition cursor-pointer"
             >
               <Calendar className="w-4 h-4" />
               Horarios y Avisos
@@ -588,16 +598,16 @@ export const BoletinView: React.FC<BoletinViewProps> = ({
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-2 bg-[#0f223f]/95 border border-[#f3d69a] text-[#fff5df] px-5 py-3 rounded-xl text-sm font-black uppercase tracking-wide shadow-lg hover:bg-[#17335f] transition cursor-pointer"
+              className="inline-flex items-center gap-2 bg-[#0f223f]/95 border border-[#f3d69a] text-[#fff5df] px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-black uppercase tracking-wide shadow-lg hover:bg-[#17335f] transition cursor-pointer"
             >
               <Printer className="w-4 h-4" />
-              Imprimir Boletín (4 págs.)
+              Imprimir (4 págs.)
             </button>
 
             <button
               type="button"
               onClick={handleShareWhatsApp}
-              className="inline-flex items-center gap-2 bg-[#1c6f45]/95 border border-[#7ad3a1]/50 text-white px-4 py-3 rounded-xl text-sm font-bold uppercase tracking-wide shadow-lg hover:bg-[#155a37] transition cursor-pointer"
+              className="inline-flex items-center gap-2 bg-[#1c6f45]/95 border border-[#7ad3a1]/50 text-white px-4 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wide shadow-lg hover:bg-[#155a37] transition cursor-pointer"
             >
               <Share2 className="w-4 h-4" />
               Compartir
@@ -606,7 +616,7 @@ export const BoletinView: React.FC<BoletinViewProps> = ({
             <button
               type="button"
               onClick={handleToggleSpeech}
-              className="inline-flex items-center gap-2 bg-black/50 border border-white/30 text-[#f6efdf] px-4 py-3 rounded-xl text-sm font-bold uppercase tracking-wide backdrop-blur-sm hover:bg-black/70 transition cursor-pointer"
+              className="inline-flex items-center gap-2 bg-black/50 border border-white/30 text-[#f6efdf] px-4 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wide backdrop-blur-sm hover:bg-black/70 transition cursor-pointer"
             >
               {isSpeaking ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
               {isSpeaking ? 'Detener' : 'Escuchar'}
@@ -616,7 +626,7 @@ export const BoletinView: React.FC<BoletinViewProps> = ({
               <button
                 type="button"
                 onClick={onExitStandalone}
-                className="inline-flex items-center gap-2 bg-white/15 border border-white/35 text-white px-4 py-3 rounded-xl text-sm font-bold uppercase tracking-wide backdrop-blur-sm hover:bg-white/25 transition cursor-pointer"
+                className="inline-flex items-center gap-2 bg-white/15 border border-white/35 text-white px-4 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wide backdrop-blur-sm hover:bg-white/25 transition cursor-pointer"
               >
                 <BookOpen className="w-4 h-4" />
                 Misal Diario
@@ -629,33 +639,97 @@ export const BoletinView: React.FC<BoletinViewProps> = ({
       {/* ==================================================================
           CONTENIDO PRINCIPAL (CON PROFUNDIDAD VISUAL DE PASCUA-2026)
          ================================================================== */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 pt-7 space-y-8 print:max-w-none print:px-0 print:pt-0 print:space-y-0">
-        {/* Alerta inmediata estilo Pascua-2026 (solo pantalla) */}
+      <main className="max-w-7xl mx-auto px-3 sm:px-6 pt-6 sm:pt-7 space-y-7 sm:space-y-8 print:max-w-none print:px-0 print:pt-0 print:space-y-0">
+        {/* Aviso oficial de Año Nuevo con flyer de la parroquia (solo pantalla) */}
         {avisosData.avisoDestacado && (
-          <section className="no-print sembrando-surface rounded-2xl p-4 sm:p-5 border-l-8 border-[#9e1b24] flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div className="flex items-start gap-3">
-              <div className="h-10 w-10 rounded-full bg-[#9e1b24]/12 text-[#9e1b24] flex items-center justify-center shrink-0 mt-0.5">
-                <AlertCircle className="w-5 h-5" />
-              </div>
-              <div>
-                <span className="inline-block text-[11px] font-black uppercase tracking-[0.16em] text-[#9e1b24]">
-                  Aviso Oficial de la Semana
-                </span>
-                <h2 className="text-base sm:text-lg font-extrabold text-[#221b15]">
-                  {avisosData.avisoDestacado.titulo}
-                </h2>
-                <p className="text-sm text-[#4f4338] mt-0.5">
-                  {avisosData.avisoDestacado.detalle}
-                </p>
+          <section className="no-print sembrando-surface rounded-2xl p-4 sm:p-6 border-l-8 border-[#9e1b24]">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+              {avisosData.avisoDestacado.imagen && (
+                <div className="md:col-span-4 lg:col-span-3">
+                  <a
+                    href={avisosData.avisoDestacado.imagen}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block rounded-xl overflow-hidden border-2 border-[#b7893d] shadow-md hover:opacity-95 transition"
+                    title="Abrir imagen oficial en pantalla completa"
+                  >
+                    <img
+                      src={avisosData.avisoDestacado.imagen}
+                      alt={avisosData.avisoDestacado.titulo}
+                      className="w-full h-auto object-cover"
+                    />
+                  </a>
+                </div>
+              )}
+
+              <div
+                className={
+                  avisosData.avisoDestacado.imagen
+                    ? 'md:col-span-8 lg:col-span-9 space-y-3'
+                    : 'md:col-span-12 space-y-3'
+                }
+              >
+                <div className="flex items-start gap-3">
+                  <div className="h-10 w-10 rounded-full bg-[#9e1b24]/12 text-[#9e1b24] flex items-center justify-center shrink-0 mt-0.5">
+                    <AlertCircle className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <span className="inline-block text-[11px] font-black uppercase tracking-[0.16em] text-[#9e1b24]">
+                      Aviso Oficial · Año Nuevo 2027
+                    </span>
+                    <h2 className="sembrando-fancy text-2xl sm:text-3xl font-bold text-[#221b15] leading-tight mt-0.5">
+                      {avisosData.avisoDestacado.titulo}
+                    </h2>
+                    <p className="text-sm sm:text-base text-[#4f4338] mt-1 leading-relaxed">
+                      {avisosData.avisoDestacado.detalle}
+                    </p>
+                  </div>
+                </div>
+
+                {avisosData.horariosEspeciales && (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                    {avisosData.horariosEspeciales.bloques.map((bloque, idx) => (
+                      <div
+                        key={idx}
+                        className="rounded-xl bg-white/85 border border-[#d6c29e] p-3.5"
+                      >
+                        <p className="text-[11px] font-black uppercase tracking-wider text-[#1D4E6B] mb-1.5">
+                          {bloque.fecha}
+                        </p>
+                        <ul className="space-y-1 text-xs sm:text-sm text-[#2a2118]">
+                          {bloque.items.map((item, j) => (
+                            <li key={j} className="leading-snug flex items-start gap-1.5">
+                              <span className="text-[#9e1b24] font-bold">✦</span>
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                <div className="flex flex-wrap gap-2.5 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection('pagina-4')}
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#9e1b24] text-white text-xs font-black uppercase tracking-wider hover:bg-[#7d141b] transition cursor-pointer"
+                  >
+                    Ver todos los horarios y servicios <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                  {avisosData.avisoDestacado.imagen && (
+                    <a
+                      href={avisosData.avisoDestacado.imagen}
+                      download="Aviso-Oficina-Cerrada-Ano-Nuevo-2027.jpg"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#efe4ce] text-[#2a2118] text-xs font-black uppercase tracking-wider hover:bg-[#e3d2b2] transition"
+                    >
+                      <Download className="w-3.5 h-3.5" />
+                      Guardar imagen
+                    </a>
+                  )}
+                </div>
               </div>
             </div>
-            <button
-              type="button"
-              onClick={() => scrollToSection('horarios-especiales')}
-              className="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#9e1b24] text-white text-xs font-black uppercase tracking-wider hover:bg-[#7d141b] transition cursor-pointer"
-            >
-              Ver Misas de Año Nuevo <ArrowRight className="w-3.5 h-3.5" />
-            </button>
           </section>
         )}
 
