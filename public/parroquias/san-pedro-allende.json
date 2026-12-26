@@ -32,11 +32,29 @@
     }
   ],
   "capillas": [
-    "Capilla Nuestra Señora de Fátima (El Cerrito)",
-    "Capilla Sagrado Corazón",
-    "Capilla El Señor de la Misericordia (Allende, N.L.)",
-    "Capilla San Judas Tadeo (Allende, N.L.)"
+    "Capilla Ntra. Sra. de Fátima (El Cerrito) · Jueves 4:00 p.m.",
+    "Capilla El Señor de la Misericordia · Sábados 4:30 p.m.",
+    "Capilla Sagrado Corazón · Domingos 9:00 a.m.",
+    "Capilla San Judas Tadeo · Domingos 11:00 a.m.",
+    "Capilla Ntra. Sra. del Rosario · Domingos 1:00 p.m."
   ],
+  "serviciosLiturgicos": {
+    "misasParroquia": {
+      "lunesASabado": "8:00 a.m. y 6:00 p.m.",
+      "domingos": "8:00 a.m., 10:00 a.m. (Misa con niños), 12:00 p.m. y 6:00 p.m."
+    },
+    "misasCapillas": [
+      { "capilla": "Ntra. Sra. de Fátima (El Cerrito)", "horario": "Jueves · 4:00 p.m." },
+      { "capilla": "El Señor de la Misericordia", "horario": "Sábados · 4:30 p.m." },
+      { "capilla": "Sagrado Corazón", "horario": "Domingos · 9:00 a.m." },
+      { "capilla": "San Judas Tadeo", "horario": "Domingos · 11:00 a.m." },
+      { "capilla": "Ntra. Sra. del Rosario", "horario": "Domingos · 1:00 p.m." }
+    ],
+    "adoracion": "Jueves: Exposición del Santísimo (9:00 a.m. a 5:00 p.m.) y Hora Santa (6:30 a 7:30 p.m.)",
+    "confesiones": "Jueves, Viernes y Sábados 6:00 p.m. · Domingos 10:00 a.m. y 12:00 p.m.",
+    "bautismos": "Domingos 1:00 p.m. (Comunitarios · Pláticas 9:45 a.m.)",
+    "catecismo": "Martes 4:30 p.m. · Jueves 4:00 p.m. · Sábados 10:00 a.m."
+  },
   "logos": {
     "arquidiocesis": "/logos/logo_arquidiocesis_mty.png",
     "parroquia": "/logos/logo_parroquia_san_pedro.png",
@@ -50,17 +68,20 @@
     "Dom": {
       "etiqueta": "Domingo · Día del Señor",
       "misas": [
-        "8:00 am (Precepto)",
-        "10:00 am (Misa con niños)",
-        "12:00 pm (Precepto)",
-        "6:00 pm (Precepto)"
+        "8:00 am (Templo Parroquial)",
+        "9:00 am (Capilla Sagrado Corazón)",
+        "10:00 am (Templo Parroquial · Misa con niños)",
+        "11:00 am (Capilla San Judas Tadeo)",
+        "12:00 pm (Templo Parroquial)",
+        "1:00 pm (Capilla Ntra. Sra. del Rosario)",
+        "6:00 pm (Templo Parroquial)"
       ],
       "confesiones": [
-        "Todos los días"
+        "10:00 am y 12:00 pm en el Templo Parroquial"
       ],
       "servicios": [
         "Pláticas prebautismales: 9:45 – 11:00 am",
-        "Bautismos comunitarios: 10:00 am y 12:00 pm"
+        "Bautismos comunitarios: 1:00 pm"
       ]
     },
     "Lun": {
@@ -70,7 +91,7 @@
         "6:00 pm"
       ],
       "confesiones": [
-        "Todos los días"
+        "En horario de oficina / previa cita"
       ],
       "servicios": [
         "Oficina: 9 am a 1 pm y 3 a 7 pm"
@@ -83,9 +104,11 @@
         "6:00 pm"
       ],
       "confesiones": [
-        "Todos los días"
+        "En horario de oficina / previa cita"
       ],
       "servicios": [
+        "Equipo de Liturgia: 8:00 am",
+        "Apostolado de la Cruz (CIA): 8:30 am",
         "Catequesis Infantil: 4:30 – 6:00 pm",
         "Oficina: 9 am a 1 pm y 3 a 7 pm"
       ]
@@ -97,22 +120,26 @@
         "6:00 pm"
       ],
       "confesiones": [
-        "Todos los días"
+        "En horario de oficina / previa cita"
       ],
       "servicios": [
+        "Apostolado de la Cruz (CIA): 10:00 am",
+        "Grupo de Renovación (Salón Parroquial): 4:00 pm",
         "Oficina: 9 am a 1 pm y 3 a 7 pm"
       ]
     },
     "Jue": {
       "etiqueta": "Jueves Eucarístico",
       "misas": [
-        "8:00 am",
-        "6:00 pm"
+        "8:00 am (Templo Parroquial)",
+        "4:00 pm (Capilla Ntra. Sra. de Fátima · El Cerrito)",
+        "6:00 pm (Templo Parroquial)"
       ],
       "confesiones": [
-        "Todos los días"
+        "6:00 pm en el Templo Parroquial"
       ],
       "servicios": [
+        "Exposición del Santísimo: 9:00 am – 5:00 pm",
         "Hora Santa: 6:30 – 7:30 pm",
         "Catequesis Infantil: 4:00 – 5:30 pm",
         "Oficina: 9 am a 1 pm y 3 a 7 pm"
@@ -125,7 +152,7 @@
         "6:00 pm"
       ],
       "confesiones": [
-        "Todos los días"
+        "6:00 pm en el Templo Parroquial"
       ],
       "servicios": [
         "Comunión a enfermos y adultos mayores",
@@ -135,11 +162,12 @@
     "Sab": {
       "etiqueta": "Sábado",
       "misas": [
-        "8:00 am",
-        "6:00 pm (Vigilia Dominical)"
+        "8:00 am (Templo Parroquial)",
+        "4:30 pm (Capilla El Señor de la Misericordia)",
+        "6:00 pm (Templo Parroquial · Vigilia Dominical)"
       ],
       "confesiones": [
-        "Todos los días"
+        "6:00 pm en el Templo Parroquial"
       ],
       "servicios": [
         "Catequesis Infantil: 10:00 – 11:30 am",
@@ -148,9 +176,9 @@
     }
   },
   "resumenCartela": {
-    "misaDiaria": "8:00 am | 6:00 pm",
-    "misaDominical": "8:00 am | 10:00 am | 12:00 pm | 6:00 pm",
-    "confesiones": "Todos los días",
-    "oficina": "Lunes a Viernes: 9 am a 1 pm y 3 a 7 pm · Sábados: 9 am a 1 pm"
+    "misaDiaria": "8:00 a.m. | 6:00 p.m.",
+    "misaDominical": "8:00 a.m. | 10:00 a.m. | 12:00 p.m. | 6:00 p.m.",
+    "confesiones": "Jue, Vie y Sáb 6:00 p.m. · Dom 10:00 a.m. y 12:00 p.m.",
+    "oficina": "Lunes a Viernes: 9 a.m. a 1 p.m. y 3 a 7 p.m. · Sábados: 9 a.m. a 1 p.m."
   }
 }

@@ -170,6 +170,17 @@ interface ParishConfig {
   ereccionCanonica: string;
   clero: { rol: string; nombre: string }[];
   capillas: string[];
+  serviciosLiturgicos?: {
+    misasParroquia: {
+      lunesASabado: string;
+      domingos: string;
+    };
+    misasCapillas: { capilla: string; horario: string }[];
+    adoracion: string;
+    confesiones: string;
+    bautismos: string;
+    catecismo: string;
+  };
   logos: {
     arquidiocesis: string;
     parroquia: string;
@@ -219,11 +230,29 @@ const FALLBACK_PARISH: ParishConfig = {
     { rol: 'Vicario Parroquial', nombre: 'Pbro. Alan Lorenzo Sánchez Valencia' },
   ],
   capillas: [
-    'Capilla Nuestra Señora de Fátima (El Cerrito)',
-    'Capilla Sagrado Corazón',
-    'Capilla El Señor de la Misericordia (Allende, N.L.)',
-    'Capilla San Judas Tadeo (Allende, N.L.)',
+    'Capilla Ntra. Sra. de Fátima (El Cerrito) · Jueves 4:00 p.m.',
+    'Capilla El Señor de la Misericordia · Sábados 4:30 p.m.',
+    'Capilla Sagrado Corazón · Domingos 9:00 a.m.',
+    'Capilla San Judas Tadeo · Domingos 11:00 a.m.',
+    'Capilla Ntra. Sra. del Rosario · Domingos 1:00 p.m.',
   ],
+  serviciosLiturgicos: {
+    misasParroquia: {
+      lunesASabado: '8:00 a.m. y 6:00 p.m.',
+      domingos: '8:00 a.m., 10:00 a.m. (Misa con niños), 12:00 p.m. y 6:00 p.m.',
+    },
+    misasCapillas: [
+      { capilla: 'Ntra. Sra. de Fátima (El Cerrito)', horario: 'Jueves · 4:00 p.m.' },
+      { capilla: 'El Señor de la Misericordia', horario: 'Sábados · 4:30 p.m.' },
+      { capilla: 'Sagrado Corazón', horario: 'Domingos · 9:00 a.m.' },
+      { capilla: 'San Judas Tadeo', horario: 'Domingos · 11:00 a.m.' },
+      { capilla: 'Ntra. Sra. del Rosario', horario: 'Domingos · 1:00 p.m.' },
+    ],
+    adoracion: 'Jueves: Exposición del Santísimo (9:00 a.m. a 5:00 p.m.) y Hora Santa (6:30 a 7:30 p.m.)',
+    confesiones: 'Jueves, Viernes y Sábados 6:00 p.m. · Domingos 10:00 a.m. y 12:00 p.m.',
+    bautismos: 'Domingos 1:00 p.m. (Comunitarios · Pláticas 9:45 a.m.)',
+    catecismo: 'Martes 4:30 p.m. · Jueves 4:00 p.m. · Sábados 10:00 a.m.',
+  },
   logos: {
     arquidiocesis: '/logos/logo_arquidiocesis_mty.png',
     parroquia: '/logos/logo_parroquia_san_pedro.png',
@@ -1341,27 +1370,45 @@ export const BoletinView: React.FC<BoletinViewProps> = ({
 
                 <div className="pt-3 border-t border-[#d6b26e]/25">
                   <h3 className="text-[11px] font-black uppercase tracking-[0.16em] text-[#f3d69a] mb-1.5">
-                    Capillas
+                    Misas en Capillas
                   </h3>
-                  <ul className="space-y-1 text-[#f3ece0]">
-                    {parish.capillas.map((cap, idx) => (
-                      <li key={idx}>• {cap}</li>
-                    ))}
-                  </ul>
+                  {parish.serviciosLiturgicos?.misasCapillas ? (
+                    <ul className="space-y-1.5 text-[#f3ece0]">
+                      {parish.serviciosLiturgicos.misasCapillas.map((item, idx) => (
+                        <li key={idx} className="leading-snug">
+                          <span className="font-bold text-[#d5b47d]">{item.horario}</span>
+                          <br />
+                          <span>{item.capilla}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <ul className="space-y-1 text-[#f3ece0]">
+                      {parish.capillas.map((cap, idx) => (
+                        <li key={idx}>• {cap}</li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
 
                 <div className="pt-3 border-t border-[#d6b26e]/25 space-y-1.5 text-[#f3ece0]">
                   <p>
-                    <strong className="text-[#d5b47d]">Confesiones:</strong> {resumen.confesiones}
+                    <strong className="text-[#d5b47d]">Adoración Eucarística:</strong>{' '}
+                    {parish.serviciosLiturgicos?.adoracion ||
+                      'Jueves: Exposición del Santísimo (9:00 a.m. a 5:00 p.m.) y Hora Santa (6:30 a 7:30 p.m.)'}
                   </p>
                   <p>
-                    <strong className="text-[#d5b47d]">Hora Santa:</strong> Jueves 6:30 – 7:30 p.m.
+                    <strong className="text-[#d5b47d]">Confesiones:</strong>{' '}
+                    {parish.serviciosLiturgicos?.confesiones || resumen.confesiones}
                   </p>
                   <p>
-                    <strong className="text-[#d5b47d]">Bautismos:</strong> Domingos (Pláticas 9:45 a.m.)
+                    <strong className="text-[#d5b47d]">Bautismos Comunitarios:</strong>{' '}
+                    {parish.serviciosLiturgicos?.bautismos || 'Domingos 1:00 p.m. (Pláticas 9:45 a.m.)'}
                   </p>
                   <p>
-                    <strong className="text-[#d5b47d]">Catecismo:</strong> Mar 4:30 p.m., Jue 4:00 p.m., Sáb 10:00 a.m.
+                    <strong className="text-[#d5b47d]">Catecismo:</strong>{' '}
+                    {parish.serviciosLiturgicos?.catecismo ||
+                      'Martes 4:30 p.m. · Jueves 4:00 p.m. · Sábados 10:00 a.m.'}
                   </p>
                 </div>
 
