@@ -112,7 +112,7 @@ const FALLBACK_PARISH: ParishConfig = {
   clero: [
     { rol: 'Párroco', nombre: 'Pbro. Arturo Bernardo Flores Aguirre' },
     { rol: 'Vicario Parroquial', nombre: 'Pbro. Diego Andrés Reyes Martínez' },
-    { rol: 'Sacerdote Adscrito', nombre: 'Pbro. Alan Lorenzo Sánchez Valencia' },
+    { rol: 'Vicario Parroquial', nombre: 'Pbro. Alan Lorenzo Sánchez Valencia' },
   ],
   capillas: ['Capilla Sagrado Corazón', 'Capilla San Judas Tadeo'],
   logos: {
