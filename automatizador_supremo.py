@@ -34,6 +34,11 @@ try:
 except Exception:
     compile_sembrando = None
 
+try:
+    from misal_cem_sync import sync_current_month
+except Exception:
+    sync_current_month = None
+
 
 def compile_day(client, date_obj, db, generate_image=False):
     date_key = date_obj.strftime("%Y-%m-%d")
@@ -137,6 +142,16 @@ def main():
 
     client = init_gemini()
     db = load_db()
+
+    # 0. Sincronizar textos oficiales del Misal Romano y Leccionario de México (CEM)
+    misal_oficial = {}
+    if sync_current_month:
+        try:
+            misal_oficial = sync_current_month("public/data/misal_oficial.json")
+            for k, entry in misal_oficial.items():
+                db.setdefault(k, {}).update(entry)
+        except Exception as exc:
+            print(f"Aviso sincronizando misal oficial CEM: {exc}")
 
     today_payload = None
     curr = start_date

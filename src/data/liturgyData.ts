@@ -438,7 +438,7 @@ export function getLiturgicalDay(isoDate: string): LiturgicalDay {
       dia_semana: seasonInfo.diaSemana,
       ciclo: seasonInfo.ciclo,
       ano_ferial: seasonInfo.anoFerial,
-      fuente_oficial: 'Ordo Litúrgico y Leccionario de la Conferencia del Episcopado Mexicano (CEM) / Arquidiócesis de Guadalajara',
+      fuente_oficial: 'Ordo Litúrgico y Leccionario de la Conferencia del Episcopado Mexicano (CEM)',
       monicion_entrada: `Hermanos: Sean bienvenidos a la celebración de ${gdl.titulo_celebracion}. Que la escucha atenta de la Palabra y la comunión eucarística renueven nuestra vida en Cristo.`,
       gloria: isGloria,
       credo: isCredo,

@@ -14,7 +14,8 @@ import { PadreProDrawer } from './components/views/PadreProDrawer';
 import { BibliotecarioModal } from './components/views/BibliotecarioModal';
 import { CeremonieroDrawer } from './components/views/CeremonieroDrawer';
 import { getLiturgicalDay } from './data/liturgyData';
-import { LiturgicalDay, SacramentoType } from './types/liturgia';
+import { getSuggestedChantsForDay } from './utils/musicSelector';
+import { LiturgicalDay, LiturgicalColor, SacramentoType } from './types/liturgia';
 import { getCachedLiturgicalDay, saveLiturgicalDayToCache, isDayGeneric } from './utils/liturgicalCache';
 import { autoCorrectLiturgicalDay } from './utils/ceremonieroEngine';
 
@@ -55,7 +56,24 @@ export function App() {
   const [isParishionerMode, setIsParishionerMode] = useState<boolean>(() => detectParishionerRoute());
 
   const [customDays, setCustomDays] = useState<Record<string, LiturgicalDay>>({});
+  const [officialMissalDays, setOfficialMissalDays] = useState<Record<string, Partial<LiturgicalDay>>>({});
   const [region, setRegion] = useState<string>('mx');
+
+  useEffect(() => {
+    let active = true;
+    const cacheBust = `?v=${Date.now().toString().slice(0, 8)}`;
+    fetch(`/data/misal_oficial.json${cacheBust}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (active && data && typeof data === 'object') {
+          setOfficialMissalDays(data);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     const onHashOrPop = () => setIsParishionerMode(detectParishionerRoute());
@@ -90,10 +108,42 @@ export function App() {
   }, [selectedDate]);
 
   const { currentDay, ceremonieroAudit } = useMemo(() => {
-    const rawDay = customDays[selectedDate] || getLiturgicalDay(selectedDate);
+    const baseDay = getLiturgicalDay(selectedDate);
+    const officialDay = officialMissalDays[selectedDate];
+    let rawDay: LiturgicalDay;
+
+    if (customDays[selectedDate]) {
+      rawDay = customDays[selectedDate];
+    } else if (officialDay && officialDay.liturgia_palabra?.primera_lectura?.texto) {
+      const mergedColor = (officialDay.color as LiturgicalColor) || baseDay.color;
+      const mergedTiempo = officialDay.tiempo_liturgico || baseDay.tiempo_liturgico;
+      const mergedTitulo = officialDay.titulo_celebracion || baseDay.titulo_celebracion || '';
+      const mergedPalabra = officialDay.liturgia_palabra || baseDay.liturgia_palabra;
+      rawDay = {
+        ...baseDay,
+        ...officialDay,
+        fecha: selectedDate,
+        color: mergedColor,
+        tiempo_liturgico: mergedTiempo,
+        titulo_celebracion: mergedTitulo,
+        celebracion: mergedTitulo,
+        liturgia_palabra: mergedPalabra,
+        fuente_oficial: 'Misal Romano y Leccionario Oficial de México (CEM)',
+        cantos_sugeridos: getSuggestedChantsForDay(
+          mergedTiempo,
+          mergedColor,
+          mergedTitulo,
+          mergedPalabra,
+          selectedDate
+        ),
+      };
+    } else {
+      rawDay = baseDay;
+    }
+
     const { day: perfectedDay, audit } = autoCorrectLiturgicalDay(rawDay, { region });
     return { currentDay: perfectedDay, ceremonieroAudit: audit };
-  }, [selectedDate, customDays, region]);
+  }, [selectedDate, customDays, officialMissalDays, region]);
 
   const handleUpdateDay = (updated: LiturgicalDay) => {
     setCustomDays(prev => ({

@@ -14,6 +14,7 @@ __pycache__/
 !automatizador_supremo.py
 !gemini_liturgo.py
 !sembrando_generator.py
+!misal_cem_sync.py
 *.log
 
 # Dev tools
