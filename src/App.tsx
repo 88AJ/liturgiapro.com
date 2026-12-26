@@ -25,11 +25,15 @@ function detectParishionerRoute(): boolean {
   const hash = window.location.hash.toLowerCase();
   return (
     path === '/allende' ||
+    path === '/sembrando' ||
     path === '/boletin' ||
     params.get('boletin') === 'allende' ||
+    params.get('boletin') === 'sembrando' ||
     params.get('modo') === 'feligres' ||
     hash === '#allende' ||
-    hash === '#/allende'
+    hash === '#/allende' ||
+    hash === '#sembrando' ||
+    hash === '#/sembrando'
   );
 }
 
@@ -119,9 +123,7 @@ export function App() {
           }}
           isStandaloneParishioner
           onExitStandalone={() => {
-            if (window.location.hash) {
-              window.history.replaceState(null, '', window.location.pathname);
-            }
+            window.history.replaceState(null, '', '/');
             setIsParishionerMode(false);
           }}
         />

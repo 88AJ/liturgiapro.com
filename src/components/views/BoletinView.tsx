@@ -5,7 +5,9 @@ import {
   Bell,
   BookOpen,
   Calendar,
+  Check,
   Clock,
+  Copy,
   Download,
   ExternalLink,
   FileText,
@@ -434,6 +436,7 @@ export const BoletinView: React.FC<BoletinViewProps> = ({
   const [avisosData, setAvisosData] = useState<AvisosPayload>(FALLBACK_AVISOS);
   const [subsidios, setSubsidios] = useState<SubsidioPdfItem[]>(FALLBACK_SUBSIDIOS);
   const [isSpeaking, setIsSpeaking] = useState(false);
+  const [copiedLink, setCopiedLink] = useState(false);
   const fbContainerRef = useRef<HTMLDivElement | null>(null);
   const [fbWidth, setFbWidth] = useState<number>(340);
 
@@ -528,17 +531,30 @@ export const BoletinView: React.FC<BoletinViewProps> = ({
     setIsSpeaking(true);
   };
 
+  const STANDALONE_SHARE_URL = 'https://liturgiapro.com/sembrando/';
+
   const handleShareWhatsApp = () => {
-    const shareUrl = 'https://liturgiapro.com/#allende';
     const message = [
       `*«Sembrando» · Boletín Parroquial*`,
       `${parish.parroquia} (Allende, N.L.)`,
       `${sembrando.edicion.domingo_etiqueta} · ${sembrando.edicion.titulo_liturgico}`,
       '',
       'Lee la carta de tus sacerdotes, la oración del mes, noticias de la Iglesia y los horarios oficiales de Misas y avisos de esta semana:',
-      shareUrl,
+      STANDALONE_SHARE_URL,
     ].join('\n');
     window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+  };
+
+  const handleCopyDirectLink = async () => {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(STANDALONE_SHARE_URL);
+      }
+      setCopiedLink(true);
+      setTimeout(() => setCopiedLink(false), 2600);
+    } catch {
+      window.prompt('Copia este enlace directo del boletín:', STANDALONE_SHARE_URL);
+    }
   };
 
   const scrollToSection = (id: string) => {
@@ -704,6 +720,15 @@ export const BoletinView: React.FC<BoletinViewProps> = ({
             >
               <Share2 className="w-4 h-4" />
               Compartir
+            </button>
+
+            <button
+              type="button"
+              onClick={handleCopyDirectLink}
+              className="inline-flex items-center gap-2 bg-black/50 border border-white/30 text-[#f6efdf] px-4 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wide backdrop-blur-sm hover:bg-black/70 transition cursor-pointer"
+            >
+              {copiedLink ? <Check className="w-4 h-4 text-[#7ad3a1]" /> : <Copy className="w-4 h-4" />}
+              {copiedLink ? '¡Enlace copiado!' : 'Copiar enlace'}
             </button>
 
             <button
