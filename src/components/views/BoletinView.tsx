@@ -305,6 +305,7 @@ const FALLBACK_AVISOS: AvisosPayload = {
     'Oficina Parroquial Cerrada los días jueves 31 de diciembre y viernes 1 de enero del 2027. ¡Feliz Año Nuevo lleno de bendiciones!',
     'Misas del jueves 31 de diciembre: 8:00 a.m. (Parroquia), 4:00 p.m. (Capilla Ntra. Sra. de Fátima), 6:00 p.m. (Parroquia) y 7:00 p.m. (Capilla San Judas Tadeo).',
     'Misas del viernes 1 de enero del 2027 (igual que el 25 de diciembre): 10:00 a.m., 12:00 p.m. y 6:00 p.m. en el Templo Parroquial San Pedro Apóstol.',
+    'Viernes 8 de enero del 2027 · 6:00 p.m.: Misa Solemne de Acción de Gracias por el 16.° Aniversario Sacerdotal de nuestro Vicario Parroquial, Pbro. Diego Andrés Reyes Martínez, en el Templo Parroquial. ¡Acompáñanos a dar gracias a Dios por su ministerio!',
     'Únete a nuestra Comunidad oficial de WhatsApp de la Parroquia San Pedro Apóstol para recibir avisos y horarios al instante.',
   ],
 };
