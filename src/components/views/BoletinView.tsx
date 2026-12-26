@@ -172,7 +172,7 @@ const PARISH_FB_URL = 'https://www.facebook.com/profile.php?id=100080397279166';
 const PARISH_FB_PLUGIN_URL =
   'https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fprofile.php%3Fid%3D100080397279166&tabs=timeline&width=500&height=680&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true';
 const PARISH_HERO_VIDEO_URL =
-  'https://www.youtube.com/embed/FoAV4Y_PHCA?autoplay=1&mute=1&loop=1&playlist=FoAV4Y_PHCA&controls=0&modestbranding=1&rel=0&playsinline=1';
+  'https://www.youtube.com/embed/FoAV4Y_PHCA?autoplay=1&mute=1&loop=1&playlist=FoAV4Y_PHCA&controls=0&modestbranding=1&rel=0&playsinline=1&disablekb=1&fs=0&iv_load_policy=3';
 
 const FALLBACK_PARISH: ParishConfig = {
   parroquia: 'Parroquia San Pedro Apóstol',
@@ -492,11 +492,10 @@ export const BoletinView: React.FC<BoletinViewProps> = ({
           className="sembrando-hero-media"
           style={{ backgroundImage: `url('${temploImg}')` }}
         >
-          {/* Video solo en pantallas medianas/grandes para evitar controles de pausa en iPhone/móvil */}
           <iframe
             src={PARISH_HERO_VIDEO_URL}
             title="Parroquia San Pedro Apóstol, Allende Nuevo León"
-            className="sembrando-hero-video hidden md:block"
+            className="sembrando-hero-video"
             allow="autoplay; encrypted-media; picture-in-picture"
             referrerPolicy="strict-origin-when-cross-origin"
           />
