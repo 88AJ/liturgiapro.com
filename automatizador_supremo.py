@@ -29,6 +29,11 @@ except Exception:
     get_tomo_for_date = None
     parse_with_gemini = None
 
+try:
+    from sembrando_generator import compile_sembrando
+except Exception:
+    compile_sembrando = None
+
 
 def compile_day(client, date_obj, db, generate_image=False):
     date_key = date_obj.strftime("%Y-%m-%d")
@@ -124,6 +129,7 @@ def main():
     parser.add_argument("--start", type=str, required=True, help="YYYY-MM-DD")
     parser.add_argument("--end", type=str, required=True, help="YYYY-MM-DD")
     parser.add_argument("--ahead-images", type=int, default=2, help="Días desde hoy para generar grabado 4:3")
+    parser.add_argument("--force-sembrando", action="store_true", help="Fuerza la regeneración semanal de Sembrando")
     args = parser.parse_args()
 
     start_date = datetime.strptime(args.start, "%Y-%m-%d")
@@ -149,6 +155,12 @@ def main():
         today_payload["compilado_en"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         with open("public/data/boletin_hoy.json", "w", encoding="utf-8") as hf:
             json.dump(today_payload, hf, indent=2, ensure_ascii=False)
+
+    if compile_sembrando:
+        try:
+            compile_sembrando(client, start_date, db=db, force=args.force_sembrando)
+        except Exception as exc:
+            print(f"Aviso compilando Boletín «Sembrando»: {exc}")
 
     print("\nCompilación diaria de LiturgiaPro finalizada correctamente.")
 

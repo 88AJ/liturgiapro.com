@@ -1,0 +1,101 @@
+{
+  "nombre": "Sembrando",
+  "subtitulo": "Boletín Parroquial · Parroquia San Pedro Apóstol, Allende, N.L.",
+  "compilado_en": "2026-12-26T18:25:00Z",
+  "edicion": {
+    "anio": 2026,
+    "numero": 52,
+    "mes_anio": "DICIEMBRE DE 2026",
+    "periodo_texto": "Semana del 27 de diciembre de 2026 al 2 de enero de 2027",
+    "domingo_fecha": "2026-12-27",
+    "domingo_etiqueta": "Domingo 27 de diciembre de 2026",
+    "titulo_liturgico": "Fiesta de la Sagrada Familia de Jesús, María y José",
+    "color_liturgico": "Blanco",
+    "ciclo": "Ciclo B",
+    "citas_lecturas": "Sirácide 3, 2-6. 12-14 · Salmo 127 · Colosenses 3, 12-21 · San Lucas 2, 22-40"
+  },
+  "pagina1": {
+    "etiqueta": "Carta a la Comunidad",
+    "titulo_carta": "Una mesa real donde Dios quiere habitar",
+    "subtitulo_liturgico": "Fiesta de la Sagrada Familia de Jesús, María y José",
+    "citas_lecturas": "Sirácide 3, 2-6. 12-14 · Salmo 127 · Colosenses 3, 12-21 · San Lucas 2, 22-40",
+    "carta_parrafos": [
+      "Al acercarnos al cierre de este año y celebrar la Fiesta de la Sagrada Familia, queremos llegar hasta tu hogar con una palabra cercana y agradecida. Las lecturas de este domingo no dibujan una familia perfecta ni de fotografía, sino una casa de carne y hueso: el libro del Sirácide nos recuerda la grandeza silenciosa de cuidar y sostener con paciencia a nuestros padres cuando envejecen o pierden fuerzas, como una ofrenda viva que Dios nunca olvida.",
+      "En el Evangelio de san Lucas vemos a María y a José subir al Templo de Jerusalén con la ofrenda de los pobres: apenas un par de tórtolas. Allí los esperan dos ancianos fieles, Simeón y Ana, que reconocen la salvación en los brazos de unos padres sencillos. Incluso en medio del gozo, Simeón anuncia que la vida de esa familia conocerá también la prueba y la espada; sin embargo, es precisamente ahí donde brilla la luz de Cristo.",
+      "Por eso san Pablo nos anima a revestirnos de entrañas de misericordia, bondad, humildad, paciencia y perdón mutuo. En nuestras casas de Allende también hay cansancios, palabras que hirieron, prisas o sillas vacías que duelen en estas fechas. El Niño de Belén no viene a pedirnos apariencias, sino a sentarse a nuestra mesa real para enseñarnos a perdonar y volver a empezar.",
+      "Al iniciar el nuevo año 2027 y caminar juntos en el Año Jubilar por los 250 años de nuestra Arquidiócesis de Monterrey, encomendamos cada familia de nuestra parroquia y de nuestras capillas al amparo de Jesús, María y José. Que la paz de Cristo reine en sus hogares y renueve nuestra esperanza."
+    ],
+    "firma": "Con afecto y bendición, tus sacerdotes · Parroquia San Pedro Apóstol",
+    "oracion_mes": {
+      "etiqueta": "Nuestra Oración",
+      "origen": "Intención del Papa · Diciembre 2026 (Red Mundial de Oración)",
+      "titulo": "Por las familias monoparentales",
+      "intencion": "Oremos por las familias que experimentan la ausencia de una madre o un padre, para que encuentren apoyo y acompañamiento en la Iglesia, y ayuda y fortaleza en la fe durante los tiempos difíciles.",
+      "parrafos": [
+        "Señor Jesús, que creciste bajo el cuidado fiel de María y de José, mira con ternura a las madres y padres que sacan adelante solos a sus hijos, y a todos los hogares que hoy sienten una ausencia en su mesa. Concede a cada familia fortaleza en la prueba, pan en su hogar y una comunidad parroquial que sepa acompañar con cercanía y sin juicios.",
+        "Al iniciar un nuevo año bajo el manto de Santa María, Madre de Dios, bendice a nuestra comunidad de Allende y haz de nuestras casas escuelas de perdón, fe y esperanza. Amén."
+      ]
+    }
+  },
+  "pagina2": {
+    "reflexionemos": {
+      "etiqueta": "Reflexionemos",
+      "fuente": "Iglesia en México · CEM",
+      "titulo": "«Cuando un silencio apacible lo envolvía todo»",
+      "parrafos": [
+        "En su Mensaje de Navidad 2026 (Prot. No. 597/2026), los obispos de la Conferencia del Episcopado Mexicano —encabezados por Mons. Ramón Castro Castro y Mons. Héctor M. Pérez Villarreal— nos invitaron a recuperar el silencio que escucha frente al exceso de ruido digital, la prisa diaria y las descalificaciones que lastiman la convivencia en nuestro país.",
+        "Retomando la enseñanza del Santo Padre sobre cómo Dios no irrumpe con estruendo sino que llama a la puerta respetando nuestra libertad, la CEM recordó que la verdadera paz que nace en Belén no se impone por la fuerza: es una paz «desarmada y desarmante», urgentemente necesaria en nuestras familias, calles y comunidades de México.",
+        "Los obispos también dedicaron una palabra especialmente cercana a las familias que cargan el dolor de la violencia o una silla vacía en casa, reafirmando el compromiso de la Iglesia de caminar con ellas y sostener la esperanza."
+      ],
+      "enlace_articulo": "https://cem.org.mx/",
+      "enlace_canal": "https://whatsapp.com/channel/0029Vb7Jt3MCBtxCuMqSKq3f",
+      "texto_canal": "Seguir canal de WhatsApp de la CEM"
+    },
+    "cuestiones": {
+      "etiqueta": "Cuestiones",
+      "fuente": "Pastoral Siglo XXI · Arquidiócesis de Monterrey",
+      "pregunta": "¿Cómo mantener a Cristo en el centro del hogar al cerrar el año?",
+      "parrafos": [
+        "El semanario arquidiocesano Pastoral Siglo XXI nos recuerda en estas fiestas una verdad sencilla y profunda: «La Navidad es Él». Entre compras, reuniones y agendas apretadas, es fácil quedarnos en lo externo y olvidar que el corazón del tiempo navideño es el encuentro personal y familiar con Jesucristo.",
+        "Un signo concreto que la Iglesia propone para las casas es reunir a la familia unos minutos frente al nacimiento antes de la cena o al despedir el año: dar gracias juntos por los dones recibidos, pedir perdón por lo que lastimó durante el año y poner el 2027 en manos de Dios.",
+        "La fe se transmite sobre todo en gestos pequeños y constantes: rezar antes de comer, bendecir a los hijos al salir de casa y participar juntos en la Eucaristía dominical."
+      ],
+      "enlace_articulo": "https://pastoralsiglo21.org/",
+      "enlace_canal": "https://www.facebook.com/PastoralSiglo21/",
+      "texto_canal": "Seguir Pastoral Siglo XXI en Facebook"
+    }
+  },
+  "pagina3": {
+    "actualidad": {
+      "etiqueta": "Actualidad",
+      "fuente": "Arquidiócesis de Monterrey",
+      "titulo": "Inicia el Año Jubilar por los 250 Años de la Arquidiócesis (1777–2027)",
+      "parrafos": [
+        "Del 15 de diciembre de 2026 al 15 de diciembre de 2027 nuestra Iglesia local vive un acontecimiento histórico: el Año Jubilar por el 250 Aniversario de su erección canónica, convocado por nuestro Arzobispo Mons. Rogelio Cabrera López bajo el lema «Agradecer, celebrar y renovar».",
+        "Tras las aperturas solemnes en Linares, la Catedral Metropolitana de Monterrey y la Basílica de Nuestra Señora del Roble, todas las parroquias y capillas iniciamos juntos este tiempo de gracia el pasado 20 de diciembre, haciendo memoria agradecida de dos siglos y medio de fe en nuestra tierra.",
+        "La Penitenciaría Apostólica concedió además el don de la Indulgencia Plenaria para los fieles que cumplan las disposiciones habituales de la Iglesia (confesión sacramental, comunión eucarística y oración por las intenciones del Papa) durante este Año Jubilar."
+      ],
+      "enlace_articulo": "https://www.arquidiocesismty.org/"
+    },
+    "pastoral": {
+      "etiqueta": "Pastoral",
+      "fuente": "Arquidiócesis de Monterrey",
+      "titulo": "Agradecer, celebrar y renovar también con nuestra generosidad",
+      "parrafos": [
+        "En sintonía con este aniversario, la Arquidiócesis de Monterrey impulsa la Campaña del Diezmo 2026–2027 con el lema «Con tu Diezmo seguimos avanzando, 250 aniversario de la Arquidiócesis de Monterrey», signo concreto de gratitud y corresponsabilidad con la misión evangelizadora.",
+        "El aporte anual del diezmo —equivalente a un día de salario al año— sostiene la formación de los seminaristas, el acompañamiento a sacerdotes mayores, la caridad con los más necesitados y las tareas pastorales en comunidades con menores recursos.",
+        "Además, el próximo viernes 1 de enero celebramos la Solemnidad de Santa María, Madre de Dios y la Jornada Mundial de la Paz: una invitación hermosa a comenzar el año participando en la Santa Misa de precepto y pidiendo a nuestra Madre del Roble que guíe el camino de nuestra parroquia."
+      ],
+      "enlace_articulo": "https://www.arquidiocesismty.org/"
+    }
+  },
+  "pagina4": {
+    "sonrie": {
+      "etiqueta": "¡Sonríe!",
+      "chistes": [
+        "—Oye, ¿cuál es tu propósito para este Año Nuevo? —Aprender a escuchar con más paciencia. —¿Y cuál es el segundo? —¿Eh? Perdón, ¿qué me dijiste?",
+        "Llega un niño con su abuelito después de la Misa de 10 y le pregunta: —Abuelito, ¿por qué en la Iglesia siempre dicen «en el nombre del Padre»? —Porque si empezáramos en el nombre del abuelo, ¡no terminaríamos de contar historias hasta el lunes!"
+      ]
+    }
+  }
+}

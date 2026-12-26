@@ -10,6 +10,10 @@ on:
         description: 'Número de días a precompilar desde hoy'
         required: false
         default: '3'
+      regenerar_sembrando:
+        description: 'Regenerar el boletín semanal Sembrando aunque ya exista para este domingo (true/false)'
+        required: false
+        default: 'false'
 
 permissions:
   contents: write
@@ -48,17 +52,21 @@ jobs:
           echo "start=${START_DATE}" >> "$GITHUB_ENV"
           echo "end=${END_DATE}" >> "$GITHUB_ENV"
 
-      - name: Compilar Liturgia y Motor Homilético del día
+      - name: Compilar Liturgia y Boletín Semanal «Sembrando»
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          python3 automatizador_supremo.py --start "$start" --end "$end" --ahead-images 2
+          FORCE_FLAG=""
+          if [ "${{ github.event.inputs.regenerar_sembrando }}" = "true" ]; then
+            FORCE_FLAG="--force-sembrando"
+          fi
+          python3 automatizador_supremo.py --start "$start" --end "$end" --ahead-images 2 $FORCE_FLAG
 
       - name: Guardar cambios diarios en main (evita suspensión a los 60 días)
         run: |
           git config --global user.name "Compilador LiturgiaPro"
           git config --global user.email "bot@liturgiapro.com"
-          git add data/liturgia_db.js public/data/ public/arte/ || true
+          git add data/liturgia_db.js public/data/ public/arte/ public/parroquias/sembrando.json public/parroquias/ediciones/ || true
           git commit -m "Liturgia y Boletín Diario San Pedro Apóstol: $start" || echo "Sin cambios pendientes"
           git pull --rebase origin main
           git push origin main
