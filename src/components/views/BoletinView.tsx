@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   AlertCircle,
   ArrowRight,
@@ -148,6 +148,8 @@ interface ParishConfig {
   direccion: string;
   telefono: string;
   telefonoHref: string;
+  whatsappComunidad?: string;
+  facebookOficial?: string;
   ereccionCanonica: string;
   clero: { rol: string; nombre: string }[];
   capillas: string[];
@@ -169,10 +171,14 @@ interface ParishConfig {
 }
 
 const PARISH_FB_URL = 'https://www.facebook.com/profile.php?id=100080397279166';
-const PARISH_FB_PLUGIN_URL =
-  'https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fprofile.php%3Fid%3D100080397279166&tabs=timeline&width=500&height=680&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true';
+const PARISH_WHATSAPP_URL = 'https://whatsapp.com/channel/0029VbCMWuVJpe8lLNXem30v';
 const PARISH_HERO_VIDEO_URL =
   'https://www.youtube.com/embed/FoAV4Y_PHCA?autoplay=1&mute=1&loop=1&playlist=FoAV4Y_PHCA&controls=0&modestbranding=1&rel=0&playsinline=1&disablekb=1&fs=0&iv_load_policy=3';
+
+function buildFacebookPluginUrl(widthPx: number): string {
+  const safeWidth = Math.max(260, Math.min(500, Math.round(widthPx)));
+  return `https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fprofile.php%3Fid%3D100080397279166&tabs=timeline&width=${safeWidth}&height=640&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false`;
+}
 
 const FALLBACK_PARISH: ParishConfig = {
   parroquia: 'Parroquia San Pedro Apóstol',
@@ -244,7 +250,6 @@ const FALLBACK_AVISOS: AvisosPayload = {
         items: [
           '10:00 a.m. · Templo Parroquial San Pedro Apóstol',
           '12:00 p.m. · Templo Parroquial San Pedro Apóstol',
-          '4:30 p.m. · Capilla El Señor de la Misericordia (Allende, N.L.)',
           '6:00 p.m. · Templo Parroquial San Pedro Apóstol',
         ],
       },
@@ -253,8 +258,8 @@ const FALLBACK_AVISOS: AvisosPayload = {
   avisos: [
     'Oficina Parroquial Cerrada los días jueves 31 de diciembre y viernes 1 de enero del 2027. ¡Feliz Año Nuevo lleno de bendiciones!',
     'Misas del jueves 31 de diciembre: 8:00 a.m. (Parroquia), 4:00 p.m. (Capilla Ntra. Sra. de Fátima), 6:00 p.m. (Parroquia) y 7:00 p.m. (Capilla San Judas Tadeo).',
-    'Misas del viernes 1 de enero del 2027 (igual que el 25 de diciembre): 10:00 a.m., 12:00 p.m. y 6:00 p.m. en la Parroquia, y 4:30 p.m. en Capilla El Señor de la Misericordia.',
-    'Intenciones de Misa y Sacramentos en Oficina Parroquial (Zaragoza y Morelos S/N) o al teléfono 826 268 4887.',
+    'Misas del viernes 1 de enero del 2027 (igual que el 25 de diciembre): 10:00 a.m., 12:00 p.m. y 6:00 p.m. en el Templo Parroquial San Pedro Apóstol.',
+    'Únete a nuestra Comunidad oficial de WhatsApp de la Parroquia San Pedro Apóstol para recibir avisos y horarios al instante.',
   ],
 };
 
@@ -382,6 +387,27 @@ export const BoletinView: React.FC<BoletinViewProps> = ({
   const [avisosData, setAvisosData] = useState<AvisosPayload>(FALLBACK_AVISOS);
   const [subsidios, setSubsidios] = useState<SubsidioPdfItem[]>(FALLBACK_SUBSIDIOS);
   const [isSpeaking, setIsSpeaking] = useState(false);
+  const fbContainerRef = useRef<HTMLDivElement | null>(null);
+  const [fbWidth, setFbWidth] = useState<number>(340);
+
+  useEffect(() => {
+    const updateWidth = () => {
+      const measured = fbContainerRef.current?.clientWidth || window.innerWidth - 48;
+      const clamped = Math.max(260, Math.min(500, Math.floor(measured)));
+      setFbWidth((prev) => (Math.abs(prev - clamped) >= 8 ? clamped : prev));
+    };
+    updateWidth();
+    const ro =
+      typeof ResizeObserver !== 'undefined' && fbContainerRef.current
+        ? new ResizeObserver(updateWidth)
+        : null;
+    if (ro && fbContainerRef.current) ro.observe(fbContainerRef.current);
+    window.addEventListener('resize', updateWidth);
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener('resize', updateWidth);
+    };
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -476,6 +502,9 @@ export const BoletinView: React.FC<BoletinViewProps> = ({
   const resumen = parish.resumenCartela || FALLBACK_PARISH.resumenCartela!;
   const temploImg = parish.arte?.templo || '/arte/templo_san_pedro_allende.jpg';
   const beuronImg = parish.arte?.beuronDefault || '/arte/default_beuron.jpg';
+  const estatuaImg = '/arte/san_pedro_estatua.jpg';
+  const parishWhatsAppUrl = parish.whatsappComunidad || PARISH_WHATSAPP_URL;
+  const parishFbUrl = parish.facebookOficial || PARISH_FB_URL;
 
   return (
     <div
@@ -603,10 +632,20 @@ export const BoletinView: React.FC<BoletinViewProps> = ({
               Imprimir (4 págs.)
             </button>
 
+            <a
+              href={parishWhatsAppUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-[#1c6f45]/95 border border-[#7ad3a1]/55 text-white px-4 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-black uppercase tracking-wide shadow-lg hover:bg-[#155a37] transition"
+            >
+              <MessageCircle className="w-4 h-4" />
+              WhatsApp Parroquial
+            </a>
+
             <button
               type="button"
               onClick={handleShareWhatsApp}
-              className="inline-flex items-center gap-2 bg-[#1c6f45]/95 border border-[#7ad3a1]/50 text-white px-4 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wide shadow-lg hover:bg-[#155a37] transition cursor-pointer"
+              className="inline-flex items-center gap-2 bg-black/50 border border-[#d5b47d]/50 text-[#f6efdf] px-4 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wide backdrop-blur-sm hover:bg-black/70 transition cursor-pointer"
             >
               <Share2 className="w-4 h-4" />
               Compartir
@@ -786,23 +825,31 @@ export const BoletinView: React.FC<BoletinViewProps> = ({
               </div>
             </button>
 
-            {/* Highlight 3 */}
+            {/* Highlight 3 — Estatua real de San Pedro + insignia 250 Años */}
             <button
               type="button"
               onClick={() => scrollToSection('pagina-3')}
-              className="sembrando-highlight text-left p-5 flex flex-col justify-end cursor-pointer"
+              className="sembrando-highlight text-left p-5 flex flex-col justify-between cursor-pointer"
               style={{
-                backgroundImage: `linear-gradient(135deg, #2b1320 0%, #5a1528 50%, #1d354f 100%)`,
+                backgroundImage: `url('${estatuaImg}')`,
+                backgroundPosition: 'center 25%',
               }}
             >
-              <div className="relative z-10">
+              <div className="relative z-10 flex justify-start">
+                <img
+                  src={parish.logos.jubileo250}
+                  alt="Jubileo 250 Años"
+                  className="h-11 w-11 rounded-full bg-white/95 p-1 object-contain shadow-md ring-2 ring-[#d5b47d]/70"
+                />
+              </div>
+              <div className="relative z-10 mt-6">
                 <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#f3d69a] text-[#1f1b22] text-[10px] font-black uppercase tracking-widest mb-2">
                   Páginas 2 y 3 · Iglesia Viva
                 </span>
-                <h3 className="sembrando-fancy text-2xl font-bold text-white leading-tight">
+                <h3 className="sembrando-fancy text-2xl font-bold text-white leading-tight [text-shadow:0_2px_10px_rgba(0,0,0,0.8)]">
                   Año Jubilar 250 Años y Mensaje CEM
                 </h3>
-                <p className="text-xs text-[#efe3cd] mt-1.5">
+                <p className="text-xs text-[#efe3cd] mt-1.5 [text-shadow:0_1px_6px_rgba(0,0,0,0.85)]">
                   Arquidiócesis de Monterrey · Pastoral Siglo XXI · CEM México
                 </p>
               </div>
@@ -1303,13 +1350,24 @@ export const BoletinView: React.FC<BoletinViewProps> = ({
                     <MapPin className="w-3.5 h-3.5 text-[#f3d69a] shrink-0 mt-0.5" />
                     <span>{parish.direccion}</span>
                   </p>
-                  <a
-                    href={`tel:${parish.telefonoHref}`}
-                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#b7893d] text-[#1f1b22] font-black text-xs uppercase tracking-wide hover:bg-[#cfa255] transition"
-                  >
-                    <Phone className="w-3.5 h-3.5" />
-                    Tel. {parish.telefono}
-                  </a>
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    <a
+                      href={`tel:${parish.telefonoHref}`}
+                      className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#b7893d] text-[#1f1b22] font-black text-xs uppercase tracking-wide hover:bg-[#cfa255] transition"
+                    >
+                      <Phone className="w-3.5 h-3.5" />
+                      Tel. {parish.telefono}
+                    </a>
+                    <a
+                      href={parishWhatsAppUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="no-print inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#1c6f45] text-white font-black text-xs uppercase tracking-wide hover:bg-[#155a37] transition"
+                    >
+                      <MessageCircle className="w-3.5 h-3.5" />
+                      Canal WhatsApp
+                    </a>
+                  </div>
                 </div>
               </div>
             </aside>
@@ -1495,34 +1553,39 @@ export const BoletinView: React.FC<BoletinViewProps> = ({
 
                 <div className="mt-5 flex flex-wrap gap-2.5">
                   <a
-                    href={PARISH_FB_URL}
+                    href={parishWhatsAppUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1c6f45] text-white text-xs font-black uppercase tracking-wider hover:bg-[#155a37] transition"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5" />
+                    WhatsApp Parroquia
+                  </a>
+                  <a
+                    href={parishFbUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#b7893d] text-[#1f1b22] text-xs font-black uppercase tracking-wider hover:bg-[#cfa255] transition"
                   >
                     Abrir Facebook <ExternalLink className="w-3.5 h-3.5" />
                   </a>
-                  <a
-                    href="https://whatsapp.com/channel/0029Vb7Jt3MCBtxCuMqSKq3f"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1c6f45] text-white text-xs font-black uppercase tracking-wider hover:bg-[#155a37] transition"
-                  >
-                    <MessageCircle className="w-3.5 h-3.5" />
-                    WhatsApp CEM
-                  </a>
                 </div>
               </div>
             </article>
 
-            <div className="lg:col-span-7 sembrando-dark-card p-3 sm:p-4">
-              <div className="relative z-10 overflow-hidden rounded-xl bg-[#0d1420] border border-[#d6b26e]/20 min-h-[680px]">
+            <div className="lg:col-span-7 sembrando-dark-card p-2 sm:p-4">
+              <div
+                ref={fbContainerRef}
+                className="relative z-10 w-full overflow-hidden rounded-xl bg-[#0d1420] border border-[#d6b26e]/20 flex justify-center min-h-[640px]"
+              >
                 <iframe
+                  key={fbWidth}
                   title="Facebook oficial Parroquia San Pedro Apóstol, Allende, N.L."
-                  src={PARISH_FB_PLUGIN_URL}
-                  width="500"
-                  height="680"
-                  className="w-full h-[680px] border-0 block"
+                  src={buildFacebookPluginUrl(fbWidth)}
+                  width={fbWidth}
+                  height={640}
+                  style={{ width: `${fbWidth}px`, maxWidth: '100%', height: '640px' }}
+                  className="border-0 block"
                   allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
                   loading="lazy"
                 />
