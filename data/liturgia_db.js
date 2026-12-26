@@ -11270,5 +11270,35 @@ window.liturgiaData = {
     "antifona_entrada": "Cfr. Gal 6, 14\nDebemos gloriarnos en la cruz de nuestro Señor Jesucristo, porque en él está nuestra salvación, nuestra vida y nuestra resurrección, y por él fuimos salvados y redimidos.",
     "reflexion_homiletica": "Durante la cena Jesús desenmascara las secretas intenciones del traidor, ya que Él, como Señor de la vida y de la muerte, es quien dispondrá de su propia «hora». Pero el Señor no se da por vencido, no pierde la esperanza. Por eso –y aun en estas tristes circunstancias– todavía ensaya una última oferta de amistad en espera de su conversión. Judas, sin embargo, no dio marcha atrás. Ejemplo escalofriante que nos revela la profundidad del corazón humano, capaz de lo más noble, como es el amor y la amistad, lo mismo que de lo más vil, como son el odio y la traición.",
     "monicion_entrada": "Queridos hermanos, bienvenidos a esta Eucaristía. En estos días santos que nos preparan para la Pascua, el Evangelio nos sumerge en la hora de la entrega de Jesús, confrontándonos con la fragilidad humana ante su amor. Reconociendo nuestras propias sombras y la inmensidad de su misericordia, acerquémonos con gozo a su perdón, que nos renueva y nos invita a la vida plena."
+  },
+  "2026-12-26": {
+    "fecha": "2026-12-26",
+    "liturgia_palabra": {
+      "primera_lectura": {
+        "cita_en": "",
+        "texto_en": ""
+      }
+    },
+    "liturgia_eucaristica": {}
+  },
+  "2026-12-27": {
+    "fecha": "2026-12-27",
+    "liturgia_palabra": {},
+    "liturgia_eucaristica": {}
+  },
+  "2026-12-28": {
+    "fecha": "2026-12-28",
+    "liturgia_palabra": {
+      "primera_lectura": {
+        "cita_en": "",
+        "texto_en": ""
+      }
+    },
+    "liturgia_eucaristica": {}
+  },
+  "2026-12-29": {
+    "fecha": "2026-12-29",
+    "liturgia_palabra": {},
+    "liturgia_eucaristica": {}
   }
 };
