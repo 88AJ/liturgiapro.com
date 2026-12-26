@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { Menu, Sparkles } from 'lucide-react';
+import { Menu } from 'lucide-react';
 import { Navbar } from './components/Navbar';
 import { Sidebar, ActiveView } from './components/Sidebar';
 import { MisaView } from './components/views/MisaView';
@@ -18,17 +18,51 @@ import { LiturgicalDay, SacramentoType } from './types/liturgia';
 import { getCachedLiturgicalDay, saveLiturgicalDayToCache, isDayGeneric } from './utils/liturgicalCache';
 import { autoCorrectLiturgicalDay } from './utils/ceremonieroEngine';
 
-export function App() {
-  // Current active date in ISO YYYY-MM-DD
-  const [selectedDate, setSelectedDate] = useState<string>(() => {
-    return new Date().toISOString().split('T')[0];
-  });
+function detectParishionerRoute(): boolean {
+  if (typeof window === 'undefined') return false;
+  const path = window.location.pathname.toLowerCase().replace(/\/+$/, '');
+  const params = new URLSearchParams(window.location.search);
+  const hash = window.location.hash.toLowerCase();
+  return (
+    path === '/allende' ||
+    path === '/boletin' ||
+    params.get('boletin') === 'allende' ||
+    params.get('modo') === 'feligres' ||
+    hash === '#allende' ||
+    hash === '#/allende'
+  );
+}
 
-  // Current liturgical day data with user modifications cache
+function getLocalMonterreyIsoDate(): string {
+  try {
+    return new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'America/Monterrey',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    }).format(new Date());
+  } catch {
+    return new Date().toISOString().split('T')[0];
+  }
+}
+
+export function App() {
+  const [selectedDate, setSelectedDate] = useState<string>(() => getLocalMonterreyIsoDate());
+  const [isParishionerMode, setIsParishionerMode] = useState<boolean>(() => detectParishionerRoute());
+
   const [customDays, setCustomDays] = useState<Record<string, LiturgicalDay>>({});
   const [region, setRegion] = useState<string>('mx');
-  
-  // Clean legacy cache on mount
+
+  useEffect(() => {
+    const onHashOrPop = () => setIsParishionerMode(detectParishionerRoute());
+    window.addEventListener('hashchange', onHashOrPop);
+    window.addEventListener('popstate', onHashOrPop);
+    return () => {
+      window.removeEventListener('hashchange', onHashOrPop);
+      window.removeEventListener('popstate', onHashOrPop);
+    };
+  }, []);
+
   useEffect(() => {
     try {
       if (typeof window !== 'undefined' && window.localStorage) {
@@ -38,7 +72,6 @@ export function App() {
     } catch (_) {}
   }, []);
 
-  // Look up in persistent storage whenever selectedDate changes
   useEffect(() => {
     let isMounted = true;
     getCachedLiturgicalDay(selectedDate).then(cached => {
@@ -52,7 +85,6 @@ export function App() {
     return () => { isMounted = false; };
   }, [selectedDate]);
 
-  // 🤵 Autonomous Master of Ceremonies Engine (100% Automatic Real-Time Auto-Correction)
   const { currentDay, ceremonieroAudit } = useMemo(() => {
     const rawDay = customDays[selectedDate] || getLiturgicalDay(selectedDate);
     const { day: perfectedDay, audit } = autoCorrectLiturgicalDay(rawDay, { region });
@@ -67,20 +99,38 @@ export function App() {
     saveLiturgicalDayToCache(updated);
   };
 
-  // View state
   const [activeView, setActiveView] = useState<ActiveView>('misa');
-  
-  // Modals & Drawers
+
   const [isAtrilOpen, setIsAtrilOpen] = useState(false);
   const [isPadreProOpen, setIsPadreProOpen] = useState(false);
   const [isBibliotecarioOpen, setIsBibliotecarioOpen] = useState(false);
   const [isCeremonieroOpen, setIsCeremonieroOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
+  // Vista limpia móvil directa para feligreses vía WhatsApp (/allende, #allende o ?boletin=allende)
+  if (isParishionerMode) {
+    return (
+      <div className="min-h-screen bg-[#FAF7F2] text-[#231F20]">
+        <BoletinView
+          day={currentDay}
+          onOpenImpresor={() => {
+            setIsParishionerMode(false);
+            setActiveView('impresor');
+          }}
+          isStandaloneParishioner
+          onExitStandalone={() => {
+            if (window.location.hash) {
+              window.history.replaceState(null, '', window.location.pathname);
+            }
+            setIsParishionerMode(false);
+          }}
+        />
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-[#F9F7F2] text-[#2D2926] flex flex-col font-sans selection:bg-[#800020]/20 selection:text-[#800020]">
-      
-      {/* Top Navbar */}
       <Navbar
         currentDay={currentDay}
         selectedDate={selectedDate}
@@ -94,10 +144,7 @@ export function App() {
         onRegionChange={setRegion}
       />
 
-      {/* Main Body Layout with Sidebar */}
       <div className="flex-1 flex max-w-7xl w-full mx-auto">
-        
-        {/* Navigation Sidebar */}
         <Sidebar
           activeView={activeView}
           onSelectView={setActiveView}
@@ -105,10 +152,7 @@ export function App() {
           onCloseMobile={() => setIsMobileMenuOpen(false)}
         />
 
-        {/* Workspace Canvas */}
         <main className="flex-1 p-4 sm:p-6 lg:p-8 overflow-y-auto max-w-5xl">
-          
-          {/* Mobile Menu Opener & Date Quick Pill */}
           <div className="lg:hidden flex items-center justify-between mb-4 bg-[#F0EDE6] p-3 rounded-md border border-[#D9D1C3] shadow-xs no-print">
             <button
               onClick={() => setIsMobileMenuOpen(true)}
@@ -122,7 +166,6 @@ export function App() {
             </span>
           </div>
 
-          {/* Render Active View */}
           {activeView === 'misa' && (
             <MisaView
               day={currentDay}
@@ -167,25 +210,21 @@ export function App() {
               region={region}
             />
           )}
-
         </main>
       </div>
 
-      {/* Fullscreen Digital Ambo / Tablet Modal */}
       <AtrilModal
         day={currentDay}
         isOpen={isAtrilOpen}
         onClose={() => setIsAtrilOpen(false)}
       />
 
-      {/* Floating AI Catholic Liturgist Drawer */}
       <PadreProDrawer
         isOpen={isPadreProOpen}
         onClose={() => setIsPadreProOpen(false)}
         currentDay={currentDay}
       />
 
-      {/* Liturgical Librarian Agent Modal */}
       <BibliotecarioModal
         isOpen={isBibliotecarioOpen}
         onClose={() => setIsBibliotecarioOpen(false)}
@@ -194,17 +233,14 @@ export function App() {
         region={region}
       />
 
-      {/* Autonomous Master of Ceremonies Drawer */}
       <CeremonieroDrawer
         isOpen={isCeremonieroOpen}
         onClose={() => setIsCeremonieroOpen(false)}
         day={currentDay}
         auditReport={ceremonieroAudit}
       />
-
     </div>
   );
 }
 
 export default App;
-

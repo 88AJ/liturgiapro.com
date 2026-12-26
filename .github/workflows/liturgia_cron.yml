@@ -1,48 +1,104 @@
-name: Compilador Litúrgico Automático
+name: Compilador Litúrgico y Boletín Diario (San Pedro Apóstol)
 
 on:
   schedule:
-    # Se ejecuta todos los domingos a las 00:00 (Medianoche) UTC
-    - cron: '0 0 * * 0'
+    # Todos los días a las 11:00 UTC (05:00 AM en Ciudad de Allende / Monterrey, CST)
+    - cron: '0 11 * * *'
   workflow_dispatch:
-    # Permite correr el workflow manualmente desde el botón en la web de GitHub
+    inputs:
+      dias_adelanto:
+        description: 'Número de días a precompilar desde hoy'
+        required: false
+        default: '3'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "liturgiapro-daily-pipeline"
+  cancel-in-progress: false
 
 jobs:
   build_liturgia:
     runs-on: ubuntu-latest
-
     steps:
-    - name: Extraer código del repositorio
-      uses: actions/checkout@v4
+      - name: Extraer repositorio
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-    - name: Configurar Python
-      uses: actions/setup-python@v5
-      with:
-        python-version: '3.10'
+      - name: Configurar Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
 
-    - name: Instalar Dependencias
-      run: |
-        python -m pip install --upgrade pip
-        pip install requests beautifulsoup4 google-generativeai google-genai pypdf cloudscraper
+      - name: Instalar dependencias del compilador
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests beautifulsoup4 google-genai pypdf python-dotenv pillow cloudscraper
 
-    - name: Calcular rango de fechas (Próximos 14 días)
-      id: dates
-      run: |
-        start_date=$(date +'%Y-%m-%d')
-        end_date=$(date -d "+14 days" +'%Y-%m-%d')
-        echo "start=$start_date" >> $GITHUB_ENV
-        echo "end=$end_date" >> $GITHUB_ENV
+      - name: Calcular fecha local de Allende / Monterrey (America/Monterrey)
+        id: dates
+        run: |
+          DAYS="${{ github.event.inputs.dias_adelanto || '2' }}"
+          START_DATE=$(TZ=America/Monterrey date +'%Y-%m-%d')
+          END_DATE=$(TZ=America/Monterrey date -d "${START_DATE} +${DAYS} days" +'%Y-%m-%d')
+          echo "start=${START_DATE}" >> "$GITHUB_ENV"
+          echo "end=${END_DATE}" >> "$GITHUB_ENV"
 
-    - name: Ejecutar Automatizador Supremo
-      env:
-        GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-      run: |
-        python3 automatizador_supremo.py --start "$start" --end "$end"
+      - name: Compilar Liturgia y Motor Homilético del día
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python3 automatizador_supremo.py --start "$start" --end "$end" --ahead-images 2
 
-    - name: Comitear y Subir nueva DB
-      run: |
-        git config --global user.name "Sacerdote Orquestador GitHub Actions"
-        git config --global user.email "bot@liturgiapro.com"
-        git add data/liturgia_db.js
-        git commit -m "Automatización: Liturgia pre-compilada del $start al $end" || echo "No changes to commit"
-        git push
+      - name: Guardar cambios diarios en main (evita suspensión a los 60 días)
+        run: |
+          git config --global user.name "Compilador LiturgiaPro"
+          git config --global user.email "bot@liturgiapro.com"
+          git add data/liturgia_db.js public/data/ public/arte/ || true
+          git commit -m "Liturgia y Boletín Diario San Pedro Apóstol: $start" || echo "Sin cambios pendientes"
+          git pull --rebase origin main
+          git push origin main
+
+  deploy_pages:
+    needs: build_liturgia
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Extraer rama main actualizada
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Configurar Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Instalar paquetes y compilar aplicación Vite
+        run: |
+          npm ci
+          npx vite build
+          if [ -f CNAME ]; then cp CNAME dist/CNAME; fi
+          touch dist/.nojekyll
+          cp dist/index.html dist/404.html
+          if [ -d data ]; then cp -r data dist/data_legacy || true; fi
+          if [ -f data/liturgia_db.js ]; then mkdir -p dist/data && cp data/liturgia_db.js dist/data/liturgia_db.js; fi
+
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Subir paquete estático dist/
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: 'dist'
+
+      - name: Publicar en liturgiapro.com
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,152 @@
+{
+  "id": "san-pedro-allende",
+  "parroquia": "Parroquia San Pedro Apóstol",
+  "ciudad": "Ciudad de Allende, Nuevo León, México",
+  "arquidiocesis": "Arquidiócesis de Monterrey · En Misión Permanente",
+  "zonaPastoral": "Zona Pastoral XI (Santiago - Allende) · Decanato Allende",
+  "jubileo": {
+    "titulo": "Año Jubilar 1777–2027 · 250 Años Arquidiócesis de Monterrey",
+    "lema": "Agradecer · Celebrar · Renovar",
+    "patrona": "Nuestra Señora del Roble",
+    "oracion": "Dios Padre misericordioso, que a lo largo de doscientos cincuenta años has guiado el caminar de nuestra Arquidiócesis de Monterrey bajo el amparo maternal de Nuestra Señora del Roble: te damos gracias por la fe recibida de nuestros mayores, celebramos tu presencia viva en el altar y en la caridad con los que sufren, y te pedimos que renueves nuestras familias, parroquias y vocaciones para caminar juntos con la mirada puesta en Jesús. Por Jesucristo, nuestro Señor. Amén."
+  },
+  "direccion": "Zaragoza y Morelos S/N, Col. Centro, C.P. 67350, Allende, N.L.",
+  "telefono": "826 268 4887",
+  "telefonoHref": "+528262684887",
+  "fiestaPatronal": "29 de junio",
+  "ereccionCanonica": "1 de diciembre de 1868 (158 años de vida parroquial)",
+  "clero": [
+    {
+      "rol": "Párroco",
+      "nombre": "Pbro. Arturo Bernardo Flores Aguirre"
+    },
+    {
+      "rol": "Vicario Parroquial",
+      "nombre": "Pbro. Diego Andrés Reyes Martínez"
+    },
+    {
+      "rol": "Sacerdote Adscrito",
+      "nombre": "Pbro. Alan Lorenzo Sánchez Valencia"
+    }
+  ],
+  "capillas": [
+    "Capilla Sagrado Corazón",
+    "Capilla San Judas Tadeo"
+  ],
+  "logos": {
+    "arquidiocesis": "/logos/logo_arquidiocesis_mty.png",
+    "parroquia": "/logos/logo_parroquia_san_pedro.png",
+    "jubileo250": "/logos/logo_jubileo_250.png"
+  },
+  "arte": {
+    "templo": "/arte/templo_san_pedro_allende.jpg",
+    "beuronDefault": "/arte/default_beuron.jpg"
+  },
+  "horarios": {
+    "Dom": {
+      "etiqueta": "Domingo · Día del Señor",
+      "misas": [
+        "8:00 am (Precepto)",
+        "10:00 am (Misa con niños)",
+        "12:00 pm (Precepto)",
+        "6:00 pm (Precepto)"
+      ],
+      "confesiones": [
+        "Todos los días"
+      ],
+      "servicios": [
+        "Pláticas prebautismales: 9:45 – 11:00 am",
+        "Bautismos comunitarios: 10:00 am y 12:00 pm"
+      ]
+    },
+    "Lun": {
+      "etiqueta": "Lunes",
+      "misas": [
+        "8:00 am",
+        "6:00 pm"
+      ],
+      "confesiones": [
+        "Todos los días"
+      ],
+      "servicios": [
+        "Oficina: 9 am a 1 pm y 3 a 7 pm"
+      ]
+    },
+    "Mar": {
+      "etiqueta": "Martes",
+      "misas": [
+        "8:00 am",
+        "6:00 pm"
+      ],
+      "confesiones": [
+        "Todos los días"
+      ],
+      "servicios": [
+        "Catequesis Infantil: 4:30 – 6:00 pm",
+        "Oficina: 9 am a 1 pm y 3 a 7 pm"
+      ]
+    },
+    "Mie": {
+      "etiqueta": "Miércoles",
+      "misas": [
+        "8:00 am",
+        "6:00 pm"
+      ],
+      "confesiones": [
+        "Todos los días"
+      ],
+      "servicios": [
+        "Oficina: 9 am a 1 pm y 3 a 7 pm"
+      ]
+    },
+    "Jue": {
+      "etiqueta": "Jueves Eucarístico",
+      "misas": [
+        "8:00 am",
+        "6:00 pm"
+      ],
+      "confesiones": [
+        "Todos los días"
+      ],
+      "servicios": [
+        "Hora Santa: 6:30 – 7:30 pm",
+        "Catequesis Infantil: 4:00 – 5:30 pm",
+        "Oficina: 9 am a 1 pm y 3 a 7 pm"
+      ]
+    },
+    "Vie": {
+      "etiqueta": "Viernes",
+      "misas": [
+        "8:00 am",
+        "6:00 pm"
+      ],
+      "confesiones": [
+        "Todos los días"
+      ],
+      "servicios": [
+        "Comunión a enfermos y adultos mayores",
+        "Oficina: 9 am a 1 pm y 3 a 7 pm"
+      ]
+    },
+    "Sab": {
+      "etiqueta": "Sábado",
+      "misas": [
+        "8:00 am",
+        "6:00 pm (Vigilia Dominical)"
+      ],
+      "confesiones": [
+        "Todos los días"
+      ],
+      "servicios": [
+        "Catequesis Infantil: 10:00 – 11:30 am",
+        "Oficina: 9 am a 1 pm"
+      ]
+    }
+  },
+  "resumenCartela": {
+    "misaDiaria": "8:00 am | 6:00 pm",
+    "misaDominical": "8:00 am | 10:00 am | 12:00 pm | 6:00 pm",
+    "confesiones": "Todos los días",
+    "oficina": "Lunes a Viernes: 9 am a 1 pm y 3 a 7 pm · Sábados: 9 am a 1 pm"
+  }
+}
