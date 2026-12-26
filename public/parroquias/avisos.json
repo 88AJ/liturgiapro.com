@@ -3,11 +3,13 @@
   "avisoDestacado": {
     "titulo": "Oficina Parroquial Cerrada · 31 de diciembre y 1 de enero del 2027",
     "detalle": "La Parroquia San Pedro Apóstol les desea Feliz Año Nuevo. Que Dios bendiga sus hogares, les conceda salud, alegría y paz en este nuevo año. La oficina parroquial permanecerá cerrada los días 31 de diciembre y 1 de enero del 2027.",
-    "imagen": "/avisos/oficina-cerrada-ano-nuevo-2027.jpg"
+    "imagen": "/avisos/oficina-cerrada-ano-nuevo-2027.jpg",
+    "expira": "2027-01-01"
   },
   "horariosEspeciales": {
     "titulo": "Misas de Año Nuevo (Templo Parroquial y Capillas)",
     "subtitulo": "Horarios oficiales · Acompáñanos en familia y llega con tiempo",
+    "expira": "2027-01-01",
     "bloques": [
       {
         "fecha": "Jueves 31 de diciembre · Víspera de Año Nuevo",

@@ -111,16 +111,33 @@ interface AvisosPayload {
     titulo: string;
     detalle: string;
     imagen?: string;
+    expira?: string;
   };
   horariosEspeciales?: {
     titulo: string;
     subtitulo?: string;
+    expira?: string;
     bloques: {
       fecha: string;
       items: string[];
     }[];
   };
   avisos: string[];
+}
+
+function isNotExpired(expira?: string): boolean {
+  if (!expira) return true;
+  try {
+    const todayMty = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'America/Monterrey',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    }).format(new Date());
+    return todayMty <= expira;
+  } catch {
+    return true;
+  }
 }
 
 interface SubsidioPdfItem {
@@ -505,6 +522,14 @@ export const BoletinView: React.FC<BoletinViewProps> = ({
   const estatuaImg = '/arte/san_pedro_estatua.jpg';
   const parishWhatsAppUrl = parish.whatsappComunidad || PARISH_WHATSAPP_URL;
   const parishFbUrl = parish.facebookOficial || PARISH_FB_URL;
+  const avisoDestacadoActivo =
+    avisosData.avisoDestacado && isNotExpired(avisosData.avisoDestacado.expira)
+      ? avisosData.avisoDestacado
+      : undefined;
+  const horariosEspecialesActivos =
+    avisosData.horariosEspeciales && isNotExpired(avisosData.horariosEspeciales.expira)
+      ? avisosData.horariosEspeciales
+      : undefined;
 
   return (
     <div
@@ -678,22 +703,22 @@ export const BoletinView: React.FC<BoletinViewProps> = ({
           CONTENIDO PRINCIPAL (CON PROFUNDIDAD VISUAL DE PASCUA-2026)
          ================================================================== */}
       <main className="max-w-7xl mx-auto px-3 sm:px-6 pt-6 sm:pt-7 space-y-7 sm:space-y-8 print:max-w-none print:px-0 print:pt-0 print:space-y-0">
-        {/* Aviso oficial de Año Nuevo con flyer de la parroquia (solo pantalla) */}
-        {avisosData.avisoDestacado && (
+        {/* Aviso oficial de Año Nuevo con flyer de la parroquia (solo pantalla, con expiración automática) */}
+        {avisoDestacadoActivo && (
           <section className="no-print sembrando-surface rounded-2xl p-4 sm:p-6 border-l-8 border-[#9e1b24]">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
-              {avisosData.avisoDestacado.imagen && (
+              {avisoDestacadoActivo.imagen && (
                 <div className="md:col-span-4 lg:col-span-3">
                   <a
-                    href={avisosData.avisoDestacado.imagen}
+                    href={avisoDestacadoActivo.imagen}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="block rounded-xl overflow-hidden border-2 border-[#b7893d] shadow-md hover:opacity-95 transition"
                     title="Abrir imagen oficial en pantalla completa"
                   >
                     <img
-                      src={avisosData.avisoDestacado.imagen}
-                      alt={avisosData.avisoDestacado.titulo}
+                      src={avisoDestacadoActivo.imagen}
+                      alt={avisoDestacadoActivo.titulo}
                       className="w-full h-auto object-cover"
                     />
                   </a>
@@ -702,7 +727,7 @@ export const BoletinView: React.FC<BoletinViewProps> = ({
 
               <div
                 className={
-                  avisosData.avisoDestacado.imagen
+                  avisoDestacadoActivo.imagen
                     ? 'md:col-span-8 lg:col-span-9 space-y-3'
                     : 'md:col-span-12 space-y-3'
                 }
@@ -716,17 +741,17 @@ export const BoletinView: React.FC<BoletinViewProps> = ({
                       Aviso Oficial · Año Nuevo 2027
                     </span>
                     <h2 className="sembrando-fancy text-2xl sm:text-3xl font-bold text-[#221b15] leading-tight mt-0.5">
-                      {avisosData.avisoDestacado.titulo}
+                      {avisoDestacadoActivo.titulo}
                     </h2>
                     <p className="text-sm sm:text-base text-[#4f4338] mt-1 leading-relaxed">
-                      {avisosData.avisoDestacado.detalle}
+                      {avisoDestacadoActivo.detalle}
                     </p>
                   </div>
                 </div>
 
-                {avisosData.horariosEspeciales && (
+                {horariosEspecialesActivos && (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                    {avisosData.horariosEspeciales.bloques.map((bloque, idx) => (
+                    {horariosEspecialesActivos.bloques.map((bloque, idx) => (
                       <div
                         key={idx}
                         className="rounded-xl bg-white/85 border border-[#d6c29e] p-3.5"
@@ -755,9 +780,9 @@ export const BoletinView: React.FC<BoletinViewProps> = ({
                   >
                     Ver todos los horarios y servicios <ArrowRight className="w-3.5 h-3.5" />
                   </button>
-                  {avisosData.avisoDestacado.imagen && (
+                  {avisoDestacadoActivo.imagen && (
                     <a
-                      href={avisosData.avisoDestacado.imagen}
+                      href={avisoDestacadoActivo.imagen}
                       download="Aviso-Oficina-Cerrada-Ano-Nuevo-2027.jpg"
                       className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#efe4ce] text-[#2a2118] text-xs font-black uppercase tracking-wider hover:bg-[#e3d2b2] transition"
                     >
@@ -1374,8 +1399,8 @@ export const BoletinView: React.FC<BoletinViewProps> = ({
 
             {/* Columna derecha: Misas de Año Nuevo, Avisos, ¡Sonríe! y Patrocinadores */}
             <div className="lg:col-span-8 print:col-span-8 space-y-5">
-              {/* Misas de Año Nuevo (Templo + Capillas) */}
-              {avisosData.horariosEspeciales && (
+              {/* Misas de Año Nuevo (Templo + Capillas, con expiración automática) */}
+              {horariosEspecialesActivos && (
                 <div
                   id="horarios-especiales"
                   className="sembrando-day-card p-5 border-2 border-[#b7893d]"
@@ -1383,17 +1408,17 @@ export const BoletinView: React.FC<BoletinViewProps> = ({
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
                     <h3 className="sembrando-fancy text-2xl sm:text-3xl font-bold text-[#800020] flex items-center gap-2">
                       <Calendar className="w-5 h-5" />
-                      {avisosData.horariosEspeciales.titulo}
+                      {horariosEspecialesActivos.titulo}
                     </h3>
                   </div>
-                  {avisosData.horariosEspeciales.subtitulo && (
+                  {horariosEspecialesActivos.subtitulo && (
                     <p className="text-xs sm:text-sm italic text-[#6b5d4d] mb-4">
-                      {avisosData.horariosEspeciales.subtitulo}
+                      {horariosEspecialesActivos.subtitulo}
                     </p>
                   )}
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    {avisosData.horariosEspeciales.bloques.map((bloque, idx) => (
+                    {horariosEspecialesActivos.bloques.map((bloque, idx) => (
                       <div
                         key={idx}
                         className="rounded-xl bg-[#f9f4e9] border border-[#dcc9a8] p-4"
