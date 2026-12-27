@@ -99,7 +99,7 @@ export const IlluminatedMissalFrame: React.FC<IlluminatedMissalFrameProps> = ({
       {/* Margen Izquierdo: Lacería Gótico-Árabe en vitral y pan de oro */}
       <div
         aria-hidden="true"
-        className="lux-margin-strip lux-margin-left pointer-events-none absolute inset-y-0 left-0 w-[22px] sm:w-[36px] md:w-[46px] z-10 overflow-hidden"
+        className="lux-margin-strip lux-margin-left pointer-events-none absolute inset-y-0 left-0 w-[16px] sm:w-[34px] md:w-[44px] z-10 overflow-hidden"
       >
         <div className="lux-margin-art-left absolute inset-0" />
         {/* Haz de luz de apertura + brillo que sigue el scroll */}
@@ -127,7 +127,7 @@ export const IlluminatedMissalFrame: React.FC<IlluminatedMissalFrameProps> = ({
       {/* Margen Derecho: Filigrana botánica medieval en pan de oro */}
       <div
         aria-hidden="true"
-        className="lux-margin-strip lux-margin-right pointer-events-none absolute inset-y-0 right-0 w-[20px] sm:w-[34px] md:w-[44px] z-10 overflow-hidden"
+        className="lux-margin-strip lux-margin-right pointer-events-none absolute inset-y-0 right-0 w-[14px] sm:w-[32px] md:w-[42px] z-10 overflow-hidden"
       >
         <div className="lux-margin-art-right absolute inset-0" />
         <div className="lux-margin-open-sweep lux-sweep-delayed absolute inset-0" />
@@ -150,8 +150,8 @@ export const IlluminatedMissalFrame: React.FC<IlluminatedMissalFrameProps> = ({
         </div>
       </div>
 
-      {/* Contenido Interior — Columna de lectura limpia entre ambos márgenes iluminados */}
-      <div className="relative z-20 pl-[30px] pr-[28px] sm:pl-[52px] sm:pr-[50px] md:pl-[66px] md:pr-[64px] py-6 sm:py-10 md:py-12">
+      {/* Contenido Interior — Columna de lectura amplia y serena entre ambos márgenes */}
+      <div className="relative z-20 pl-[24px] pr-[22px] sm:pl-[50px] sm:pr-[48px] md:pl-[64px] md:pr-[62px] py-6 sm:py-10 md:py-12">
         {/* Arco Ojival de Vitral coronando la página del Misal */}
         {showArch && (
           <div className="relative mx-auto max-w-[680px] mb-5 sm:mb-7 select-none">
