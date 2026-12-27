@@ -548,6 +548,26 @@
     width: 100% !important;
     background: #ffffff !important;
   }
+
+  /* Impresión editorial limpia para Subsidio Litúrgico Solemne (PDF) */
+  header.sticky,
+  nav.fixed,
+  .lux-margin-strip {
+    display: none !important;
+  }
+
+  .lux-illuminated-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    max-width: 100% !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+  }
+
+  .subsidio-solemne-root {
+    color: #1A1A1A !important;
+    padding: 0 0.5cm !important;
+  }
 }
 
 /* ============================================================================

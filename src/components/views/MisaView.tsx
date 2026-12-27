@@ -46,8 +46,10 @@ import {
 import { IlluminatedMissalFrame } from '../sacred/IlluminatedMissalFrame';
 import { EucharisticPrayerRenderer } from '../sacred/EucharisticPrayerRenderer';
 import { MisaEnglishBody } from './MisaEnglishBody';
+import { SubsidioSolemneView } from './SubsidioSolemneView';
 import { CanonKey, PLEGARIA_EUCARISTICA_DATA } from '../../data/plegariasEucaristicas';
 import { getProperEucharisticGuidance } from '../../data/prefaciosMisal';
+import { isSolemnityAllowedForDay } from '../../data/subsidioSolemneData';
 
 const CREDO_NICENO = `Creo en un solo Dios,
 Padre todopoderoso,
@@ -137,7 +139,8 @@ export const MisaView: React.FC<MisaViewProps> = ({
   const [loadingAi, setLoadingAi] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [showConfig, setShowConfig] = useState(false);
-  const [activeTab, setActiveTab] = useState<'completa' | 'palabra' | 'altar' | 'cantos'>('completa');
+  const [activeTab, setActiveTab] = useState<'completa' | 'palabra' | 'altar' | 'cantos' | 'solemne'>('completa');
+  const solemnInfo = isSolemnityAllowedForDay(day);
   const [showInlineChants, setShowInlineChants] = useState(false);
   const [credoFormula, setCredoFormula] = useState<'niceno' | 'apostoles'>('niceno');
 
@@ -168,7 +171,10 @@ export const MisaView: React.FC<MisaViewProps> = ({
     // En Cuaresma y Pascua se recomienda el Símbolo de los Apóstoles (IGMR 68 / Misal Romano)
     const t = (day.tiempo_liturgico || '').toLowerCase();
     setCredoFormula(t.includes('cuaresma') || t.includes('pascua') ? 'apostoles' : 'niceno');
-  }, [day.fecha, day.tiempo_liturgico, isGloriaCanonical, isCredoCanonical, properEucharist.recommendedCanon]);
+    if (!solemnInfo.allowed && activeTab === 'solemne') {
+      setActiveTab('completa');
+    }
+  }, [day.fecha, day.tiempo_liturgico, isGloriaCanonical, isCredoCanonical, properEucharist.recommendedCanon, solemnInfo.allowed]);
 
   // Music state & modals
   const [selectedCantoModal, setSelectedCantoModal] = useState<Cantico | null>(null);
@@ -549,7 +555,7 @@ ${day.oracion_comunion || ''}`;
                 className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/20 text-[#FFF6E0] border border-[#E8C36A]/35 transition cursor-pointer"
               >
                 <Sliders size={13} className="text-[#E8C36A]" />
-                <span>Opciones</span>
+                <span>{lang === 'en' ? 'Options' : 'Opciones'}</span>
                 {showConfig ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
               </button>
 
@@ -557,10 +563,40 @@ ${day.oracion_comunion || ''}`;
                 type="button"
                 onClick={handleCopyText}
                 className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/20 text-[#FFF6E0] border border-[#E8C36A]/35 transition cursor-pointer"
-                title="Copiar texto litúrgico del día"
+                title={lang === 'en' ? 'Copy daily liturgical text' : 'Copiar texto litúrgico del día'}
               >
                 {copied ? <Check size={13} className="text-emerald-300" /> : <Copy size={13} className="text-[#E8C36A]" />}
-                <span>{copied ? 'Copiado' : 'Copiar'}</span>
+                <span>{copied ? (lang === 'en' ? 'Copied' : 'Copiado') : lang === 'en' ? 'Copy' : 'Copiar'}</span>
+              </button>
+
+              <button
+                type="button"
+                disabled={!solemnInfo.allowed}
+                onClick={() => solemnInfo.allowed && setActiveTab(activeTab === 'solemne' ? 'completa' : 'solemne')}
+                title={lang === 'en' ? solemnInfo.reasonEn : solemnInfo.reasonEs}
+                className={`flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-extrabold uppercase tracking-wider border transition ${
+                  solemnInfo.allowed
+                    ? 'cursor-pointer shadow-sm'
+                    : 'opacity-45 cursor-not-allowed'
+                }`}
+                style={{
+                  backgroundColor:
+                    activeTab === 'solemne' && solemnInfo.allowed
+                      ? luxTheme.gold
+                      : solemnInfo.allowed
+                        ? 'rgba(158, 27, 27, 0.88)'
+                        : 'rgba(15, 18, 28, 0.4)',
+                  color: activeTab === 'solemne' && solemnInfo.allowed ? '#1A130D' : '#FFF6E0',
+                  borderColor:
+                    activeTab === 'solemne' && solemnInfo.allowed
+                      ? luxTheme.goldSoft
+                      : solemnInfo.allowed
+                        ? 'rgba(232, 195, 106, 0.72)'
+                        : 'rgba(232, 195, 106, 0.22)',
+                }}
+              >
+                <Sparkles size={13} className={activeTab === 'solemne' && solemnInfo.allowed ? 'text-[#1A130D]' : 'text-[#F5DFAA]'} />
+                <span>{lang === 'en' ? 'Solemn' : 'Solemne'}</span>
               </button>
             </div>
           </div>
@@ -714,6 +750,29 @@ ${day.oracion_comunion || ''}`;
             })}
           </div>
         </div>
+      )}
+
+      {/* PESTAÑA 5: SUBSIDIO LITÚRGICO SOLEMNE (Bilingüe ES CEM / EN USCCB + Parroquia/Capilla) */}
+      {activeTab === 'solemne' && solemnInfo.allowed && (
+        <IlluminatedMissalFrame
+          color={day.color}
+          showArch={true}
+          archTitle={lang === 'en' ? 'Solemn Liturgical Subsidy' : 'Subsidio Litúrgico Solemne'}
+          archSubtitle={`${day.titulo_celebracion || day.celebracion} · ${lang === 'en' ? solemnInfo.badgeEn : solemnInfo.badgeEs}`}
+          animKey={`solemne-${lang}-${day.fecha}`}
+          className="animate-in fade-in duration-200"
+        >
+          <SubsidioSolemneView
+            day={day}
+            lang={lang === 'en' ? 'en' : 'es'}
+            solemnInfo={solemnInfo}
+            includeGloria={includeGloria}
+            includeCredo={includeCredo}
+            selectedCanon={selectedCanon}
+            onSelectCanon={setSelectedCanon}
+            isVigiliaMode={isVigiliaMode}
+          />
+        </IlluminatedMissalFrame>
       )}
 
       {/* PESTAÑA 3: ORACIONES DEL ALTAR (Vista limpia exclusiva para Sede / Altar) */}
