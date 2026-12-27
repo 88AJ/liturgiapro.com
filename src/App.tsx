@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { Menu } from 'lucide-react';
+import { Menu, Newspaper } from 'lucide-react';
 import { Navbar } from './components/Navbar';
 import { Sidebar, ActiveView } from './components/Sidebar';
 import { MisaView } from './components/views/MisaView';
@@ -160,6 +160,23 @@ export function App() {
   const [isBibliotecarioOpen, setIsBibliotecarioOpen] = useState(false);
   const [isCeremonieroOpen, setIsCeremonieroOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isVigiliaMode, setIsVigiliaMode] = useState<boolean>(() => {
+    try {
+      return typeof window !== 'undefined' && window.localStorage.getItem('liturgia_pro_vigilia') === '1';
+    } catch {
+      return false;
+    }
+  });
+
+  const handleToggleVigilia = () => {
+    setIsVigiliaMode((prev) => {
+      const next = !prev;
+      try {
+        window.localStorage.setItem('liturgia_pro_vigilia', next ? '1' : '0');
+      } catch (_) {}
+      return next;
+    });
+  };
 
   // Vista limpia móvil directa para feligreses vía WhatsApp (/allende, #allende o ?boletin=allende)
   if (isParishionerMode) {
@@ -182,7 +199,11 @@ export function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F9F7F2] text-[#2D2926] flex flex-col font-sans selection:bg-[#800020]/20 selection:text-[#800020]">
+    <div
+      className={`min-h-screen flex flex-col font-sans selection:bg-[#C89F4D]/30 selection:text-[#2A1E10] transition-colors duration-300 ${
+        isVigiliaMode ? 'lux-vigilia' : 'lux-vellum-bg text-[#2D2926]'
+      }`}
+    >
       <Navbar
         currentDay={currentDay}
         selectedDate={selectedDate}
@@ -194,6 +215,8 @@ export function App() {
         isPadreProOpen={isPadreProOpen}
         region={region}
         onRegionChange={setRegion}
+        isVigiliaMode={isVigiliaMode}
+        onToggleVigiliaMode={handleToggleVigilia}
       />
 
       <div className="flex-1 flex max-w-7xl w-full mx-auto">
@@ -202,20 +225,28 @@ export function App() {
           onSelectView={setActiveView}
           isOpenMobile={isMobileMenuOpen}
           onCloseMobile={() => setIsMobileMenuOpen(false)}
+          liturgicalColor={currentDay.color}
         />
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 overflow-y-auto max-w-5xl">
-          <div className="lg:hidden flex items-center justify-between mb-4 bg-[#F0EDE6] p-3 rounded-md border border-[#D9D1C3] shadow-xs no-print">
+        <main className="flex-1 p-3 sm:p-6 lg:p-8 overflow-y-auto max-w-5xl">
+          <div className="lg:hidden flex items-center justify-between gap-2 mb-4 px-3 py-2.5 rounded-xl border border-[#C89F4D]/45 bg-[#161A27] text-[#FFF7E2] shadow-md no-print">
             <button
               onClick={() => setIsMobileMenuOpen(true)}
-              className="flex items-center gap-2 text-xs font-sans font-bold uppercase tracking-wider text-[#2D2926] hover:text-[#800020]"
+              className="flex items-center gap-2 text-xs font-cinzel font-bold uppercase tracking-wider text-[#F5DFAA] hover:text-white cursor-pointer"
             >
-              <Menu size={16} />
+              <Menu size={16} className="text-[#E8C36A]" />
               <span>Menú Litúrgico</span>
             </button>
-            <span className="text-[11px] font-serif italic text-[#800020] bg-[#F9F7F2] px-2 py-0.5 rounded border border-[#D9D1C3]">
-              {currentDay.tiempo_liturgico}
-            </span>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setActiveView(activeView === 'boletin' ? 'misa' : 'boletin')}
+                className="inline-flex items-center gap-1 text-[10px] font-sans font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#C89F4D] text-[#1A130D] cursor-pointer"
+              >
+                <Newspaper size={11} />
+                <span>{activeView === 'boletin' ? 'Misa Hoy' : 'Sembrando'}</span>
+              </button>
+            </div>
           </div>
 
           {activeView === 'misa' && (
@@ -227,6 +258,7 @@ export function App() {
               onOpenCeremoniero={() => setIsCeremonieroOpen(true)}
               ceremonieroAudit={ceremonieroAudit}
               region={region}
+              isVigiliaMode={isVigiliaMode}
             />
           )}
 

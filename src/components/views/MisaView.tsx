@@ -30,6 +30,12 @@ import { getSuggestedChantsForDay } from '../../utils/musicSelector';
 import { getLectionaryIntroduction, getGospelEvangelistName, cleanReadingText } from '../../utils/lectionaryFormatter';
 import { CeremonieroAuditReport } from '../../utils/ceremonieroEngine';
 import { InlineCantoCard } from './InlineCantoCard';
+import {
+  GothicArabicRosette,
+  ArabesqueDivider,
+  IlluminatedParagraph,
+  getLiturgicalLuxTheme,
+} from '../sacred/SacredOrnaments';
 
 const CREDO_NICENO = `Creo en un solo Dios, Padre todopoderoso, Creador del cielo y de la tierra, de todo lo visible y lo invisible.
 
@@ -53,6 +59,7 @@ interface MisaViewProps {
   onOpenCeremoniero?: () => void;
   ceremonieroAudit?: CeremonieroAuditReport;
   region: string;
+  isVigiliaMode?: boolean;
 }
 
 export const MisaView: React.FC<MisaViewProps> = ({
@@ -62,7 +69,8 @@ export const MisaView: React.FC<MisaViewProps> = ({
   onOpenImpresor,
   onOpenCeremoniero,
   ceremonieroAudit,
-  region
+  region,
+  isVigiliaMode = false,
 }) => {
   const [loadingAi, setLoadingAi] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
@@ -106,6 +114,7 @@ export const MisaView: React.FC<MisaViewProps> = ({
   );
 
   const colorStyle = getColorHex(day.color);
+  const luxTheme = getLiturgicalLuxTheme(day.color);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   const showToast = (msg: string) => {
@@ -309,118 +318,155 @@ ${day.oracion_comunion || ''}`;
         </div>
       )}
 
-      {/* Liturgical Librarian Status & Sync Banner */}
-      {isGeneric ? (
-        <div className="bg-[#FFFDF7] border-2 border-[#800020]/20 rounded-lg p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 animate-in fade-in">
-          <div className="flex items-start gap-3">
-            <div className="p-2.5 rounded-lg bg-[#800020]/10 text-[#800020] shrink-0 mt-0.5 border border-[#800020]/20">
-              <BookOpen size={20} />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h4 className="font-serif font-bold text-sm sm:text-base text-[#800020]">
-                  Lecturas del Archivo General
-                </h4>
-                <span className="text-[10px] font-sans font-bold uppercase tracking-wider bg-amber-100 text-amber-900 px-2 py-0.5 rounded border border-amber-300">
-                  Sugerido Sincronizar
-                </span>
-              </div>
-              <p className="text-xs text-[#5A5550] mt-1 leading-relaxed">
-                Este día cuenta con textos genéricos. El <strong>Bibliotecario Litúrgico</strong> puede consultar la red y descargar el texto oficial e íntegro del Leccionario de la Conferencia del Episcopado Mexicano (CEM) y del Misal Romano.
-              </p>
-            </div>
-          </div>
-          <button
-            onClick={handleSyncWithLibrarian}
-            disabled={loadingAi === 'librarian'}
-            className="px-4 py-2.5 bg-[#800020] hover:bg-[#600018] text-white rounded-md text-xs font-sans font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-xs shrink-0 disabled:opacity-50 w-full sm:w-auto"
-          >
-            <RefreshCw size={14} className={loadingAi === 'librarian' ? 'animate-spin' : ''} />
-            <span>{loadingAi === 'librarian' ? 'Descargando Leccionario...' : 'Sincronizar Oficial (CEM)'}</span>
-          </button>
-        </div>
-      ) : (
-        <div className="bg-emerald-50/80 border border-emerald-200 rounded-md px-4 py-2 text-xs flex items-center justify-between text-emerald-950 font-sans shadow-2xs">
-          <span className="flex items-center gap-2 font-medium">
-            <ShieldCheck size={15} className="text-emerald-700" />
-            <span>Formulario Litúrgico Oficial: <strong>{day.fuente_oficial || 'Leccionario de la CEM & Misal Romano'}</strong></span>
-          </span>
-          <span className="text-[11px] text-emerald-700 font-serif italic hidden sm:inline">Guardado en caché offline</span>
-        </div>
-      )}
+      {/* Portada Monumental «Lux Nova» — Arco Ojival, Rosetón Gótico-Árabe y Vitral Dinámico */}
+      <div
+        className="lux-pointed-arch lux-cathedral-pattern rounded-2xl text-[#FFF9EA] relative no-print"
+        style={{ background: luxTheme.heroBg }}
+      >
+        {/* Haces radiales de luz de vitral */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background: `radial-gradient(circle at 82% 24%, ${luxTheme.glowPrimary}, transparent 48%), radial-gradient(circle at 12% 85%, ${luxTheme.glowSecondary}, transparent 45%)`,
+          }}
+        />
 
-      {/* Autonomous Ceremoniero Seal */}
-      <div className="flex flex-wrap items-center justify-between gap-3 bg-[#F0EDE6] p-3 sm:px-4 rounded-md border border-[#D9D1C3] shadow-2xs font-sans text-xs">
-        <div className="flex items-center gap-2.5">
-          <span className="w-5 h-5 rounded-full bg-[#800020] text-amber-300 flex items-center justify-center font-bold text-[11px] shrink-0 shadow-xs">
-            ✓
-          </span>
-          <div>
-            <span className="font-bold text-[#800020]">Ceremoniero Litúrgico Activo:</span>{' '}
-            <span className="text-[#2D2926]">100% Conforme a la IGMR 3ra Edición • Proof-reading en tiempo real</span>
-          </div>
+        {/* Rosetón Gótico-Árabe vivo */}
+        <div className="pointer-events-none absolute -right-24 -top-24 sm:-right-16 sm:-top-16 w-[310px] h-[310px] sm:w-[390px] sm:h-[390px] opacity-40 sm:opacity-65">
+          <GothicArabicRosette color={day.color} className="w-full h-full lux-rosette-spin" />
         </div>
 
-        {onOpenCeremoniero && (
-          <button
-            onClick={onOpenCeremoniero}
-            className="px-3 py-1 bg-white hover:bg-[#EAE5DC] text-[#800020] border border-[#800020]/30 rounded font-bold uppercase tracking-wider text-[10px] transition-colors flex items-center gap-1.5 shadow-xs ml-auto sm:ml-0"
-          >
-            <ShieldCheck size={13} />
-            <span>Ver Registro & Sacristía</span>
-          </button>
-        )}
-      </div>
-      
-      {/* Top Editorial Header Banner */}
-      <div className="bg-[#F0EDE6] p-6 sm:p-10 rounded-md border border-[#D9D1C3] shadow-xs">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="space-y-2">
-            <div className="flex items-center gap-3">
-              <span className="h-[1px] w-6 bg-[#800020]"></span>
-              <p className="uppercase font-sans text-[11px] tracking-[0.3em] text-[#800020] font-bold">
-                Ciclo {day.ciclo || 'A'} — {day.tiempo_liturgico}
-              </p>
-            </div>
+        {/* Filete interior dorado tipo códice iluminado */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-2.5 sm:inset-3.5 rounded-xl border border-[#E8C36A]/30"
+        />
 
-            <h1 className="text-3xl sm:text-5xl font-light font-serif leading-tight italic text-[#2D2926]">
-              {day.titulo_celebracion || day.celebracion || 'Santa Misa'}
-            </h1>
-
-            <div className="flex flex-wrap items-center gap-2 pt-2 text-xs font-sans">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm bg-[#F9F7F2] border border-[#D9D1C3] text-[#2D2926] font-medium">
-                <span 
-                  className="w-2 h-2 rounded-full" 
+        <div className="relative z-10 p-5 sm:p-8 md:p-10">
+          {/* Cinta superior: Fecha + Fuente CEM + Ceremoniero */}
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#E8C36A]/25">
+            <div className="flex flex-wrap items-center gap-2 font-sans text-[11px]">
+              <span
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-extrabold uppercase tracking-[0.16em]"
+                style={{
+                  backgroundColor: 'rgba(232, 195, 106, 0.16)',
+                  border: `1px solid ${luxTheme.gold}66`,
+                  color: luxTheme.goldSoft,
+                }}
+              >
+                <span
+                  className="w-2 h-2 rounded-full ring-1 ring-white/50"
                   style={{ backgroundColor: colorStyle.accent }}
                 />
-                Color {day.color}
+                {day.tiempo_liturgico}
               </span>
-              <span className="px-2.5 py-0.5 rounded-sm bg-[#F9F7F2] border border-[#D9D1C3] text-[#555]">
-                Año Ferial {day.ano_ferial || 'II'}
+              <span className="px-2.5 py-1 rounded-full bg-black/35 border border-white/15 text-[#EAD8B1] font-semibold">
+                Ciclo {day.ciclo || 'B'} · Año {day.ano_ferial || 'I'}
               </span>
-              {day.grado && (
-                <span className="px-2.5 py-0.5 rounded-sm bg-[#800020]/10 text-[#800020] border border-[#800020]/30 font-bold uppercase tracking-wider text-[10px]">
-                  {day.grado}
+              {!isGeneric && (
+                <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-950/70 border border-emerald-400/35 text-emerald-200 font-semibold">
+                  <ShieldCheck size={12} />
+                  Oficial CEM
                 </span>
               )}
             </div>
+
+            {onOpenCeremoniero && (
+              <button
+                onClick={onOpenCeremoniero}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/40 hover:bg-black/60 border border-[#E8C36A]/40 text-[#F5DFAA] font-sans font-bold uppercase tracking-wider text-[10px] transition cursor-pointer"
+              >
+                <ShieldCheck size={12} />
+                <span>Ceremoniero IGMR</span>
+              </button>
+            )}
           </div>
 
-          {/* Date Stamp & Quick Actions */}
-          <div className="flex flex-col sm:items-end gap-4 border-t sm:border-t-0 sm:border-l border-[#D9D1C3] pt-4 sm:pt-0 sm:pl-8">
-            <div className="text-left sm:text-right">
-              <p className="font-sans text-4xl sm:text-5xl font-light leading-none mb-1 text-[#2D2926]">{dayNum}</p>
-              <p className="font-sans uppercase text-[11px] tracking-[0.25em] text-[#666] font-bold">{monthName}</p>
+          {/* Cuerpo central del Hero: Título solemne + Medallón de Fecha */}
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pt-5">
+            <div className="space-y-3 max-w-2xl">
+              <div className="flex flex-wrap items-center gap-2">
+                {day.grado && (
+                  <span
+                    className="inline-block px-3 py-0.5 rounded-full font-cinzel text-[10px] font-bold uppercase tracking-[0.22em]"
+                    style={{
+                      backgroundColor: luxTheme.ribbonBg,
+                      color: '#FFF6E0',
+                      border: `1px solid ${luxTheme.gold}70`,
+                    }}
+                  >
+                    {day.grado}
+                  </span>
+                )}
+                <span className="text-xs font-sans font-semibold text-[#E8D5AE]">
+                  Color Litúrgico: <strong className="text-white">{day.color}</strong>
+                </span>
+              </div>
+
+              <h1 className="font-cinzel-decorative text-2xl sm:text-4xl md:text-[42px] font-bold leading-[1.12] tracking-wide text-[#FFF9EA] [text-shadow:0_4px_18px_rgba(0,0,0,0.55)]">
+                {day.titulo_celebracion || day.celebracion || 'Santa Misa'}
+              </h1>
+
+              {day.liturgia_palabra?.primera_lectura?.cita && (
+                <p className="text-xs sm:text-sm font-serif italic text-[#F1DFBA]/90">
+                  {day.liturgia_palabra.primera_lectura.cita}
+                  {day.liturgia_palabra.evangelio?.cita ? ` · ${day.liturgia_palabra.evangelio.cita}` : ''}
+                </p>
+              )}
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 pt-1 font-sans">
+            {/* Medallón de Fecha */}
+            <div
+              className="self-start md:self-end shrink-0 rounded-2xl px-5 py-3.5 text-center backdrop-blur-sm"
+              style={{
+                background: 'rgba(10, 12, 20, 0.52)',
+                border: `1.5px solid ${luxTheme.gold}80`,
+                boxShadow: `inset 0 0 0 3px rgba(232, 195, 106, 0.14)`,
+              }}
+            >
+              <p className="font-cinzel-decorative text-3xl sm:text-4xl font-bold leading-none text-[#FFF6DC]">
+                {dayNum}
+              </p>
+              <p
+                className="font-cinzel uppercase text-[10px] tracking-[0.24em] font-bold mt-1"
+                style={{ color: luxTheme.goldSoft }}
+              >
+                {monthName}
+              </p>
+              <p className="text-[10px] font-sans text-[#D7C49E] mt-0.5 capitalize">
+                {day.dia_semana}
+              </p>
+            </div>
+          </div>
+
+          {/* Listones Marcadores de Seda de Misal + Acciones Rápidas */}
+          <div className="mt-6 pt-5 border-t border-[#E8C36A]/25 flex flex-wrap items-center justify-between gap-3 font-sans">
+            <div className="flex flex-wrap items-center gap-1.5">
+              {[
+                { href: '#ritos-iniciales', label: 'I. Ritos' },
+                { href: '#liturgia-palabra', label: 'II. Palabra' },
+                { href: '#liturgia-eucaristica', label: 'III. Eucaristía' },
+              ].map((ribbon) => (
+                <a
+                  key={ribbon.href}
+                  href={ribbon.href}
+                  className="px-3 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider bg-black/40 hover:bg-black/65 text-[#F6E3B6] border border-[#E8C36A]/35 transition"
+                >
+                  {ribbon.label}
+                </a>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
               <button
                 onClick={() => setShowMusicProgram(!showMusicProgram)}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-xs font-bold transition border ${
-                  showMusicProgram 
-                    ? 'bg-[#800020] text-[#F9F7F2] border-[#800020]' 
-                    : 'bg-[#F9F7F2] text-[#800020] border-[#D9D1C3] hover:bg-[#EAE5DC]'
-                }`}
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition border cursor-pointer"
+                style={{
+                  backgroundColor: showMusicProgram ? luxTheme.gold : 'rgba(255,255,255,0.08)',
+                  color: showMusicProgram ? '#1A130D' : '#FFF6E0',
+                  borderColor: `${luxTheme.gold}80`,
+                }}
                 title="Mostrar u ocultar programa musical completo"
               >
                 <Music size={13} />
@@ -429,65 +475,80 @@ ${day.oracion_comunion || ''}`;
 
               <button
                 onClick={() => setShowAllLyrics(!showAllLyrics)}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-xs font-bold transition border ${
-                  showAllLyrics 
-                    ? 'bg-amber-100 text-amber-900 border-amber-300 shadow-2xs' 
-                    : 'bg-[#F9F7F2] text-[#555] border-[#D9D1C3] hover:bg-[#EAE5DC]'
-                }`}
+                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold transition border cursor-pointer bg-white/10 hover:bg-white/20 text-[#FFF6E0] border-[#E8C36A]/35"
                 title="Desplegar u ocultar la letra completa y acordes de los cantos en el texto de la Misa"
               >
-                <FileText size={13} />
-                <span>{showAllLyrics ? 'Letras en Guion: ON' : 'Letras en Guion: OFF'}</span>
+                <FileText size={13} className="text-[#E8C36A]" />
+                <span className="hidden sm:inline">{showAllLyrics ? 'Letras: ON' : 'Letras: OFF'}</span>
               </button>
 
               <button
                 onClick={() => setShowConfig(!showConfig)}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-xs font-medium bg-[#F9F7F2] hover:bg-[#EAE5DC] text-[#2D2926] border border-[#D9D1C3] transition"
+                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/20 text-[#FFF6E0] border border-[#E8C36A]/35 transition cursor-pointer"
               >
-                <Sliders size={13} />
+                <Sliders size={13} className="text-[#E8C36A]" />
                 <span>Opciones</span>
                 {showConfig ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
               </button>
 
               <button
                 onClick={handleCopyText}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-xs font-medium bg-[#F9F7F2] hover:bg-[#EAE5DC] text-[#2D2926] border border-[#D9D1C3] transition"
+                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/20 text-[#FFF6E0] border border-[#E8C36A]/35 transition cursor-pointer"
                 title="Copiar texto litúrgico y cantos"
               >
-                {copied ? <Check size={13} className="text-emerald-700" /> : <Copy size={13} />}
+                {copied ? <Check size={13} className="text-emerald-300" /> : <Copy size={13} className="text-[#E8C36A]" />}
                 <span>{copied ? 'Copiado' : 'Copiar'}</span>
               </button>
 
               <button
                 onClick={onOpenAtril}
-                className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-sm text-xs font-bold bg-[#2D2926] hover:bg-[#1A1715] text-[#F9F7F2] transition shadow-xs"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-extrabold transition shadow-md cursor-pointer"
+                style={{
+                  background: `linear-gradient(135deg, ${luxTheme.gold} 0%, #B88A38 100%)`,
+                  color: '#1A130D',
+                }}
               >
-                <Maximize2 size={13} className="text-amber-400" />
+                <Maximize2 size={13} />
                 <span>Atril</span>
               </button>
 
               <button
                 onClick={onOpenImpresor}
-                className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-sm text-xs font-bold bg-[#800020] hover:bg-[#660019] text-[#F9F7F2] transition shadow-xs"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-extrabold bg-[#8F1624] hover:bg-[#73101C] text-[#FFF8E6] border border-[#E8C36A]/50 transition shadow-md cursor-pointer"
               >
                 <Printer size={13} />
                 <span>Imprimir</span>
               </button>
             </div>
           </div>
-        </div>
 
-        {/* Collapsible Options & AI Studio */}
-        {showConfig && (
-          <div className="mt-6 pt-6 border-t border-[#D9D1C3] grid grid-cols-1 md:grid-cols-2 gap-6 animate-in fade-in duration-200 font-sans">
-            <div>
-              <h4 className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#800020] mb-3">
-                Elementos de la Celebración
-              </h4>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
-                <label className="flex items-center gap-2 text-[#444] cursor-pointer">
-                  <input 
-                    type="checkbox" 
+          {isGeneric && (
+            <div className="mt-4 rounded-xl bg-black/45 border border-amber-300/40 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-sans">
+              <p className="text-xs text-[#F5DFAA]">
+                Este día aún tiene textos base locales. Puedes descargar el formulario oficial de la CEM al instante.
+              </p>
+              <button
+                onClick={handleSyncWithLibrarian}
+                disabled={loadingAi === 'librarian'}
+                className="px-3.5 py-2 rounded-lg bg-[#E8C36A] text-[#1A130D] text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-1.5 shrink-0 cursor-pointer disabled:opacity-50"
+              >
+                <RefreshCw size={13} className={loadingAi === 'librarian' ? 'animate-spin' : ''} />
+                <span>{loadingAi === 'librarian' ? 'Sincronizando...' : 'Sincronizar CEM'}</span>
+              </button>
+            </div>
+          )}
+
+          {/* Collapsible Options & AI Studio */}
+          {showConfig && (
+            <div className="mt-6 pt-5 border-t border-[#E8C36A]/30 rounded-xl bg-[#FAF6EC] text-[#2D2926] p-5 grid grid-cols-1 md:grid-cols-2 gap-6 animate-in fade-in duration-200 font-sans">
+              <div>
+                <h4 className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#800020] mb-3">
+                  Elementos de la Celebración
+                </h4>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+                  <label className="flex items-center gap-2 text-[#444] cursor-pointer">
+                    <input
+                      type="checkbox" 
                     checked={includeMoniciones} 
                     onChange={(e) => setIncludeMoniciones(e.target.checked)}
                     className="accent-[#800020]"
@@ -559,11 +620,12 @@ ${day.oracion_comunion || ''}`;
             </div>
           </div>
         )}
+        </div>
       </div>
 
       {/* GUIÓN MUSICAL & CANTOS DEL DÍA (Collapsible Hero Section) */}
       {showMusicProgram && (
-        <div className="bg-[#F5F2EB] rounded-md p-6 border border-[#D9D1C3] shadow-xs space-y-4 max-w-4xl mx-auto font-sans animate-in fade-in duration-200">
+        <div className="lux-codex-card rounded-2xl p-6 space-y-4 max-w-4xl mx-auto font-sans animate-in fade-in duration-200">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#D9D1C3] pb-3">
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-full bg-[#800020] text-[#F9F7F2] flex items-center justify-center shadow-xs">
@@ -645,19 +707,16 @@ ${day.oracion_comunion || ''}`;
         </div>
       )}
 
-      {/* Liturgical Missal Sheet - Authentic Editorial Parchment */}
-      <div className="bg-[#FDFBF7] rounded-md p-6 sm:p-12 border border-[#D9D1C3] shadow-xs space-y-12 max-w-4xl mx-auto text-[#2D2926] text-lg leading-relaxed">
+      {/* Liturgical Missal Sheet — Códice Iluminado sobre Vitela / Vigilia */}
+      <div className="lux-codex-card rounded-2xl p-5 sm:p-10 md:p-12 space-y-12 max-w-4xl mx-auto text-[#2D2926] text-lg leading-relaxed">
         
         {/* I. RITOS INICIALES */}
         <section id="ritos-iniciales" className="space-y-6">
-          <div className="border-b border-[#D9D1C3] pb-3 flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <span className="h-[1px] w-8 bg-[#800020]"></span>
-              <h2 className="uppercase font-sans text-[11px] tracking-[0.2em] font-bold text-[#800020]">
-                I. Ritos Iniciales
-              </h2>
+          <div className="space-y-1">
+            <ArabesqueDivider label="I. Ritos Iniciales" color={day.color} vigilia={isVigiliaMode} />
+            <div className="text-right">
+              <span className="rubric text-xs font-sans uppercase tracking-widest font-semibold">De pie</span>
             </div>
-            <span className="rubric text-xs font-sans uppercase tracking-widest font-semibold">De pie</span>
           </div>
 
           {/* Canto de Entrada Integrado con Letra y Acordes */}
@@ -837,17 +896,20 @@ ${day.oracion_comunion || ''}`;
             )}
           </div>
 
-          {/* Oración Colecta */}
+          {/* Oración Colecta con Capitular Iluminada Bermellón y Oro */}
           {day.oracion_colecta && (
-            <div className="space-y-2 pt-2">
-              <span className="font-sans text-[11px] font-bold text-[#800020] uppercase tracking-[0.2em] block">
+            <div className="space-y-3 pt-2">
+              <span className="font-cinzel text-[11px] font-bold text-[#800020] uppercase tracking-[0.22em] block">
                 Oración Colecta
               </span>
               <p className="priest-voice">Oremos.</p>
               <div className="rubric">Y todos oran en silencio durante unos momentos.</div>
-              <p className="priest-voice text-[#2D2926] text-[18px]">
-                {day.oracion_colecta}
-              </p>
+              <IlluminatedParagraph
+                text={day.oracion_colecta}
+                color={day.color}
+                accentOverride="crimson"
+                className="priest-voice lux-body-text text-[#2D2926] text-[18px] leading-[1.8]"
+              />
               <p className="assembly-response pl-4">
                 <span className="rubric font-sans">R.</span> Amén.
               </p>
@@ -856,15 +918,12 @@ ${day.oracion_comunion || ''}`;
         </section>
 
         {/* II. LITURGIA DE LA PALABRA */}
-        <section id="liturgia-palabra" className="space-y-8 pt-6 border-t border-[#D9D1C3]">
-          <div className="border-b border-[#D9D1C3] pb-3 flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <span className="h-[1px] w-8 bg-[#800020]"></span>
-              <h2 className="uppercase font-sans text-[11px] tracking-[0.2em] font-bold text-[#800020]">
-                II. Liturgia de la Palabra
-              </h2>
+        <section id="liturgia-palabra" className="space-y-8 pt-4">
+          <div className="space-y-1">
+            <ArabesqueDivider label="II. Liturgia de la Palabra" color={day.color} vigilia={isVigiliaMode} />
+            <div className="text-right">
+              <span className="rubric text-xs font-sans uppercase tracking-widest font-semibold">Sentados</span>
             </div>
-            <span className="rubric text-xs font-sans uppercase tracking-widest font-semibold">Sentados</span>
           </div>
 
           {/* 1ra Lectura */}
@@ -893,9 +952,12 @@ ${day.oracion_comunion || ''}`;
                 </p>
               </div>
 
-              <div className="capitular-letter text-[#2D2926] whitespace-pre-line text-[17px] leading-[1.8]">
-                {cleanReadingText(p.primera_lectura.texto)}
-              </div>
+              <IlluminatedParagraph
+                text={cleanReadingText(p.primera_lectura.texto)}
+                color={day.color}
+                accentOverride="lapis"
+                className="lux-body-text text-[#2D2926] whitespace-pre-line text-[17.5px] leading-[1.85]"
+              />
 
               <div className="pt-2">
                 <p className="priest-voice text-base">Palabra de Dios.</p>
@@ -964,9 +1026,12 @@ ${day.oracion_comunion || ''}`;
                 </p>
               </div>
 
-              <div className="capitular-letter text-[#2D2926] whitespace-pre-line text-[17px] leading-[1.8]">
-                {cleanReadingText(p.segunda_lectura.texto)}
-              </div>
+              <IlluminatedParagraph
+                text={cleanReadingText(p.segunda_lectura.texto)}
+                color={day.color}
+                accentOverride="liturgical"
+                className="lux-body-text text-[#2D2926] whitespace-pre-line text-[17.5px] leading-[1.85]"
+              />
 
               <div className="pt-2">
                 <p className="priest-voice text-base">Palabra de Dios.</p>
@@ -1002,9 +1067,9 @@ ${day.oracion_comunion || ''}`;
             </p>
           </div>
 
-          {/* Santo Evangelio */}
+          {/* Santo Evangelio en Marco de Códice Iluminado con Doble Filete de Oro */}
           {p.evangelio && (
-            <div className="space-y-4 bg-[#F5F2EB] p-6 sm:p-8 rounded-sm border-l-3 border-[#800020]">
+            <div className="lux-gospel-frame space-y-4 p-5 sm:p-8 rounded-xl">
               {includeMoniciones && p.evangelio.monicion && (
                 <div className="bg-[#FDFBF7] p-3 rounded-sm border border-[#D9D1C3] text-xs font-sans text-[#555]">
                   <span className="font-bold text-[#800020] uppercase tracking-wider block text-[10px] mb-0.5">Monición al Evangelio:</span>
@@ -1040,9 +1105,12 @@ ${day.oracion_comunion || ''}`;
                 <p className="assembly-response pl-4"><span className="rubric font-sans">R.</span> Gloria a ti, Señor.</p>
               </div>
 
-              <div className="capitular-letter text-[#2D2926] whitespace-pre-line text-[18px] font-medium leading-[1.8] pt-2">
-                {cleanReadingText(p.evangelio.texto)}
-              </div>
+              <IlluminatedParagraph
+                text={cleanReadingText(p.evangelio.texto)}
+                color={day.color}
+                accentOverride="crimson"
+                className="lux-body-text text-[#2D2926] whitespace-pre-line text-[18.5px] font-medium leading-[1.85] pt-2"
+              />
 
               <div className="pt-2">
                 <p className="priest-voice text-base">Palabra del Señor.</p>
@@ -1204,15 +1272,12 @@ ${day.oracion_comunion || ''}`;
         </section>
 
         {/* III. LITURGIA EUCARÍSTICA */}
-        <section id="liturgia-eucaristica" className="space-y-8 pt-6 border-t border-[#D9D1C3]">
-          <div className="border-b border-[#D9D1C3] pb-3 flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <span className="h-[1px] w-8 bg-[#800020]"></span>
-              <h2 className="uppercase font-sans text-[11px] tracking-[0.2em] font-bold text-[#800020]">
-                III. Liturgia Eucarística
-              </h2>
+        <section id="liturgia-eucaristica" className="space-y-8 pt-4">
+          <div className="space-y-1">
+            <ArabesqueDivider label="III. Liturgia Eucarística" color={day.color} vigilia={isVigiliaMode} />
+            <div className="text-right">
+              <span className="rubric text-xs font-sans uppercase tracking-widest font-semibold">Sentados</span>
             </div>
-            <span className="rubric text-xs font-sans uppercase tracking-widest font-semibold">Sentados</span>
           </div>
 
           {/* Canto de Ofertorio Integrado con Letra y Acordes */}
