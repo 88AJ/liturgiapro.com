@@ -313,7 +313,7 @@ export const ImpresorView: React.FC<ImpresorViewProps> = ({ day, region }) => {
                     {getLectionaryIntroduction(p.evangelio.cita, 'evangelio')}
                   </p>
                   <div className="text-xs italic text-[#666] mb-1">
-                    ✠ Proclamación del santo Evangelio según {getGospelEvangelistName(p.evangelio.cita)}.
+                    <span className="text-[#9E1B1B] not-italic font-normal">✠</span> Proclamación del santo Evangelio según {getGospelEvangelistName(p.evangelio.cita)}.
                   </div>
                   <p className="capitular-letter text-[#2D2926] font-medium whitespace-pre-line">
                     {cleanReadingText(p.evangelio.texto)}

@@ -372,6 +372,42 @@ function splitMissalOpening(cleaned: string): {
 }
 
 /**
+ * Resalta automáticamente en rojo rúbrica del Misal Romano (#9E1B1B / #f0a4a8 en Vigilia)
+ * cada cruz de bendición (✠, †) y cada comodín litúrgico de nombre propio (N.)
+ * en español (CEM), inglés (USCCB) y latín, sin afectar siglas como "N.L." o "N.°".
+ */
+export const RubricatedText: React.FC<{ text: string }> = ({ text }) => {
+  if (!text) return null;
+  const regex = /(✠|†|\bN\.(?![A-Za-z°]))/g;
+  const parts = text.split(regex);
+  return (
+    <>
+      {parts.map((part, index) => {
+        if (part === '✠' || part === '†') {
+          return (
+            <span
+              key={index}
+              className="rubric not-italic font-normal mx-[0.06em]"
+              aria-label="signo de la cruz"
+            >
+              {part}
+            </span>
+          );
+        }
+        if (part === 'N.') {
+          return (
+            <span key={index} className="rubric not-italic font-semibold">
+              N.
+            </span>
+          );
+        }
+        return <React.Fragment key={index}>{part}</React.Fragment>;
+      })}
+    </>
+  );
+};
+
+/**
  * Párrafo clásico del Misal Romano Mexicano:
  * Letra capitular roja carmesí (#9E1B1B) de 3 líneas de altura en 'Cinzel Decorative'
  * seguida de versalitas reales al inicio del texto.
@@ -385,7 +421,11 @@ export const MissalParagraph: React.FC<{
 
   const parts = splitMissalOpening(cleaned);
   if (!parts) {
-    return <div className={className}>{cleaned}</div>;
+    return (
+      <div className={className}>
+        <RubricatedText text={cleaned} />
+      </div>
+    );
   }
 
   return (
@@ -399,7 +439,7 @@ export const MissalParagraph: React.FC<{
       <span className="sr-only">{parts.initialChar}</span>
       {parts.leadingPunct}
       <span className="missal-lead-smallcaps">{parts.leadSmallCaps}</span>
-      {parts.restBody}
+      <RubricatedText text={parts.restBody} />
     </div>
   );
 };
@@ -470,7 +510,7 @@ export const IlluminatedParagraph: React.FC<{
       <span className="sr-only">{parts.initialChar}</span>
       {parts.leadingPunct}
       <span className="missal-lead-smallcaps">{parts.leadSmallCaps}</span>
-      {parts.restBody}
+      <RubricatedText text={parts.restBody} />
     </div>
   );
 };

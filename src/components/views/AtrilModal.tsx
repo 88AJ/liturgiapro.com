@@ -253,7 +253,7 @@ export const AtrilModal: React.FC<AtrilModalProps> = ({ day, isOpen, onClose }) 
               
               <div className="space-y-1.5 text-base font-sans p-4 rounded-sm bg-black/5 border border-current/10">
                 <p>El Señor esté con ustedes. <span className={rubricClasses}>R. Y con tu espíritu.</span></p>
-                <p>✠ Proclamación del santo Evangelio según {getGospelEvangelistName(p.evangelio.cita)}. <span className={rubricClasses}>R. Gloria a ti, Señor.</span></p>
+                <p><span className={rubricClasses}>✠</span> Proclamación del santo Evangelio según {getGospelEvangelistName(p.evangelio.cita)}. <span className={rubricClasses}>℟. Gloria a ti, Señor.</span></p>
               </div>
 
               <p className="capitular-letter whitespace-pre-line font-semibold leading-relaxed pt-2">

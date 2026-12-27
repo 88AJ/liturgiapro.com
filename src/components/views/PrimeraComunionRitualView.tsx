@@ -1007,15 +1007,15 @@ export const PrimeraComunionRitualView: React.FC<PrimeraComunionRitualViewProps>
               <div className="bg-[#FAF7F0] p-6 rounded-sm border border-[#D9D1C3] space-y-3 font-serif text-xs">
                 <div>
                   <strong>Roman Canon (Hanc Igitur):</strong><br />
-                  “Accept, O Lord, in your goodness, this offering of your servants and of all your holy family, that we offer you today especially for N. and N. (or: those) that for the first time you invite on this day to partake of the bread of life and the cup of salvation, at your family's table; Grant them to always grow in your friendship and in communion with your Church. (Through Christ our Lord. Amen.)”
+                  “Accept, O Lord, in your goodness, this offering of your servants and of all your holy family, that we offer you today especially for <span className="rubric not-italic font-semibold">N.</span> and <span className="rubric not-italic font-semibold">N.</span> (or: those) that for the first time you invite on this day to partake of the bread of life and the cup of salvation, at your family&apos;s table; Grant them to always grow in your friendship and in communion with your Church. (Through Christ our Lord. Amen.)”
                 </div>
                 <div>
                   <strong>Eucharistic Prayer II:</strong><br />
-                  “Remember your children (N. and N.) that for the first time you invite on this day to partake of the bread of life and the cup of salvation, at your family's table; Grant them to always grow in your friendship and in communion with your Church.”
+                  “Remember your children (<span className="rubric not-italic font-semibold">N.</span> and <span className="rubric not-italic font-semibold">N.</span>) that for the first time you invite on this day to partake of the bread of life and the cup of salvation, at your family&apos;s table; Grant them to always grow in your friendship and in communion with your Church.”
                 </div>
                 <div>
                   <strong>Eucharistic Prayer III:</strong><br />
-                  “† Help your children (N. and N.) that for the first time you invite on this day to partake of the bread of life and the cup of salvation, at your family's table; Grant them to always grow in your friendship and in communion with your Church.”
+                  “<span className="rubric not-italic">✠</span> Help your children (<span className="rubric not-italic font-semibold">N.</span> and <span className="rubric not-italic font-semibold">N.</span>) that for the first time you invite on this day to partake of the bread of life and the cup of salvation, at your family&apos;s table; Grant them to always grow in your friendship and in communion with your Church.”
                 </div>
               </div>
             )}
@@ -1024,15 +1024,15 @@ export const PrimeraComunionRitualView: React.FC<PrimeraComunionRitualViewProps>
               <div className="bg-[#FAF7F0] p-6 rounded-sm border border-[#D9D1C3] space-y-3 font-serif text-xs">
                 <div>
                   <strong>Canon Romano (Acepta, Señor):</strong><br />
-                  “Acepta, Señor, en tu bondad, esta ofrenda de tus siervos y de toda tu familia santa, que hoy te ofrecemos especialmente por N. y N. (o bien: aquellos) que por vez primera invitas en este día a participar del pan de vida y del cáliz de salvación, en la mesa de tu familia; concédeles crecer siempre en tu amistad y en la comunión con tu Iglesia. (Por Cristo, nuestro Señor. Amén.)”
+                  “Acepta, Señor, en tu bondad, esta ofrenda de tus siervos y de toda tu familia santa, que hoy te ofrecemos especialmente por <span className="rubric not-italic font-semibold">N.</span> y <span className="rubric not-italic font-semibold">N.</span> (o bien: aquellos) que por vez primera invitas en este día a participar del pan de vida y del cáliz de salvación, en la mesa de tu familia; concédeles crecer siempre en tu amistad y en la comunión con tu Iglesia. (Por Cristo, nuestro Señor. Amén.)”
                 </div>
                 <div>
                   <strong>Plegaria Eucarística II:</strong><br />
-                  “Acuérdate de tus hijos (N. y N.) que por vez primera invitas en este día a participar del pan de vida y del cáliz de salvación, en la mesa de tu familia; concédeles crecer siempre en tu amistad y en la comunión con tu Iglesia.”
+                  “Acuérdate de tus hijos (<span className="rubric not-italic font-semibold">N.</span> y <span className="rubric not-italic font-semibold">N.</span>) que por vez primera invitas en este día a participar del pan de vida y del cáliz de salvación, en la mesa de tu familia; concédeles crecer siempre en tu amistad y en la comunión con tu Iglesia.”
                 </div>
                 <div>
                   <strong>Plegaria Eucarística III:</strong><br />
-                  “† Ayuda a tus hijos (N. y N.) que por vez primera invitas en este día a participar del pan de vida y del cáliz de salvación, en la mesa de tu familia; concédeles crecer siempre en tu amistad y en la comunión con tu Iglesia.”
+                  “<span className="rubric not-italic">✠</span> Ayuda a tus hijos (<span className="rubric not-italic font-semibold">N.</span> y <span className="rubric not-italic font-semibold">N.</span>) que por vez primera invitas en este día a participar del pan de vida y del cáliz de salvación, en la mesa de tu familia; concédeles crecer siempre en tu amistad y en la comunión con tu Iglesia.”
                 </div>
               </div>
             )}

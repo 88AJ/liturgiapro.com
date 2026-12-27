@@ -802,7 +802,7 @@ export const SacramentosView: React.FC<SacramentosViewProps> = ({
                 Ritual de Bautismo de Niños
               </div>
               <h2 className="text-3xl sm:text-4xl font-light font-serif italic text-[#2D2926]">
-                Recepción y Bautismo de {bautismoData.nombreBebe || 'N.'}
+                Recepción y Bautismo de {bautismoData.nombreBebe || <span className="rubric not-italic font-semibold">N.</span>}
               </h2>
               <p className="text-xs font-sans text-[#666] mt-1">
                 {bautismoData.nombreParroquia || 'la Parroquia'} • Celebrante: {bautismoData.nombreCelebrante || 'el Celebrante'}
@@ -912,7 +912,7 @@ export const SacramentosView: React.FC<SacramentosViewProps> = ({
                 Ordo Exsequiarum
               </div>
               <h2 className="text-3xl sm:text-4xl font-light font-serif italic text-[#2D2926]">
-                Misa Exequial por el eterno descanso de {exequiasData.nombreDifunto || 'N.'}
+                Misa Exequial por el eterno descanso de {exequiasData.nombreDifunto || <span className="rubric not-italic font-semibold">N.</span>}
               </h2>
               <p className="text-xs font-sans text-[#666] mt-1">
                 {exequiasData.nombreParroquia || 'la Parroquia'} • Intención por: {exequiasData.nombreFamiliares || 'sus Familiares'}
@@ -927,7 +927,7 @@ export const SacramentosView: React.FC<SacramentosViewProps> = ({
                 </h3>
               </div>
               <p className="priest-voice">
-                Al despedir a nuestro hermano(a) {exequiasData.nombreDifunto || 'N.'}, cumplimos con el piadoso deber de orar por él(ella). Encomendémoslo(a) con fe a Dios nuestro Padre, para que lo(a) acoja en su paz.
+                Al despedir a nuestro hermano(a) {exequiasData.nombreDifunto || <span className="rubric not-italic font-semibold">N.</span>}, cumplimos con el piadoso deber de orar por él(ella). Encomendémoslo(a) con fe a Dios nuestro Padre, para que lo(a) acoja en su paz.
               </p>
               
               <div className="bg-[#F5F2EB] p-6 rounded-sm border border-[#D9D1C3] space-y-3">

@@ -1,6 +1,6 @@
 import React from 'react';
 import { CanonKey, PLEGARIA_EUCARISTICA_DATA } from '../../data/plegariasEucaristicas';
-import { MissalDivider } from './SacredOrnaments';
+import { MissalDivider, RubricatedText } from './SacredOrnaments';
 
 interface EucharisticPrayerRendererProps {
   canon: CanonKey;
@@ -46,7 +46,7 @@ export const EucharisticPrayerRenderer: React.FC<EucharisticPrayerRendererProps>
                 </p>
               )}
               <p className="priest-voice whitespace-pre-line leading-[1.72]">
-                {useOverride ? communicantesOverride!.texto : block[lang]}
+                <RubricatedText text={useOverride ? communicantesOverride!.texto : block[lang]} />
               </p>
             </div>
           );
@@ -66,10 +66,10 @@ export const EucharisticPrayerRenderer: React.FC<EucharisticPrayerRendererProps>
           const [priestPart, assemblyPart] = block[lang].split('||');
           return (
             <div key={idx} className="space-y-1.5 pt-2">
-              <p className="priest-voice">{priestPart}</p>
+              <p className="priest-voice"><RubricatedText text={priestPart} /></p>
               <p className="assembly-response pl-4 whitespace-pre-line">
                 <span className="rubric mr-1.5 not-italic">℟.</span>
-                {assemblyPart}
+                <RubricatedText text={assemblyPart} />
               </p>
             </div>
           );
@@ -80,7 +80,7 @@ export const EucharisticPrayerRenderer: React.FC<EucharisticPrayerRendererProps>
           return (
             <div key={idx} className="space-y-2 pt-2">
               <MissalDivider symbol="✠" vigilia={vigilia} />
-              <p className="priest-voice whitespace-pre-line">{priestPart}</p>
+              <p className="priest-voice whitespace-pre-line"><RubricatedText text={priestPart} /></p>
               <p className="assembly-response pl-4 text-lg font-cinzel font-bold not-italic">
                 <span className="rubric font-normal text-base mr-1.5">℟.</span>
                 {amenPart}
@@ -91,7 +91,7 @@ export const EucharisticPrayerRenderer: React.FC<EucharisticPrayerRendererProps>
 
         return (
           <p key={idx} className="priest-voice whitespace-pre-line leading-[1.72]">
-            {block[lang]}
+            <RubricatedText text={block[lang]} />
           </p>
         );
       })}
