@@ -20,6 +20,8 @@ interface NavbarProps {
   onOpenImpresor: () => void;
   isVigiliaMode?: boolean;
   onToggleVigiliaMode?: () => void;
+  lang?: 'es' | 'en';
+  onChangeLang?: (lang: 'es' | 'en') => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -31,6 +33,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenImpresor,
   isVigiliaMode = false,
   onToggleVigiliaMode,
+  lang = 'es',
+  onChangeLang,
 }) => {
   const colorStyle = getColorHex(currentDay.color);
   const luxTheme = getLiturgicalLuxTheme(currentDay.color);
@@ -96,7 +100,9 @@ export const Navbar: React.FC<NavbarProps> = ({
               </span>
             </div>
             <p className="text-[10px] text-[#DECBA3] font-serif italic tracking-wide mt-0.5 hidden md:block truncate">
-              Misal Romano y Leccionario Oficial de México (CEM)
+              {lang === 'en'
+                ? 'Roman Missal & Lectionary (USCCB)'
+                : 'Misal Romano y Leccionario Oficial de México (CEM)'}
             </p>
           </div>
         </button>
@@ -163,8 +169,24 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
         </div>
 
-        {/* Solo 3 acciones reales, útiles y sin duplicados */}
+        {/* Acciones: ES/EN (USCCB) + Vigilia + Atril + Imprimir */}
         <div className="flex items-center gap-1.5">
+          {onChangeLang && (
+            <button
+              type="button"
+              onClick={() => onChangeLang(lang === 'es' ? 'en' : 'es')}
+              title={lang === 'es' ? 'Switch to English (USCCB)' : 'Cambiar a Español (CEM México)'}
+              className="px-2 py-1.5 rounded-lg text-[11px] font-sans font-extrabold tracking-wider uppercase transition cursor-pointer border"
+              style={{
+                backgroundColor: lang === 'en' ? 'rgba(232, 195, 106, 0.26)' : 'rgba(255, 255, 255, 0.08)',
+                borderColor: `${luxTheme.gold}66`,
+                color: luxTheme.goldSoft,
+              }}
+            >
+              {lang === 'es' ? 'EN' : 'ES'}
+            </button>
+          )}
+
           {onToggleVigiliaMode && (
             <button
               type="button"

@@ -68,8 +68,25 @@ export function App() {
 
   const [customDays, setCustomDays] = useState<Record<string, LiturgicalDay>>({});
   const [officialMissalDays, setOfficialMissalDays] = useState<Record<string, Partial<LiturgicalDay>>>({});
+  const [usccbDays, setUsccbDays] = useState<Record<string, Partial<LiturgicalDay>>>({});
   const [compiledHomilies, setCompiledHomilies] = useState<Record<string, string[]>>({});
   const [activeView, setActiveView] = useState<ActiveView>('misa');
+  const [lang, setLang] = useState<'es' | 'en'>(() => {
+    try {
+      return typeof window !== 'undefined' && window.localStorage.getItem('liturgia_pro_lang') === 'en'
+        ? 'en'
+        : 'es';
+    } catch {
+      return 'es';
+    }
+  });
+
+  const handleChangeLang = (nextLang: 'es' | 'en') => {
+    setLang(nextLang);
+    try {
+      window.localStorage.setItem('liturgia_pro_lang', nextLang);
+    } catch (_) {}
+  };
 
   const [isAtrilOpen, setIsAtrilOpen] = useState(false);
   const [isCeremonieroOpen, setIsCeremonieroOpen] = useState(false);
@@ -102,7 +119,7 @@ export function App() {
     };
   }, []);
 
-  // Cargar textos oficiales del Misal Romano y Leccionario de México (CEM)
+  // Cargar textos oficiales del Misal Romano (CEM México) + Lecturas en Inglés (USCCB)
   useEffect(() => {
     let active = true;
     const cacheBust = `?v=${Date.now().toString().slice(0, 8)}`;
@@ -111,6 +128,14 @@ export function App() {
       .then((data) => {
         if (active && data && typeof data === 'object') {
           setOfficialMissalDays(data);
+        }
+      })
+      .catch(() => {});
+    fetch(`/data/misal_usccb.json${cacheBust}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (active && data && typeof data === 'object') {
+          setUsccbDays(data);
         }
       })
       .catch(() => {});
@@ -155,6 +180,7 @@ export function App() {
   const { currentDay, ceremonieroAudit } = useMemo(() => {
     const baseDay = getLiturgicalDay(selectedDate);
     const officialDay = officialMissalDays[selectedDate];
+    const usccbDay = usccbDays[selectedDate];
     let rawDay: LiturgicalDay;
 
     if (customDays[selectedDate]) {
@@ -192,8 +218,25 @@ export function App() {
     }
 
     const { day: perfectedDay, audit } = autoCorrectLiturgicalDay(rawDay, { region: 'mx' });
+
+    if (lang === 'en' && usccbDay && usccbDay.liturgia_palabra?.evangelio?.texto) {
+      return {
+        currentDay: {
+          ...perfectedDay,
+          titulo_celebracion: usccbDay.titulo_celebracion || perfectedDay.titulo_celebracion,
+          celebracion: usccbDay.titulo_celebracion || perfectedDay.celebracion,
+          fuente_oficial: 'Lectionary for Mass · USCCB (NABRE)',
+          liturgia_palabra: {
+            ...perfectedDay.liturgia_palabra,
+            ...usccbDay.liturgia_palabra,
+          },
+        },
+        ceremonieroAudit: audit,
+      };
+    }
+
     return { currentDay: perfectedDay, ceremonieroAudit: audit };
-  }, [selectedDate, customDays, officialMissalDays, compiledHomilies]);
+  }, [selectedDate, customDays, officialMissalDays, usccbDays, compiledHomilies, lang]);
 
   const handleUpdateDay = (updated: LiturgicalDay) => {
     setCustomDays((prev) => ({ ...prev, [updated.fecha]: updated }));
@@ -238,6 +281,8 @@ export function App() {
         onOpenImpresor={() => setActiveView('impresor')}
         isVigiliaMode={isVigiliaMode}
         onToggleVigiliaMode={handleToggleVigilia}
+        lang={lang}
+        onChangeLang={handleChangeLang}
       />
 
       <div className="flex-1 flex max-w-7xl w-full mx-auto">
@@ -258,13 +303,17 @@ export function App() {
               onOpenImpresor={() => setActiveView('impresor')}
               onOpenCeremoniero={() => setIsCeremonieroOpen(true)}
               ceremonieroAudit={ceremonieroAudit}
-              region="mx"
+              region={lang === 'en' ? 'us' : 'mx'}
+              lang={lang}
               isVigiliaMode={isVigiliaMode}
             />
           )}
 
           {activeView === 'ordinario' && (
-            <OrdinarioView onOpenImpresor={() => setActiveView('impresor')} />
+            <OrdinarioView
+              onOpenImpresor={() => setActiveView('impresor')}
+              defaultLang={lang}
+            />
           )}
 
           {activeView === 'semana-santa' && <SemanaSantaView />}

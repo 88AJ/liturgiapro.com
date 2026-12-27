@@ -44,6 +44,7 @@ import {
   getLiturgicalLuxTheme,
 } from '../sacred/SacredOrnaments';
 import { IlluminatedMissalFrame } from '../sacred/IlluminatedMissalFrame';
+import { MisaEnglishBody } from './MisaEnglishBody';
 import { getProperEucharisticGuidance } from '../../data/prefaciosMisal';
 
 const CREDO_NICENO = `Creo en un solo Dios,
@@ -116,6 +117,7 @@ interface MisaViewProps {
   onOpenCeremoniero?: () => void;
   ceremonieroAudit?: CeremonieroAuditReport;
   region: string;
+  lang?: 'es' | 'en';
   isVigiliaMode?: boolean;
 }
 
@@ -127,6 +129,7 @@ export const MisaView: React.FC<MisaViewProps> = ({
   onOpenCeremoniero,
   ceremonieroAudit,
   region,
+  lang = 'es',
   isVigiliaMode = false,
 }) => {
   const [loadingAi, setLoadingAi] = useState<string | null>(null);
@@ -429,7 +432,7 @@ ${day.oracion_comunion || ''}`;
               {!isGeneric && (
                 <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-950/70 border border-emerald-400/35 text-emerald-200 font-semibold">
                   <ShieldCheck size={12} />
-                  Oficial CEM
+                  {lang === 'en' ? 'USCCB · NABRE' : 'Oficial CEM'}
                 </span>
               )}
             </div>
@@ -507,10 +510,13 @@ ${day.oracion_comunion || ''}`;
             <div className="flex flex-wrap items-center gap-1.5">
               {(
                 [
-                  { id: 'completa', label: 'Misa Completa' },
-                  { id: 'palabra', label: 'Solo Palabra' },
-                  { id: 'altar', label: 'Oraciones del Altar' },
-                  { id: 'cantos', label: `Cantos (${Object.values(currentCantos).filter(Boolean).length})` },
+                  { id: 'completa', label: lang === 'en' ? 'Full Mass' : 'Misa Completa' },
+                  { id: 'palabra', label: lang === 'en' ? 'Liturgy of the Word' : 'Solo Palabra' },
+                  { id: 'altar', label: lang === 'en' ? 'Altar Prayers' : 'Oraciones del Altar' },
+                  {
+                    id: 'cantos',
+                    label: `${lang === 'en' ? 'Chants' : 'Cantos'} (${Object.values(currentCantos).filter(Boolean).length})`,
+                  },
                 ] as const
               ).map((tab) => {
                 const isSelected = activeTab === tab.id;
@@ -711,11 +717,20 @@ ${day.oracion_comunion || ''}`;
         <IlluminatedMissalFrame
           color={day.color}
           showArch={true}
-          archTitle="Oraciones Propias del Altar"
+          archTitle={lang === 'en' ? 'Altar Prayers' : 'Oraciones Propias del Altar'}
           archSubtitle={`${day.titulo_celebracion || day.celebracion} · ${day.tiempo_liturgico}`}
-          animKey={`altar-${day.fecha}`}
+          animKey={`altar-${lang}-${day.fecha}`}
           className="animate-in fade-in duration-200"
         >
+          {lang === 'en' ? (
+            <MisaEnglishBody
+              day={day}
+              activeTab="altar"
+              includeGloria={includeGloria}
+              includeCredo={includeCredo}
+              isVigiliaMode={isVigiliaMode}
+            />
+          ) : (
           <div className="space-y-8">
 
             {day.antifona_entrada && (
@@ -820,6 +835,7 @@ ${day.oracion_comunion || ''}`;
               </>
             )}
           </div>
+          )}
         </IlluminatedMissalFrame>
       )}
 
@@ -828,10 +844,32 @@ ${day.oracion_comunion || ''}`;
       <IlluminatedMissalFrame
         color={day.color}
         showArch={true}
-        archTitle={activeTab === 'palabra' ? 'Liturgia de la Palabra' : (day.titulo_celebracion || day.celebracion || 'Santa Misa')}
-        archSubtitle={`${day.dia_semana} ${dayNum} de ${monthName} · ${day.tiempo_liturgico}`}
-        animKey={`${activeTab}-${day.fecha}`}
+        archTitle={
+          lang === 'en'
+            ? activeTab === 'palabra'
+              ? 'Liturgy of the Word'
+              : day.titulo_celebracion || day.celebracion || 'Holy Mass'
+            : activeTab === 'palabra'
+              ? 'Liturgia de la Palabra'
+              : day.titulo_celebracion || day.celebracion || 'Santa Misa'
+        }
+        archSubtitle={
+          lang === 'en'
+            ? `${day.fecha} · Roman Missal & Lectionary (USCCB)`
+            : `${day.dia_semana} ${dayNum} de ${monthName} · ${day.tiempo_liturgico}`
+        }
+        animKey={`${activeTab}-${lang}-${day.fecha}`}
       >
+        {lang === 'en' ? (
+          <MisaEnglishBody
+            day={day}
+            activeTab={activeTab}
+            includeGloria={includeGloria}
+            includeCredo={includeCredo}
+            isVigiliaMode={isVigiliaMode}
+          />
+        ) : (
+        <>
         
         {/* I. RITOS INICIALES (oculto en pestaña Solo Palabra) */}
         <section id="ritos-iniciales" className={`space-y-6 ${activeTab === 'palabra' ? 'hidden' : ''}`}>
@@ -1509,17 +1547,14 @@ ${day.oracion_comunion || ''}`;
           <div className="space-y-5 pt-2">
             <MissalDivider symbol="✠" label="Prefacio y Plegaria Eucarística" vigilia={isVigiliaMode} />
 
-            {/* Indicación litúrgica propia del día */}
-            <div className="missal-surface p-4 rounded-sm border-l-2 border-l-[#B89758] space-y-1">
+            {/* Indicación litúrgica propia del día — Sin caja gris, directo sobre vitela */}
+            <div className="pl-3.5 border-l-2 border-[#B89758] space-y-1">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <span className="missal-small-caps text-xs font-semibold text-[#9E1B1B]">
-                  Sugerencia Litúrgica del Día
+                  {properEucharist.plegariaSugerida}
                 </span>
                 <span className="rubric text-sm">De pie</span>
               </div>
-              <p className="text-[17px] font-serif font-semibold text-[#1A1A1A]">
-                {properEucharist.plegariaSugerida}
-              </p>
               <p className="rubric text-[14.5px] leading-snug">{properEucharist.notaPlegaria}</p>
             </div>
 
@@ -1888,6 +1923,8 @@ ${day.oracion_comunion || ''}`;
             />
           )}
         </section>
+        </>
+        )}
 
       </IlluminatedMissalFrame>
       )}

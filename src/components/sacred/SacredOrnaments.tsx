@@ -296,36 +296,44 @@ export const ArabesqueDivider: React.FC<{
 
 /**
  * Separador editorial minimalista del Misal Romano Mexicano:
- * línea horizontal fina carmesí/oro con símbolo clásico centrado (✠ o ❖).
+ * perfectamente centrado (sin huecos asimétricos cuando el título pasa a 2 líneas).
  */
 export const MissalDivider: React.FC<{
   symbol?: '✠' | '❖' | '❦';
   label?: string;
   vigilia?: boolean;
 }> = ({ symbol = '❖', label, vigilia = false }) => {
-  const lineColor = vigilia ? 'rgba(232, 195, 106, 0.4)' : 'rgba(158, 27, 27, 0.28)';
+  const lineColor = vigilia ? 'rgba(232, 195, 106, 0.42)' : 'rgba(158, 27, 27, 0.28)';
   const accentColor = vigilia ? '#E8C36A' : '#9E1B1B';
 
-  return (
-    <div className="flex items-center justify-center gap-3 my-6 select-none" aria-hidden={!label}>
-      <span className="h-[1px] w-14 sm:w-20" style={{ backgroundColor: lineColor }} />
-      <span className="text-xs leading-none" style={{ color: accentColor }}>
-        {symbol}
-      </span>
-      {label && (
-        <span
-          className="missal-small-caps text-xs sm:text-sm font-semibold"
-          style={{ color: accentColor }}
-        >
-          {label}
-        </span>
-      )}
-      {label && (
-        <span className="text-xs leading-none" style={{ color: accentColor }}>
+  if (!label) {
+    return (
+      <div className="flex items-center justify-center gap-3 my-6 select-none" aria-hidden="true">
+        <span className="h-[1px] w-14 sm:w-20" style={{ backgroundColor: lineColor }} />
+        <span className="text-xs leading-none shrink-0" style={{ color: accentColor }}>
           {symbol}
         </span>
-      )}
-      <span className="h-[1px] w-14 sm:w-20" style={{ backgroundColor: lineColor }} />
+        <span className="h-[1px] w-14 sm:w-20" style={{ backgroundColor: lineColor }} />
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex items-center justify-center gap-2.5 sm:gap-3 my-6 select-none">
+      <span className="h-[1px] flex-1 min-w-[20px] max-w-[90px]" style={{ backgroundColor: lineColor }} />
+      <span className="text-xs leading-none shrink-0" style={{ color: accentColor }}>
+        {symbol}
+      </span>
+      <span
+        className="missal-small-caps text-center text-[13.5px] sm:text-[15px] font-semibold leading-snug"
+        style={{ color: accentColor }}
+      >
+        {label}
+      </span>
+      <span className="text-xs leading-none shrink-0" style={{ color: accentColor }}>
+        {symbol}
+      </span>
+      <span className="h-[1px] flex-1 min-w-[20px] max-w-[90px]" style={{ backgroundColor: lineColor }} />
     </div>
   );
 };

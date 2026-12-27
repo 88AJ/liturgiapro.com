@@ -39,6 +39,11 @@ try:
 except Exception:
     sync_current_month = None
 
+try:
+    from usccb_sync import sync_usccb_range
+except Exception:
+    sync_usccb_range = None
+
 
 def compile_day(client, date_obj, db, generate_image=False):
     date_key = date_obj.strftime("%Y-%m-%d")
@@ -143,7 +148,7 @@ def main():
     client = init_gemini()
     db = load_db()
 
-    # 0. Sincronizar textos oficiales del Misal Romano y Leccionario de México (CEM)
+    # 0. Sincronizar textos oficiales del Misal Romano y Leccionario de México (CEM) + USCCB (Inglés)
     misal_oficial = {}
     if sync_current_month:
         try:
@@ -152,6 +157,13 @@ def main():
                 db.setdefault(k, {}).update(entry)
         except Exception as exc:
             print(f"Aviso sincronizando misal oficial CEM: {exc}")
+
+    if sync_usccb_range:
+        try:
+            month_start = start_date.replace(day=1).strftime("%Y-%m-%d")
+            sync_usccb_range("public/data/misal_usccb.json", start_iso=month_start, days_count=40)
+        except Exception as exc:
+            print(f"Aviso sincronizando lecturas USCCB (Inglés): {exc}")
 
     today_payload = None
     curr = start_date
