@@ -11275,30 +11275,1357 @@ window.liturgiaData = {
     "fecha": "2026-12-26",
     "liturgia_palabra": {
       "primera_lectura": {
-        "cita_en": "",
-        "texto_en": ""
+        "titulo": "Estoy viendo los cielos abiertos",
+        "cita": "Del libro de los Hechos de los Apóstoles 6, 8-10; 7, 54-60",
+        "texto": "En aquellos días Esteban, lleno de gracia y de poder, realizaba grandes prodigios y señales entre la gente. Algunos judíos de la sinagoga llamada “de los Libertos”, procedentes de Cirene, Alejandría, Cilicia y Asia, se pusieron a discutir con Esteban; pero no podían refutar la sabiduría con que hablaba. Al oír estas cosas, los miembros del sanedrín se enfurecieron y rechinaban los dientes de rabia contra él.\n\nPero Esteban, lleno del Espíritu Santo, miró al cielo, vio la gloria de Dios y a Jesús, que estaba de pie a la derecha de Dios, y dijo: “Estoy viendo los cielos abiertos y al Hijo del hombre de pie a la derecha de Dios”.\n\nEntonces los miembros del sanedrín gritaron con fuerza, se taparon los oídos y todos a una se precipitaron sobre él. Lo sacaron fuera de la ciudad y empezaron a apedrearlo. Los falsos testigos depositaron sus mantos a los pies de un joven, llamado Saulo.\n\nMientras lo apedreaban, Esteban repetía esta oración: “Señor Jesús, recibe mi espíritu”. Después se puso de rodillas y dijo con fuerte voz: “Señor, no les tomes en cuenta este pecado”. Diciendo esto, se durmió en el Señor.\n\nPalabra de Dios."
+      },
+      "salmo_responsorial": {
+        "cita": "del salmo 30",
+        "respuesta": "En tus manos, Señor, encomiendo mi espíritu.",
+        "texto": "Sé tú, Señor, mi fortaleza y mi refugio, la muralla que me salve. Tú, que eres mi fortaleza y mi defensa, por tu nombre, dirígeme y guíame.\n\nEn tus manos encomiendo mi espíritu y tú, mi Dios leal, me librarás. Tu misericordia me llenará de alegría, porque has visto las angustias de mi alma.\n\nLíbrame de la mano de mis enemigos y de aquellos que me persiguen. Vuelve, Señor, tus ojos a tu siervo y sálvame por tu misericordia."
+      },
+      "aclamacion_evangelio": {
+        "texto": "R. Aleluya, Aleluya.\n¡Bendito el que viene en nombre del Señor! Que el Señor, nuestro Dios, nos ilumine.\nR. Aleluya.",
+        "cita": "Sal 117, 26. 27"
+      },
+      "evangelio": {
+        "titulo": "No serán ustedes los que hablarán, sino el Espíritu de su Padre.",
+        "cita": "Del santo Evangelio según san Mateo 10, 17-22",
+        "texto": "En aquel tiempo, Jesús dijo a sus apóstoles: “Cuídense de la gente, porque los llevarán a los tribunales, los azotarán en las sinagogas, los llevarán ante gobernadores y reyes por mi causa; así darán testimonio de mí ante ellos y ante los paganos. Pero, cuando los enjuicien, no se preocupen por lo que van a decir o por la forma de decirlo, porque, en ese momento se les inspirará lo que han de decir. Pues no serán ustedes los que hablen, sino el Espíritu de su Padre el que hablará por ustedes.\n\nEl hermano entregará a su hermano a la muerte, y el padre, a su hijo; los hijos se levantarán contra sus padres y los matarán; todos los odiarán a ustedes por mi causa, pero el que persevere hasta el fin se salvará”.\n\nPalabra del Señor."
       }
     },
-    "liturgia_eucaristica": {}
+    "liturgia_eucaristica": {},
+    "dia_semana": "Sábado",
+    "tiempo_liturgico": "Octava de Navidad",
+    "color": "Rojo",
+    "grado": "Fiesta",
+    "titulo_celebracion": "Fiesta: SAN ESTEBAN, PROTOMÁRTIR",
+    "celebracion": "Fiesta: SAN ESTEBAN, PROTOMÁRTIR",
+    "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
+    "antifona_entrada": "Las puertas del cielo se abrieron para san Esteban, el primero de los mártires, y por esto ha recibido el premio de la gloria.",
+    "gloria": true,
+    "oracion_colecta": "Concédenos, Señor, imitar lo que estamos celebrando, para que aprendamos a amar aun a nuestros enemigos, ya que estamos conmemorando el martirio de aquel que supo orar por sus perseguidores. Por nuestro Señor Jesucristo...",
+    "credo": false,
+    "oracion_ofrendas": "Te rogamos, Señor, que te sean aceptables los dones que te presentamos hoy con alegría en la gloriosa conmemoración del mártir san Esteban. Por Jesucristo, nuestro Señor.",
+    "antifona_comunion": "Mientras lo apedreaban, Esteban repetía esta oración: Señor Jesús, recibe mi espíritu. (Hech 7, 58)",
+    "oracion_comunion": "Te damos gracias, Señor, por tu inmensa misericordia para con nosotros, ya que nos ofreces la salvación con el nacimiento de tu Hijo, y nos alegras con la celebración del mártir san Esteban. Por Jesucristo, nuestro Señor.",
+    "prefacio": {
+      "titulo": "Prefacio I-III de Navidad",
+      "texto": "Se emplea el Prefacio I-III de Navidad del Misal Romano."
+    },
+    "reflexion_homiletica": [
+      "La liturgia prolonga la solemnidad de la Navidad durante un tiempo de particular alegría para todo el pueblo de Dios. Durante esta “octava privilegiada” se nos irán mostrando varios insignes «testigos» de Cristo. El primero de ellos es Esteban, uno de los siete diáconos elegidos por los Apóstoles como sus ayudantes cualificados en la conducción de la Iglesia de Jerusalén. El elemento predominante en el relato de su martirio es el múltiple paralelismo que se establece entre la muerte de Cristo y la de su fiel discípulo. Mientras él moría, un joven llamado Saulo, comenzaba a aproximarse a Jesús, quien muy pronto llegará a ser su «Luz» y su «Vida»."
+    ],
+    "monicion_entrada": "Es el primer mártir cristiano. Su testimonio ha sido siempre muy valioso para la Iglesia. Fue designado como uno de aquellos primeros “siete diáconos”, que descargaron de los trabajos materiales a los Apóstoles, y se encargó también de cumplir su papel en la predicación del Evangelio. Por dar testimonio de Jesús resucitado e imitando la pasión del Señor, murió apedreado en Jerusalén."
   },
   "2026-12-27": {
     "fecha": "2026-12-27",
-    "liturgia_palabra": {},
-    "liturgia_eucaristica": {}
+    "liturgia_palabra": {
+      "primera_lectura": {
+        "titulo": "Tu heredero saldrá de tus entrañas.",
+        "cita": "Del libro del Génesis 15, 1-6; 21, 1-3",
+        "texto": "En aquel tiempo, el Señor se le apareció a Abram y le dijo: “No temas, Abram. Yo soy tu protector y tu recompensa será muy grande”. Abram le respondió: “Señor, Señor mío, ¿qué me vas a poder dar, puesto que voy a morir sin hijos? Ya que no me has dado descendientes, un criado de mi casa será mi heredero”.\n\nPero el Señor le dijo: “Ese no será tu heredero, sino uno que saldrá de tus entrañas”. Y haciéndolo salir de la casa, le dijo: “Mira el cielo y cuenta las estrellas, si puedes”. Luego añadió: “Así será tu descendencia”. Abram creyó lo que el Señor le decía, y por esa fe, el Señor lo tuvo por justo.\n\nPoco tiempo después, el Señor tuvo compasión de Sara, como lo había dicho y le cumplió lo que le había prometido. Ella concibió y le dio a Abraham un hijo en su vejez, en el tiempo que Dios había predicho. Abraham le puso por nombre Isaac al hijo que le había nacido de Sara.\n\nPalabra de Dios.",
+        "cita_en": "",
+        "texto_en": ""
+      },
+      "salmo_responsorial": {
+        "cita": "del salmo 104",
+        "respuesta": "El Señor nunca olvida sus promesas.",
+        "texto": "Aclamen al Señor y denle gracias, relaten sus prodigios a los pueblos. Entonen en su honor himnos y cantos, celebren sus portentos.\n\nDel nombre del Señor enorgullézcanse y siéntase feliz el que lo busca. Recurran al Señor y a su poder y a su presencia acudan.\n\nRecuerden los prodigios que él ha hecho, sus portentos y oráculos, descendientes de Abraham, su servidor, estirpe de Jacob, su predilecto.\n\nNi aunque transcurran mil generaciones, se olvidará el Señor de sus promesas, de la alianza pactada con Abraham, del juramento a Isaac, que un día le hiciera."
+      },
+      "aclamacion_evangelio": {
+        "texto": "R. Aleluya, aleluya.\nEn distintas ocasiones y de muchas maneras habló Dios en el pasado a nuestros padres, por boca de los profetas. Ahora, en estos tiempos, nos ha hablado por medio de su Hijo.\nR. Aleluya.",
+        "cita": "Heb 1, 1-2"
+      },
+      "evangelio": {
+        "titulo": "El niño iba creciendo y se llenaba de sabiduría.",
+        "cita": "Del santo Evangelio según san Lucas 2, 22. 39-40",
+        "texto": "[Forma]\n\nbreve] Transcurrido el tiempo de la purificación de María, según la ley de Moisés, ella y José llevaron al niño a Jerusalén para presentarlo al Señor, de acuerdo con lo escrito en la ley:\n\nTodo primogénito varón será consagrado al Señor,\n\ny también para ofrecer, como dice la ley,\n\nun par de tórtolas o dos pichones.\n\nVivía en Jerusalén un hombre llamado Simeón, varón justo y temeroso de Dios, que aguardaba el consuelo de Israel; en él moraba el Espíritu Santo, el cual le había revelado que no moriría sin haber visto antes al Mesías del Señor. Movido por el Espíritu, fue al templo, y cuando José y María entraban con el niño Jesús para cumplir con lo prescrito por la ley, Simeón lo tomó en brazos y bendijo a Dios, diciendo:\n\n“Señor, ya puedes dejar morir en paz a tu siervo, según lo que me habías prometido, porque mis ojos han visto a tu Salvador, al que has preparado para bien de todos los pueblos; luz que alumbra a las naciones y gloria de tu pueblo, Israel”.\n\nEl padre y la madre del niño estaban admirados de semejantes palabras. Simeón los bendijo, y a María, la madre de Jesús, le anunció: “Este niño ha sido puesto para ruina y resurgimiento de muchos en Israel, como signo que provocará contradicción, para que queden al descubierto los pensamientos de todos los corazones. Y a ti, una espada te atravesará el alma”.\n\nHabía también una profetisa, Ana, hija de Fanuel, de la tribu de Aser. Era una mujer muy anciana. De joven, había vivido siete años casada y tenía ya ochenta y cuatro años de edad. No se apartaba del templo ni de día ni de noche, sirviendo a Dios con ayunos y oraciones. Ana se acercó en aquel momento, dando gracias a Dios y hablando del niño a todos los que aguardaban la liberación de Israel.\n\nY cuando cumplieron todo lo que prescribía la ley del Señor, se volvieron a Galilea, a su ciudad de Nazaret. El niño iba creciendo y fortaleciéndose, se llenaba de sabiduría y la gracia de Dios estaba con él.\n\nPalabra del Señor.\n\nSe dice\n\nCredo\n\nORACIÓN DE LOS FIELES:\n\nOremos a Jesucristo, el Señor que, para santificar la familia, quiso compartir la vida de un hogar humano:\n\n1. Para que el Señor –que quiso participar de la vida de familia en el hogar de María y José– mantenga en paz y armonía a todas las familias cristianas, roguemos al Señor.\n\n2. Para que los novios sientan la presencia de Dios en la vivencia de su amor mutuo y se preparen santamente para su matrimonio, roguemos al Señor.\n\n3. Para que Dios ilumine a las familias desunidas, a los esposos que han de vivir separados por causa del trabajo, a los hijos de los divorciados, a los hogares sin hijos, roguemos al Señor.\n\n4. Para que nos esforcemos por vivir en paz y armonía con los miembros de nuestra comunidad, superando con caridad fraterna nuestras mutuas desavenencias, roguemos al Señor.\n\nSeñor Dios nuestro, que has querido que tu Hijo –engendrado antes de todos los siglos– fuera miembro de una familia humana, haz que los padres y madres de familia participen de la fecundidad de tu amor, y que sus hijos crezcan en sabiduría y gracia ante ti y ante los hombres. Por Jesucristo, nuestro Señor."
+      },
+      "segunda_lectura": {
+        "titulo": "La fe de Abraham, de Sara y de Isaac.",
+        "cita": "De la carta a los hebreos 11, 8. 11-12. 17-19",
+        "texto": "Hermanos: Por su fe, Abraham, obediente al llamado de Dios, y sin saber a dónde iba, partió hacia la tierra que habría de recibir como herencia.\n\nPor su fe, Sara, aun siendo estéril y a pesar de su avanzada edad, pudo concebir un hijo, porque creyó que Dios habría de ser fiel a la promesa; y así, de un solo hombre, ya anciano, nació una descendencia, numerosa como las estrellas del cielo e incontable como las arenas del mar.\n\nPor su fe, Abraham, cuando Dios le puso una prueba, se dispuso a sacrificar a Isaac, su hijo único, garantía de la promesa, porque Dios le había dicho;\n\nDe Isaac nacerá la descendencia que ha de llevar tu nombre.\n\nAbraham pensaba, en efecto, que Dios tiene poder hasta para resucitar a los muertos; por eso le fue devuelto Isaac, que se convirtió así en un símbolo profético.\n\nPalabra de Dios."
+      }
+    },
+    "liturgia_eucaristica": {},
+    "dia_semana": "Domingo",
+    "tiempo_liturgico": "Octava de Navidad",
+    "color": "Blanco",
+    "grado": "Fiesta",
+    "titulo_celebracion": "Fiesta: LA SAGRADA FAMILIA",
+    "celebracion": "Fiesta: LA SAGRADA FAMILIA",
+    "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
+    "antifona_entrada": "Llegaron los pastores a toda prisa y encontraron a María y a José, y al niño recostado en un pesebre. (Lc 2, 16)",
+    "gloria": true,
+    "oracion_colecta": "Señor Dios, que te dignaste dejarnos el más perfecto ejemplo en la Sagrada Familia de tu Hijo, concédenos benignamente que, imitando sus virtudes domésticas y los lazos de caridad que la unió, podamos gozar de la eterna recompensa en la alegría de tu casa. Por nuestro Señor Jesucristo...",
+    "credo": true,
+    "oracion_ofrendas": "Te ofrecemos, Señor, este sacrificio de reconciliación, y te pedimos humildemente que, por la intercesión de la Virgen Madre de Dios y de san José, fortalezcas nuestras familias en tu gracia y en tu paz. Por Jesucristo, nuestro Señor. Si se utiliza el Canon romano, se dice Reunidos en comunión... propio, p. 557 [559].. En las otras Plegarias eucarísticas también se dicen las partes propias para esta Misa.",
+    "antifona_comunion": "Nuestro Dios apareció en el mundo y convivió con los hombres. (Bar 3, 38)",
+    "oracion_comunion": "Padre misericordioso, haz que, reanimados con este sacramento celestial, imitemos constantemente los ejemplos de la Sagrada Familia, para que, superadas las aflicciones de esta vida, consigamos gozar eternamente de su compañía. Por Jesucristo, nuestro Señor. Puede utilizarse la fórmula de bendición solemne, p. 592 [599]",
+    "prefacio": {
+      "titulo": "Prefacio I-III de Navidad",
+      "texto": "Se emplea el Prefacio I-III de Navidad del Misal Romano."
+    }
   },
   "2026-12-28": {
     "fecha": "2026-12-28",
     "liturgia_palabra": {
       "primera_lectura": {
-        "cita_en": "",
-        "texto_en": ""
+        "titulo": "La sangre de Cristo nos purifica de todo pecado.",
+        "cita": "De la primera carta del apóstol san Juan",
+        "texto": "1, 5–2, 2\n\nQueridos hermanos: Este es el mensaje que hemos escuchado de labios de Jesucristo y que ahora les anunciamos: Dios es luz y en él no hay nada de oscuridad. Si decimos que estamos con Dios, pero vivimos en la oscuridad, mentimos y no vivimos conforme a la verdad. Pero, si vivimos en la luz, como él vive en la luz, entonces estamos unidos unos con otros, y la sangre de su Hijo Jesús nos purifica de todo pecado.\n\nSi decimos que no tenemos ningún pecado, nos engañamos a nosotros mismos y la verdad no está en nosotros. Si, por el contrario, confesamos nuestros pecados, Dios, que es fiel y justo, nos los perdonará y nos purificará de toda maldad. Si decimos que no hemos pecado, hacemos pasar a Dios por mentiroso y no hemos aceptado verdaderamente su palabra.\n\nHijitos míos, les escribo esto para que no pequen. Pero, si alguien peca, tenemos como intercesor ante el Padre, a Jesucristo, el justo. Porque él se ofreció como víctima de expiación por nuestros pecados, y no sólo por los nuestros, sino por los del mundo entero.\n\nPalabra de Dios."
+      },
+      "salmo_responsorial": {
+        "cita": "del salmo 123",
+        "respuesta": "Nuestra vida se escapó como un pájaro de la trampa de los cazadores.",
+        "texto": "Si el Señor no hubiera estado de nuestra parte cuando los hombres nos asaltaron, nos habría devorado vivos el fuego de su cólera.\n\nLas aguas nos hubieran sepultado, un torrente nos hubiera llegado al cuello, un torrente de aguas encrespadas. Bendito sea el Señor, porque no permitió que nos despedazaran con sus dientes.\n\nNuestra vida se escapó como un pájaro de la trampa de los cazadores. La trampa se rompió y nosotros escapamos. Nuestra ayuda nos viene del Señor, que hizo el cielo y la tierra."
+      },
+      "aclamacion_evangelio": {
+        "texto": "R. Aleluya, aleluya.\nSeñor, Dios eterno, alegres te cantamos, a ti nuestra alabanza. A ti, Señor, el ejército glorioso de los mártires te aclama.\nR. Aleluya."
+      },
+      "evangelio": {
+        "titulo": "Herodes mandó matar a todos los niños menores de dos años en la comarca de Belén.",
+        "cita": "Del santo Evangelio según san Mateo 2, 13-18",
+        "texto": "Después de que los magos partieron de Belén, el ángel del Señor se le apareció en sueños a José y le dijo: “Levántate, toma al niño y a su madre, y huye a Egipto. Quédate allá hasta que yo te avise porque Herodes va a buscar al niño para matarlo”.\n\nJosé se levantó y esa misma noche tomó al niño y a su madre y partió para Egipto, donde permaneció hasta la muerte de Herodes. Así se cumplió lo que dijo el Señor por medio del profeta:\n\nDe Egipto llamé a mi hijo.\n\nCuando Herodes se dio cuenta de que los magos lo habían engañado, se puso furioso y mandó matar, en Belén y sus alrededores, a todos los niños menores de dos años, conforme a la fecha que los magos le habían indicado.\n\nAsí se cumplieron las palabras del profeta Jeremías:\n\nEn Ramá se ha escuchado un grito, se oyen llantos y lamentos: es Raquel que llora por sus hijos y no quiere que la consuelen, porque ya están muertos.\n\nPalabra del Señor."
       }
     },
-    "liturgia_eucaristica": {}
+    "liturgia_eucaristica": {},
+    "dia_semana": "Lunes",
+    "tiempo_liturgico": "Octava de Navidad",
+    "color": "Rojo",
+    "grado": "Fiesta",
+    "titulo_celebracion": "Fiesta: LOS SANTOS INOCENTES",
+    "celebracion": "Fiesta: LOS SANTOS INOCENTES",
+    "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
+    "antifona_entrada": "Los niños inocentes murieron por Cristo; ahora siguen al Cordero sin mancha, cantando: Gloria a ti, Señor.",
+    "gloria": true,
+    "oracion_colecta": "Dios nuestro, que concediste a los mártires Inocentes proclamar en este día tu gloria, no de palabra, sino con su muerte, ayúdanos a dar testimonio de nuestra fe, no sólo con nuestros labios, sino, también, con nuestra conducta diaria. Por nuestro Señor Jesucristo...",
+    "credo": false,
+    "oracion_ofrendas": "Recibe, Señor, la devota ofrenda de tus siervos, y purifícalos con la celebración piadosa de tus misterios, que también justifican a los que no te conocen. Por Jesucristo, nuestro Señor.",
+    "antifona_comunion": "Ellos son los rescatados como primicias de la humanidad para Dios y para el Cordero; ellos son el cortejo del Cordero donde quiera que vaya. (Ap 14, 4)",
+    "oracion_comunion": "Concede, Señor, la abundancia de tu salvación a los fieles que reciben tus sacramentos en la festividad de los santos Inocentes, quienes, por el nacimiento de tu Hijo, fueron coronados con la gracia celestial, aun antes de haberlo podido confesar con palabras. Por Jesucristo, nuestro Señor.",
+    "prefacio": {
+      "titulo": "Prefacio I-III de Navidad",
+      "texto": "Se emplea el Prefacio I-III de Navidad del Misal Romano."
+    },
+    "reflexion_homiletica": [
+      "Desde el siglo VI los calendarios litúrgicos le han encontrado una lógica ubicación a este trágico relato, ligándolo precisamente al misterio de la Navidad. La celebración de estos que confesaron a Cristo «no con las palabras, sino con su muerte» (Cfr. Oración Colecta), nos viene a recordar que el martirio –antes que ser un humano homenaje a Dios, el Dueño de la vida– es una gracia, un don gratuito del Señor. El relato de san Mateo pone el énfasis en la vocación de Jesús como el «Nuevo Moisés» (Cfr. Ex 1, 8-10; Mt 2, 13-18)."
+    ],
+    "monicion_entrada": "Por lo menos desde el siglo VI, la Iglesia venera en los días de Navidad a los santos Inocentes. Constituyen las primicias de los que mueren por Cristo. Su muerte violenta por el Señor ha plantado la cruz junto al pesebre."
   },
   "2026-12-29": {
     "fecha": "2026-12-29",
-    "liturgia_palabra": {},
-    "liturgia_eucaristica": {}
+    "liturgia_palabra": {
+      "primera_lectura": {
+        "titulo": "El que ama a su hermano permanece en la luz.",
+        "cita": "De la primera carta del apóstol san Juan 2, 3-11",
+        "texto": "Queridos hermanos: En esto tenemos una prueba de que conocemos a Dios, en que cumplimos sus mandamientos. El que dice: “Yo lo conozco”, pero no cumple sus mandamientos, es un mentiroso y la verdad no está en él. Pero en aquel que cumple su palabra, el amor de Dios ha llegado a su plenitud, y precisamente en esto conocemos que estamos unidos a él. El que afirma que permanece en Cristo debe de vivir como él vivió.\n\nHermanos míos, no les escribo un mandamiento nuevo, sino un mandamiento antiguo, que ustedes tenían desde el principio. Este mandamiento antiguo es la palabra que han escuchado, y sin embargo, es un mandamiento nuevo éste que les escribo; nuevo en él y en ustedes, porque las tinieblas pasan y la luz verdadera alumbra ya.\n\nQuien afirma que está en la luz y odia a su hermano, está todavía en las tinieblas. Quien ama a su hermano permanece en la luz y no tropieza. Pero quien odia a su hermano está en las tinieblas, camina en las tinieblas y no sabe a dónde va, porque las tinieblas han cegado sus ojos.\n\nPalabra de Dios."
+      },
+      "salmo_responsorial": {
+        "cita": "del salmo 95",
+        "respuesta": "Cantemos la grandeza del Señor.",
+        "texto": "Cantemos al Señor un nuevo canto, que le cante al Señor toda la tierra; cantemos al Señor y bendigámoslo.\n\nProclamemos su amor día tras día, su grandeza anunciemos a los pueblos; de nación en nación, sus maravillas.\n\nHa sido el Señor quien hizo el cielo; hay gran esplendor en su presencia y lleno de poder está su templo."
+      },
+      "aclamacion_evangelio": {
+        "texto": "R. Aleluya, aleluya.\nCristo es la luz que alumbra a las naciones y la gloria de tu pueblo, Israel.\nR. Aleluya.",
+        "cita": "Cfr. Lc 2, 32"
+      },
+      "evangelio": {
+        "titulo": "Cristo es la luz que alumbra a las naciones.",
+        "cita": "Del santo Evangelio según san Lucas 2, 22-35",
+        "texto": "Transcurrido el tiempo de la purificación de María, según la ley de Moisés, ella y José llevaron al niño a Jerusalén para presentarlo al Señor, de acuerdo con lo escrito en la ley:\n\nTodo primogénito varón será consagrado al Señor,\n\ny también para ofrecer, como dice la ley,\n\nun par de tórtolas o dos pichones.\n\nVivía en Jerusalén un hombre llamado Simeón, varón justo y temeroso de Dios, que aguardaba el consuelo de Israel; en él moraba el Espíritu Santo, el cual le había revelado que no moriría sin haber visto antes al Mesías del Señor. Movido por el Espíritu, fue al templo, y cuando José y María entraban con el niño Jesús, para cumplir con lo prescrito por la ley, Simeón lo tomó en brazos y bendijo a Dios diciendo:\n\n“Señor, ya puedes dejar morir en paz a tu siervo, según lo que me habías prometido, porque mis ojos han visto a tu Salvador, al que has preparado para bien de todos los pueblos, luz que alumbra a las naciones y gloria de tu pueblo, Israel”.\n\nEl padre y la madre del niño estaban admirados de semejantes palabras. Simeón los bendijo, y a María, la madre de Jesús, le anunció: “Este niño ha sido puesto para ruina y resurgimiento de muchos en Israel, como signo que provocará contradicción, para que queden al descubierto los pensamientos de todos los corazones. Y a ti, una espada te atravesará el alma”.\n\nPalabra del Señor."
+      }
+    },
+    "liturgia_eucaristica": {},
+    "dia_semana": "Martes",
+    "tiempo_liturgico": "Octava de Navidad",
+    "color": "Blanco",
+    "grado": "Feria",
+    "titulo_celebracion": "QUINTA FERIA DENTRO DE LA OCTAVA DE NAVIDAD o Conmemoración de SANTO TOMÁS BECKET, Obispo y Mártir",
+    "celebracion": "QUINTA FERIA DENTRO DE LA OCTAVA DE NAVIDAD o Conmemoración de SANTO TOMÁS BECKET, Obispo y Mártir",
+    "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
+    "antifona_entrada": "Tanto amó Dios al mundo, que le dio a su Hijo único, para que todo el que crea en él, no perezca, sino que tenga la vida eterna. (Jn 3, 16)",
+    "gloria": true,
+    "oracion_colecta": "Dios nuestro, tú que concediste al mártir santo Tomás Becket grandeza de alma para entregar su vida por la justicia, concédenos, por su intercesión, la gracia de renunciar a nuestra vida por Cristo en este mundo, para poderla encontrar en el cielo. Por nuestro Señor Jesucristo...",
+    "credo": false,
+    "oracion_ofrendas": "Recibe, Señor, nuestros dones, con los que se realiza tan glorioso intercambio, para que, al ofrecerte lo que tú nos diste, merezcamos recibirte a ti mismo. Por Jesucristo, nuestro Señor.",
+    "antifona_comunion": "Por la entrañable misericordia de nuestro Dios, nos ha visitado, el Sol que nace de lo alto. (Lc 1, 78)",
+    "oracion_comunion": "Concédenos, Dios todopoderoso, que la eficacia de estos sagrados misterios constantemente fortalezca nuestra vida. Por Jesucristo, nuestro Señor.",
+    "prefacio": {
+      "titulo": "Prefacio I-III de Navidad",
+      "texto": "Se emplea el Prefacio I-III de Navidad del Misal Romano."
+    },
+    "reflexion_homiletica": [
+      "La presentación de Jesús en el templo es la oferta pública de Él a Dios. El anciano Simeón toma al pequeño en sus brazos y prorrumpe en un inspirado cántico. Este célebre cántico [«Nunc dimittis»], en realidad lo podemos interpretar como una serena y confiada despedida de su estancia en este mundo. Simeón predice que este niño será «signo de contradicción». Efectivamente, Jesús será una bandera levantada entre los pueblos: o se está con Él o se está contra Él (Cfr. Mt 12, 30; Lc 11, 23). Incluso su Madre estará invitada a participar en esta prueba de amor sacrificado (Cfr. Mt 12, 50; Mc 3, 35)."
+    ],
+    "monicion_entrada": "Era canciller de Inglaterra, cuando el rey Enrique II Plantagenet lo eligió como obispo de Canterbury. En ese cargo defendió vigorosamente los derechos de la Iglesia, a quien el rey quería dominar. En represalia, fue desterrado a Francia, y cuando volvió a Canterbury, los incondicionales del rey lo asesinaron en su catedral (1118-1173)."
+  },
+  "2026-12-01": {
+    "fecha": "2026-12-01",
+    "dia_semana": "Martes",
+    "tiempo_liturgico": "Adviento",
+    "color": "Morado",
+    "grado": "Feria",
+    "titulo_celebracion": "FERIA",
+    "celebracion": "FERIA",
+    "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
+    "antifona_entrada": "Vendrá el Señor, mi Dios, y con él todos sus santos; y brillará en aquel día una gran luz. (Cfr Zac 14, 5. 7)",
+    "gloria": false,
+    "oracion_colecta": "Señor Dios, muéstrate propicio a nuestras súplicas y concede, a quienes están en aflicción, el auxilio de tu amor, para que, consolados por la presencia de tu Hijo que ya viene, no nos manche algún contagio del antiguo pecado. Por nuestro Señor Jesucristo...",
+    "liturgia_palabra": {
+      "primera_lectura": {
+        "titulo": "El espíritu del Señor se posará sobre él.",
+        "cita": "Del libro del profeta Isaías 11, 1-10",
+        "texto": "En aquel día brotará un renuevo del tronco de Jesé, un vástago florecerá de su raíz. Sobre él se posará el espíritu del Señor, espíritu de sabiduría e inteligencia, espíritu de consejo y fortaleza, espíritu de piedad y temor de Dios.\n\nNo juzgará por apariencias, ni sentenciará de oídas; defenderá con justicia al desamparado y con equidad dará sentencia al pobre; herirá al violento con el látigo de su boca, con el soplo de sus labios matará al impío. Será la justicia su ceñidor, la fidelidad apretará su cintura.\n\nHabitará el lobo con el cordero, la pantera se echará con el cabrito, el novillo y el león pacerán juntos y un muchachito los apacentará. La vaca pastará con la osa y sus crías vivirán juntas. El león comerá paja con el buey.\n\nEl niño jugará sobre el agujero de la víbora; la creatura meterá la mano en el escondrijo de la serpiente. No harán daño ni estrago por todo mi monte santo, porque así como las aguas colman el mar, así está lleno el país de la ciencia del Señor.\n\nAquel día la raíz de Jesé se alzará como bandera de los pueblos, la buscarán todas las naciones y será gloriosa su morada.\n\nPalabra de Dios."
+      },
+      "salmo_responsorial": {
+        "cita": "del salmo 71",
+        "respuesta": "Ven, Señor, rey de justicia y de paz.",
+        "texto": "Comunica, Señor, al rey tu juicio y tu justicia, al que es hijo de reyes; así tu siervo saldrá en defensa de tus pobres y regirá a tu pueblo justamente.\n\nFlorecerá en sus días la justicia y reinará la paz, era tras era. De mar a mar se extenderá su reino y de un extremo al otro de la tierra.\n\nAl débil librará del poderoso y ayudará al que se encuentra sin amparo; se apiadará del desvalido y pobre y salvará la vida al desdichado.\n\nQue bendigan al Señor eternamente y tanto como el sol, viva su nombre. Que sea la bendición del mundo entero y lo aclamen dichoso las naciones."
+      },
+      "aclamacion_evangelio": {
+        "texto": "R. Aleluya, aleluya.\nYa viene el Señor, nuestro Dios, con todo su poder para iluminar los ojos de sus hijos.\nR. Aleluya.",
+        "cita": "Cfr. Sal 79, 4"
+      },
+      "evangelio": {
+        "titulo": "Jesús se llenó de júbilo en el Espíritu Santo.",
+        "cita": "Del santo Evangelio según san Lucas 10, 21-24",
+        "texto": "En aquella misma hora Jesús se llenó de júbilo en el Espíritu Santo y exclamó: “¡Te doy gracias, Padre, Señor del cielo y de la tierra, porque has escondido estas cosas a los sabios y a los entendidos, y las has revelado a la gente sencilla! ¡Gracias, Padre, porque así te ha parecido bien! Todo me lo ha entregado mi Padre y nadie conoce quién es el Hijo, sino el Padre; ni quién es el Padre, sino el Hijo y aquel a quien el Hijo se lo quiera revelar”.\n\nVolviéndose a sus discípulos, les dijo aparte: “Dichosos los ojos que ven lo que ustedes ven. Porque yo les digo que muchos profetas y reyes quisieron ver lo que ustedes ven y no lo vieron, y oír lo que ustedes oyen y no lo oyeron”.\n\nPalabra del Señor."
+      }
+    },
+    "credo": false,
+    "oracion_ofrendas": "Que te sean agradables, Señor, nuestras humildes súplicas y ofrendas, y puesto que no tenemos merecimientos en qué apoyarnos, socórranos el poderoso auxilio de tu benevolencia. Por Jesucristo, nuestro Señor.",
+    "antifona_comunion": "El Señor, justo juez, dará la corona merecida, a todos los que esperan con amor su venida gloriosa. (2 Tim 4, 8)",
+    "oracion_comunion": "Saciados por el alimento que nutre nuestro espíritu, te rogamos, Señor, que, por nuestra participación en estos misterios, nos enseñes a valorar sabiamente las cosas de la tierra y a poner nuestro corazón en las del cielo. Por Jesucristo, nuestro Señor.",
+    "reflexion_homiletica": [
+      "San Lucas coloca este pasaje en el contexto del emblemático «viaje» de Jesús a Jerusalén y lo hace precisamente con una implícita referencia al misterio de las tres divinas personas (Cfr. Lc 10, 21-22). Cristo realiza aquí una excepcional y solemne revelación: en el Reino de Dios los verdaderos grandes serán precisamente los humildes, a quienes el Evangelio llama, con razón, «bienaventurados». Para captar los secretos de Dios se requiere tener alma de pobre y mirada limpia. El Señor gusta comunicarse sólo a quienes aceptan con reconocimiento y con gratitud sus dones."
+    ]
+  },
+  "2026-12-02": {
+    "fecha": "2026-12-02",
+    "dia_semana": "Miércoles",
+    "tiempo_liturgico": "Adviento",
+    "color": "Morado",
+    "grado": "Feria",
+    "titulo_celebracion": "FERIA",
+    "celebracion": "FERIA",
+    "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
+    "antifona_entrada": "Ven, Señor, y no tardes; ilumina lo que esconden las tinieblas y manifiéstate a todas las naciones. (Cfr. Hab 2, 3; 1 Cor 4, 5)",
+    "gloria": false,
+    "oracion_colecta": "Te rogamos, Señor Dios nuestro, que con tu divino poder dispongas nuestros corazones, a fin de que, al venir tu Hijo Jesucristo, nos encuentre preparados para tomar parte en el banquete de la vida eterna y merezcamos recibir de él mismo el alimento celestial. Él, que vive y reina contigo en la unidad del Espíritu Santo y es Dios por los siglos de los siglos.",
+    "liturgia_palabra": {
+      "primera_lectura": {
+        "titulo": "El Señor preparará un banquete y enjugará las lágrimas de todos los rostros.",
+        "cita": "Del libro del profeta Isaías 25, 6-10a",
+        "texto": "En aquel día, el Señor del universo preparará sobre este monte un festín con platillos suculentos para todos los pueblos; un banquete con vinos exquisitos, y manjares sustanciosos. El arrancará en este monte el velo que cubre el rostro de todos los pueblos, el paño que oscurece a todas las naciones. Destruirá la muerte para siempre; el Señor Dios enjugará las lágrimas de todos los rostros y borrará de toda la tierra la afrenta de su pueblo. Así lo ha dicho el Señor.\n\nEn aquel día se dirá: “Aquí está nuestro Dios, de quien esperábamos que nos salvara; alegrémonos y gocemos con la salvación que nos trae, porque la mano del Señor reposará en este monte”.\n\nPalabra de Dios."
+      },
+      "salmo_responsorial": {
+        "cita": "del salmo 22",
+        "respuesta": "Habitaré en la casa del Señor toda la vida.",
+        "texto": "El Señor es mi pastor, nada me falta; en verdes praderas me hace reposar y hacia fuentes tranquilas me conduce para reparar mis fuerzas.\n\nPor ser un Dios fiel a sus promesas, me guía por el sendero recto; así, aunque camine por cañadas oscuras, nada temo, porque tú estás conmigo. Tu vara y tu cayado me dan seguridad.\n\nTú mismo me preparas la mesa, a despecho de mis adversarios; me unges la cabeza con perfume y llenas mi copa hasta los bordes.\n\nTu bondad y tu misericordia me acompañarán todos los días de mi vida; y viviré en la casa del Señor por años sin término."
+      },
+      "aclamacion_evangelio": {
+        "texto": "R. Aleluya, aleluya.\nYa viene el Señor para salvar a su pueblo. Dichosos los que estén preparados para salir a su encuentro.\nR. Aleluya."
+      },
+      "evangelio": {
+        "titulo": "Jesús sana a muchos enfermos y multiplica los panes.",
+        "cita": "Del santo Evangelio según san Mateo 15, 29-37",
+        "texto": "En aquel tiempo, llegó Jesús a la orilla del mar de Galilea, subió al monte y se sentó. Acudió a él mucha gente, que llevaba consigo tullidos, ciegos, lisiados, sordomudos y muchos otros enfermos. Los tendieron a sus pies y él los curó. La gente se llenó de admiración, al ver que los lisiados estaban curados, que los ciegos veían, que los mudos hablaban y los tullidos caminaban; por lo que glorificaron al Dios de Israel.\n\nJesús llamó a sus discípulos y les dijo: “Me da lástima esta gente, porque llevan ya tres días conmigo y no tienen qué comer. No quiero despedirlos en ayunas, porque pueden desmayarse en el camino”. Los discípulos le preguntaron: “¿Dónde vamos a conseguir, en este lugar despoblado, panes suficientes para saciar a tal muchedumbre?” Jesús les preguntó: “¿Cuántos panes tienen?” Ellos contestaron: “Siete, y unos cuantos pescados”.\n\nDespués de ordenar a la gente que se sentara en el suelo, Jesús tomó los siete panes y los pescados, y habiendo dado gracias a Dios, los partió y los fue entregando a los discípulos, y los discípulos a la gente. Todos comieron hasta saciarse, y llenaron siete canastos con los pedazos que habían sobrado.\n\nPalabra del Señor."
+      }
+    },
+    "credo": false,
+    "oracion_ofrendas": "Que este sacrificio, Señor, que te ofrecemos con devoción, nunca deje de realizarse, para que cumpla el designio que encierra tan santo misterio y obre eficazmente en nosotros tu salvación. Por Jesucristo, nuestro Señor.",
+    "antifona_comunion": "El Señor vendrá con gran poder e iluminará los ojos de sus siervos. (Cfr. Is 40, 10; 35, 5)",
+    "oracion_comunion": "Imploramos, Señor, tu misericordia, para que estos divinos auxilios nos preparen, purificados de nuestros pecados, para celebrar las fiestas venideras. Por Jesucristo, nuestro Señor.",
+    "reflexion_homiletica": [
+      "Isaías evoca los motivos de la auténtica alegría mesiánica: el Señor preparará un «banquete de manjares suculentos», signo de amistad y comunión con Él. El Señor eliminará todo sufrimiento, sobre todo el sufrimiento más grande, que es la muerte. La invitación a esta desbordante alegría está fundada en la promesa de Dios. La bondad del Salvador se extiende a todo hombre y a todo el hombre. Él perdona a los pecadores y multiplica los panes para los que tienen hambre y se acercan a Él con fe. El pan multiplicado es figura de la Eucaristía, verdadero anticipo del banquete del cielo."
+    ]
+  },
+  "2026-12-03": {
+    "fecha": "2026-12-03",
+    "dia_semana": "Jueves",
+    "tiempo_liturgico": "Tiempo Ordinario",
+    "color": "Blanco",
+    "grado": "Memoria Obligatoria",
+    "titulo_celebracion": "Memoria: SAN FRANCISCO JAVIER, Presbítero",
+    "celebracion": "Memoria: SAN FRANCISCO JAVIER, Presbítero",
+    "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
+    "antifona_entrada": "Te alabaré entre las naciones, Señor, y anunciaré tu nombre a mis hermanos. (Sal 17, 50; 21, 23)",
+    "gloria": false,
+    "oracion_colecta": "Dios nuestro, que por la predicación de san Francisco Javier adquiriste para ti muchos pueblos, concede que el corazón de tus fieles arda con ese mismo celo por la fe, para que así tu Iglesia santa se alegre al ver crecer, en todas partes, el número de tus hijos. Por nuestro Señor Jesucristo...",
+    "liturgia_palabra": {
+      "primera_lectura": {
+        "titulo": "El pueblo justo se mantiene fiel al Señor.",
+        "cita": "Del libro del profeta Isaías 26, 1-6",
+        "texto": "Aquel día se cantará este canto en el país de Judá: “Tenemos una ciudad fuerte; ha puesto el Señor, para salvarla, murallas y baluartes. Abran las puertas para que entre el pueblo justo, el que se mantiene fiel, el de ánimo firme para conservar la paz, porque en ti confió. Confíen siempre en el Señor, porque el Señor es nuestra fortaleza para siempre; porque él doblegó a los que habitaban en la altura; a la ciudad excelsa la humilló, la humilló hasta el suelo, la arrojó hasta el polvo donde la pisan los pies, los pies de los humildes, los pasos de los pobres”.\n\nPalabra de Dios."
+      },
+      "salmo_responsorial": {
+        "cita": "del salmo 117",
+        "respuesta": "Bendito el que viene en el nombre del Señor.",
+        "texto": "Te damos gracias, Señor, porque eres bueno, porque tu misericordia es eterna. Más vale refugiarse en el Señor, que poner en los hombres la confianza; más vale refugiarse en el Señor, que buscar con los fuertes una alianza.\n\nÁbranme las puertas del templo, que quiero entrar a dar gracias a Dios. Esta es la puerta del Señor y por ella entrarán los que le viven fieles. Te doy gracias, Señor, pues me escuchaste y fuiste para mí la salvación.\n\nLibéranos, Señor, y danos tu victoria. Bendito el que viene en nombre del Señor. Que Dios desde su templo nos bendiga. Que el Señor, nuestro Dios, nos ilumine."
+      },
+      "aclamacion_evangelio": {
+        "texto": "R. Aleluya, aleluya.\nBusquen al Señor mientras lo pueden encontrar, invóquenlo mientras está cerca.\nR. Aleluya.",
+        "cita": "Is 55, 6"
+      },
+      "evangelio": {
+        "titulo": "El que cumple la voluntad de mi Padre entrará en el Reino de los cielos.",
+        "cita": "Del santo Evangelio según san Mateo 7, 21. 24-27",
+        "texto": "En aquel tiempo, Jesús dijo a sus discípulos: “No todo el que me diga ‘¡Señor, Señor!’, entrará en el Reino de los cielos, sino el que cumpla la voluntad de mi Padre, que está en los cielos.\n\nEl que escucha estas palabras mías y las pone en práctica, se parece a un hombre prudente, que edificó su casa sobre roca. Vino la lluvia, bajaron las crecientes, se desataron los vientos y dieron contra aquella casa; pero no se cayó, porque estaba construida sobre roca.\n\nEl que escucha estas palabras mías y no las pone en práctica, se parece a un hombre imprudente, que edificó su casa sobre arena. Vino la lluvia, bajaron las crecientes, se desataron los vientos, dieron contra aquella casa y la arrasaron completamente”.\n\nPalabra del Señor."
+      }
+    },
+    "credo": false,
+    "oracion_ofrendas": "Recibe, Señor, los dones que te presentamos en la conmemoración de san Francisco Javier, y concédenos que, así como él partió hacia lejanas tierras con el deseo de llevar la salvación a los hombres, así también nosotros, dando eficazmente testimonio del Evangelio, sintamos la urgencia de llegar a ti, en unión de todos los hermanos. Por Jesucristo, nuestro Señor.",
+    "antifona_comunion": "Lo que les digo de noche, repítanlo en pleno día, dice el Señor; y lo que les digo al oído, pregónenlo desde las azoteas. (Mt 10, 27)",
+    "oracion_comunion": "Que tus sacramentos, Dios nuestro, enciendan en nosotros aquella misma ardiente caridad que inflamó a san Francisco Javier por la salvación de las almas, para que, viviendo más dignamente nuestra vocación, consigamos con él el premio prometido a los buenos servidores. Por Jesucristo, nuestro Señor.",
+    "reflexion_homiletica": [
+      ":",
+      "En contraste con Babilonia, la nueva Jerusalén nos habla de que la seguridad ha de venir sólo de Dios. La fidelidad a Él garantiza vida y prosperidad. Como el pueblo elegido podía confiar en la solidez de Jerusalén, ciudad inexpugnable, así nosotros podremos confiar en el poder y el amor de nuestro Salvador, que es sostén de los humildes y de los pobres. La tajante oposición entre el «decir» y el «hacer» la voluntad del Padre, pone en evidencia la primacía de la acción en contraste con la palabra veleidosa. El edificio de la vida espiritual sólo se afianza, por eso, en la sólida roca de los hechos."
+    ],
+    "monicion_entrada": "Oriundo de Navarra, Francisco Javier es uno de los primeros compañeros de san Ignacio de Loyola en la Universidad de París. En 1541 lo designan para predicar el Evangelio en las Indias Orientales (portuguesas): evangeliza la India, Ceilán (Sri Lanka), las islas Molucas y el Japón. Muere a la vista de China, totalmente consumido por la pasión de buscar la gloria de Dios y la salvación de todos los hombres. Él quería comunicar a la humanidad esta pasión soberana."
+  },
+  "2026-12-04": {
+    "fecha": "2026-12-04",
+    "dia_semana": "Viernes",
+    "tiempo_liturgico": "Adviento",
+    "color": "Morado",
+    "grado": "Feria",
+    "titulo_celebracion": "FERIA o SAN JUAN DAMASCENO Presbítero y Doctor de la Iglesia MR pp. 844 y 900 [879 y 939] / Lecc I p. 367 “Exposición de la fe ortodoxa”. Fue un decidido defensor del culto a las sagradas imágenes (hacia 675-749).",
+    "celebracion": "FERIA o SAN JUAN DAMASCENO Presbítero y Doctor de la Iglesia MR pp. 844 y 900 [879 y 939] / Lecc I p. 367 “Exposición de la fe ortodoxa”. Fue un decidido defensor del culto a las sagradas imágenes (hacia 675-749).",
+    "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
+    "antifona_entrada": "Que tus sacerdotes, Señor, se revistan de justicia, y tus fieles se llenen de júbilo. (Cfr. Sal 131, 9)",
+    "gloria": false,
+    "oracion_colecta": "Concédenos, Señor, que nos sirvan de ayuda las oraciones del presbítero san Juan Damasceno, para que la verdadera fe, que él enseñó de manera tan eminente, sea siempre nuestra luz y nuestra fortaleza. Por nuestro Señor Jesucristo...",
+    "liturgia_palabra": {
+      "primera_lectura": {
+        "titulo": "En aquel día los ojos de los ciegos se abrirán.",
+        "cita": "Del libro del profeta Isaías 29, 17-24",
+        "texto": "Esto dice el Señor: “¿Acaso no está el Líbano a punto de convertirse en un vergel y el vergel en un bosque?\n\nAquel día los sordos oirán las palabras de un libro; los ojos de los ciegos verán sin tinieblas ni oscuridad; los oprimidos volverán a alegrarse en el Señor y los pobres se gozarán en el Santo de Israel; porque ya no habrá opresores y los altaneros habrán sido exterminados. Serán aniquilados los que traman iniquidades, los que con sus palabras echan la culpa a los demás, los que tratan de enredar a los jueces y sin razón alguna hunden al justo”.\n\nEsto dice a la casa de Jacob el Señor que rescató a Abraham: “Ya no se avergonzará Jacob, ya no se demudará su rostro, porque al ver mis acciones en medio de los suyos, santificará mi nombre, santificará al Santo de Jacob y temerá al Dios de Israel. Los extraviados de espíritu entrarán en razón y los inconformes aceptarán la enseñanza”.\n\nPalabra de Dios."
+      },
+      "salmo_responsorial": {
+        "cita": "del salmo 26",
+        "respuesta": "El Señor es mi luz y mi salvación.",
+        "texto": "El Señor es mi luz y mi salvación, ¿a quién voy a tenerle miedo? El Señor es la defensa de mi vida, ¿quién podrá hacerme temblar?\n\nLo único que pido, lo único que busco es vivir en la casa del Señor toda mi vida, para disfrutar las bondades del Señor y estar continuamente en su presencia.\n\nLa bondad del Señor espero ver en esta misma vida. Ármate de valor y fortaleza y en el Señor confía."
+      },
+      "aclamacion_evangelio": {
+        "texto": "Ya viene el Señor, nuestro Dios, con todo su poder para iluminar los ojos de sus hijos.\nR. Aleluya."
+      },
+      "evangelio": {
+        "titulo": "Quedaron curados dos ciegos que creyeron en Jesús.",
+        "cita": "Del santo Evangelio según san Mateo 9, 27-31",
+        "texto": "Cuando Jesús salía de Cafarnaúm, lo siguieron dos ciegos, que gritaban: “¡Hijo de David, compadécete de nosotros!” Al entrar Jesús en la casa, se le acercaron los ciegos y Jesús les preguntó: “¿Creen que puedo hacerlo?” Ellos le contestaron: “Sí, Señor”. Entonces les tocó los ojos, diciendo: “Que se haga en ustedes conforme a su fe”. Y se les abrieron los ojos. Jesús les advirtió severamente: “Que nadie lo sepa”. Pero ellos, al salir, divulgaron su fama por toda la región.\n\nPalabra del Señor."
+      }
+    },
+    "credo": false,
+    "oracion_ofrendas": "Contempla, Señor, los dones que presentamos en tu altar en la conmemoración de san Juan Damasceno, y del mismo modo que, por estos santos misterios, le diste a él la gloria, concédenos también a nosotros tu perdón. Por Jesucristo, nuestro Señor.",
+    "antifona_comunion": "Dichoso el servidor a quien su amo, al volver, lo encuentre cumpliendo con su deber; yo les aseguro que le confiará todos sus bienes. (Cfr. Mt 24, 46-47)",
+    "oracion_comunion": "Que esta mesa celestial, Dios todopoderoso, robustezca y aumente el vigor espiritual de todos los que celebramos la festividad de san Juan Damasceno, para que conservemos íntegro el don de la fe y caminemos por el sendero de la salvación que él nos señaló. Por Jesucristo, nuestro Señor.",
+    "reflexion_homiletica": [
+      "Al haber respondido positivamente a la comprometedora pregunta que Jesús les hace: «¿Creen que puedo hacerlo?», estos afortunados ciegos de Cafarnaúm obtuvieron el doble regalo de convertirse primero en «videntes» y luego en «creyentes». De ahí que no pudieran guardarse para sí mismos –como se les pedía– esa dicha incontenible, cumpliendo en sus personas, sin pretenderlo, el antiguo oráculo del profeta Isaías, referido a los tiempos mesiánicos (Cfr. Is 61,1-2; Lc 4,18). El don de la fe equivale a “estrenar ojos” para ver el mundo, la vida, las personas y las cosas como Dios las ve."
+    ],
+    "monicion_entrada": "Cuando colaboraba con la administración árabe, Juan escuchó el llamamiento a la vida monástica (hacia 710). Se estableció en el monasterio de san Sabás, situado en el desierto de Judea, de donde sólo salía para predicar en Jerusalén. De estas predicaciones proviene su libro"
+  },
+  "2026-12-05": {
+    "fecha": "2026-12-05",
+    "dia_semana": "Sábado",
+    "tiempo_liturgico": "Adviento",
+    "color": "Morado",
+    "grado": "Feria",
+    "titulo_celebracion": "FERIA",
+    "celebracion": "FERIA",
+    "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
+    "antifona_entrada": "Tú que habitas en lo alto, Señor, muéstranos tu rostro y nos salvaremos. (Cfr. Sal 79, 4. 2)",
+    "gloria": false,
+    "oracion_colecta": "Señor Dios, que, para liberar al género humano de la antigua condición de pecado, enviaste a este mundo a tu Unigénito, favorece con la gracia de tu celestial amor a quienes fervorosamente lo esperamos, para que alcancemos el premio de la verdadera libertad. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios por los siglos de los siglos.",
+    "liturgia_palabra": {
+      "primera_lectura": {
+        "titulo": "El Señor se compadece de ti al oír el clamor de tu voz.",
+        "cita": "Del libro del profeta Isaías 30, 19-21. 23-26",
+        "texto": "Esto dice el Señor Dios de Israel: “Pueblo de Sión, que habitas en Jerusalén, ya no volverás a llorar. El Señor misericordioso, al oír tus gemidos, se apiadará de ti y te responderá, apenas te oiga. Aunque te dé el pan de las adversidades y el agua de la congoja, ya no se esconderá el que te instruye; tus ojos lo verán. Con tus oídos oirás detrás de ti una voz que te dirá: ‘Este es el camino. Síguelo sin desviarte, ni a la derecha, ni a la izquierda’.\n\nEl Señor mandará su lluvia para la semilla que siembres y el pan que producirá la tierra será abundante y sustancioso. Aquel día, tus ganados pastarán en dilatadas praderas. Los bueyes y los burros que trabajan el campo, comerán forraje sabroso, aventado con pala y bieldo.\n\nEn todo monte elevado y toda colina alta, habrá arroyos y corrientes de agua el día de la gran matanza, cuando se derrumben las torres. El día en que el Señor vende las heridas de su pueblo y les sane las llagas de sus golpes, la luz de la luna será como la luz del sol; Será siete veces mayor, como si fueran siete días en uno”.\n\nPalabra de Dios."
+      },
+      "salmo_responsorial": {
+        "cita": "del salmo 146",
+        "respuesta": "Alabemos al Señor, nuestro Dios.",
+        "texto": "Alabemos al Señor, nuestro Dios, porque es hermoso y justo el alabarlo. El Señor ha reconstruido a Jerusalén y a los dispersos de Israel los ha reunido.\n\nEl Señor sana los corazones quebrantados y venda las heridas, tiende su mano a los humildes y humilla hasta el polvo a los malvados.\n\nÉl puede contar el número de estrellas y llama a cada una por su nombre. Grande es nuestro Dios, todo lo puede; su sabiduría no tiene límites."
+      },
+      "aclamacion_evangelio": {
+        "texto": "R. Aleluya, aleluya.\nEl Señor es nuestro juez, nuestro legislador y nuestro rey; él vendrá a salvarnos.\nR. Aleluya.",
+        "cita": "Is 33, 22"
+      },
+      "evangelio": {
+        "titulo": "Al ver a la multitud se compadeció de ella.",
+        "cita": "Del santo Evangelio según san Mateo 9, 35",
+        "texto": "–\n\n10, 1. 6-8\n\nEn aquel tiempo, Jesús recorría todas las ciudades y los pueblos, enseñando en las sinagogas, predicando el Evangelio del Reino y curando toda enfermedad y dolencia. Al ver a las multitudes, se compadecía de ellas, porque estaban extenuadas y desamparadas, como ovejas sin pastor. Entonces dijo a sus discípulos: “La cosecha es mucha y los trabajadores, pocos. Rueguen, por tanto, al dueño de la mies que envíe trabajadores a sus campos”.\n\nDespués, llamando a sus doce discípulos, les dio poder para expulsar a los espíritus impuros y curar toda clase de enfermedades y dolencias. Les dijo: “Vayan en busca de las ovejas perdidas de la casa de Israel. Vayan y proclamen por el camino que ya se acerca el Reino de los cielos. Curen a los leprosos y demás enfermos; resuciten a los muertos y echen fuera a los demonios. Gratuitamente han recibido este poder; ejérzanlo, pues, gratuitamente”.\n\nPalabra del Señor."
+      }
+    },
+    "credo": false,
+    "oracion_ofrendas": "Que este sacrificio, Señor, que te ofrecemos con devoción, nunca deje de realizarse, para que cumpla el designio que encierra tan santo misterio y obre eficazmente en nosotros tu salvación. Por Jesucristo, nuestro Señor.",
+    "antifona_comunion": "Pronto vendré y traeré conmigo la recompensa, dice el Señor, y daré a cada uno según sus obras. (Cfr. Apoc 22, 12)",
+    "oracion_comunion": "Imploramos, Señor, tu misericordia, para que estos divinos auxilios nos preparen, purificados de nuestros pecados, para celebrar las fiestas venideras. Por Jesucristo, nuestro Señor.",
+    "reflexion_homiletica": [
+      "Jesús muestra siempre un corazón compasivo y misericordioso. Al hacer partícipes de sus sus mismos poderes a los «Doce», los asocia a su misión como diligentes continuadores de su obra. Él, valiéndose de las expresivas imágenes de las «ovejas extenuadas» y de la «mies abundante» –y con la muy precisa consigna acerca del valor de la gratuidad– los instituye como los primeros evangelizadores. Ellos han de transmitir y testimoniar la alegre noticia de que Dios nos ama, de que nos ha adoptado como sus hijos y, en consecuencia, de que hemos de vivir como verdaderos hermanos."
+    ]
+  },
+  "2026-12-06": {
+    "fecha": "2026-12-06",
+    "dia_semana": "Domingo",
+    "tiempo_liturgico": "Adviento",
+    "color": "Morado",
+    "grado": "Domingo",
+    "titulo_celebracion": "II DOMINGO DE ADVIENTO LH Semana II del Salterio.",
+    "celebracion": "II DOMINGO DE ADVIENTO LH Semana II del Salterio.",
+    "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
+    "antifona_entrada": "Pueblo de Sión, mira que el Señor va a venir para salvar a todas las naciones y dejará oír la majestad de su voz para alegría de tu corazón. (Cfr. Is 30, 19. 30)",
+    "gloria": false,
+    "oracion_colecta": "Dios omnipotente y misericordioso, haz que ninguna ocupación terrena sirva de obstáculo a quienes van presurosos al encuentro de tu Hijo, antes bien, que el aprendizaje de la sabiduría celestial, nos lleve a gozar de su presencia. Él, que vive y reina contigo en la unidad del Espíritu Santo y es Dios por los siglos de los siglos.",
+    "liturgia_palabra": {
+      "primera_lectura": {
+        "titulo": "Preparen el camino del Señor.",
+        "cita": "Del libro del profeta Isaías 40, 1-5. 9-11",
+        "texto": "“Consuelen, consuelen a mi pueblo, dice nuestro Dios. Hablen al corazón de Jerusalén y díganle a gritos que ya terminó el tiempo de su servidumbre y que ya ha satisfecho por sus iniquidades, porque ya ha recibido de manos del Señor castigo doble por todos sus pecados”.\n\nUna voz clama: “Preparen el camino del Señor en el desierto, construyan en el páramo una calzada para nuestro Dios. Que todo valle se eleve, que todo monte y colina se rebajen; que lo torcido se enderece y lo escabroso se allane. Entonces se revelará la gloria del Señor y todos los hombres la verán”. Así ha hablado la boca del Señor.\n\nSube a lo alto del monte, mensajero de buenas nuevas para Sión; alza con fuerza la voz, tú que anuncias noticias alegres a Jerusalén. Alza la voz y no temas; anuncia a los ciudadanos de Judá: “Aquí está su Dios. Aquí llega el Señor, lleno de poder, el que con su brazo lo domina todo. El premio de su victoria lo acompaña y sus trofeos lo anteceden.\n\nComo pastor apacentará su rebaño; llevará en sus brazos a los corderitos recién nacidos y atenderá solícito a sus madres”.\n\nPalabra de Dios."
+      },
+      "salmo_responsorial": {
+        "cita": "del salmo 84",
+        "respuesta": "Muéstranos, Señor, tu misericordia y danos al Salvador.",
+        "texto": "Escucharé las palabras del Señor, palabras de paz para su pueblo santo. Está ya cerca nuestra salvación y la gloria del Señor habitará en la tierra.\n\nLa misericordia y la verdad se encontraron, la justicia y la paz se besaron, la fidelidad brotó en la tierra y la justicia vino del cielo.\n\nCuando el Señor nos muestre su bondad, nuestra tierra producirá su fruto. La justicia le abrirá camino al Señor e irá siguiendo sus pisadas."
+      },
+      "aclamacion_evangelio": {
+        "texto": "R. Aleluya, aleluya.\nPreparen el camino del Señor, hagan rectos sus senderos, y todos los hombres verán al Salvador.\nR. Aleluya.",
+        "cita": "Cfr. Lc 3, 4. 6"
+      },
+      "evangelio": {
+        "titulo": "Enderecen los senderos del Señor.",
+        "cita": "Del Santo Evangelio según san Marcos",
+        "texto": "1, 1-8 Este es el principio del Evangelio de Jesucristo, Hijo de Dios. En el libro del profeta Isaías está escrito:\n\nHe aquí que yo envío a mi mensajero delante de ti, a preparar tu camino. Voz del que clama en el desierto: “Preparen el camino del Señor, enderecen sus senderos”.\n\nEn cumplimiento de esto, apareció en el desierto Juan el Bautista predicando un bautismo de conversión, para el perdón de los pecados. A él acudían de toda la comarca de Judea y muchos habitantes de Jerusalén; reconocían sus pecados y él los bautizaba en el Jordán.\n\nJuan usaba un vestido de pelo de camello, ceñido con un cinturón de cuero y se alimentaba de saltamontes y miel silvestre. Proclamaba: “Ya viene detrás de mí uno que es más poderoso que yo, uno ante quien no merezco ni siquiera inclinarme para desatarle la correa de sus sandalias. Yo los he bautizado a ustedes con agua, pero él los bautizará con el Espíritu Santo”.\n\nPalabra del Señor.\n\nSe dice\n\nCredo.\n\nORACIÓN DE LOS FIELES:\n\nSalgamos al encuentro del Señor, que se acerca a nosotros y presentémosle confiados nuestra plegaria:\n\n1. Para que la Iglesia viva alegre, sin inquietarse por nada, y, –llena de esperanza– crea que el Señor está cerca de ella, roguemos al Señor.\n\n2. Para que nuestro tiempo –con la ayuda de Dios– goce de seguridad, de alegría y de paz, roguemos al Señor.\n\n3. Para que –con su venida– el Señor, conforte los corazones abatidos y fortalezca las rodillas que se doblan, roguemos al Señor.\n\n4. Para que creamos firmemente en los dones que Dios nos promete y –ayudados por la gracia divina– nos dispongamos a recibir los auxilios que Él nos envía, roguemos al Señor.\n\nDios de todo consuelo, que has prometido a los hombres, peregrinos en el tiempo, un cielo nuevo y una tierra nueva, escucha nuestras súplicas, para que –inmaculados e irreprochables– lleguemos al día de la gloriosa manifestación de nuestro Señor Jesucristo. Él, que vive y reina por los siglos de los siglos."
+      },
+      "segunda_lectura": {
+        "titulo": "Esperamos un cielo nuevo y una tierra nueva.",
+        "cita": "De la segunda carta del apóstol san Pedro 3, 8-14",
+        "texto": "Queridos hermanos: No olviden que para el Señor, un día es como mil años y mil años, como un día. No es que el Señor se tarde, como algunos suponen, en cumplir su promesa, sino que les tiene a ustedes mucha paciencia, pues no quiere que nadie perezca, sino que todos se arrepientan.\n\nEl día del Señor llegará como los ladrones. Entonces los cielos desaparecerán con gran estrépito, los elementos serán destruidos por el fuego y perecerá la tierra con todo lo que hay en ella.\n\nPuesto que todo va a ser destruido, piensen con cuánta santidad y entrega deben vivir ustedes esperando y apresurando el advenimiento del día del Señor, cuando desaparecerán los cielos, consumidos por el fuego, y se derretirán los elementos.\n\nPero nosotros confiamos en la promesa del Señor y esperamos un cielo nuevo y una tierra nueva, en que habite la justicia. Por tanto, queridos hermanos, apoyados en esta esperanza, pongan todo su empeño en que el Señor los halle en paz con él, sin mancha ni reproche.\n\nPalabra de Dios."
+      }
+    },
+    "credo": true,
+    "oracion_ofrendas": "Que te sean agradables, Señor, nuestras humildes súplicas y ofrendas, y puesto que no tenemos merecimientos en qué apoyarnos, socórranos el poderoso auxilio de tu benevolencia. Por Jesucristo, nuestro Señor.",
+    "antifona_comunion": "Levántate, Jerusalén, sube a lo alto, para que contemples la alegría que te viene de Dios. (Bar 5, 5; 4, 36)",
+    "oracion_comunion": "Saciados por el alimento que nutre nuestro espíritu, te rogamos, Señor, que, por nuestra participación en estos misterios, nos enseñes a valorar sabiamente las cosas de la tierra y a poner nuestro corazón en las del cielo. Por Jesucristo, nuestro Señor. Puede utilizarse la fórmula de bendición solemne, p. 591 [598]",
+    "prefacio": {
+      "titulo": "Prefacio de Adviento I o III, pp. 484 o 486 [485 o 487]",
+      "texto": "Se emplea el Prefacio de Adviento I o III, pp. 484 o 486 [485 o 487] del Misal Romano."
+    }
+  },
+  "2026-12-07": {
+    "fecha": "2026-12-07",
+    "dia_semana": "Lunes",
+    "tiempo_liturgico": "Tiempo Ordinario",
+    "color": "Blanco",
+    "grado": "Memoria Obligatoria",
+    "titulo_celebracion": "Memoria: SAN AMBROSIO, Obispo y Doctor de la Iglesia",
+    "celebracion": "Memoria: SAN AMBROSIO, Obispo y Doctor de la Iglesia",
+    "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
+    "antifona_entrada": "En medio de la Iglesia abrió su boca, y el Señor lo llenó del espíritu de sabiduría e inteligencia, y lo revistió de gloria. (Cfr. Sir 15, 5)",
+    "gloria": false,
+    "oracion_colecta": "Dios nuestro, tú que hiciste del obispo san Ambrosio un insigne maestro de la fe católica y un admirable ejemplo de fortaleza apostólica, suscita en tu Iglesia pastores según tu corazón, que la guíen con firmeza y sabiduría. Por nuestro Señor Jesucristo...",
+    "liturgia_palabra": {
+      "primera_lectura": {
+        "titulo": "Dios mismo viene a salvarnos.",
+        "cita": "Del libro del profeta Isaías 35, 1-10",
+        "texto": "Esto dice el Señor: “Regocíjate, yermo sediento. Que se alegre el desierto y se cubra de flores, que florezca como un campo de lirios, que se alegre y dé gritos de júbilo, porque le será dada la gloria del Líbano, el esplendor del Carmelo y del Sarón.\n\nEllos verán la gloria del Señor, el esplendor de nuestro Dios. Fortalezcan las manos cansadas, afiancen las rodillas vacilantes. Digan a los de corazón apocado: ‘¡Ánimo! No teman. He aquí que su Dios, vengador y justiciero, viene ya para salvarlos’.\n\nSe iluminarán entonces los ojos de los ciegos y los oídos de los sordos se abrirán. Saltará como un venado el cojo y la lengua del mudo cantará.\n\nBrotarán aguas en el desierto y correrán torrentes en la estepa. El páramo se convertirá en estanque y la tierra sedienta, en manantial. En la guarida donde moran los chacales, verdearán la caña y el papiro.\n\nHabrá allí una calzada ancha, que se llamará ‘Camino Santo’; los impuros no la transitarán, ni los necios vagarán por ella.\n\nNo habrá por ahí leones ni se acercarán las fieras. Por ella caminarán los redimidos. Volverán a casa los rescatados por el Señor, vendrán a Sión con cánticos de júbilo, coronados de perpetua alegría; serán su escolta el gozo y la dicha, porque la pena y la aflicción habrán terminado”.\n\nPalabra de Dios."
+      },
+      "salmo_responsorial": {
+        "cita": "del salmo 84",
+        "respuesta": "Nuestro Dios viene a salvarnos.",
+        "texto": "Escucharé las palabras del Señor, palabras de paz para su pueblo santo. Está ya cerca nuestra salvación y la gloria del Señor habitará en la tierra.\n\nLa misericordia y la verdad se encontraron, la justicia y la paz se besaron, la fidelidad brotó en la tierra y la justicia vino del cielo.\n\nCuando el Señor nos muestre su bondad, nuestra tierra producirá su fruto. La justicia le abrirá camino al Señor e irá siguiendo sus pisadas."
+      },
+      "aclamacion_evangelio": {
+        "texto": "R. Aleluya, aleluya.\nYa viene el rey, el Señor de la tierra; él nos librará de nuestra esclavitud.\nR. Aleluya."
+      },
+      "evangelio": {
+        "titulo": "Hoy hemos visto maravillas.",
+        "cita": "Del santo Evangelio según san Lucas 5, 17-26",
+        "texto": "Un día Jesús estaba enseñando y estaban también sentados ahí algunos fariseos y doctores de la ley, venidos de todas las aldeas de Galilea, de Judea y de Jerusalén. El poder del Señor estaba con él para que hiciera curaciones.\n\nLlegaron unos hombres que traían en una camilla a un paralítico y trataban de entrar, para colocarlo delante de él; pero como no encontraban por dónde meterlo a causa de la muchedumbre, subieron al techo y por entre las tejas lo descolgaron en la camilla y se lo pusieron delante a Jesús. Cuando él vio la fe de aquellos hombres, dijo al paralítico: “Amigo mío, se te perdonan tus pecados”.\n\nEntonces los escribas y fariseos comenzaron a pensar: “¿Quién es este individuo que así blasfema? ¿Quién, sino sólo Dios, puede perdonar los pecados?” Jesús, conociendo sus pensamientos, les replicó: “¿Qué están pensando? ¿Qué es más fácil decir: ‘Se te perdonan tus pecados’ o ‘Levántate y anda’? Pues para que vean que el Hijo del hombre tiene poder en la tierra para perdonar los pecados –dijo entonces al paralítico–: Yo te lo mando: levántate, toma tu camilla y vete a tu casa”.\n\nEl paralítico se levantó inmediatamente, en presencia de todos, tomó la camilla donde había estado tendido y se fue a su casa glorificando a Dios. Todos quedaron atónitos y daban gloria a Dios, y llenos de temor, decían: “Hoy hemos visto maravillas”.\n\nPalabra del Señor."
+      }
+    },
+    "credo": false,
+    "oracion_ofrendas": "Al celebrar estos divinos misterios, te suplicamos, Señor, que el Espíritu Santo derrame sobre nosotros la luz de la fe que iluminó a san Ambrosio para propagar tu gloria sin descanso. Por Jesucristo, nuestro Señor.",
+    "antifona_comunion": "El que día y noche medita la ley del Señor, al debido tiempo dará su fruto. (Cfr. Sal 1, 2. 3)",
+    "oracion_comunion": "Fortalecidos por la eficacia de este sacramento, te pedimos, Señor, aprovechar de tal manera las enseñanzas de san Ambrosio, que avanzando con firmeza por tus sendas, nos dispongamos a disfrutar la suavidad del banquete eterno. Por Jesucristo, nuestro Señor.",
+    "reflexion_homiletica": [
+      "La confianza ha de ser actitud indispensable en quien dice tener fe. Y esto sobre todo en medio de las pruebas y a pesar de las muchas limitaciones. Jesús –que quiere cambiar nuestra condición de «paralíticos»– no nos salva sin nuestra colaboración, por pequeña que ésta sea. A quien viene buscando la salud, Él le dice primero: «se te perdonan tus pecados». De esta forma, esta curación fue llegará a ser palpable preludio de una invisible sanación espiritual. Tal inimaginable potestad la quiso transmitir el Señor resucitado a su santa Iglesia (Cfr. Jn. 20, 22-23)."
+    ],
+    "monicion_entrada": "Nació en Tréveris. Ambrosio era gobernador de Emilia y Liguria; vivía en Milán cuando fue elegido como obispo de esta ciudad (374). Es uno de los tipos más bien dibujados de pastor de almas. Resiste enérgicamente las usurpaciones del poder imperial y al mismo tiempo se dedica a catequizar al pueblo, comentando las Sagradas Escrituras y difundiendo los cánticos religiosos."
+  },
+  "2026-12-08": {
+    "fecha": "2026-12-08",
+    "dia_semana": "Martes",
+    "tiempo_liturgico": "Tiempo Ordinario",
+    "color": "Blanco",
+    "grado": "Solemnidad",
+    "titulo_celebracion": "Solemnidad: INMACULADA CONCEPCIÓN DE LA SANTÍSIMA VIRGEN MARÍA",
+    "celebracion": "Solemnidad: INMACULADA CONCEPCIÓN DE LA SANTÍSIMA VIRGEN MARÍA",
+    "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
+    "antifona_entrada": "Me alegro en el Señor con toda el alma y me lleno de júbilo en mi Dios, porque me revistió con vestiduras de salvación y me cubrió con un manto de justicia, como la novia que se adorna con sus joyas. (Is 61, 10)",
+    "gloria": true,
+    "oracion_colecta": "Dios nuestro, que por la Inmaculada Concepción de la Virgen María preparaste una digna morada para tu Hijo y, en previsión de la muerte redentora de Cristo, la preservaste de toda mancha de pecado, concédenos que, por su intercesión, nosotros también, purificados de todas nuestras culpas, lleguemos hasta ti. Por nuestro Señor Jesucristo...",
+    "liturgia_palabra": {
+      "primera_lectura": {
+        "titulo": "Pondré enemistad entre ti y la mujer, entre tu descendencia y la suya.",
+        "cita": "Del libro del Génesis 3, 9-15. 20",
+        "texto": "Después de que el hombre y la mujer comieron del fruto del árbol prohibido, el Señor Dios llamó al hombre y le preguntó: “¿Dónde estás?” Este respondió: “Oí tus pasos en el jardín; y tuve miedo, porque estoy desnudo, y me escondí”. Entonces le dijo Dios: “¿Y quién te ha dicho que estabas desnudo? ¿Has comido acaso del árbol del que te prohibí comer?” Respondió Adán: “La mujer que me diste por compañera me ofreció del fruto del árbol y comí”. El Señor Dios dijo a la mujer: “¿Por qué has hecho esto? Repuso la mujer: “La serpiente me engañó y comí”.\n\nEntonces dijo el Señor Dios a la serpiente: “Porque has hecho esto, serás maldita entre todos los animales y entre todas las bestias salvajes. Te arrastrarás sobre tu vientre y comerás polvo todos los días de tu vida. Pondré enemistad entre ti y la mujer, entre tu descendencia y la suya; y su descendencia te aplastará la cabeza, mientras tú tratarás de morder su talón”.\n\nEl hombre le puso a su mujer el nombre de “Eva”, porque ella fue la madre de todos los vivientes.\n\nPalabra de Dios."
+      },
+      "salmo_responsorial": {
+        "cita": "del salmo 97",
+        "respuesta": "Cantemos al Señor un canto nuevo, pues ha hecho maravillas.",
+        "texto": "Cantemos al Señor un canto nuevo, pues ha hecho maravillas. Su diestra y su santo brazo le han dado la victoria.\n\nEl Señor ha dado a conocer su victoria y ha revelado a las naciones su justicia. Una vez más ha demostrado Dios su amor y su lealtad hacia Israel.\n\nLa tierra entera ha contemplado la victoria de nuestro Dios. Que todos los pueblos y naciones aclamen con júbilo al Señor."
+      },
+      "aclamacion_evangelio": {
+        "texto": "R. Aleluya, aleluya.\nDios te salve, María, llena de gracia, el Señor está contigo, bendita tú entre las mujeres.\nR. Aleluya.",
+        "cita": "Cfr. Lc 1, 28"
+      },
+      "evangelio": {
+        "titulo": "Alégrate, llena de gracia, el Señor está contigo.",
+        "cita": "Del santo Evangelio según san Lucas 1, 26-38",
+        "texto": "En aquel tiempo, el ángel Gabriel fue enviado por Dios a una ciudad de Galilea, llamada Nazaret, a una virgen desposada con un varón de la estirpe de David, llamado José. La virgen se llamaba María.\n\nEntró el ángel a donde ella estaba y le dijo: “Alégrate, llena de gracia, el Señor está contigo”. Al oír estas palabras, ella se preocupó mucho y se preguntaba qué querría decir semejante saludo.\n\nEl ángel le dijo: “No temas, María, porque has hallado gracia ante Dios. Vas a concebir y a dar a luz un hijo y le pondrás por nombre Jesús. El será grande y será llamado Hijo del Altísimo; el Señor Dios le dará el trono de David, su padre, y él reinará sobre la casa de Jacob por los siglos y su reinado no tendrá fin”.\n\nMaría le dijo entonces al ángel: “¿Cómo podrá ser esto, puesto que yo permanezco virgen?” El ángel le contestó: “El Espíritu Santo descenderá sobre ti y el poder del Altísimo te cubrirá con su sombra. Por eso, el Santo, que va a nacer de ti, será llamado Hijo de Dios. Ahí tienes a tu parienta Isabel, que a pesar de su vejez, ha concebido un hijo y ya va en el sexto mes la que llamaban estéril, porque no hay nada imposible para Dios”. María contestó: “Yo soy la esclava del Señor, cúmplase en mí lo que me has dicho”. Y el ángel se retiró de su presencia.\n\nPalabra del Señor.\n\nSe dice\n\nCredo."
+      },
+      "segunda_lectura": {
+        "titulo": "Dios nos eligió en Cristo, antes de crear el mundo.",
+        "cita": "De la carta del apóstol san Pablo a los Efesios 1, 3-6. 11-12",
+        "texto": "Bendito sea Dios, Padre de nuestro Señor Jesucristo, que nos ha bendecido en él con toda clase de bienes espirituales y celestiales. Él nos eligió en Cristo, antes de crear el mundo, para que fuéramos santos e irreprochables a sus ojos, por el amor, y determinó, porque así lo quiso, que, por medio de Jesucristo, fuéramos sus hijos, para que alabemos y glorifiquemos la gracia con que nos ha favorecido por medio de su Hijo amado.\n\nCon Cristo somos herederos también nosotros. Para esto estábamos destinados, por decisión del que lo hace todo según su voluntad: para que fuéramos una alabanza continua de su gloria, nosotros, los que ya antes esperábamos en Cristo.\n\nPalabra de Dios."
+      }
+    },
+    "credo": true,
+    "oracion_ofrendas": "Recibe favorablemente, Señor, la ofrenda que te presentamos en la solemnidad de la Inmaculada Concepción de la santísima Virgen María, y concédenos que, así como profesamos que tu gracia la preservó de toda mancha de pecado, así también nosotros, por su intercesión, quedemos libres de toda culpa. Por Jesucristo, nuestro Señor. El misterio de María y la Iglesia. En verdad es justo y necesario, es nuestro deber y salvación darte gracias siempre y en todo lugar, Señor, Padre santo, Dios todopoderoso y eterno. Porque preservaste a la santísima Virgen María de toda mancha de pecado original, para preparar en ella, enriquecida con la plenitud de tu gracia, una digna Madre para tu Hijo y significar el nacimiento de su Esposa, la Iglesia, toda hermosa y sin mancha ni arruga. Pues purísima debía ser la Virgen que diera a luz a tu Hijo, el Cordero inocente que quita el pecado del mundo, y así a ella misma, para bien de todos, la preparabas como abogada para tu pueblo, modelo de gracia y de santidad. Por eso, unidos a los coros angélicos, te alabamos, proclamando con alegría: Santo, Santo, Santo…",
+    "antifona_comunion": "Grandes cosas se cantan de ti, María, porque de ti ha nacido el sol de justicia, Cristo nuestro Dios.",
+    "oracion_comunion": "Que el sacramento que acabamos de recibir, Señor Dios nuestro, repare en nosotros las consecuencias de aquella culpa de la cual preservaste singularmente a la Virgen María en su Inmaculada Concepción. Por Jesucristo, nuestro Señor. Puede utilizarse la fórmula de bendición solemne, p. 601 [609]",
+    "prefacio": {
+      "titulo": "PREFACIO:",
+      "texto": "Se emplea el PREFACIO: del Misal Romano."
+    },
+    "reflexion_homiletica": [
+      "• Hoy celebramos una de las fiestas de la santísima Virgen más bellas y populares: la «Inmaculada Concepción». María no sólo no cometió pecado alguno, sino que fue preservada incluso de la herencia común del género humano que es la culpa original, por la misión a la que Dios la destinó desde siempre: ser la Madre del Redentor. Todo esto está contenido en esta verdad de fe… El fundamento bíblico de este dogma se encuentra en las palabras que el ángel dirigió a la joven de Nazaret: «Alégrate, llena de gracia, el Señor está contigo» (Lc 1, 28). “Llena de gracia” –en el original griego kejaritoméne– es el nombre más hermoso de María, un nombre que le dio Dios mismo para indicar que desde siempre y para siempre es la amada, la elegida, la escogida para acoger el don más precioso, Jesús, “el amor encarnado de Dios” (DC 12). Así llegó a ser la Madre de Dios, imagen y modelo de la Iglesia, elegida entre los pueblos para recibir la bendición del Señor y difundirla a toda la familia humana. • Esta “bendición” es Jesucristo. Él es la fuente de la «gracia», de la que María quedó llena desde el primer instante de su existencia. Acogió con fe a Jesús y con amor lo donó al mundo. Esta es también nuestra vocación y nuestra misión, la vocación y la misión de la Iglesia: acoger a Cristo en nuestra vida y donarlo al mundo «para que el mundo se salve por él» (Jn 3, 17)… La fiesta de la Inmaculada ilumina como un faro el período de Adviento, que es un tiempo de vigilante y confiada espera del Salvador. Mientras salimos al encuentro de Dios que viene, miramos a María que “brilla como signo de esperanza segura y de consuelo para el pueblo de Dios en camino” (LG 68). [Sintetizado de: BXVI, Ángelus, 8-XII-2006]."
+    ],
+    "monicion_entrada": "Desde el primer instante de su vida, la santísima Virgen María, por una gracia derivada anticipadamente de la muerte de su Hijo, es preservada de todo pecado. Así pues, la concepción inmaculada de la Virgen María se funda en su maternidad divina. La asunción y la concepción inmaculada de María santísima son la imagen anticipada de la Iglesia, la cual “no tiene mancha, ni arruga, sino que es santa e inmaculada”, por voluntad de Dios."
+  },
+  "2026-12-09": {
+    "fecha": "2026-12-09",
+    "dia_semana": "Miércoles",
+    "tiempo_liturgico": "Tiempo Ordinario",
+    "color": "Blanco",
+    "grado": "Memoria Obligatoria",
+    "titulo_celebracion": "Memoria: SAN JUAN DIEGO",
+    "celebracion": "Memoria: SAN JUAN DIEGO",
+    "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
+    "antifona_entrada": "Qué hermoso es ver correr sobre los montes al mensajero que anuncia la paz, que trae buenas noticias, que anuncia la salvación. (Is 52, 7)",
+    "gloria": false,
+    "oracion_colecta": "Dios nuestro, que, por medio del bienaventurado Juan Diego, manifestaste a tu pueblo el amor de la santísima Virgen María, concédenos, por su intercesión, que, obedientes a las recomendaciones de nuestra Madre de Guadalupe, podamos cumplir siempre tu voluntad. Por nuestro Señor Jesucristo...",
+    "liturgia_palabra": {
+      "primera_lectura": {
+        "titulo": "Dios ha elegido a los débiles del mundo.",
+        "cita": "De la primera carta del apóstol san Pablo a los Corintios 1, 26-31",
+        "texto": "Hermanos: Consideren que entre ustedes, los que han sido llamados por Dios, no hay muchos sabios, ni muchos poderosos, ni muchos nobles, según los criterios humanos. Pues Dios ha elegido a los ignorantes de este mundo, para humillar a los sabios; a los débiles del mundo, para avergonzar a los fuertes; a los insignificantes y despreciados del mundo, es decir, a los que no valen nada, para reducir a la nada a los que valen; de manera que nadie pueda presumir delante de Dios.\n\nEn efecto, por obra de Dios, ustedes están injertados en Cristo Jesús, a quien Dios hizo nuestra sabiduría, nuestra justicia, nuestra santificación y nuestra redención. Por lo tanto, como dice la Escritura: El que se gloría, que se gloríe en el Señor.\n\nPalabra de Dios."
+      },
+      "salmo_responsorial": {
+        "cita": "del salmo 130",
+        "respuesta": "Dame, Señor, la paz junto a ti.",
+        "texto": "Señor, mi corazón no es ambicioso, ni mis ojos, soberbios; grandezas que superan mis alcances ni de lejos pretendo.\n\nEstoy, Señor, por lo contrario, tranquilo y en silencio, como un niño recién alimentado, en los brazos maternas.\n\nQue igual en el Señor esperen, los hijos de Israel, ahora y por siempre."
+      },
+      "aclamacion_evangelio": {
+        "texto": "R. Aleluya, aleluya.\nTe doy gracias, Padre, Señor del cielo y de la tierra, porque has revelado los misterios del Reino a la gente sencilla..\nR. Aleluya.",
+        "cita": "Cfr Mateo 11, 25"
+      },
+      "evangelio": {
+        "titulo": "Has escondido estas cosas a los sabios y entendidos, y las has revelado a la gente sencilla.",
+        "cita": "Del Evangelio según san Mateo",
+        "texto": "11, 25-30 En aquel tiempo, Jesús exclamó: “¡Te doy gracias, Padre, Señor del cielo y de la tierra, porque has escondido estas cosas a los sabios y entendidos, y las has revelado a la gente sencilla! Gracias, Padre, porque así te ha parecido bien.\n\nEl Padre ha puesto todas las cosas en mis manos. Nadie conoce al Hijo sino el Padre; nadie conoce al Padre sino el Hijo y aquel a quien el Hijo se lo quiera revelar.\n\nVengan a mí, todos los que están fatigados y agobiados por la carga y yo les daré alivio. Tomen mi yugo sobre ustedes y aprendan de mí, que soy manso y humilde de corazón, y encontrarán descanso, porque mi yugo es suave y mi carga, ligera’’..\n\nPalabra del Señor."
+      }
+    },
+    "credo": false,
+    "oracion_ofrendas": "Dios y Padre nuestro, que el sacrificio que vamos a ofrecerte, en memoria de tu siervo san Juan Diego, sea agradable en tu presencia como la ofrenda de su humilde y sencilla fe, para alabanza y gloria de tu nombre y para la salvación del mundo entero. Por Jesucristo, nuestro Señor.",
+    "antifona_comunion": "Yo les aseguro que todo lo que hicieron con uno de estos mis hermanos más pequeños, conmigo lo hicieron, dice el Señor. (Mt 25, 40)",
+    "oracion_comunion": "Padre celestial, te damos gracias por este memorial de la muerte y resurrección de tu Hijo que hemos celebrado; concédenos, por intercesión de san Juan Diego, que, bajo la protección de la Virgen María, nos mantengamos siempre unidos en una fe sincera y en una ardiente caridad. Por Jesucristo, nuestro Señor.",
+    "reflexion_homiletica": [
+      "Los misterios del Reino –rechazados por los engreídos letrados– son revelados más bien a los «pequeños», es decir, a aquellos que los reciben con corazón sencillo. Ellos son los «discípulos» (Mt 11, 25), los «pobres de espíritu» (Mt 5, 3) los «fatigados y agobiados por la carga» (Mt 11, 28), liberados por Jesús del “peso” de la ley y de las observancias farisaicas (Cfr. Hech 15, 10). Él les asegura, además, que sus mandamientos no son excesivamente “gravosos” (Cfr. 1 Jn 5, 3), y que quienes se esfuercen por observarlos fielmente encontrarán en ellos el mejor de los alivios y el mayor de los descansos."
+    ],
+    "monicion_entrada": "Nació en Cuautitlán, hacia 1474. Se convirtió a la fe por la predicación de los primeros misioneros. “Buen cristiano y temeroso de Dios”, fue escogido por él para ser el mensajero de “la siempre Virgen Santa María, Madre del verdadero Dios por quien se vive”, misión que cumplió fielmente. Vivió junto a la ermita de nuestra Señora de Guadalupe, unos 17 años, hasta su muerte, acaecida en 1548. El Papa Juan Pablo II lo canonizó el 31 de julio de 2002."
+  },
+  "2026-12-10": {
+    "fecha": "2026-12-10",
+    "dia_semana": "Jueves",
+    "tiempo_liturgico": "Tiempo Ordinario",
+    "color": "Blanco",
+    "grado": "Memoria Libre",
+    "titulo_celebracion": "Memoria: BIENAVENTURADA VIRGEN MARÍA DE LORETO Esta venerable «Casa» «Letanías Lauretanas»”",
+    "celebracion": "Memoria: BIENAVENTURADA VIRGEN MARÍA DE LORETO Esta venerable «Casa» «Letanías Lauretanas»”",
+    "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
+    "antifona_entrada": "Dejen, cielos, caer su rocío y que las nubes lluevan al justo; que la tierra se abra y haga germinar al Salvador. (Cfr. Is 45, 8)",
+    "gloria": false,
+    "oracion_colecta": "Señor Dios, que, cumpliendo las promesas hechas a nuestros Padres, elegiste a la santísima Virgen María para ser la Madre del Salvador, concédenos seguir los ejemplos de aquella cuya humildad tanto te agradó y cuya obediencia nos fue de tanto provecho. Por nuestro Señor Jesucristo...",
+    "liturgia_palabra": {
+      "primera_lectura": {
+        "titulo": "Yo soy tu redentor, el Dios de Israel.",
+        "cita": "Del libro del Profeta Isaías 41, 13-20",
+        "texto": "“Yo, el Señor, te tengo asido por la diestra y yo mismo soy el que te ayuda. No temas, gusanito de Jacob, descendiente de Israel, que soy yo, dice el Señor, el que te ayuda; tu redentor es el Dios de Israel.\n\nMira: te he convertido en rastrillo nuevo de dientes dobles, triturarás y pulverizarás los montes, convertirás en paja menuda las colinas. Las aventarás y se irán con el viento y el torbellino las dispersará. Tú, en cambio, te regocijarás en el Señor, te gloriarás en el Dios de Israel.\n\nLos miserables y los pobres buscan agua, pero es en vano; tienen la lengua reseca por la sed. Pero yo, el Señor, les daré una respuesta; yo, el Dios de Israel, no los abandonaré. Haré que broten ríos en las cumbres áridas y fuentes en medio de los valles; transformaré el desierto en estanque y el yermo, en manantiales.\n\nPondré en el desierto cedros, acacias, mirtos y olivos; plantaré juncos en la estepa, cipreses, oyameles y olmos; para que todos vean y conozcan, adviertan y entiendan de una vez por todas, que es la mano del Señor la que hace esto, que es el Señor de Israel quien lo crea”.\n\nPalabra de Dios."
+      },
+      "salmo_responsorial": {
+        "cita": "del salmo 144",
+        "respuesta": "Bueno es el Señor para con todos.",
+        "texto": "Dios y rey mío, yo te alabaré, bendeciré tu nombre siempre y para siempre. Bueno es el Señor para con todos y su amor se extiende a todas sus creaturas.\n\nQue te alaben, Señor, todas tus obras y que todos tus fieles te bendigan. Que proclamen la gloria de tu reino y den a conocer tus maravillas.\n\nQue muestren a los hombres tus proezas, el esplendor y la gloria de tu reino. Tu reino, Señor, es para siempre y tu imperio, por todas las generaciones."
+      },
+      "aclamacion_evangelio": {
+        "texto": "R. Aleluya, aleluya.\nDejen, cielos, caer su rocío que las nubes lluevan al Justo; que la tierra se abra y haga germinar al Salvador.\nR. Aleluya.",
+        "cita": "Cfr. Is 45, 8"
+      },
+      "evangelio": {
+        "titulo": "No ha habido ninguno más grande que Juan el Bautista.",
+        "cita": "Del santo Evangelio según san Mateo 11, 11-15",
+        "texto": "En aquel tiempo, Jesús dijo a la gente: “Yo les aseguro que no ha surgido entre los hijos de una mujer ninguno más grande que Juan el Bautista. Sin embargo, el más pequeño en el Reino de los cielos, es todavía más grande que él.\n\nDesde los días de Juan el Bautista hasta ahora, el Reino de los cielos exige esfuerzo, y los esforzados lo conquistarán. Porque todos los profetas y la ley profetizaron, hasta Juan; y si quieren creerlo, él es Elías, el que habría de venir. El que tenga oídos que oiga”.\n\nPalabra del Señor."
+      }
+    },
+    "credo": false,
+    "oracion_ofrendas": "Acepta, Señor, estos dones, y por tu gracia conviértelos en sacramento de salvación, en el cual, después de que cesaron los sacrificios que en figura ofrecían en la Antigua Alianza nuestros Padres, se ofrece ahora el verdadero Cordero, nacido de manera inefable de la inmaculada Virgen María, Jesucristo, tu Hijo. Él, que vive y reina por los siglos de los siglos.",
+    "antifona_comunion": "He aquí que la Virgen concebirá y dará a luz un hijo, y le pondrán el nombre de Emmanuel. (Cfr. Is 7, 14)",
+    "oracion_comunion": "Señor, Dios nuestro, que el sacramento que hemos recibido atraiga continuamente sobre nosotros tu misericordia, para que seamos salvos, en virtud de la Encarnación de tu Hijo, todos los que celebramos con fe el recuerdo de su santísima Madre. Por Jesucristo, nuestro Señor.",
+    "reflexion_homiletica": [
+      "Jesús exalta la figura austera del Bautista con palabras de abierta y entusiasta admiración. Él es descrito incluso como el nuevo «Elías» que ha preparado la venida del Señor. Todos están invitados a entrar en el Reino de la Nueva Alianza, pero antes deben responder libremente a esta llamada con un «esfuerzo» adicional y perseverante. De esta novedad radical –fruto del Espíritu del Señor Resucitado y glorificado– el bautismo cristiano es signo sensible y eficaz. Tal decisión ha de traducirse, por tanto, en un auténtico y definido “estilo de vida”."
+    ],
+    "monicion_entrada": "da origen a la devoción a Nuestra Señora de Loreto. De ello nos da cuenta una antigua crónica que data de 1465, en la que se afirma que fue encontrada entre el 9 y el 10 de diciembre de 1294 por la noche en la colina donde hasta la fecha se encuentra ubicada. Este Santuario es una memoria viva del Misterio de la Encarnación y de los admirables ejemplos evangélicos de la Sagrada Familia de Nazaret. Son muchos los Sumos Pontífices los que han cuidado el incremento del culto a la Virgen María en este su Santuario que, además, ha sido el origen de la difusión siempre creciente, a nivel de Iglesia universal, de las muy conocidas"
+  },
+  "2026-12-11": {
+    "fecha": "2026-12-11",
+    "dia_semana": "Viernes",
+    "tiempo_liturgico": "Adviento",
+    "color": "Morado",
+    "grado": "Feria",
+    "titulo_celebracion": "FERIA o SAN DÁMASO I, Papa",
+    "celebracion": "FERIA o SAN DÁMASO I, Papa",
+    "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
+    "antifona_entrada": "El Señor lo eligió sumo sacerdote, le abrió sus tesoros y derramó sobre él toda clase de bendiciones.",
+    "gloria": false,
+    "oracion_colecta": "Concédenos, Señor, celebrar siempre los méritos de tus mártires a ejemplo del Papa san Dámaso, que tanto los amó y veneró. Por nuestro Señor Jesucristo...",
+    "liturgia_palabra": {
+      "primera_lectura": {
+        "titulo": "¡Ojalá hubieras obedecido mis mandatos!",
+        "cita": "Del libro del profeta Isaías 48, 17-19",
+        "texto": "Esto dice el Señor, tu redentor, el Dios de Israel:\n\n“Yo soy el Señor, tu Dios, el que te instruye en lo que es provechoso, el que te guía por el camino que debes seguir. ¡Ojalá hubieras obedecido mis mandatos! Sería tu paz como un río y tu justicia, como las olas del mar.\n\nTu descendencia sería como la arena y como granos de arena, los frutos de tus entrañas. Nunca tu nombre hubiera sido borrado ni arrancado de mi presencia”.\n\nPalabra de Dios."
+      },
+      "salmo_responsorial": {
+        "cita": "del salmo 1",
+        "respuesta": "Dichoso el hombre que confía en el Señor.",
+        "texto": "Dichoso aquel que no se guía por mundanos criterios, que no anda en malos pasos ni se burla del bueno, que ama la ley de Dios y se goza en cumplir sus mandamientos.\n\nEs como un árbol plantado junto al río, que da fruto a su tiempo y nunca se marchita. En todo tendrá éxito.\n\nEn cambio los malvados serán como la paja barrida por el viento. Porque el Señor protege el camino del justo y al malo sus caminos acaban por perderlo."
+      },
+      "aclamacion_evangelio": {
+        "texto": "R. Aleluya, aleluya.\nYa viene el Señor, salgamos a su encuentro; él es el príncipe de la paz.\nR. Aleluya."
+      },
+      "evangelio": {
+        "titulo": "No escuchan ni a Juan ni al Hijo del hombre.",
+        "cita": "Del santo Evangelio según san Mateo 11, 16-19",
+        "texto": "En aquel tiempo, Jesús dijo: “¿Con qué podré comparar a esta gente? Es semejante a los niños que se sientan en las plazas y se vuelven a sus compañeros para gritarles: ‘Tocamos la flauta y no han bailado; cantamos canciones tristes y no han llorado’.\n\nPorque vino Juan, que ni comía ni bebía, y dijeron: ‘Tiene un demonio’. Viene el Hijo del hombre, y dicen: ‘Ese es un glotón y un borracho, amigo de publicanos y gente de mal vivir’. Pero la sabiduría de Dios se justifica a sí misma por sus obras”.\n\nPalabra del Señor."
+      }
+    },
+    "credo": false,
+    "oracion_ofrendas": "Recibe, Señor, este sacrificio que, para tu gloria, tu pueblo ofrece en honor de san Dámaso, y concédenos alcanzar la eterna salvación. Por Jesucristo, nuestro Señor.",
+    "antifona_comunion": "El buen Pastor da la vida por sus ovejas. (Cfr. Jn 10, 11)",
+    "oracion_comunion": "Señor, Dios nuestro, los sacramentos que hemos recibido fortalezcan en nosotros el fuego de la caridad que encendió con ímpetu a san Dámaso y lo llevó a entregarse siempre por tu Iglesia. Por Jesucristo, nuestro Señor.",
+    "reflexion_homiletica": [
+      "Sea que se presente a Dios con el rígido ascetismo de Juan el Bautista o con la condescendencia benévola manifestada en la habitual forma de actuar de Jesús, sus contemporáneos corrían el riesgo de comportarse como niños caprichosos. Su mensaje implicaba un cambio radical de mentalidad que –especialmente los letrados y poderosos– no estaban dispuestos a realizar. Quien no quiere poner en práctica sus palabras, siempre encontrará muchos y “razonables” pretextos para justificarse, llegando incluso a disfrazar el mal con las apariencias del bien."
+    ],
+    "monicion_entrada": "Fue Papa de 366 a 384. Es célebre por su fervor en promover el culto a los mártires de Roma. Restauró los antiguos cementerios, consignó en las inscripciones los recuerdos de las grandes persecuciones, con lo cual impulsó definitivamente el culto de esos santos. Además, por petición del Papa Dámaso, san Jerónimo tradujo la Biblia al latín."
+  },
+  "2026-12-12": {
+    "fecha": "2026-12-12",
+    "dia_semana": "Sábado",
+    "tiempo_liturgico": "Tiempo Ordinario",
+    "color": "Blanco",
+    "grado": "Solemnidad",
+    "titulo_celebracion": "Solemnidad: NUESTRA SEÑORA DE GUADALUPE, PATRONA DE AMÉRICA",
+    "celebracion": "Solemnidad: NUESTRA SEÑORA DE GUADALUPE, PATRONA DE AMÉRICA",
+    "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
+    "antifona_entrada": "Una gran señal apareció en el cielo: una mujer vestida de sol, con la luna bajo sus pies y una corona de doce estrellas sobre su cabeza. (Cfr. Apoc 12, 1)",
+    "gloria": true,
+    "oracion_colecta": "Dios, Padre de misericordia, que has puesto a este pueblo tuyo bajo la especial protección de la siempre Virgen María de Guadalupe, Madre de tu Hijo, concédenos, por su intercesión, profundizar en nuestra fe y buscar el progreso de nuestra patria por caminos de justicia y de paz. Por nuestro Señor Jesucristo...",
+    "liturgia_palabra": {
+      "primera_lectura": {
+        "titulo": "He aquí que la virgen concebirá y dará a luz un hijo.",
+        "cita": "Del libro del profeta Isaías 7, 10-14",
+        "texto": "En aquellos tiempos, el Señor le habló a Ajaz diciendo: “Pide al Señor, tu Dios, una señal de abajo, en lo profundo, o de arriba, en lo alto”. Contesto Ajaz: “No la pediré. No tentaré al Señor”.\n\nEntonces dijo Isaías: “Oye, pues, casa de David: ¿No satisfechos con cansar a los hombres, quieren cansar también a mi Dios? Pues bien, el Señor mismo les dará por eso una señal: He aquí que virgen concebirá y dará a luz un hijo y le pondrán el nombre de Emmanuel, que quiere decir Dios-con-nosotros”.\n\nPalabra de Dios.\n\nO bien:\n\n[Yo soy la madre del amor. Vengan a mí, los que me aman.]\n\nDel libro del Eclesiástico (Sirácide)\n\n24, 23-31\n\nYo soy como una vid de fragantes hojas y mis flores son producto de gloria y de riqueza. Yo soy la madre del amor, del temor, del conocimiento y de la santa esperanza. En mí está toda la gracia del camino y de la verdad, toda esperanza de vida y de virtud.\n\nVengan a mí, ustedes, los que me aman y aliméntense de mis frutos. Porque mis palabras son más dulces que la miel y mi heredad, mejor que los panales.\n\nLos que me coman seguirán teniendo hambre de mí, los que me beban seguirán teniendo sed de mí; los que me escuchan no tendrán de qué avergonzarse y los que se dejan guiar por mí no pecarán. Los que me honran tendrán una vida eterna.\n\nPalabra de Dios."
+      },
+      "salmo_responsorial": {
+        "cita": "del salmo 66",
+        "respuesta": "Que te alaben, Señor, todos los pueblos.",
+        "texto": "Ten piedad de nosotros y bendícenos; vuelve, Señor, tus ojos a nosotros. Que conozca la tierra tu bondad y los pueblos tu obra salvadora.\n\nLas naciones con júbilo te canten, porque juzgas al mundo con justicia; con equidad tú juzgas a los pueblos y riges en la tierra a las naciones.\n\nQue te alaben, Señor, todos los pueblos, que los pueblos te aclamen todos juntos. Que nos bendiga Dios y que le rinda honor el mundo entero."
+      },
+      "aclamacion_evangelio": {
+        "texto": "R. Aleluya, aleluya.\nMi alma glorifica al Señor y mi espíritu se llena de júbilo en Dios, mi salvador.\nR. Aleluya",
+        "cita": "Lc 1, 47"
+      },
+      "evangelio": {
+        "titulo": "Bendita tú entre las mujeres y bendito el fruto de tu vientre.",
+        "cita": "Del santo Evangelio según san Lucas 1, 39-48",
+        "texto": "En aquellos días, María se encaminó presurosa a un pueblo de las montañas de Judea, y entrando en la casa de Zacarías, saludó a Isabel. En cuanto ésta oyó el saludo de María, la creatura saltó en su seno.\n\nEntonces Isabel quedó llena del Espíritu Santo, y levantando la voz, exclamó: “¡Bendita tú entre las mujeres y bendito el fruto de tu vientre! ¿Quién soy yo, para que la madre de mi Señor venga a verme? Apenas llegó tu saludo a mis oídos, el niño saltó de gozo en mi seno. Dichosa tú, que has creído, porque se cumplirá cuanto te fue anunciado de parte del Señor”.\n\nEntonces dijo María: “Mi alma glorifica al Señor\n\ny mi espíritu se llena de júbilo en Dios mi salvador,\n\nporque\n\npuso sus ojos en la humildad de su esclava”.\n\nPalabra del Señor.\n\nSe dice\n\nCredo.\n\nORACIÓN DE LOS FIELES:\n\nElevemos nuestras plegarias a nuestro Padre del cielo, confiados en la poderosa intercesión de nuestra Señora de Guadalupe –Madre de Dios y Madre nuestra– especial protectora y abogada de nuestros pueblos de México y de América.\n\nA cada invocación responderemos: “Que tu santa Madre, Señor, interceda por nosotros”\n\n1. Oremos por la santa Iglesia de Dios, para que la gracia de este santo tiempo de Adviento la haga crecer más en la fe, reavive su esperanza por la próxima venida del Salvador y la lleve a irradiar un amor misericordioso a todos los hombres. Roguemos al Señor.\n\n2. Oremos por los responsables de la vida política, económica, social y cultural, para que sean respetuosos de la vida, de la libertad y de la dignidad de toda persona humana. Roguemos al Señor.\n\n3. Oremos por todos los que sufren –especialmente por los enfermos, los ancianos, los desocupados, los emigrantes, los refugiados, los que viven en pobreza y marginación o son víctimas de la violencia y de la droga– para que sean oportunamente sostenidos por nuestra cristiana solidaridad. Roguemos al Señor.\n\n4. Oremos por los que estamos reunidos para honrar a nuestra Señora en su advocación de Guadalupe, para que –por su intercesión– lleguemos a ser auténticos discípulos-misioneros y testigos creíbles del Señor Resucitado. Roguemos al Señor.\n\nEscucha, Dios de misericordia, las oraciones que elevamos confiadamente hasta Ti por mediación de nuestra Santa Patrona, la Virgen del Tepeyac. Danos lo que Tú sabes que necesitamos y concédenos también aquello que no sabemos o no nos atrevemos a pedirte. Por Cristo nuestro Señor."
+      },
+      "segunda_lectura": {
+        "titulo": "Dios envió a su Hijo, nacido de una mujer",
+        "cita": "De la carta del apóstol san Pablo a los Gálatas 4, 4-7",
+        "texto": "Hermanos: Al llegar la plenitud de los tiempos, envió Dios a su Hijo, nacido de una mujer, nacido bajo la ley, para rescatar a los que estábamos bajo la ley, a fin de hacernos hijos suyos.\n\nPuesto que ya son ustedes hijos, Dios envió a sus corazones el Espíritu de su Hijo, que clama: “¡Abbá!”, es decir, ¡Padre! Así que ya no eres siervo, sino hijo; y siendo hijo, eres también heredero por voluntad de Dios.\n\nPalabra de Dios."
+      }
+    },
+    "credo": true,
+    "oracion_ofrendas": "Acepta, Señor, los dones que te presentamos en esta solemnidad de nuestra Señora de Guadalupe, y haz que este sacrificio nos dé fuerza para cumplir tus mandamientos, como verdaderos hijos de la Virgen María. Por Jesucristo, nuestro Señor. La Virgen María, signo materno del amor de Dios. En verdad es justo y necesario, es nuestro deber y salvación darte gracias siempre y en todo lugar, Señor, Padre santo, Dios todopoderoso y eterno, por Cristo, Señor nuestro. Porque en tu inmensa bondad has querido que la Madre de tu Hijo, bajo el título de Guadalupe, fuera especial Madre nuestra, refugio y Señora, presencia viva en la historia de este pueblo tuyo. Ella, mensajera de tu verdad y signo materno de tu amor, nos brindó compasión, auxilio y defensa, y hoy nos invita a reconciliarnos contigo y entre nosotros, y a proclamar el Evangelio de tu Hijo, para hacer que florezcan en nuestras tierras la fraternidad y la paz. Por eso, con todos los ángeles y los santos, te alabamos, proclamando sin cesar: Santo, Santo, Santo…",
+    "antifona_comunion": "No ha hecho nada semejante con ningún otro pueblo; a ninguno le ha manifestado tan claramente su amor. (Cfr. Sal 147, 20)",
+    "oracion_comunion": "Que el Cuerpo y la Sangre de tu Hijo, que hemos recibido en este sacramento nos ayuden, Señor, por intercesión de nuestra santísima Madre de Guadalupe, a reconocernos y a amarnos todos como verdaderos hermanos. Por Jesucristo, nuestro Señor.",
+    "prefacio": {
+      "titulo": "PREFACIO:",
+      "texto": "Se emplea el PREFACIO: del Misal Romano."
+    },
+    "monicion_entrada": "Era el mes de diciembre de 1531, diez años solamente después de conquistada Tenochtitlan por los españoles, cuando la santísima Virgen se apareció al indígena Juan Diego en el cerro del Tepeyac. Lo nombró su embajador ante el obispo, fray Juan de Zumárraga, para que le construyeran un templo. La prueba de que las palabras de Juan Diego eran ciertas fueron las rosas que llevó en su tilma y la preciosa imagen que apareció dibujada en ella. La santísima Virgen es nuestra Madre. Toda la historia de Juan Diego y de las apariciones de la Virgen están fundadas en una constante y sólida tradición."
+  },
+  "2026-12-13": {
+    "fecha": "2026-12-13",
+    "dia_semana": "Domingo",
+    "tiempo_liturgico": "Adviento",
+    "color": "Rosa",
+    "grado": "Domingo",
+    "titulo_celebracion": "III DOMINGO DE ADVIENTO o «GAUDETE» [Se omite la Memoria de SANTA LUCÍA, Virgen y Mártir] LH III Semana del Salterio.",
+    "celebracion": "III DOMINGO DE ADVIENTO o «GAUDETE» [Se omite la Memoria de SANTA LUCÍA, Virgen y Mártir] LH III Semana del Salterio.",
+    "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
+    "antifona_entrada": "Estén siempre alegres en el Señor, les repito, estén alegres. El Señor está cerca. (Flp 4, 4.5)",
+    "gloria": false,
+    "oracion_colecta": "Dios nuestro, que contemplas a tu pueblo esperando fervorosamente la fiesta del nacimiento de tu Hijo, concédenos poder alcanzar la dicha que nos trae la salvación y celebrarla siempre, con la solemnidad de nuestras ofrendas y con vivísima alegría. Por nuestro Señor Jesucristo...",
+    "liturgia_palabra": {
+      "primera_lectura": {
+        "titulo": "Me alegro en el Señor con toda el alma.",
+        "cita": "Del libro del profeta Isaías 61, 1-2. 10-11",
+        "texto": "El espíritu del Señor está sobre mí, porque me ha ungido y me ha enviado para anunciar la buena nueva a los pobres, a curar a los de corazón quebrantado, a proclamar el perdón a los cautivos, la libertad a los prisioneros y a pregonar el año de gracia del Señor.\n\nMe alegro en el Señor con toda el alma y me lleno de júbilo en mi Dios, porque me revistió con vestiduras de salvación y me cubrió con un manto de justicia, como el novio que se pone la corona, como la novia que se adorna con sus joyas.\n\nAsí como la tierra echa sus brotes y el jardín hace germinar lo sembrado en él, así el Señor hará brotar la justicia y la alabanza ante todas las naciones.\n\nPalabra de Dios."
+      },
+      "salmo_responsorial": {
+        "cita": "Lc 1",
+        "respuesta": "Mi espíritu se alegra en Dios, mi salvador.",
+        "texto": "Mi alma glorifica al Señor y mi espíritu se llena de júbilo en Dios, mi salvador, porque puso los ojos en la humildad de su esclava.\n\nDesde ahora me llamarán dichosa todas las generaciones, porque ha hecho en mí grandes cosas el que todo lo puede. Santo es su nombre y su misericordia llega, de generación en generación, a los que lo temen.\n\nA los hambrientos los colmó de bienes y a los ricos los despidió sin nada. Acordándose de su misericordia, vino en ayuda de Israel, su siervo."
+      },
+      "aclamacion_evangelio": {
+        "texto": "R. Aleluya, aleluya.\nEl Espíritu del Señor está sobre mí. Me ha enviado para anunciar la buena nueva a los pobres.\nR. Aleluya.",
+        "cita": "Is 61, 1"
+      },
+      "evangelio": {
+        "titulo": "En medio de ustedes hay uno al que ustedes no conocen.",
+        "cita": "Del santo Evangelio según san Juan 1, 6-8. 19-28",
+        "texto": "Hubo un hombre enviado por Dios, que se llamaba Juan. Este vino como testigo, para dar testimonio de la luz, para que todos creyeran por medio de él. Él no era la luz, sino testigo de la luz.\n\nEste es el testimonio que dio Juan el Bautista, cuando los judíos enviaron desde Jerusalén a unos sacerdotes y levitas para preguntarle: “¿Quién eres tú?” Él reconoció y no negó quién era. Él afirmó: “Yo no soy el Mesías”. De nuevo le preguntaron: “¿Quién eres, pues? ¿Eres Elías?” Él les respondió: “No lo soy”. “¿Eres el profeta?” Respondió: “No”. Le dijeron: “Entonces dinos quién eres, para poder llevar una respuesta a los que nos enviaron. ¿Qué dices de ti mismo?” Juan les contestó:\n\n“Yo soy la voz que grita en el desierto: ‘Enderecen el camino del Señor’,\n\ncomo anunció el profeta Isaías”.\n\nLos enviados, que pertenecían a la secta de los fariseos, le preguntaron: “Entonces ¿por qué bautizas, si no eres el Mesías, ni Elías, ni el profeta?” Juan les respondió: “Yo bautizo con agua, pero en medio de ustedes hay uno, al que ustedes no conocen, alguien que viene detrás de mí, a quien yo no soy digno de desatarle las correas de sus sandalias”.\n\nEsto sucedió en Betania, en la otra orilla del Jordán, donde Juan bautizaba.\n\nPalabra del Señor.\n\nSe dice\n\nCredo.\n\nORACIÓN DE LOS FIELES:\n\nConfortados por el anuncio de la venida del Señor, oremos, hermanos, mientras esperamos confiadamente nuestra total liberación:\n\n1. Para que Dios visite a la santa Iglesia con su venida y la gobierne con su continua asistencia, roguemos al Señor.\n\n2. Para que con la tutela divina nuestros tiempos sean tranquilos y nuestra vida feliz, roguemos al Señor.\n\n3. Para que el Señor con su venida cure los dolores de los enfermos, dé paz y alegría a los que no la tienen y libre al mundo de todos los males, roguemos al Señor.\n\n4. Para que quienes ahora recordamos la primera venida del Señor en la carne merezcamos participar también en su gloriosa aparición al final de los tiempos, roguemos al Señor.\n\nSeñor Dios, Padre de los pobres y desamparados, que llamas a todos los hombres a participar de la paz y del bienestar de tu Reino, danos un corazón puro y generoso para allanar el camino al Salvador. Él, que vive y reina por los siglos de los siglos."
+      },
+      "segunda_lectura": {
+        "titulo": "Conservémonos irreprochables en cuerpo y alma hasta la llegada del Señor.",
+        "cita": "De la primera carta del apóstol san Pablo a los",
+        "texto": "tesalonicenses\n\n5, 16-24\n\nHermanos: Vivan siempre alegres, oren sin cesar, den gracias en toda ocasión, pues esto es lo que Dios quiere de ustedes en Cristo Jesús. No impidan la acción del Espíritu Santo, ni desprecien el don de profecía; pero sométanlo todo a prueba y quédense con lo bueno. Absténganse de toda clase de mal. Que el Dios de la paz los santifique a ustedes en todo y que todo su ser, espíritu, alma y cuerpo, se conserve irreprochable hasta la llegada de nuestro Señor Jesucristo. El que los ha llamado es fiel y cumplirá su promesa.\n\nPalabra de Dios."
+      }
+    },
+    "credo": true,
+    "oracion_ofrendas": "Que este sacrificio, Señor, que te ofrecemos con devoción, nunca deje de realizarse, para que cumpla el designio que encierra tan santo misterio y obre eficazmente en nosotros tu salvación. Por Jesucristo, nuestro Señor.",
+    "antifona_comunion": "Digan a los cobardes: “¡Ánimo, no teman!; miren a su Dios: viene en persona a salvarlos”. (Is 35, 4)",
+    "oracion_comunion": "Imploramos, Señor, tu misericordia, para que estos divinos auxilios nos preparen, purificados de nuestros pecados, para celebrar las fiestas venideras. Por Jesucristo, nuestro Señor. Puede utilizarse la fórmula de bendición solemne, p. 591 [598].",
+    "prefacio": {
+      "titulo": "Prefacio I o III de Adviento, pp. 484 o 486 [485 o 487], o bien: II o IV de Adviento, pp. 485 o 487 [486 o 488]",
+      "texto": "Se emplea el Prefacio I o III de Adviento, pp. 484 o 486 [485 o 487], o bien: II o IV de Adviento, pp. 485 o 487 [486 o 488] del Misal Romano."
+    }
+  },
+  "2026-12-14": {
+    "fecha": "2026-12-14",
+    "dia_semana": "Lunes",
+    "tiempo_liturgico": "Tiempo Ordinario",
+    "color": "Blanco",
+    "grado": "Memoria Obligatoria",
+    "titulo_celebracion": "Memoria: SAN JUAN DE LA CRUZ, Presbítero y Doctor de la Iglesia",
+    "celebracion": "Memoria: SAN JUAN DE LA CRUZ, Presbítero y Doctor de la Iglesia",
+    "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
+    "antifona_entrada": "No permita Dios que yo me gloríe en algo que no sea la cruz de nuestro Señor Jesucristo, por la cual el mundo está crucificado para mí y yo para el mundo. (Gal 6, 14)",
+    "gloria": false,
+    "oracion_colecta": "Dios nuestro, que hiciste de san Juan de la Cruz, presbítero, un modelo perfecto de negación de sí mismo y de amor a la cruz, concédenos que, imitándolo siempre, lleguemos a contemplar tu gloria en el cielo. Por nuestro Señor Jesucristo...",
+    "liturgia_palabra": {
+      "primera_lectura": {
+        "titulo": "De Jacob se levanta una estrella",
+        "cita": "Del libro de los Números 24, 2-7. 15-17",
+        "texto": "En aquellos días, Balaam levantó los ojos y divisó a Israel acampado por tribus. Entonces el espíritu del Señor vino sobre él y pronunció este oráculo:\n\n“Oráculo de Balaam, hijo de Beor, palabra del varón de ojos penetrantes; oráculo del que escucha la palabra de Dios y contempla en éxtasis, con los ojos abiertos, la visión del todopoderoso.\n\nQué bellas son tus tiendas, Jacob, y tus moradas, Israel. Son como extensos valles, como jardines junto al río, como áloes que plantó el Señor, como cedros junto a la corriente. De su descendencia nace un héroe que domina sobre pueblos numerosos”.\n\nY de nuevo dijo: “Oráculo de Balaam, hijo de Beor, palabra del varón de ojos penetrantes, oráculo del que escucha la palabra de Dios y conoce la ciencia del Altísimo y contempla en éxtasis, con los ojos abiertos la visión del todopoderoso.\n\nYo lo veo, pero no en el presente; yo lo contemplo, pero no cercano: de Jacob se levanta una estrella y un cetro surge de Israel”.\n\nPalabra de Dios."
+      },
+      "salmo_responsorial": {
+        "cita": "del salmo 24",
+        "respuesta": "Descúbrenos, Señor, tus caminos.",
+        "texto": "Descúbrenos, Señor, tus caminos, guíanos con la verdad de tu doctrina. Tú eres nuestro Dios y salvador y tenemos en ti nuestra esperanza.\n\nAcuérdate, Señor, que son eternos tu amor y tu ternura. Según ese amor y esa ternura, acuérdate de nosotros.\n\nPorque el Señor es recto y bondadoso, indica a los pecadores el sendero, guía por la senda recta a los humildes y descubre a los pobres sus caminos."
+      },
+      "aclamacion_evangelio": {
+        "texto": "R. Aleluya, aleluya.\nMuéstranos, Señor, tu misericordia y danos tu salvación.\nR. Aleluya.",
+        "cita": "Sal 84, 8"
+      },
+      "evangelio": {
+        "titulo": "¿El bautismo de Juan venía del cielo o de la tierra?",
+        "cita": "Del santo Evangelio según san Mateo 21, 23-27",
+        "texto": "En aquellos días, mientras Jesús enseñaba en el templo, se le acercaron los sumos sacerdotes y los ancianos del pueblo y le preguntaron: “¿Con qué derecho haces todas estas cosas? ¿Quién te ha dado semejante autoridad?”\n\nJesús les respondió: “Yo también les voy a hacer una pregunta, y si me la responden, les diré con qué autoridad hago lo que hago: ¿De dónde venía el bautismo de Juan, del cielo o de la tierra?”\n\nEllos pensaron para sus adentros: “Si decimos que del cielo, él nos va a decir: ‘Entonces, ¿por qué no le creyeron?’ Si decimos que de los hombres, se nos va a echar encima el pueblo, porque todos tienen a Juan por un profeta”. Entonces respondieron: “No lo sabemos”.\n\nJesús les replicó: “Pues tampoco yo les digo con qué autoridad hago lo que hago”.\n\nPalabra del Señor."
+      }
+    },
+    "credo": false,
+    "oracion_ofrendas": "Mira, Dios todopoderoso, las ofrendas que te presentamos en la conmemoración de san Juan, y concédenos expresar en la vida los misterios de la pasión del Señor, que ahora celebramos. Por Jesucristo, nuestro Señor.",
+    "antifona_comunion": "El que quiera venir conmigo, que renuncie a sí mismo, que tome su cruz y que me siga, dice el Señor. (Cfr. Mt 16, 24)",
+    "oracion_comunion": "Señor Dios, que en san Juan manifestaste de modo admirable el misterio de la cruz, concede, benigno, que, fortalecidos por este sacrificio, permanezcamos fielmente adheridos a Cristo y trabajemos en la Iglesia por la salvación de todos. Por Jesucristo, nuestro Señor.",
+    "reflexion_homiletica": [
+      "Para san Mateo Jesús –siendo el «Maestro» por excelencia (Cfr. Mt 23, 8)– viene, sin embargo, presionado varias veces a que justifique la excepcional autoridad con la que actúa. Es así como los sumos sacerdotes y los ancianos ponen en entredicho la cuestión más fundamental acerca de su tarea mesiánica (Cfr. Mt 12, 38; Jn 2, 18). Al retarlo ahora a ofrecer una válida garantía, no toman en cuenta lo que Él realmente hace y enseña, y se concretan a preguntarse, con ciega obstinación, en qué títulos basa su forma tan libre y tan original de proceder."
+    ],
+    "monicion_entrada": "Nació en Fontiveros, cerca de Salamanca. Religioso carmelita, a los 25 años se encontró con santa Teresa de Jesús, que por entonces emprendía la reforma de la Orden carmelita. Conquistado para la reforma, la inició con dos compañeros. Es el doctor clásico de la teología mística. Incomprendido y humillado, murió en Ubeda en 1591."
+  },
+  "2026-12-15": {
+    "fecha": "2026-12-15",
+    "dia_semana": "Martes",
+    "tiempo_liturgico": "Adviento",
+    "color": "Morado",
+    "grado": "Feria",
+    "titulo_celebracion": "FERIA",
+    "celebracion": "FERIA",
+    "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
+    "antifona_entrada": "Vendrá el Señor, mi Dios, y con él, todos sus santos; y brillará en aquel día una gran luz. (Cfr. Zac 14, 5. 7)",
+    "gloria": false,
+    "oracion_colecta": "Señor Dios, que por gracia de tu Unigénito nos convertiste en una nueva creatura, contempla benignamente la obra de tu misericordia y, por la venida de tu Hijo, purifícanos de toda mancha de pecado. Él, que vive y reina contigo en la unidad del Espíritu Santo y es Dios por los siglos de los siglos.",
+    "liturgia_palabra": {
+      "primera_lectura": {
+        "titulo": "Se promete a todos los pobres la salvación por medio del Mesías.",
+        "cita": "Del libro del profeta Sofonías 3, 1-2. 9-13",
+        "texto": "¡Ay de la ciudad rebelde y contaminada, de la ciudad potente y opresora! No ha escuchado la voz, ni ha aceptado la corrección. No ha confiado en el Señor, ni se ha vuelto hacia su Dios.\n\nPero hacia el fin daré otra vez a los pueblos labios puros, para que todos invoquen el nombre del Señor y lo sirvan todos bajo el mismo yugo.\n\nDesde más allá de los ríos de Etiopía, hasta las últimas regiones del norte, los que me sirven me traerán ofrendas.\n\nAquel día no sentirás ya vergüenza de haberme sido infiel, porque entonces yo quitaré de en medio de ti a los orgullosos y engreídos, y tú no volverás a ensoberbecerte en mi monte santo.\n\nAquel día, dice el Señor, yo dejaré en medio de ti, pueblo mío, un puñado de gente pobre y humilde. Este resto de Israel confiará en el nombre del Señor.\n\nNo cometerá maldades ni dirá mentiras; no se hallará en su boca una lengua embustera. Permanecerán tranquilos y descansarán sin que nadie los moleste”.\n\nPalabra de Dios."
+      },
+      "salmo_responsorial": {
+        "cita": "del salmo 33",
+        "respuesta": "El Señor escucha el clamor de los pobres.",
+        "texto": "Bendeciré al Señor a todas horas, no cesará mi boca de alabarlo. Yo me siento orgulloso del Señor, que se alegre su pueblo al escucharlo.\n\nConfía en el Señor y saltarás de gusto, jamás te sentirás decepcionado, porque el Señor escucha el clamor de los pobres y los libra de todas sus angustias.\n\nEn contra del malvado está el Señor, para borrar de la tierra su recuerdo. Escucha, en cambio, al hombre justo y lo libra de todas sus congojas.\n\nEl Señor no está lejos de sus fieles y levanta a las almas abatidas. Salva el Señor la vida de sus siervos; no morirán quienes en él esperan."
+      },
+      "aclamacion_evangelio": {
+        "texto": "R. Aleluya, aleluya.\nVen, Señor, no te tardes; ven a perdonar los delitos de tu pueblo.\nR. Aleluya."
+      },
+      "evangelio": {
+        "titulo": "Vino Juan y los pecadores sí le creyeron.",
+        "cita": "Del santo Evangelio según san Mateo 21, 28-32",
+        "texto": "En aquel tiempo, Jesús dijo a los sumos sacerdotes y a los ancianos del pueblo: “¿Qué opinan de esto? Un hombre que tenía dos hijos fue a ver al primero y le ordenó: ‘Hijo, ve a trabajar hoy en la viña’. Él le contestó: ‘Ya voy, señor’, pero no fue. El padre se dirigió al segundo y le dijo lo mismo. Este le respondió: ‘No quiero ir’, pero se arrepintió y fue. ¿Cuál de los dos hizo la voluntad del padre?” Ellos le respondieron: “El segundo”.\n\nEntonces Jesús les dijo: “Yo les aseguro que los publicanos y las prostitutas se les han adelantado en el camino del Reino de Dios. Porque vino a ustedes Juan, predicó el camino de la justicia y no le creyeron; en cambio, los publicanos y las prostitutas sí le creyeron; ustedes, ni siquiera después de haber visto, se han arrepentido ni han creído en él”.\n\nPalabra del Señor."
+      }
+    },
+    "credo": false,
+    "oracion_ofrendas": "Que te sean agradables, Señor, nuestras humildes súplicas y ofrendas, y puesto que no tenemos merecimientos en qué apoyarnos, socórranos el poderoso auxilio de tu benevolencia. Por Jesucristo, nuestro Señor.",
+    "antifona_comunion": "El Señor, justo juez, dará la corona merecida a todos los que esperan con amor su venida gloriosa. (Cfr. 2 Tim 4, 8)",
+    "oracion_comunion": "Saciados por el alimento que nutre nuestro espíritu, te rogamos, Señor, que, por nuestra participación en estos misterios, nos enseñes a valorar sabiamente las cosas de la tierra y a poner nuestro corazón en las del cielo. Por Jesucristo, nuestro Señor.",
+    "reflexion_homiletica": [
+      "Ante Dios, las buenas intenciones y las palabras sin obras en la práctica no cuentan. En esta singular parábola vemos que el primer hijo obedece con las palabras, pero desobedece con los hechos. El segundo, en cambio, desobedece con las palabras, pero no con los hechos. Sólo quien mantiene una adhesión efectiva a la voluntad de Dios –incluso después de un rechazo inicial a su gracia– merecerá finalmente el premio eterno. Efectivamente, la santidad no consiste en jamás haber caído, sino en la firme y eficaz disposición a levantarse una y otra vez."
+    ]
+  },
+  "2026-12-16": {
+    "fecha": "2026-12-16",
+    "dia_semana": "Miércoles",
+    "tiempo_liturgico": "Adviento",
+    "color": "Morado",
+    "grado": "Feria",
+    "titulo_celebracion": "FERIA",
+    "celebracion": "FERIA",
+    "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
+    "antifona_entrada": "Ven, Señor, y no tardes; ilumina lo que esconden las tinieblas y manifiéstate a todas las naciones. (Cfr. Hab 2, 3; 1 Cor 4, 5)",
+    "gloria": false,
+    "oracion_colecta": "Concédenos, Dios todopoderoso, que la cercana celebración del nacimiento de tu Hijo nos obtenga un remedio en la vida presente y tu premio en la eternidad. Por nuestro Señor Jesucristo...",
+    "liturgia_palabra": {
+      "primera_lectura": {
+        "titulo": "Dejen, cielos, caer su rocío.",
+        "cita": "Del libro del profeta Isaías 45, 6-8. 18. 21-25",
+        "texto": "Yo soy el Señor y no hay otro. Yo soy el artífice de la luz y el creador de las tinieblas, el autor de la felicidad y el hacedor de la desgracia; yo, el Señor, hago todo esto. Dejen, cielos, caer su rocío y que las nubes lluevan al justo; que la tierra se abra y haga germinar al salvador y que brote juntamente la justicia. Yo, el Señor, he creado todo esto”.\n\nEsto dice el Señor, el que creó los cielos, el mismo Dios que plasmó y consolidó la tierra; él no la hizo para que quedara vacía, sino para que fuera habitada: “Yo soy el Señor y no hay otro. ¿Quién fue el que anunció esto desde antiguo? ¿Quién lo predijo entonces? ¿No fui yo, el Señor? Fuera de mí no hay otro Dios. Soy un Dios justo y salvador y no hay otro fuera de mí.\n\nVuélvanse a mí y serán salvados, pueblos todos de la tierra, porque yo soy Dios y no hay otro. Lo juro por mí mismo, de mi boca sale la verdad, las palabras irrevocables: ante mí se doblará toda rodilla y por mí jurará toda lengua, diciendo: ‘Sólo el Señor es justo y poderoso’.\n\nA él se volverán avergonzados todos los que lo combatían con rabia. Gracias al Señor, triunfarán gloriosamente todos los descendientes de Israel”.\n\nPalabra de Dios."
+      },
+      "salmo_responsorial": {
+        "cita": "del salmo 84",
+        "respuesta": "¡Dejen, cielos, caer su rocío y que las nubes lluevan al justo!",
+        "texto": "Escucharé las palabras del Señor, palabras de paz para su pueblo santo. Está ya cerca nuestra salvación y la gloria del Señor habitará en la tierra.\n\nLa misericordia y la verdad se encontraron, la justicia y la paz se besaron, la fidelidad brotó en la tierra y la justicia vino del cielo.\n\nCuando el Señor nos muestre su bondad, nuestra tierra producirá su fruto. La justicia le abrirá camino al Señor e irá siguiendo sus pisadas."
+      },
+      "aclamacion_evangelio": {
+        "texto": "R. Aleluya, aleluya.\nLevanta tu voz para anunciar la buena nueva: ya viene el Señor, nuestro Dios, con todo su poder.\nR. Aleluya.",
+        "cita": "Cfr. Is 40, 9. 10"
+      },
+      "evangelio": {
+        "titulo": "Vayan a contarle a Juan lo que han visto y oído.",
+        "cita": "Del santo Evangelio según san Lucas 7, 19-23",
+        "texto": "En aquel tiempo, Juan envió a dos de sus discípulos a preguntar a Jesús: “¿Eres tú el que ha de venir o tenemos que esperar a otro?” Cuando llegaron a donde estaba Jesús, le dijeron: “Juan el Bautista nos ha mandado a preguntarte si eres tú el que ha de venir o tenemos que esperar a otro”.\n\nEn aquel momento, Jesús curó a muchos de varias enfermedades y dolencias y de espíritus malignos, y a muchos ciegos les concedió la vista. Después contestó a los enviados: “Vayan a contarle a Juan lo que han visto y oído: los ciegos ven, los cojos andan, los leprosos quedan limpios, los sordos oyen, los muertos resucitan y a los pobres se les anuncia el Evangelio. Dichoso el que no se escandalice de mí”.\n\nPalabra del Señor."
+      }
+    },
+    "credo": false,
+    "oracion_ofrendas": "Que este sacrificio, Señor, que te ofrecemos con devoción, nunca deje de realizarse, para que cumpla el designio que encierra tan santo misterio y obre eficazmente en nosotros tu salvación. Por Jesucristo, nuestro Señor.",
+    "antifona_comunion": "El Señor vendrá con gran poder e iluminará los ojos de sus siervos. (Cfr. Is 40, 10; 35, 5)",
+    "oracion_comunion": "Imploramos, Señor, tu misericordia, para que estos divinos auxilios nos preparen, purificados de nuestros pecados, para celebrar las fiestas venideras. Por Jesucristo, nuestro Señor.",
+    "reflexion_homiletica": [
+      "La embajada de los dos discípulos de Juan –ya para entonces insobornable prisionero de Herodes en la fortaleza de Maqueronte– más que una confrontación de dos grandes Maestros, asume el sentido del decisivo encuentro del Antiguo y del Nuevo Testamento. Así se esclarece la verdadera y sobrenatural identidad del Mesías que, de este modo, cumple con creces las antiguas profecías (Cfr. Is 35, 5). Jesús responde mostrando los «signos» reveladores del inicio de los tiempos mesiánicos: los pobres, los que sufren, los marginados, son puestos en una evidente situación de privilegio."
+    ]
+  },
+  "2026-12-17": {
+    "fecha": "2026-12-17",
+    "dia_semana": "Jueves",
+    "tiempo_liturgico": "Adviento",
+    "color": "Morado",
+    "grado": "Feria",
+    "titulo_celebracion": "FERIA MAYOR DE ADVIENTO, “O Sapientia” * “Oh Sabiduría”. ¡Oh Sabiduría, que brotaste de los labios del Altísimo abarcando del uno al otro confín y ordenándolo todo con firmeza y suavidad ven y muéstranos el camino de la salvación!",
+    "celebracion": "FERIA MAYOR DE ADVIENTO, “O Sapientia” * “Oh Sabiduría”. ¡Oh Sabiduría, que brotaste de los labios del Altísimo abarcando del uno al otro confín y ordenándolo todo con firmeza y suavidad ven y muéstranos el camino de la salvación!",
+    "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
+    "antifona_entrada": "Alégrense los cielos y regocíjese la tierra, porque vendrá el Señor y tendrá compasión de sus pobres. (Cfr. Is 49, 13)",
+    "gloria": false,
+    "oracion_colecta": "Señor Dios, creador y redentor del género humano, que quisiste que tu Palabra se encarnara en el seno purísimo de la siempre virgen María, atiende, propicio, a nuestras súplicas, y haz que tu Unigénito, revestido de nuestra humanidad, se digne hacernos partícipes de su vida divina. Él, que vive y reina contigo en la unidad del Espíritu Santo y es Dios por los siglos de los siglos.",
+    "liturgia_palabra": {
+      "primera_lectura": {
+        "titulo": "No se apartará de Judá el cetro.",
+        "cita": "Del libro del Génesis 49, 2. 8-10",
+        "texto": "En aquellos días, Jacob llamó a sus hijos y les habló así: “Acérquense y escúchenme, hijos de Jacob; escuchen a su padre, Israel. A ti, Judá, te alabarán tus hermanos; pondrás la mano sobre la cabeza de tus enemigos; se postrarán ante ti los hijos de tu padre.\n\nCachorro de león eres, Judá: has vuelto de matar la presa, hijo mío, y te has echado a reposar, como un león. ¿Quién se atreverá a provocarte?\n\nNo se apartará de Judá el cetro, ni de sus descendientes, el bastón de mando, hasta que venga aquel a quien pertenece y a quien los pueblos le deben obediencia”.\n\nPalabra de Dios."
+      },
+      "salmo_responsorial": {
+        "cita": "del salmo 71",
+        "respuesta": "Ven, Señor, rey de justicia y de paz.",
+        "texto": "Comunica, Señor, al rey tu juicio y tu justicia, al que es hijo de reyes; así tu siervo saldrá en defensa de tus pobres y regirá a tu pueblo justamente.\n\nJusticia y paz ofrecerán al pueblo las colinas y los montes. El rey hará justicia al oprimido y salvará a los hijos de los pobres.\n\nFlorecerá en sus días la justicia y reinará la paz, era tras era. De mar a mar se extenderá su reino y de un extremo al otro de la tierra.\n\nQue bendigan al Señor eternamente y tanto como el sol, viva su nombre. Que sea la bendición del mundo entero y lo aclamen dichoso las naciones."
+      },
+      "aclamacion_evangelio": {
+        "texto": "R. Aleluya, aleluya.\nSabiduría del Altísimo, que dispones todas las cosas con fortaleza y con suavidad, ven a enseñarnos el camino de la vida.\nR. Aleluya."
+      },
+      "evangelio": {
+        "titulo": "Genealogía de Jesucristo, hijo de David.",
+        "cita": "Del santo Evangelio según san Mateo 1, 1-17",
+        "texto": "Genealogía de Jesucristo, hijo de David, hijo de Abraham: Abraham engendró a Isaac, Isaac a Jacob, Jacob a Judá y a sus hermanos; Judá engendró de Tamar a Fares y a Zara; Fares a Esrom, Esrom a Aram, Aram a Aminadab, Aminadab a Naasón, Naasón a Salmón, Salmón engendró de Rajab a Booz, Booz engendró de Rut a Obed, Obed a Jesé, y Jesé al rey David.\n\nDavid engendró de la mujer de Urías a Salomón, Salomón a Roboam, Roboam a Abiá, Abiá a Asaf, Asaf a Josafat, Josafat a Joram, Joram a Ozías, Ozías a Joatam, Joatam a Acaz, Acaz a Ezequías, Ezequías a Manasés, Manasés a Amón, Amón a Josías, Josías engendró a Jeconías y a sus hermanos durante el destierro en Babilonia.\n\nDespués del destierro en Babilonia, Jeconías engendró a Salatiel, Salatiel a Zorobabel, Zorobabel a Abiud, Abiud a Eliaquim, Eliaquim a Azor, Azor a Sadoc, Sadoc a Aquim, Aquim a Eliud, Eliud a Eleazar, Eleazar a Matán, Matán a Jacob, y Jacob engendró a José, el esposo de María, de la cual nació Jesús, llamado Cristo.\n\nDe modo que el total de generaciones, desde Abraham hasta David, es de catorce; desde David hasta la deportación a Babilonia, es de catorce, y desde la deportación a Babilonia hasta Cristo, es de catorce.\n\nPalabra del Señor."
+      }
+    },
+    "credo": false,
+    "oracion_ofrendas": "Santifica, Señor, estos dones de tu Iglesia y concédenos que, por estos venerables misterios, merezcamos ser plenamente reanimados por este pan celestial. Por Jesucristo, nuestro Señor. Durante estos días: Prefacio II o IV de Adviento, pp. 485 o 487 [486 o 488].",
+    "antifona_comunion": "Miren que vendrá el deseado de todas las naciones, y la casa del Señor se llenará de gloria. (Cfr. Ag 2, 8)",
+    "oracion_comunion": "Te rogamos, Dios todopoderoso, que, saciados ya por estos sagrados dones, hagamos nuestro el anhelo de resplandecer, encendidos en la luz de tu Espíritu, como estrellas luminosas, ante la mirada de tu Hijo Jesucristo, que ya viene a nosotros. Él, que vive y reina por los siglos de los siglos.",
+    "reflexion_homiletica": [
+      "A partir de hoy, y hasta el día 23, la liturgia nos irá presentando las siete antífonas llamadas de la «Oh» –de origen medieval– mismas que irán mostrando los diversos títulos mesiánicos de Cristo. En estos días los textos evangélicos se tomarán del evangelio de la infancia de Jesús según san Mateo y san Lucas. Frente a Judá, se nos dice hoy, se postrarán todos sus hermanos, ya que de entre sus descendientes no sólo habrá muchos reyes que gobernarán al pueblo de Israel, sino que de él surgirá el Rey de reyes, el Hijo de Dios hecho hombre."
+    ]
+  },
+  "2026-12-18": {
+    "fecha": "2026-12-18",
+    "dia_semana": "Viernes",
+    "tiempo_liturgico": "Adviento",
+    "color": "Morado",
+    "grado": "Feria",
+    "titulo_celebracion": "FERIA MAYOR DE ADVIENTO, “O Adonai” * “Oh, Señor Poderoso”. ¡Oh Adonai, Pastor de la casa de Israel, que te apareciste a Moisés en la zarza ardiente y en el Sinaí le diste tu Ley, ven a librarnos con el poder de tu brazo!",
+    "celebracion": "FERIA MAYOR DE ADVIENTO, “O Adonai” * “Oh, Señor Poderoso”. ¡Oh Adonai, Pastor de la casa de Israel, que te apareciste a Moisés en la zarza ardiente y en el Sinaí le diste tu Ley, ven a librarnos con el poder de tu brazo!",
+    "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
+    "antifona_entrada": "Vendrá Cristo, nuestro Rey, el Cordero cuya venida fue anunciada por Juan.",
+    "gloria": false,
+    "oracion_colecta": "Concédenos, Dios todopoderoso, que a quienes gemimos oprimidos bajo el peso del antiguo yugo del pecado, nos libere el nuevo nacimiento de tu Unigénito, que estamos esperando. Por nuestro Señor Jesucristo...",
+    "liturgia_palabra": {
+      "primera_lectura": {
+        "titulo": "Yo haré surgir un renuevo en el tronco de David.",
+        "cita": "Del libro del profeta Jeremías 23, 5-8",
+        "texto": "“Miren: Viene un tiempo, dice el Señor, en que haré surgir un renuevo en el tronco de David: será un rey justo y prudente y hará que en la tierra se observen la ley y la justicia.\n\nEn sus días será puesto a salvo Judá, Israel habitará confiadamente y a él lo llamarán con este nombre: ‘El Señor es nuestra justicia’.\n\nPor eso, miren que vienen tiempos, palabra del Señor, en los que no se dirá: ‘Bendito sea el Señor, que sacó a los israelitas de Egipto’, sino que se dirá: ‘Bendito sea el Señor, que sacó a los hijos de Israel del país del norte y de los demás países donde los había dispersado, y los trajo para que habitaran de nuevo su propia tierra’ “.\n\nPalabra de Dios."
+      },
+      "salmo_responsorial": {
+        "cita": "del salmo 71",
+        "respuesta": "Ven, Señor, rey de justicia y de paz.",
+        "texto": "Comunica, Señor, al rey tu juicio y tu justicia, al que es hijo de reyes; así tu siervo saldrá en defensa de tus pobres y regirá a tu pueblo justamente.\n\nAl débil librará del poderoso y ayudará al que se encuentra sin amparo; se apiadará del desvalido y pobre y salvará la vida al desdichado.\n\nBendito sea el Señor, Dios de Israel, el único que hace grandes cosas. Que su nombre glorioso sea bendito y la tierra se llene de su gloria."
+      },
+      "aclamacion_evangelio": {
+        "texto": "R. Aleluya, aleluya.\nSeñor nuestro, que guiaste a tu pueblo por el desierto y le diste la ley a Moisés en el Sinaí, ven a redimirnos con tu poder.\nR. Aleluya."
+      },
+      "evangelio": {
+        "titulo": "Jesús nacerá de María, desposada con José, hijo de David.",
+        "cita": "Del santo Evangelio según san Mateo 1, 18-24",
+        "texto": "Cristo vino al mundo de la siguiente manera: Estando María, su madre, desposada con José, y antes de que vivieran juntos, sucedió que ella, por obra del Espíritu Santo, estaba esperando un hijo. José, su esposo, que era hombre justo, no queriendo ponerla en evidencia, pensó dejarla en secreto.\n\nMientras pensaba en estas cosas, un ángel del Señor le dijo en sueños: “José, hijo de David, no dudes en recibir en tu casa a María, tu esposa, porque ella ha concebido por obra del Espíritu Santo. Dará a luz un hijo y tú le pondrás el nombre de Jesús, porque él salvará a su pueblo de sus pecados”.\n\nTodo esto sucedió para que se cumpliera lo que había dicho el Señor por boca del profeta Isaías:\n\nHe aquí que la virgen concebirá y dará a luz un hijo, a quien pondrán el nombre de Emmanuel, que quiere decir Dios-con-nosotros.\n\nCuando José despertó de aquel sueño, hizo lo que le había mandado el ángel del Señor y recibió a su esposa.\n\nPalabra del Señor."
+      }
+    },
+    "credo": false,
+    "oracion_ofrendas": "Que el sacrificio que vamos a ofrecer en honor de tu nombre, Señor, nos haga agradables ante ti, para que merezcamos participar de la eternidad de aquel que, con su muerte, trajo remedio a nuestra mortalidad. Él, que vive y reina por los siglos de los siglos.",
+    "antifona_comunion": "Y le pondrán por nombre Emmanuel, que quiere decir: Dios-con-nosotros. (Mt 1, 23)",
+    "oracion_comunion": "Que recibamos, Señor, tu misericordia, en medio de tu templo y adelantemos así, con dignas alabanzas, las solemnidades ya próximas de nuestra redención. Por Jesucristo, nuestro Señor.",
+    "reflexion_homiletica": [
+      "La discreta figura de san José – delineada con rasgos de fe y de humildad– llega a implicar también aspectos dramáticos. Al trazar la genealogía ascendente hasta Abraham, san Mateo muestra que Jesús está verdaderamente insertado en nuestra humanidad. Este «anuncio a José» pone de relieve la filiación divina del Salvador. José es respetuoso del misterio y juzga impropio hacerse pasar ante los demás como el padre de un niño que no ha contribuido a engendrar. Afortunadamente un ángel lo tranquiliza y entonces él se involucra, de buen grado, en los planes divinos."
+    ]
+  },
+  "2026-12-19": {
+    "fecha": "2026-12-19",
+    "dia_semana": "Sábado",
+    "tiempo_liturgico": "Adviento",
+    "color": "Morado",
+    "grado": "Feria",
+    "titulo_celebracion": "FERIA MAYOR DE ADVIENTO, “O Radix Jesse” “Oh, Raíz de Jesé”. un signo para los pueblos, ante quien los reyes enmudecen y cuyo auxilio imploran las naciones, ven a librarnos, no tardes más!",
+    "celebracion": "FERIA MAYOR DE ADVIENTO, “O Radix Jesse” “Oh, Raíz de Jesé”. un signo para los pueblos, ante quien los reyes enmudecen y cuyo auxilio imploran las naciones, ven a librarnos, no tardes más!",
+    "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
+    "antifona_entrada": "El que ha de venir, vendrá sin tardanza, y ya no tendremos nada que temer, porque él es nuestro Salvador. (Cfr. Heb 10, 37)",
+    "gloria": false,
+    "oracion_colecta": "Señor Dios, que te dignaste revelar al mundo el esplendor de tu gloria mediante el parto de la Santísima Virgen, concédenos, te rogamos, poder honrar con fe íntegra el admirable misterio de la encarnación y celebrarlo siempre con nuestra generosa entrega. Por nuestro Señor Jesucristo...",
+    "liturgia_palabra": {
+      "primera_lectura": {
+        "titulo": "El nacimiento de Sansón es anunciado por un ángel.",
+        "cita": "Del libro de los Jueces 13, 2-7. 24-25",
+        "texto": "En aquellos días, había en Sorá un hombre de la tribu de Dan, llamado Manoa. Su mujer era estéril y no había tenido hijos. A esa mujer se le apareció un ángel del Señor y le dijo: “Eres estéril y no has tenido hijos; pero de hoy en adelante, no bebas vino, ni bebida fermentada, ni comas nada impuro, porque vas a concebir y a dar a luz un hijo. No dejes que la navaja toque su cabello, porque el niño estará consagrado a Dios desde el seno de su madre y él comenzará a salvar a Israel de manos de los filisteos”.\n\nLa mujer fue a contarle a su marido: “Un hombre de Dios ha venido a visitarme. Su aspecto era como el del ángel de Dios, terrible en extremo. Yo no le pregunté de dónde venía y él no me manifestó su nombre, pero me dijo: ‘Vas a concebir y a dar a luz un hijo. De ahora en adelante, no bebas vino ni bebida fermentada, no comas nada impuro, porque el niño estará consagrado a Dios desde el seno de su madre hasta su muerte’ ”.\n\nLa mujer dio a luz un hijo y lo llamó Sansón. El niño creció y el Señor lo bendijo y el espíritu del Señor empezó a manifestarse en él.\n\nPalabra de Dios."
+      },
+      "salmo_responsorial": {
+        "cita": "del salmo 70",
+        "respuesta": "Que mi boca, Señor, no deje de alabarte.",
+        "texto": "Señor, sé para mí un refugio, ciudad fortificada en que me salves. Y pues eres mi auxilio y mi defensa, líbrame, Señor, de los malvados.\n\nSeñor, tú eres mi esperanza; desde mi juventud en ti confío. Desde que estaba en el seno de mi madre, yo me apoyaba en ti y tú me sostenías.\n\nTus hazañas, Señor, alabaré, diré a todos que sólo tú eres justo. Me enseñaste a alabarte desde niño y seguir alabándote es mi orgullo."
+      },
+      "aclamacion_evangelio": {
+        "texto": "R. Aleluya, aleluya.\nRetoño de Jesé, que brotaste como señal para los pueblos, ven a librarnos y no te tardes.\nR. Aleluya."
+      },
+      "evangelio": {
+        "titulo": "El nacimiento de Juan es anunciado por un ángel.",
+        "cita": "Del santo Evangelio según san Lucas 1, 5-25",
+        "texto": "Hubo en tiempo de Herodes, rey de Judea, un sacerdote llamado Zacarías, del grupo de Abías, casado con una descendiente de Aarón, llamada Isabel. Ambos eran justos a los ojos de Dios, pues vivían irreprochablemente, cumpliendo los mandamientos y disposiciones del Señor. Pero no tenían hijos, porque Isabel era estéril y los dos, de avanzada edad.\n\nUn día en que le correspondía a su grupo desempeñar ante Dios los oficios sacerdotales, le tocó a Zacarías, según la costumbre de los sacerdotes, entrar al santuario del Señor para ofrecer el incienso, mientras todo el pueblo estaba afuera, en oración, a la hora de la incensación.\n\nSe le apareció entonces un ángel del Señor, de pie, a la derecha del altar del incienso. Al verlo, Zacarías se sobresaltó y un gran temor se apoderó de él. Pero el ángel le dijo: “No temas, Zacarías, porque tu súplica ha sido escuchada. Isabel, tu mujer, te dará un hijo, a quien le pondrás el nombre de Juan. Tú te llenarás de alegría y regocijo, y otros muchos se alegrarán también de su nacimiento, pues él será grande a los ojos del Señor; no beberá vino ni licor y estará lleno del Espíritu Santo, ya desde el seno de su madre. Convertirá a muchos israelitas al Señor; irá delante del Señor con el espíritu y el poder de Elías,\n\npara convertir los corazones de los padres hacia sus hijos,\n\ndar a los rebeldes la cordura de los justos y prepararle así al Señor un pueblo dispuesto a recibirlo”.\n\nPero Zacarías replicó: “¿Cómo podré estar seguro de esto? Porque yo ya soy viejo y mi mujer también es de edad avanzada”. El ángel le contestó: “Yo soy Gabriel, el que asiste delante de Dios. He sido enviado para hablar contigo y darte esta buena noticia. Ahora tú quedarás mudo y no podrás hablar hasta el día en que todo esto suceda, por no haber creído en mis palabras, que se cumplirán a su debido tiempo”.\n\nMientras tanto, el pueblo estaba aguardando a Zacarías y se extrañaba de que tardara tanto en el santuario. Al salir no pudo hablar y en esto conocieron que había tenido una visión en el santuario. Entonces trató de hacerse entender por señas y permaneció mudo.\n\nAl terminar los días de su ministerio, volvió a su casa. Poco después concibió Isabel, su mujer, y durante cinco meses no se dejó ver, pues decía: “Esto es obra del Señor. Por fin se dignó quitar el oprobio que pesaba sobre mí”.\n\nPalabra del Señor."
+      }
+    },
+    "credo": false,
+    "oracion_ofrendas": "Mira, propicio, Señor, los dones que presentamos en tu altar, para que sea tu poder el que santifique lo que en nuestra pequeñez logramos ofrecerte. Por Jesucristo, nuestro Señor.",
+    "antifona_comunion": "Vendrá a visitarnos de lo alto un sol naciente, Cristo el Señor, para guiar nuestros pasos por el camino de la paz. (Lc 1, 78-79)",
+    "oracion_comunion": "Llenos de gratitud por los dones que hemos recibido, Dios todopoderoso, haz benignamente que anhelemos la salvación prometida, para honrar así, con un corazón purificado, el nacimiento de nuestro Salvador. Él, que vive y reina por los siglos de los siglos.",
+    "reflexion_homiletica": [
+      "Juan el Bautista es el último caso de una larga lista bíblica de hijos «regalo» a mujeres que, a fin de cuentas, llegarán a ser madres a pesar de una evidente imposibilidad. Tanto en el caso de Sansón como en el del Bautista, Dios rompe los esquemas habituales para realizar su designio salvador. Sansón protegerá con su fuerza descomunal al pueblo israelita contra los ataques de los filisteos. Juan –con el espíritu y el poder de Elías– irá delante de Jesús para prepararle un pueblo bien dispuesto. Por eso muchos, sin poner en duda los planes divinos, se alegrarán con su nacimiento."
+    ]
+  },
+  "2026-12-20": {
+    "fecha": "2026-12-20",
+    "dia_semana": "Domingo",
+    "tiempo_liturgico": "Adviento",
+    "color": "Morado",
+    "grado": "Domingo",
+    "titulo_celebracion": "FERIA MAYOR DE ADVIENTO, “O Clavis David” * “Oh Llave de David”. IV DOMINGO DE ADVIENTO LH IV Semana del Salterio. ¡Oh llave de David y cetro de la casa de Israel",
+    "celebracion": "FERIA MAYOR DE ADVIENTO, “O Clavis David” * “Oh Llave de David”. IV DOMINGO DE ADVIENTO LH IV Semana del Salterio. ¡Oh llave de David y cetro de la casa de Israel",
+    "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
+    "antifona_entrada": "Cielos, destilen el rocío; nubes, lluevan la salvación; que la tierra se abra, y germine el Salvador. (Is 45, 8)",
+    "gloria": false,
+    "oracion_colecta": "Te pedimos, Señor, que infundas tu gracia en nuestros corazones, para que, habiendo conocido, por el anuncio del ángel, la encarnación de tu Hijo, lleguemos, por medio de su pasión y de su cruz, a la gloria de la resurrección. Por nuestro Señor Jesucristo...",
+    "liturgia_palabra": {
+      "primera_lectura": {
+        "titulo": "El reino de David permanecerá para siempre en presencia del Señor.",
+        "cita": "Del segundo libro de Samuel 7, 1-5. 8-12. 14. 16",
+        "texto": "Tan pronto como el rey David se instaló en su palacio y el Señor le concedió descansar de todos los enemigos que lo rodeaban, el rey dijo al profeta Natán: “¿Te has dado cuenta de que yo vivo en una mansión de cedro, mientras el arca de Dios sigue alojada en una tienda de campaña?” Natán le respondió: “Anda y haz todo lo que te dicte el corazón, porque el Señor está contigo”.\n\nAquella misma noche habló el Señor a Natán y le dijo: “Ve y dile a mi siervo David que el Señor le manda decir esto: ‘¿Piensas que vas a ser tú el que me construya una casa para que yo habite en ella? Yo te saqué de los apriscos y de andar tras las ovejas, para que fueras el jefe de mi pueblo, Israel. Yo estaré contigo en todo lo que emprendas, acabaré con tus enemigos y te haré tan famoso como los hombres más famosos de la tierra.\n\nLe asignaré un lugar a mi pueblo, Israel; lo plantaré allí para que habite en su propia tierra. Vivirá tranquilo y sus enemigos ya no lo oprimirán más, como lo han venido haciendo desde los tiempos en que establecí jueces para gobernar a mi pueblo, Israel. Y a ti, David, te haré descansar de todos tus enemigos.\n\nAdemás, yo, el Señor, te hago saber que te daré una dinastía; y cuando tus días se hayan cumplido y descanses para siempre con tus padres, engrandeceré a tu hijo, sangre de tu sangre, y consolidaré su reino. Yo seré para él un padre y él será para mí un hijo. Tu casa y tu reino permanecerán para siempre ante mí, y tu trono será estable eternamente’ “.\n\nPalabra de Dios."
+      },
+      "salmo_responsorial": {
+        "cita": "del salmo 88",
+        "respuesta": "Proclamaré sin cesar la misericordia del Señor.",
+        "texto": "Proclamaré sin cesar la misericordia del Señor y daré a conocer que su fidelidad es eterna, pues el Señor ha dicho: “Mi amor es para siempre y mi lealtad, más firme que los cielos.\n\nUn juramento hice a David, mi servidor, una alianza pacté con mi elegido: ‘Consolidaré tu dinastía para siempre y afianzaré tu trono eternamente’.\n\nEl me podrá decir: ‘Tú eres mi padre, el Dios que me protege y que me salva’. Yo jamás le retiraré mi amor, ni violaré el juramento que le hice”."
+      },
+      "aclamacion_evangelio": {
+        "texto": "R. Aleluya, aleluya.\nYo soy la esclava del Señor; que se cumpla en mí lo que me has dicho.\nR. Aleluya.",
+        "cita": "Lc 1, 38"
+      },
+      "evangelio": {
+        "titulo": "Concebirás y darás a luz un hijo.",
+        "cita": "Del santo Evangelio según san Lucas 1, 26-38",
+        "texto": "En aquel tiempo, el ángel Gabriel fue enviado por Dios a una ciudad de Galilea, llamada Nazaret, a una virgen desposada con un varón de la estirpe de David, llamado José. La virgen se llamaba María.\n\nEntró el ángel a donde ella estaba y le dijo: “Alégrate, llena de gracia, el Señor está contigo”. Al oír estas palabras, ella se preocupó mucho y se preguntaba qué querría decir semejante saludo.\n\nEl ángel le dijo: “No temas, María, porque has hallado gracia ante Dios. Vas a concebir y a dar a luz un hijo y le pondrás por nombre Jesús. Él será grande y será llamado Hijo del Altísimo; el Señor Dios le dará el trono de David, su padre, y él reinará sobre la casa de Jacob por los siglos y su reinado no tendrá fin”.\n\nMaría le dijo entonces al ángel: “¿Cómo podrá ser esto, puesto que yo permanezco virgen?” El ángel le contestó: “El Espíritu Santo descenderá sobre ti y el poder del Altísimo te cubrirá con su sombra. Por eso, el Santo, que va a nacer de ti, será llamado Hijo de Dios.\n\nAhí tienes a tu parienta Isabel, que a pesar de su vejez, ha concebido un hijo y ya va en el sexto mes la que llamaban estéril, porque no hay nada imposible para Dios”. María contestó: “Yo soy la esclava del Señor; cúmplase en mí lo que me has dicho”. Y el ángel se retiró de su presencia.\n\nPalabra del Señor.\n\nSe dice\n\nCredo.\n\nORACIÓN DE LOS FIELES:\n\nPidamos el auxilio del Señor, para que –apiadado del pobre y del oprimido– venga a salvar al mundo de sus males:\n\n1. Para que todos los fieles se dispongan a recibir a Cristo como lo recibió María y como ella conserven sus palabras en el corazón, roguemos al Señor.\n\n2. Para que aquellos hermanos que han abandonado las prácticas cristianas –pero que acudirán, sin embargo, a la iglesia en las próximas fiestas de Navidad– descubran la buena noticia del Evangelio, no como rayo fugaz, sino como luz permanente que ilumina y alegra toda su vida, roguemos al Señor.\n\n3. Para que las fiestas del nacimiento del Señor alejen las tinieblas de quienes viven sumergidos en dudas e incertidumbres y colmen los deseos de quienes se sienten descorazonados y tristes, roguemos al Señor.\n\n4. Para que el nacimiento de Cristo nos ayude a renunciar a los deseos mundanos y a vivir sobria y honradamente, esperando la aparición definitiva del Señor, roguemos al Señor.\n\nDios de bondad, que eliges a los humildes para llevar a término tus designios de salvación, escucha nuestras plegarias y concede a tu Iglesia los dones del Espíritu Santo, para que –a imitación de María– pueda alegrarse como madre feliz de una descendencia santa e incorruptible. Por Jesucristo, nuestro Señor."
+      },
+      "segunda_lectura": {
+        "titulo": "Se ha revelado el misterio oculto durante siglos.",
+        "cita": "De la carta del apóstol san Pablo a los romanos 16, 25-27",
+        "texto": "Hermanos: A aquel que puede darles fuerzas para cumplir el Evangelio que yo he proclamado, predicando a Cristo, conforme a la revelación del misterio, mantenido en secreto durante siglos, y que ahora, en cumplimiento del designio eterno de Dios, ha quedado manifestado por las Sagradas Escrituras, para atraer a todas las naciones a la obediencia de la fe, al Dios único, infinitamente sabio, démosle gloria, por Jesucristo, para siempre. Amén.\n\nPalabra de Dios."
+      }
+    },
+    "credo": true,
+    "oracion_ofrendas": "Que santifique, Señor, estos dones, colocados en tu altar, el mismo Espíritu Santo que fecundó con su poder el seno de la bienaventurada Virgen María. Por Jesucristo, nuestro Señor.",
+    "antifona_comunion": "Miren: la Virgen concebirá y dará a luz un hijo, a quien le pondrá el nombre de Emmanuel. (Is 7, 14)",
+    "oracion_comunion": "Habiendo recibido esta prenda de redención eterna, te rogamos, Dios todopoderoso, que, cuanto más se acerca el día de la festividad que nos trae la salvación, con tanto mayor fervor nos apresuremos a celebrar dignamente el misterio del nacimiento de tu Hijo. Él, que vive y reina por los siglos de los siglos. Puede utilizarse la fórmula de bendición solemne, p. 591 [598].",
+    "prefacio": {
+      "titulo": "Prefacio II o IV de Adviento, pp. 485 o 487 [486 o 488]",
+      "texto": "Se emplea el Prefacio II o IV de Adviento, pp. 485 o 487 [486 o 488] del Misal Romano."
+    },
+    "monicion_entrada": "que abres y nadie puede cerrar, cierras y nadie puede abrir, ven y libra a los cautivos que viven en tinieblas y en sombras de muerte!"
+  },
+  "2026-12-21": {
+    "fecha": "2026-12-21",
+    "dia_semana": "Lunes",
+    "tiempo_liturgico": "Adviento",
+    "color": "Morado",
+    "grado": "Feria",
+    "titulo_celebracion": "FERIA MAYOR DE ADVIENTO, “O Oriens” * “Oh Sol”, o Conmemoración de SAN PEDRO CANISIO, Presbítero y Doctor de la Iglesia MR pp. 154 y 853 [170 y 890] / Lecc I p. 410",
+    "celebracion": "FERIA MAYOR DE ADVIENTO, “O Oriens” * “Oh Sol”, o Conmemoración de SAN PEDRO CANISIO, Presbítero y Doctor de la Iglesia MR pp. 154 y 853 [170 y 890] / Lecc I p. 410",
+    "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
+    "antifona_entrada": "Pronto llegará el Señor que domina los pueblos, y será llamado Emmanuel, es decir, Dios-con-nosotros. (Cfr. Is 7, 14; 8, 10)",
+    "gloria": false,
+    "oracion_colecta": "Dios nuestro, que para defender la fe católica colmaste de fortaleza y sabiduría a san Pedro Canisio, presbítero, por su intercesión concede, a quienes buscan la verdad, la alegría de encontrarte, y a tu pueblo fiel la perseverancia en la confesión de tu nombre. Por nuestro Señor Jesucristo...",
+    "liturgia_palabra": {
+      "primera_lectura": {
+        "titulo": "En años pares",
+        "cita": "Primera Lectura",
+        "texto": "[Aquí viene mi amado saltando por los montes.]\n\nDel libro del Cantar de los Cantares\n\n2, 8-14\n\nAquí viene mi amado saltando por los montes, retozando por las colinas. Mi amado es como una gacela, es como un venadito, que se detiene detrás de nuestra tapia, espía por las ventanas y mira a través del enrejado.\n\nMi amado me habla así: “Levántate, amada mía, hermosa mía, y ven. Mira que el invierno ya pasó; han terminado las lluvias y se han ido.\n\nLas flores brotan ya sobre la tierra; ha llegado la estación de los cantos; el arrullo de las tórtolas se escucha en el campo; ya apuntan los frutos en la higuera y las viñas en flor exhalan su fragancia.\n\nLevántate, amada mía, hermosa mía, y ven. Paloma mía, que anidas en las hendiduras de las rocas, en las grietas de las peñas escarpadas, déjame ver tu rostro y hazme oír tu voz, porque tu voz es dulce y tu rostro encantador”.\n\nPalabra de Dios."
+      },
+      "salmo_responsorial": {
+        "cita": "del salmo 32",
+        "respuesta": "Demos gracias a Dios, al son del arpa.",
+        "texto": "Demos gracias a Dios, al son del arpa, que la lira acompañe nuestros cantos; cantemos en su honor nuevos cantares, al compás de instrumentos alabémoslo.\n\nLos proyectos de Dios duran por siempre; los planes de su amor, todos los siglos. Feliz la nación cuyo Dios es el Señor; dichoso el pueblo que escogió por suyo.\n\nEn el Señor está nuestra esperanza, pues él es nuestra ayuda y nuestro amparo; en el Señor se alegra el corazón y en él hemos confiado."
+      },
+      "aclamacion_evangelio": {
+        "texto": "R. Aleluya, aleluya.\nEmmanuel, rey y legislador nuestro, ven, Señor, a salvarnos.\nR. Aleluya."
+      },
+      "evangelio": {
+        "titulo": "¿Quién soy yo, para que la madre de mi Señor venga a verme?",
+        "cita": "Del santo Evangelio según san Lucas 1, 39-45",
+        "texto": "En aquellos días, María se encaminó presurosa a un pueblo de las montañas de Judea, y entrando en la casa de Zacarías, saludó a Isabel. En cuanto ésta oyó el saludo de María, la creatura saltó en su seno. Entonces Isabel quedó llena del Espíritu Santo, y levantando la voz, exclamó: “¡Bendita tú entre las mujeres y bendito el fruto de tu vientre! ¿Quién soy yo, para que la madre de mi Señor venga a verme? Apenas llegó tu saludo a mis oídos, el niño saltó de gozo en mi seno. Dichosa tú, que has creído, porque se cumplirá cuanto te fue anunciado de parte del Señor”.\n\nPalabra del Señor."
+      }
+    },
+    "credo": false,
+    "oracion_ofrendas": "Recibe benignamente, Señor, los dones de tu Iglesia, y, al concederle en tu misericordia que te los pueda ofrecer, haces al mismo tiempo que se conviertan en sacramento de nuestra salvación. Por Jesucristo, nuestro Señor.",
+    "antifona_comunion": "Dichosa tú, que has creído, porque se cumplirá cuanto te fue anunciado de parte del Señor. (L c 1, 45)",
+    "oracion_comunion": "Que la participación en estos divinos misterios, Señor, se convierta en permanente protección para tu pueblo, a fin de que, fervorosamente entregado a tu servicio, reciba en abundancia la salvación de alma y cuerpo. Por Jesucristo, nuestro Señor.",
+    "reflexion_homiletica": [
+      "La presencia misteriosa y eficaz del Verbo en el seno de la Virgen María, reaviva de inmediato su caridad hacia el prójimo. Es precisamente este amor solidario el que la empuja a emprender un largo y fatigoso viaje. De esta forma podrá ponerse, durante tres meses, al servicio de su prima Isabel. En este denso relato aparecen lo mismo la alegría de Isabel al encontrarse con María –la nueva y verdadera Arca de la Alianza (Cfr. 2 Sam 6, 1-5)– que la acción santificadora del Espíritu Santo que actúa sobre Juan, cuando él se encontraba todavía en el seno materno."
+    ],
+    "monicion_entrada": "Nace en Holanda. En Alemania entra en la Compañía de Jesús y ahí mismo transcurre la mayor parte de su vida. Profesor, predicador, catequista, escritor, misionero, lucha en todos los campos para impedir que el luteranismo se apodere de Alemania. Vive sus últimos años en Friburgo, Suiza (1521-1597)."
+  },
+  "2026-12-22": {
+    "fecha": "2026-12-22",
+    "dia_semana": "Martes",
+    "tiempo_liturgico": "Adviento",
+    "color": "Morado",
+    "grado": "Feria",
+    "titulo_celebracion": "FERIA MAYOR DE ADVIENTO, “O Rex gentium” * “Oh Rey de las naciones”.",
+    "celebracion": "FERIA MAYOR DE ADVIENTO, “O Rex gentium” * “Oh Rey de las naciones”.",
+    "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
+    "antifona_entrada": "¡Puertas, ábranse de par en par; agrándense portones eternos, porque va a entrar el rey de la gloria! (Sal 23, 7)",
+    "gloria": false,
+    "oracion_colecta": "Señor Dios, que mirando al hombre caído en la muerte del pecado, quisiste rescatarlo con la llegada de tu Unigénito, concede, a quienes confesamos con humilde fervor su encarnación, que merezcamos también gozar de la compañía de nuestro Redentor. Él, que vive y reina contigo en la unidad del Espíritu Santo y es Dios por los siglos de los siglos.",
+    "liturgia_palabra": {
+      "primera_lectura": {
+        "titulo": "Ana dio gracias por el nacimiento de Samuel.",
+        "cita": "Del primer libro de Samuel 1, 24-28",
+        "texto": "En aquellos días, Ana llevó a Samuel, que todavía era muy pequeño, a la casa del Señor, en Siló, y llevó también un novillo de tres años, un costal de harina y un odre de vino.\n\nUna vez sacrificado el novillo, Ana presentó el niño a Elí y le dijo: “Escúchame, señor: te juro por mi vida que yo soy aquella mujer que estuvo junto a ti, en este lugar, orando al Señor. Este es el niño que yo le pedía al Señor y que él me ha concedido. Por eso, ahora yo se lo ofrezco al Señor, para que le quede consagrado de por vida”. Y adoraron al Señor.\n\nPalabra de Dios."
+      },
+      "salmo_responsorial": {
+        "cita": "Salmo Responsorial",
+        "respuesta": "1 Sam 2",
+        "texto": "R. Mi corazón se alegra en Dios, mi salvador.\n\nMi corazón se alegra en el Señor, en Dios me siento yo fuerte y seguro. Ya puedo responder a mis contrarios, pues eres tú, Señor, el que me ayuda.\n\nEl arco de los fuertes se ha quebrado, los débiles se ven de fuerza llenos. Se ponen a servir por un mendrugo los antes satisfechos; y sin tener que trabajar, pueden saciar su hambre los hambrientos. Siete veces da a luz la que era estéril y la fecunda ya dejó de serlo.\n\nDa el Señor muerte y vida, deja morir y salva de la tumba; él es quien empobrece y enriquece, quien abate y encumbra.\n\nÉl levanta del polvo al humillado, al oprimido saca de su oprobio, para hacerlo sentar entre los príncipes en un trono glorioso."
+      },
+      "aclamacion_evangelio": {
+        "texto": "R. Aleluya, aleluya.\nRey de las naciones y piedra angular de la Iglesia, ven a salvar al hombre, que modelaste del barro.\nR. Aleluya."
+      },
+      "evangelio": {
+        "titulo": "Ha hecho en mí grandes cosas el que todo lo puede.",
+        "cita": "Del santo Evangelio según san Lucas 1, 46-56",
+        "texto": "En aquel tiempo, dijo María: “Mi alma glorifica al Señor\n\ny mi espíritu se llena de júbilo en Dios, mi salvador,\n\nporque\n\npuso sus ojos en la humildad de su esclava.\n\nDesde ahora me llamarán dichosa todas las generaciones, porque ha hecho en mí grandes cosas el que todo lo puede.\n\nSanto es su nombre, y su misericordia llega de generación en generación a los que lo temen.\n\nHa hecho sentir el poder de su brazo: dispersó a los de corazón altanero,\n\ndestronó a los potentados y exaltó a los humildes. A los hambrientos los colmó de bienes\n\ny a los ricos los despidió sin nada.\n\nAcordándose de su misericordia, vino en ayuda de Israel, su siervo,\n\ncomo lo había prometido a nuestros padres, a Abraham y a su descendencia, para siempre”.\n\nMaría permaneció con Isabel unos tres meses y luego regresó a su casa.\n\nPalabra del Señor."
+      }
+    },
+    "credo": false,
+    "oracion_ofrendas": "Llenos de confianza en tu bondad, acudimos, Señor, ante tu santo altar trayéndote nuestros dones, a fin de que, purificados por tu gracia, quedemos limpios por los mismos misterios que celebramos. Por Jesucristo, nuestro Señor.",
+    "antifona_comunion": "Proclama mi alma la grandeza del Señor, porque ha hecho en mí maravillas el Todopoderoso. (Lc 1, 46-49)",
+    "oracion_comunion": "Que la participación de tus sacramentos, Señor, nos llene de fortaleza, para que merezcamos salir al encuentro del Salvador, que está por llegar, acompañados por nuestras buenas obras, y así nos hagamos dignos del premio de la eterna felicidad. Por Jesucristo, nuestro Señor.",
+    "reflexion_homiletica": [
+      "El «Magnificat», inspirado en el célebre “cántico de Ana” –como nos lo recuerda hoy el Salmo Responsorial– es la celebración gozosa que resume toda la historia de la salvación y es, además, un maravilloso himno de gratitud. María confiesa que Dios ha hecho grandes cosas en ella, pero, al mismo tiempo, expresa la plena conciencia de su pequeñez. La «ley de la gracia» que se realiza en María tiene una validez universal. Sólo quien es consciente de su radical pobreza puede ser enriquecido con semejantes e inmerecidos bienes celestiales."
+    ],
+    "monicion_entrada": "¡Oh Rey de las naciones y deseado de los pueblos, piedra angular de la Iglesia, que haces de dos pueblos uno solo, ven y salva al hombre que formaste del barro de la tierra!"
+  },
+  "2026-12-23": {
+    "fecha": "2026-12-23",
+    "dia_semana": "Miércoles",
+    "tiempo_liturgico": "Adviento",
+    "color": "Morado",
+    "grado": "Feria",
+    "titulo_celebracion": "FERIA MAYOR DE ADVIENTO, “O Emmanuel” * “Oh, Emmanuel”, o Conmemoración de SAN JUAN DE KETY, Presbítero ¡Oh Emmanuel, rey y legislador nuestro, esperanza de las naciones y salvador de los pueblos, ven a salvarnos, Señor Dios nuestro!",
+    "celebracion": "FERIA MAYOR DE ADVIENTO, “O Emmanuel” * “Oh, Emmanuel”, o Conmemoración de SAN JUAN DE KETY, Presbítero ¡Oh Emmanuel, rey y legislador nuestro, esperanza de las naciones y salvador de los pueblos, ven a salvarnos, Señor Dios nuestro!",
+    "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
+    "antifona_entrada": "Un niño nos nacerá y será llamado Dios todopoderoso, en él serán bendecidos todos los pueblos de la tierra. (Cfr. Is 9, 6; Sal 71, 17)",
+    "gloria": false,
+    "oracion_colecta": "Concédenos, Dios todopoderoso, que, a ejemplo de san Juan de Kety, presbítero, progresemos en la sabiduría de los santos y, siendo misericordiosos con todos, alcancemos tu perdón. Por nuestro Señor Jesucristo...",
+    "liturgia_palabra": {
+      "primera_lectura": {
+        "titulo": "Les enviaré al profeta Elías, antes de que llegue el día del Señor.",
+        "cita": "Del libro del profeta Malaquías 3, 1-4. 23-24",
+        "texto": "Esto dice el Señor: “He aquí que yo envío a mi mensajero. Él preparará el camino delante de mí. De improviso entrará en el santuario el Señor, a quien ustedes buscan, el mensajero de la alianza a quien ustedes desean. Miren: Ya va entrando, dice el Señor de los ejércitos.\n\n¿Quién podrá soportar el día de su venida? ¿Quién quedará en pie cuando aparezca? Será como fuego de fundición, como la lejía de los lavanderos. Se sentará como un fundidor que refina la plata; como a la plata y al oro, refinará a los hijos de Leví y así podrán ellos ofrecer, como es debido, las ofrendas al Señor. Entonces agradará al Señor la ofrenda de Judá y de Jerusalén, como en los días pasados, como en los años antiguos. He aquí que yo les enviaré al profeta Elías, antes de que llegue el día del Señor, día grande y terrible. Él reconciliará a los padres con los hijos y a los hijos con los padres, para que no tenga yo que venir a destruir la tierra”.\n\nPalabra de Dios."
+      },
+      "salmo_responsorial": {
+        "cita": "del salmo 24",
+        "respuesta": "Descúbrenos, Señor, al Salvador.",
+        "texto": "Descúbrenos, Señor, tus caminos, guíanos con la verdad de tu doctrina. Tú eres nuestro Dios y salvador y tenemos en ti nuestra esperanza.\n\nPorque el Señor es recto y bondadoso, indica a los pecadores el sendero, guía por la senda recta a los humildes y descubre a los pobres sus caminos.\n\nCon quien guarda su alianza y sus mandatos el Señor es leal y bondadoso. El Señor se descubre a quien lo teme y le enseña el sentido de su alianza."
+      },
+      "aclamacion_evangelio": {
+        "texto": "R. Aleluya, aleluya.\nRey de las naciones y piedra angular de la Iglesia, ven a salvar al hombre, que modelaste del barro.\nR. Aleluya."
+      },
+      "evangelio": {
+        "titulo": "Nacimiento de Juan el Bautista.",
+        "cita": "Del santo Evangelio según san Lucas 1, 57-66",
+        "texto": "Por aquellos días, le llegó a Isabel la hora de dar a luz y tuvo un hijo. Cuando sus vecinos y parientes se enteraron de que el Señor le había manifestado tan grande misericordia, se regocijaron con ella.\n\nA los ocho días fueron a circuncidar al niño y le querían poner Zacarías, como su padre; pero la madre se opuso, diciéndoles: “No. Su nombre será Juan”. Ellos le decían: “Pero si ninguno de tus parientes se llama así”. Entonces le preguntaron por señas al padre cómo quería que se llamara el niño. Él pidió una tablilla y escribió: “Juan es su nombre”. Todos se quedaron extrañados. En ese momento a Zacarías se le soltó la lengua, recobró el habla y empezó a bendecir a Dios.\n\nUn sentimiento de temor se apoderó de los vecinos, y en toda la región montañosa de Judea se comentaba este suceso. Cuantos se enteraban de ello se preguntaban impresionados: “¿Qué va a ser de este niño?” Esto lo decían, porque realmente la mano de Dios estaba con él.\n\nPalabra del Señor."
+      }
+    },
+    "credo": false,
+    "oracion_ofrendas": "Que esta oblación, en la que se halla la plenitud del culto divino, Señor, sea completamente agradable a tus ojos, para que celebremos con alma purificada el nacimiento de nuestro Redentor. Él, que vive y reina por los siglos de los siglos.",
+    "antifona_comunion": "Miren que estoy a la puerta y llamo, dice el Señor; si alguno oye mi voz y me abre, entraré en su casa y cenaré con él y él conmigo. (Ap 3, 20)",
+    "oracion_comunion": "Alimentados, Señor, con el don del cielo te pedimos nos concedas bondadoso tu paz para que cuando venga tu Hijo muy amado, podamos recibirlo con las lámparas encendidas. Él, que vive y reina por los siglos de los siglos.",
+    "reflexion_homiletica": [
+      "En este pasaje del Evangelio de san Lucas emerge ya con excepcional claridad la vocación del Bautista, precursor del Mesías. Dios mismo interviene en la imposición del nombre al niño. Un nombre que será, además, símbolo de su original personalidad y de su futura misión. Efectivamente, «Juan», en hebreo, significa nada menos que: «Dios ha hecho gracia». El nacimiento de un «santo» ha de constituir siempre y para todos motivos de gran alegría. Su singular presencia debería ser por sí misma un don de Dios a la humanidad y un apreciado augurio de expansiva y creciente renovación espiritual."
+    ],
+    "monicion_entrada": "Sacerdote polaco, enseñó filosofía y teología en la Universidad de Cracovia. Era un brillante profesor, lleno de sabiduría. Destacaba todavía más por su amor a los pobres y su espíritu de penitencia. Convencido del valor de las peregrinaciones, fue a venerar, en Jerusalén, el Santo Sepulcro. En cuatro ocasiones visitó Roma (1390-1473)."
+  },
+  "2026-12-24": {
+    "fecha": "2026-12-24",
+    "dia_semana": "Jueves",
+    "tiempo_liturgico": "Adviento",
+    "color": "Morado",
+    "grado": "Feria",
+    "titulo_celebracion": "FERIA MAYOR DE ADVIENTO, En la Misa Matutina",
+    "celebracion": "FERIA MAYOR DE ADVIENTO, En la Misa Matutina",
+    "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
+    "antifona_entrada": "He aquí que llega ya la plenitud de los tiempos, cuando Dios envió a su Hijo a la tierra. Cfr. Ex 16, 6-7 Esta noche sabrán que el Señor vendrá a salvarnos y por la mañana contemplarán su gloria. (Cfr. Gál 4, 4)",
+    "gloria": true,
+    "oracion_colecta": "Apresúrate, Señor Jesús, no tardes más, para que, a quienes confiamos en tu bondad, nos reanime el consuelo de tu venida. Tú que vives y reinas con el Padre en la unidad del Espíritu Santo y eres Dios por los siglos de los siglos. Señor Dios, que cada año nos alegras con la esperanza de nuestra redención, concédenos que a tu mismo Hijo Unigénito, a quien acogemos llenos de gozo como Redentor, merezcamos también acogerlo llenos de confianza, cuando venga como Juez. Él, que vive y reina contigo en la unidad del Espíritu Santo y es Dios por los siglos de los siglos.",
+    "liturgia_palabra": {
+      "primera_lectura": {
+        "titulo": "El reino de David permanecerá para siempre en presencia del Señor.",
+        "cita": "Del segundo libro de Samuel 7, 1-5. 8-12. 14a. 16",
+        "texto": "Tan pronto como el rey David se instaló en su palacio y el Señor le concedió descansar de todos los enemigos que lo rodeaban, el rey dijo al profeta Natán: “¿Te has dado cuenta de que yo vivo en una mansión de cedro, mientras el arca de Dios sigue alojada en una tienda de campaña?” Natán le respondió: “Anda y haz todo lo que te dicte el corazón, porque el Señor está contigo”.\n\nAquella misma noche habló el Señor a Natán y le dijo: “Ve y dile a mi siervo David que el Señor le manda decir esto: ‘¿Piensas que vas a ser tú el que me construya una casa para que yo habite en ella? Yo te saqué de los apriscos y de andar tras las ovejas, para que fueras el jefe de mi pueblo, Israel. Yo estaré contigo en todo lo que emprendas, acabaré con tus enemigos y te haré tan famoso como los hombres más famosos de la tierra.\n\nLe asignaré un lugar a mi pueblo, Israel; lo plantaré allí para que habite en su propia tierra. Vivirá tranquilo y sus enemigos ya no lo oprimirán más, como lo han venido haciendo desde los tiempos en que establecí jueces para gobernar a mi pueblo, Israel. Y a ti, David, te haré descansar de todos tus enemigos.\n\nAdemás, yo, el Señor, te hago saber que te daré una dinastía; y cuando tus días se hayan cumplido y descanses para siempre con tus padres, engrandeceré a tu hijo, sangre de tu sangre, y consolidaré su reino. Yo seré para él un padre y él será para mí un hijo. Tu casa y tu reino permanecerán para siempre ante mí, y tu trono será estable eternamente’ “.\n\nPalabra de Dios.\n\n[El Señor se ha complacido en ti.]\n\nDel libro del profeta Isaías\n\n62, 1-5\n\nPor amor a Sión no me callaré y por amor a Jerusalén no me daré reposo, hasta que surja en ella esplendoroso el justo y brille su salvación como una antorcha.\n\nEntonces las naciones verán tu justicia, y tu gloria todos los reyes. Te llamarán con un nombre nuevo, pronunciado por la boca del Señor. Serás corona de gloria en la mano del Señor y diadema real en la palma de su mano.\n\nYa no te llamarán “Abandonada”, ni a tu tierra, “Desolada”; a ti te llamarán “Mi complacencia” y a tu tierra, “Desposada”, porque el Señor se ha complacido en ti y se ha desposado con tu tierra.\n\nComo un joven se desposa con una doncella, se desposará contigo tu hacedor; como el esposo se alegra con la esposa, así se alegrará tu Dios contigo.\n\nPalabra de Dios."
+      },
+      "salmo_responsorial": {
+        "cita": "del salmo 88",
+        "respuesta": "Proclamaré sin cesar la misericordia del Señor.",
+        "texto": "Proclamaré sin cesar la misericordia del Señor y daré a conocer que su fidelidad es eterna, pues el Señor ha dicho: “Mi amor es para siempre y mi lealtad, más firme que los cielos.\n\nUn juramento hice a David, mi servidor, una alianza pacté con mi elegido: ‘Consolidaré tu dinastía para siempre y afianzaré tu trono eternamente’.\n\nÉl me podrá decir: ‘Tú eres mi padre, el Dios que me protege y que me salva’. Yo jamás le retiraré mi amor, ni violaré el juramento que le hice”.\n\ndel salmo 88\n\nR. Proclamaré sin cesar la misericordia del Señor.\n\n“Un juramento hice a David mi servidor, una alianza pacté con mi elegido: ‘Consolidaré tu dinastía para siempre y afianzaré tu trono eternamente’.\n\nÉl me podrá decir: ‘Tú eres mi padre, el Dios que me protege y que me salva’. Yo jamás le retiraré mi amor ni violaré el juramento que le hice”.\n\nSeñor, feliz el pueblo que te alaba y que a tu luz camina, que en tu nombre se alegra a todas horas y al que llena de orgullo tu justicia."
+      },
+      "aclamacion_evangelio": {
+        "texto": "R. Aleluya, aleluya.\nSol refulgente de justicia y esplendor de la luz eterna, ven a iluminar a los que yacen en las tinieblas y en las sombras de la muerte.\nR. Aleluya.\nR. Aleluya, aleluya.\nMañana será destruida la maldad en la tierra y reinará sobre nosotros el Salvador del mundo.\nR. Aleluya."
+      },
+      "evangelio": {
+        "titulo": "Nos visitará el sol que nace de lo alto.",
+        "cita": "Del santo Evangelio según san Lucas 1, 67-79",
+        "texto": "En aquel tiempo, Zacarías, padre de Juan, lleno del Espíritu Santo, profetizó diciendo:\n\n“Bendito sea el Señor, Dios de Israel,\n\nporque ha visitado y redimido a su pueblo, y ha hecho surgir en favor nuestro un poderoso salvador en la casa de David, su siervo. Así lo había anunciado desde antiguo, por boca de sus santos profetas: que nos salvaría de nuestros enemigos y de las manos de todos los que nos aborrecen, para mostrar su misericordia a nuestros padres y acordarse de su santa alianza.\n\nEl Señor juró a nuestro padre Abraham concedernos que, libres ya de nuestros enemigos, lo sirvamos sin temor, en santidad y justicia delante de él, todos los días de nuestra vida.\n\nY a ti, niño, te llamarán profeta del Altísimo, porque irás\n\ndelante del Señor a preparar sus caminos\n\ny a anunciar a su pueblo la salvación, mediante el perdón de los pecados.\n\nPor la entrañable misericordia de nuestro Dios, nos visitará el sol que nace de lo alto,\n\npara iluminar a los que viven en tinieblas y en sombras de muerte,\n\npara guiar nuestros pasos por el camino de la paz”.\n\nPalabra del Señor.\n\n[forma breve]\n\n[Dará a luz un hijo y tú le pondrás el nombre de Jesús.]\n\nDel santo Evangelio según san Mateo\n\n1, 1-25\n\nCristo vino al mundo de la siguiente manera: Estando María, su madre, desposada con José, y antes de que vivieran juntos, sucedió que ella, por obra del Espíritu Santo, estaba esperando un hijo. José, su esposo, que era hombre justo, no queriendo ponerla en evidencia, pensó dejarla en secreto.\n\nMientras pensaba en estas cosas, un ángel del Señor le dijo en sueños: “José, hijo de David, no dudes en recibir en tu casa a María, tu esposa, porque ella ha concebido por obra del Espíritu Santo. Dará a luz un hijo y tú le pondrás el nombre de Jesús, porque él salvará a su pueblo de sus pecados”.\n\nTodo esto sucedió para que se cumpliera lo que había dicho el Señor por boca del profeta Isaías:\n\nHe aquí que la virgen concebirá y dará a luz un hijo, a quien pondrán el nombre de Emmanuel, que quiere decir Dios-con-nosotros.\n\nCuando José despertó de aquel sueño, hizo lo que le había mandado el ángel del Señor y recibió a su esposa. Y sin que él hubiera tenido relaciones con ella, María dio a luz un hijo y él le puso por nombre Jesús.\n\nPalabra del Señor.\n\nSe dice\n\nCredo.\n\nA las palabras: Y por obra… todos se arrodillan."
+      },
+      "segunda_lectura": {
+        "titulo": "Testimonio de Pablo acerca de Cristo, hijo de David.",
+        "cita": "Del libro de los Hechos de los Apóstoles 13, 16-17. 22-25",
+        "texto": "Al llegar Pablo a Antioquía de Pisidia, se puso de pie en la sinagoga y haciendo una señal para que se callaran, dijo:\n\n“Israelitas y cuantos temen a Dios, escuchen: el Dios del pueblo de Israel eligió a nuestros padres y engrandeció al pueblo, cuando éste vivía como forastero en Egipto. Después los sacó de ahí con todo poder. Les dio por rey a David, de quien hizo esta alabanza:\n\nHe hallado a David, hijo de Jesé, hombre según mi corazón, quien realizará todos mis designios.\n\nDel linaje de David, conforme a la promesa, Dios hizo nacer para Israel un salvador: Jesús. Juan preparó su venida, predicando a todo el pueblo de Israel un bautismo de penitencia, y hacia el final de su vida, Juan decía: ‘Yo no soy el que ustedes piensan. Después de mí viene uno a quien no merezco desatarle las sandalias’ “.\n\nPalabra de Dios."
+      }
+    },
+    "credo": true,
+    "oracion_ofrendas": "Acepta benignamente, Señor, los dones que te presentamos, para que, al recibirlos, quedemos limpios de pecado y merezcamos estar listos, con el alma purificada, para recibir la venida gloriosa de tu Hijo. Por Jesucristo, nuestro Señor. Concédenos, Señor, iniciar la celebración de esta solemnidad con una voluntad tan grande de servirte, como merece la manifestación del comienzo de nuestra redención. Por Jesucristo, nuestro Señor. Si se utiliza el Canon romano, se dice Reunidos en comunión... propio, p. 557 [559]. En las otras Plegarias eucarísticas también se dicen las partes propias para esta Misa.",
+    "antifona_comunion": "Bendito sea el Señor Dios de Israel, porque ha visitado y redimido a su pueblo. Cfr. Is 40, 5 Se manifestará la gloria del Señor y todos verán la salvación que viene de Dios. (Lc 1, 68)",
+    "oracion_comunion": "Renovados por este admirable don tuyo, concédenos Señor, que, así como hemos preparado la fiesta del admirable nacimiento de tu Hijo, de la misma manera alcancemos un día, gozosos, los premios eternos. Él, que vive y reina por los siglos de los siglos. 24 jueves Blanco Solemnidad, LA NATIVIDAD DEL SEÑOR En la Misa Vespertina de la Vigilia MR p.161 [175] / Lecc. I p. 422 Esta Misa se dice en la tarde del 24 de diciembre, antes o después de las primeras vísperas de la Navidad. Concede, Señor, que nos reanime la conmemoración del nacimiento de tu Hijo Unigénito, de cuyo misterio celestial hemos comido y bebido. Él, que vive y reina por los siglos de los siglos. Puede utilizarse la fórmula de bendición solemne, p. 592 [599 ].",
+    "prefacio": {
+      "titulo": "Prefacio I-III de Navidad",
+      "texto": "Se emplea el Prefacio I-III de Navidad del Misal Romano."
+    },
+    "reflexion_homiletica": [
+      "Después de haber estado mudo por largo tiempo, el anciano Zacarías recobra el habla y ahora, diríamos, “presta” de buen grado su voz al Espíritu Santo. En el «Benedictus» Zacarías bendice y da gracias al Señor por el cumplimiento de las promesas hechas a Abraham y a David. Signo de esa fidelidad es el nacimiento de Juan el Bautista, que consistirá en prepararle el camino al Mesías. La intervención del precursor abre así paso al Salvador, a quien celebraremos en la “Nochebuena”, y que nos brinda una gozosa y esperanzadora visión del futuro.",
+      "Jesús es el legítimo heredero de las promesas. En Él la espera y toda la historia bíblica tienen su pleno cumplimiento. Con el pasaje de la «Anunciación a José» se nos presenta la entrada de Cristo en la historia humana. Una entrada que no proviene de “semilla” terrenal, sino que es obra de Dios. Así José comprende su misión y, al darle por indicaciones angélicas el nombre al Niño, le transmite la línea oficial de la ascendencia davídica, en la que el Mesías tendrá que manifestarse, al actuar y salvar."
+    ]
+  },
+  "2026-12-25": {
+    "fecha": "2026-12-25",
+    "dia_semana": "Viernes",
+    "tiempo_liturgico": "Octava de Navidad",
+    "color": "Blanco",
+    "grado": "Solemnidad",
+    "titulo_celebracion": "Solemnidad con Octava, LA NATIVIDAD DEL SEÑOR MISA DE NOCHE BUENA MONICIONES: ENTRADA: 1ª. LECTURA: 2ª. LECTURA:",
+    "celebracion": "Solemnidad con Octava, LA NATIVIDAD DEL SEÑOR MISA DE NOCHE BUENA MONICIONES: ENTRADA: 1ª. LECTURA: 2ª. LECTURA:",
+    "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
+    "antifona_entrada": "El Señor me dijo: Tú eres mi Hijo, yo te he engendrado hoy. Cfr. Is 9, 2. 6; Lc 1, 33 Hoy brillará una luz sobre nosotros porque nos ha nacido el Señor; se le llamará Admirable, Dios, Príncipe de la paz, Padre del mundo futuro, y su Reino no tendrá fin. Is 9, 6 Un niño nos ha nacido, un hijo se nos ha dado; lleva sobre sus hombros el imperio y su nombre será Ángel del gran consejo. (Sal 2, 7)",
+    "gloria": true,
+    "oracion_colecta": "Señor Dios, que hiciste resplandecer esta noche santísima con la claridad de Cristo, luz verdadera, concede a quienes hemos conocido los misterios de esa luz en la tierra, que podamos disfrutar también de su gloria en el cielo. Por nuestro Señor Jesucristo... Concede, Dios todopoderoso, que, al vernos envueltos en la luz nueva de tu Palabra hecha carne, resplandezca por nuestras buenas obras, lo que por la fe brilla en nuestras almas. Por nuestro Señor Jesucristo... Señor Dios, que de manera admirable creaste la naturaleza humana y, de modo aún más admirable, la restauraste, concédenos compartir la divinidad de aquel que se dignó compartir nuestra humanidad. Él, que vive y reina contigo en la unidad del Espíritu Santo y es Dios por los siglos de los siglos.",
+    "liturgia_palabra": {
+      "primera_lectura": {
+        "titulo": "Un hijo nos ha nacido.",
+        "cita": "Del libro del profeta Isaías 9, 1-3. 5-6",
+        "texto": "El pueblo que caminaba en tinieblas vio una gran luz; sobre los que vivían en tierra de sombras, una luz resplandeció.\n\nEngrandeciste a tu pueblo e hiciste grande su alegría. Se gozan en tu presencia como gozan al cosechar, como se alegran al repartirse el botín. Porque tú quebrantaste su pesado yugo, la barra que oprimía sus hombros y el cetro de su tirano, como en el día de Madián.\n\nPorque un niño nos ha nacido, un hijo se nos ha dado; lleva sobre sus hombros el signo del imperio y su nombre será: “Consejero admirable”, “Dios poderoso”, “Padre sempiterno”, “Príncipe de la paz”; para extender el principado con una paz sin límites sobre el trono de David y sobre su reino; para establecerlo y consolidarlo con la justicia y el derecho, desde ahora y para siempre. El celo del Señor lo realizará.\n\nPalabra de Dios.\n\n[Mira a tu salvador que llega.]\n\nDel libro del profeta Isaías\n\n62, 11-12\n\nEscuchen lo que el Señor hace oír hasta el último rincón de la tierra: “Digan a la hija de Sión: Mira que ya llega tu salvador. El premio de su victoria lo acompaña y su recompensa lo precede. Tus hijos serán llamados ‘Pueblo santo’, ‘Redimidos del Señor’, y a ti te llamarán ‘Ciudad deseada, Ciudad no abandonada’ “\n\nPalabra de Dios.\n\n[La tierra entera verá la salvación que viene de nuestro Dios.]\n\nDel libro del profeta Isaías\n\n52, 7-10\n\n¡Qué hermoso es ver correr sobre los montes al mensajero que anuncia la paz, al mensajero que trae la buena nueva, que pregona la salvación, que dice a Sión: “Tu Dios es rey”!\n\nEscucha: Tus centinelas alzan la voz y todos a una gritan alborozados, porque ven con sus propios ojos al Señor, que retorna a Sión.\n\nProrrumpan en gritos de alegría, ruinas de Jerusalén, porque el Señor rescata a su pueblo, consuela a Jerusalén. Descubre el Señor su santo brazo a la vista de todas las naciones. Verá la tierra entera la salvación que viene de nuestro Dios.\n\nPalabra de Dios."
+      },
+      "salmo_responsorial": {
+        "cita": "del salmo 95",
+        "respuesta": "Hoy nos ha nacido el Salvador.",
+        "texto": "Cantemos al Señor un canto nuevo, que le cante al Señor toda la tierra; cantemos al Señor y bendigámoslo.\n\nProclamemos su amor día tras día, su grandeza anunciemos a los pueblos; de nación en nación, sus maravillas.\n\nAlégrense los cielos y la tierra, retumbe el mar y el mundo submarino. Salten de gozo el campo y cuanto encierra, manifiesten los bosques regocijo.\n\nRegocíjese todo ante el Señor, porque ya viene a gobernar el orbe. Justicia y rectitud serán las normas con las que rija a todas las naciones.\n\ndel salmo 96\n\nR. Reina el Señor, alégrese la tierra.\n\nReina el Señor, alégrese la tierra; cante de regocijo el mundo entero. Los cielos pregonan su justicia, su inmensa gloria ven todos los pueblos.\n\nAmanece la luz para el justo y la alegría para los rectos de corazón. Alégrense, justos, con el Señor y bendigan su santo nombre.\n\ndel salmo 97\n\nR. Toda la tierra ha visto al Salvador.\n\nCantemos al Señor un canto nuevo, pues ha hecho maravillas. Su diestra y su santo brazo le han dado la victoria.\n\nEl Señor ha dado a conocer su victoria y ha revelado a las naciones su justicia. Una vez más ha demostrado Dios su amor y su lealtad hacia Israel.\n\nLa tierra entera ha contemplado la victoria de nuestro Dios. Que todos los pueblos y naciones aclamen con júbilo al Señor.\n\nCantemos al Señor al son del arpa, suenen los instrumentos. Aclamemos al son de los clarines al Señor, nuestro rey."
+      },
+      "aclamacion_evangelio": {
+        "texto": "R. Aleluya, aleluya.\nLes anuncio una gran alegría: Hoy nos ha nacido el Salvador, que es Cristo, el Señor.\nR. Aleluya.\nLc 2, 14\nR. Aleluya, aleluya.\nGloria a Dios en las alturas y en la tierra paz a los hombres de buena voluntad.\nR. Aleluya.\nR. Aleluya, aleluya.\nUn día sagrado ha brillado para nosotros. Vengan naciones, y adoren al Señor, porque hoy ha descendido una gran luz sobre la tierra.\nR. Aleluya.\nLo que va entre […] se puede omitir por motivos pastorales.",
+        "cita": "Cfr. Lc 2, 10-11"
+      },
+      "evangelio": {
+        "titulo": "Santo Evangelio",
+        "cita": "[Lc 2, 1-14] La primera manifestación",
+        "texto": "del admirable nacimiento de Jesús no es a los sabios y poderosos, sino a unos humildes pastores… Con todo, la proclamación de los ángeles confirma la identidad mesiánica del Niño de Belén.\n\nOFRENDAS:\n\nAl presentar nuestros dones al Señor, agradezcámosle el que se ha dignado compartir nuestra pobre condición humana… Con su entrega sin reservas por nosotros, Él quiere hacernos partícipes de su condición divina.\n\nCOMUNIÓN:\n\nHoy Jesús se nos ofrece de nuevo y de una forma muy especial... Con renovado fervor, acerquémonos a recibirlo en la santa comunión, pidiéndole que su venida traiga prosperidad a nuestros hogares.\n\nDESPEDIDA:\n\nCristo –el Príncipe de paz– nos envía ahora al mundo a ser signos de su presencia salvadora… ¡Que, al tratar de ser mejores, logremos sembrar armonía y bienestar a nuestro alrededor!\n\n[Hoy nos ha nacido el Salvador.]\n\nDel santo Evangelio según san Lucas\n\n2, 1-14\n\nPor aquellos días, se promulgó un edicto de César Augusto, que ordenaba un censo de todo el imperio. Este primer censo se hizo cuando Quirino era gobernador de Siria. Todos iban a empadronarse, cada uno en su propia ciudad; así es que también José, perteneciente a la casa y familia de David, se dirigió desde la ciudad de Nazaret, en Galilea, a la ciudad de David, llamada Belén, para empadronarse, juntamente con María, su esposa, que estaba encinta.\n\nMientras estaban ahí, le llegó a María el tiempo de dar a luz y tuvo a su hijo primogénito; lo envolvió en pañales y lo recostó en un pesebre, porque no hubo lugar para ellos en la posada.\n\nEn aquella región había unos pastores que pasaban la noche en el campo, vigilando por turno sus rebaños. Un ángel del Señor se les apareció y la gloria de Dios los envolvió con su luz y se llenaron de temor. El ángel les dijo: “No teman. Les traigo una buena noticia, que causará gran alegría a todo el pueblo: hoy les ha nacido, en la ciudad de David, un salvador, que es el Mesías, el Señor. Esto les servirá de señal: encontrarán al niño envuelto en pañales y recostado en un pesebre”.\n\nDe pronto se le unió al ángel una multitud del ejército celestial, que alababa a Dios, diciendo: “¡Gloria a Dios en el cielo, y en la tierra paz a los hombres de buena voluntad!”\n\nPalabra del Señor.\n\nSe dice\n\nCredo.\n\nA las palabras: Y por obra... todos se arrodillan.\n\nORACIÓN DE LOS FIELES:\n\nCon una fe llena de gozo, unámonos a los cristianos de todo el mundo y oremos para que la salvación inaugurada con el nacimiento de nuestro Señor Jesucristo llegue a todos los confines de la tierra:\n\n1. Para que los hijos de la Iglesia –que celebran hoy con alegría el misterio de la Navidad– renazcan a una nueva vida de justicia, de amor y de paz, roguemos al Señor.\n\n2. Para que todos los hombres lleguen a conocer a Cristo, el Señor, y se reúnan alrededor del que ha venido a buscar y a salvar a los que estaban perdidos, roguemos al Señor. 3. Para que el Hijo de Dios –que ha querido compartir nuestra naturaleza humana– dé alegría a los que lloran, salud a los enfermos, ayuda a los moribundos y consuelo a los que en estas fiestas se sienten solos y tristes, roguemos al Señor. 4. Para que crezca en nuestras familias –reunidas en estas fiestas– la fe en Jesús, Hijo de Dios y Salvador nuestro, roguemos al Señor.\n\nSeñor Jesucristo, que por el misterio de la Navidad has querido compartir las fatigas y limitaciones de la familia humana, escucha las oraciones de tu Iglesia y haz que arraigue en nosotros la certeza de que la vida eterna consiste en conocer al Padre y en aceptarte a ti como su Enviado, que vives y reinas por los siglos de los siglos.\n\n[Lc 2, 15-20] El relato evangélico nos\n\ndescribe la presurosa caminata de los pastores, que mutuamente se animan a ir a Belén… Después del anuncio recibido de parte de los ángeles, su vida ya no será la misma.\n\nOFRENDAS:\n\nAl presentar nuestros dones al Señor, agradezcámosle el que se ha dignado compartir nuestra pobre condición humana… Con su entrega sin reservas por nosotros, Él quiere hacernos partícipes de su condición divina.\n\nCOMUNIÓN:\n\nHoy Jesús se nos ofrece de nuevo y de una forma muy especial... Con renovado fervor, acerquémonos a recibirlo en la santa comunión, pidiéndole que su venida traiga prosperidad a nuestros hogares.\n\nDESPEDIDA:\n\nCristo –el Príncipe de paz– nos envía ahora al mundo a ser signos de su presencia salvadora… ¡Que, al tratar de ser mejores, logremos sembrar armonía y bienestar a nuestro alrededor!\n\n[Los pastores encontraron a María, a José y al niño.]\n\nDel santo Evangelio según san Lucas\n\n2, 15-20\n\nCuando los ángeles los dejaron para volver al cielo, los pastores se dijeron unos a otros: “Vayamos hasta Belén, para ver eso que el Señor nos ha anunciado”.\n\nSe fueron, pues, a toda prisa y encontraron a María, a José y al niño, recostado en el pesebre. Después de verlo, contaron lo que se les había dicho de aquel niño, y cuantos los oían quedaban maravillados.\n\nMaría, por su parte, guardaba todas estas cosas y las meditaba en su corazón. Los pastores se volvieron a sus campos, alabando y glorificando a Dios por todo cuanto habían visto y oído, según lo que se les había anunciado.\n\nPalabra del Señor.\n\nSe dice\n\nCredo.\n\nA las palabras: Y por obra... todos se arrodillan.\n\nORACIÓN DE LOS FIELES: Como en la Misa de Noche Buena. Pág 124\n\n[Jn 1, 1-18] San Juan nos presenta a\n\ncontinuación una bella síntesis de todo su evangelio… Esta página maravillosa es, a la vez, una profunda interpretación del proyecto de Dios realizado en la encarnación del Verbo.\n\nOFRENDAS:\n\nAl presentar nuestros dones al Señor, agradezcámosle el que se ha dignado compartir nuestra pobre condición humana… Con su entrega sin reservas por nosotros, Él quiere hacernos partícipes de su condición divina.\n\nCOMUNIÓN:\n\nHoy Jesús se nos ofrece de nuevo y de una forma muy especial... Con renovado fervor, acerquémonos a recibirlo en la santa comunión, pidiéndole que su venida traiga prosperidad a nuestros hogares.\n\nDESPEDIDA:\n\nCristo –el Príncipe de paz– nos envía ahora al mundo a ser signos de su presencia salvadora… ¡Que, al tratar de ser mejores, logremos sembrar armonía y bienestar a nuestro alrededor!\n\n[Aquel que es la Palabra se hizo hombre y habitó entre nosotros.]\n\nDel santo Evangelio según san Juan\n\n1, 1-18\n\nEn el principio ya existía aquel que es la Palabra, y aquel que es la Palabra estaba con Dios y era Dios. Ya en el principio él estaba con Dios. Todas las cosas vinieron a la existencia por él y sin él nada empezó de cuanto existe. Él era la vida, y la vida era la luz de los hombres. La luz brilla en las tinieblas y las tinieblas no la recibieron.\n\n[Hubo un hombre enviado por Dios, que se llamaba Juan. Este vino como testigo, para dar testimonio de la luz, para que todos creyeran por medio de él. Él no era la luz, sino testigo de la luz.]\n\nAquel que es la Palabra era la luz verdadera, que ilumina a todo hombre que viene a este mundo. En el mundo estaba; el mundo había sido hecho por él y, sin embargo, el mundo no lo conoció.\n\nVino a los suyos y los suyos no lo recibieron; pero a todos los que lo recibieron les concedió poder llegar a ser hijos de Dios, a los que creen en su nombre, los cuales no nacieron de la sangre, ni del deseo de la carne, ni por voluntad del hombre, sino que nacieron de Dios.\n\nY aquel que es la Palabra se hizo hombre y habitó entre nosotros. Hemos visto su gloria, gloria que le corresponde como a Unigénito del Padre, lleno de gracia y de verdad.\n\n[Juan el Bautista dio testimonio de él, clamando: “A éste me refería cuando dije: ‘El que viene después de mí, tiene precedencia sobre mí, porque ya existía antes que yo’ “.]\n\nDe su plenitud hemos recibido todos gracia sobre gracia. Porque la ley fue dada por medio de Moisés, mientras que la gracia y la verdad vinieron por Jesucristo. A Dios nadie lo ha visto jamás. El Hijo unigénito, que está en el seno del Padre, es quien lo ha revelado.\n\n] Palabra del Señor.\n\nSe dice\n\nCredo.\n\nA las palabras: Y por obra... todos se arrodillan.\n\nORACIÓN DE LOS FIELES: Como en la Misa de Noche Buena. Pág 124"
+      },
+      "segunda_lectura": {
+        "titulo": "La gracia de Dios se ha manifestado a todos los hombres.",
+        "cita": "De la carta del apóstol san Pablo a Tito 2, 11-14",
+        "texto": "Querido hermano: La gracia de Dios se ha manifestado para salvar a todos los hombres y nos ha enseñado a renunciar a la irreligiosidad y a los deseos mundanos, para que vivamos, ya desde ahora, de una manera sobria, justa y fiel a Dios, en espera de la gloriosa venida del gran Dios y salvador, Cristo Jesús, nuestra esperanza. Él se entregó por nosotros para redimirnos de todo pecado y purificarnos, a fin de convertirnos en pueblo suyo, fervorosamente entregado a practicar el bien.\n\nPalabra de Dios.\n\n[Nos ha salvado por su misericordia.]\n\nDe la carta del apóstol san Pablo a Tito\n\n3, 4-7\n\nHermano: Al manifestarse la bondad de Dios, nuestro salvador, y su amor a los hombres, él nos salvó, no porque nosotros hubiéramos hecho algo digno de merecerlo, sino por su misericordia. Lo hizo mediante el bautismo, que nos regenera y nos renueva, por la acción del Espíritu Santo, a quien Dios derramó abundantemente sobre nosotros, por Cristo, nuestro salvador. Así, justificados por su gracia, nos convertiremos en herederos, cuando se realice la esperanza de la vida eterna.\n\nPalabra de Dios.\n\n[Dios nos ha hablado por medio de su Hijo.]\n\nDe la carta a los hebreos\n\n1, 1-6\n\nEn distintas ocasiones y de muchas maneras habló Dios en el pasado a nuestros padres, por boca de los profetas. Ahora, en estos tiempos, nos ha hablado por medio de su Hijo, a quien constituyó heredero de todas las cosas y por medio del cual hizo el universo.\n\nEl Hijo es el resplandor de la gloria de Dios, la imagen fiel de su ser y el sostén de todas las cosas con su palabra poderosa. Él mismo, después de efectuar la purificación de los pecados, se sentó a la diestra de la majestad de Dios, en las alturas, tanto más encumbrado sobre los ángeles, cuanto más excelso es el nombre que, como herencia, le corresponde.\n\nPorque ¿a cuál de los ángeles le dijo Dios:\n\nTú eres mi Hijo; yo te he engendrado hoy?\n\n¿O de qué ángel dijo Dios:\n\nYo seré para él un padre y él será para mí un hijo?\n\nAdemás, en otro pasaje, cuando introduce en el mundo a su primogénito, dice:\n\nAdórenlo todos los ángeles de Dios.\n\nPalabra de Dios."
+      }
+    },
+    "credo": true,
+    "oracion_ofrendas": "Te rogamos, Señor, que la ofrenda de esta festividad sea de tu agrado, para que, mediante este sagrado intercambio, lleguemos a ser semejantes a aquel por quien nuestra naturaleza quedó unida a la tuya. Él, que vive y reina por los siglos de los siglos. Si se utiliza el Canon romano, se dice Reunidos en comunión... propio, p. 557 [559]. En las otras Plegarias eucarísticas también se dicen las partes propias para esta Misa. Te pedimos, Señor, que nuestras ofrendas sean dignas del misterio de la Navidad que hoy celebramos, para que, así como el que nació como hombre resplandeció él mismo como Dios, así también estas realidades terrenas nos transmitan la vida divina. Por Jesucristo, nuestro Señor. Si se utiliza el Canon romano, se dice Reunidos en comunión... propio, p. 557 [559]. En las otras Plegarias eucarísticas también se dicen las partes propias para esta Misa. Que sea aceptable ante ti, Señor, la oblación de la presente solemnidad, por la que llegó a nosotros tu benevolencia para nuestra perfecta reconciliación y nos fue concedido participar en plenitud del culto divino. Por Jesucristo, nuestro Señor.",
+    "antifona_comunion": "El Verbo se hizo hombre y hemos visto su gloria. Cfr. Zac 9, 9 ¡Salta de alegría, hija de Sión! ¡Canta, hija de Jerusalén! Mira que ya viene tu Rey, el Santo, el Salvador del mundo. Sal 97, 3 Los confines de la tierra han contemplado la salvación que nos viene de Dios. (Jn 1, 14)",
+    "oracion_comunion": "Señor, Dios nuestro, que nos has concedido el gozo de celebrar el nacimiento de nuestro Redentor, haz que después de una vida santa, merezcamos alcanzar la perfecta comunión con él. Que vive y reina por los siglos de los siglos. Puede utilizarse la fórmula de bendición solemne, p. 592 [599] MISA DE LA AURORA MR p.163 [177] / Lecc. I p. 430 MONICIONES: ENTRADA: Estamos reunidos en nombre del Señor para celebrar –unidos a toda la Iglesia y a todos los hombres de buena voluntad– la gran fiesta de la Navidad… Durante todo el tiempo del Adviento hemos tratado de prepararnos convenientemente para que Jesús pudiera nacer, por su gracia y por su amor, en nuestros corazones. ¡Que este día traiga la paz a todos los pueblos de la tierra, pero especialmente al nuestro, tan necesitado de su protección! 1ª. LECTURA: [Is 62, 11-12] Escuchemos una breve lectura, tomada del profeta Isaías, en donde se nos habla del cumplimiento de las promesas… Todo el pueblo ha de experimentar un gozo inmenso ante la llegada de un Salvador que viene a redimirlo. 2ª. LECTURA: [Tit 3, 4-7] Cristo se encarnó y vino a manifestarnos –sin ningún merecimiento nuestro– su gran misericordia… San Pablo nos exhorta a apreciar el don del Espíritu Santo que Cristo nos ofrece con la gracia bautismal. Concédenos, Señor, que al celebrar con fervorosa alegría el nacimiento de tu Hijo, lleguemos a conocer, llenos de fe, la profundidad de este misterio y amarlo con nuestra más ardiente caridad. Por Jesucristo, nuestro Señor. Puede utilizarse la fórmula de bendición solemne, p. 592 [599] MISA DEL DÍA MR p.164 [178] / Lecc I p. 432 MONICIONES: ENTRADA: Estamos reunidos en nombre del Señor para celebrar –unidos a toda la Iglesia y a todos los hombres de buena voluntad– la gran fiesta de la Navidad… Durante todo el tiempo del Adviento hemos tratado de prepararnos convenientemente para que Jesús pudiera nacer, por su gracia y por su amor, en nuestros corazones. ¡Que este día traiga la paz a todos los pueblos de la tierra, pero especialmente al nuestro, tan necesitado de su protección! 1ª. LECTURA: [Is 52, 7-10] Con un tono de abierta victoria, el profeta Isaías anuncia la esperada vuelta del destierro… Al pueblo –representado aquí por las ruinas de Jerusalén– se le invita al canto y a la alegría, ante la inminente acción salvadora de Dios. 2ª. LECTURA: [Heb 1, 1-6] La presencia del Hijo inaugura una nueva etapa para toda la humanidad, siendo Él mismo su redención… En Cristo, nuestro Sumo Sacerdote, tenemos la última y definitiva revelación del Padre. Concédenos, Dios misericordioso, que el Salvador del mundo, que hoy nos ha nacido, puesto que es el autor de nuestro nacimiento a la vida, también nos haga partícipes de su inmortalidad. Él, que vive y reina por los siglos de los siglos. Puede utilizarse la fórmula de bendición solemne, p. 592 [599]",
+    "prefacio": {
+      "titulo": "Prefacio I-III de Navidad, pp. 488-490 [489-491] Si se utiliza el Canon romano, se dice Reunidos en comunión... propio, p. 557 [559]. En las otras Plegarias eucarísticas también se dicen las partes propias para esta Misa",
+      "texto": "Se emplea el Prefacio I-III de Navidad, pp. 488-490 [489-491] Si se utiliza el Canon romano, se dice Reunidos en comunión... propio, p. 557 [559]. En las otras Plegarias eucarísticas también se dicen las partes propias para esta Misa del Misal Romano."
+    },
+    "monicion_entrada": "Estamos reunidos en nombre del Señor para festejar –unidos a toda la Iglesia y a todos los hombres de buena voluntad– esta gran noche, esta «Noche Buena». Nuestra misma asamblea, ahora radiante de gozo, nos invita a abrirle las puertas de nuestro corazón a Cristo, que es la «luz verdadera que ilumina a todo hombre que viene a este mundo»… ¡Que esta noche de gracia traiga la paz a todos los pueblos, pero especialmente al nuestro, tan necesitado de su protección!"
+  },
+  "2026-12-30": {
+    "fecha": "2026-12-30",
+    "dia_semana": "Miércoles",
+    "tiempo_liturgico": "Octava de Navidad",
+    "color": "Blanco",
+    "grado": "Feria",
+    "titulo_celebracion": "SEXTA FERIA DENTRO DE LA OCTAVA DE NAVIDAD",
+    "celebracion": "SEXTA FERIA DENTRO DE LA OCTAVA DE NAVIDAD",
+    "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
+    "antifona_entrada": "Cuando un profundo silencio envolvía todas las cosas y la noche estaba a la mitad de su camino, tu Palabra todopoderosa, Señor, bajó desde el trono real del cielo. (Sab 18, 14-15)",
+    "gloria": true,
+    "oracion_colecta": "Concédenos, Dios todopoderoso, que, viéndonos sujetos a la antigua esclavitud bajo el yugo del pecado, nos libere el nuevo nacimiento según la carne de tu Unigénito. Él, que vive y reina contigo en la unidad del Espíritu Santo y es Dios por los siglos de los siglos.",
+    "liturgia_palabra": {
+      "primera_lectura": {
+        "titulo": "El que hace la voluntad de Dios tiene vida eterna.",
+        "cita": "De la primera carta del apóstol san Juan 2, 12-17",
+        "texto": "Les escribo a ustedes, hijitos, porque han sido perdonados sus pecados en el nombre de Jesús. Les escribo a ustedes, padres, porque conocen al que existe desde el principio. Les escribo a ustedes, jóvenes, porque han vencido al demonio. Les he escrito a ustedes, hijitos, porque conocen al Padre. Les he escrito a ustedes, padres, porque conocen al “que existe desde el principio. Les he escrito a ustedes, jóvenes, porque son fuertes y la palabra de Dios permanece en ustedes y han vencido al demonio.\n\nNo amen al mundo ni lo que hay en él. Si alguno ama al mundo, el amor del Padre no está en él. Porque todo lo que hay en el mundo: las pasiones desordenadas del hombre, las curiosidades malsanas y la arrogancia del dinero, no vienen del Padre, sino del mundo. El mundo pasa y sus pasiones desordenadas también. Pero el que hace la voluntad de Dios tiene vida eterna.\n\nPalabra de Dios."
+      },
+      "salmo_responsorial": {
+        "cita": "del salmo 95",
+        "respuesta": "Alaben al Señor, todos los pueblos.",
+        "texto": "Alaben al Señor, pueblos del orbe, reconozcan su gloria y su poder y tribútenle honores a su nombre.\n\nOfrézcanle en sus atrios sacrificios. Caigamos en su templo de rodillas. Tiemblen ante el Señor los atrevidos.\n\n“Reina el Señor”, digamos a los pueblos. Él afianzó con su poder el orbe, gobierna a las naciones con justicia."
+      },
+      "aclamacion_evangelio": {
+        "texto": "R. Aleluya, aleluya.\nUn día sagrado ha brillado para nosotros. Vengan, naciones, y adoren al Señor, porque hoy ha descendido una gran luz sobre la tierra.\nR. Aleluya."
+      },
+      "evangelio": {
+        "titulo": "Ana hablaba del niño a los que aguardaban la liberación de Israel.",
+        "cita": "Del santo Evangelio según san Lucas 2, 36-40",
+        "texto": "En aquel tiempo, había una profetisa, Ana, hija de Fanuel, de la tribu de Aser. Era una mujer muy anciana. De joven, había vivido siete años casada y tenía ya ochenta y cuatro años de edad. No se apartaba del templo ni de día ni de noche, sirviendo a Dios con ayunos y oraciones. (Cuando José y María entraban en el templo para la presentación del niño), se acercó Ana, dando gracias a Dios y hablando del niño a todos los que aguardaban la liberación de Israel.\n\nUna vez que José y María cumplieron todo lo que prescribía la ley del Señor, se volvieron a Galilea, a su ciudad de Nazaret. El niño iba creciendo y fortaleciéndose, se llenaba de sabiduría y la gracia de Dios estaba con él.\n\nPalabra del Señor."
+      }
+    },
+    "credo": false,
+    "oracion_ofrendas": "Acepta benignamente, Señor, los dones de tu pueblo, para que recibamos, por este sacramento celestial, aquello mismo que el fervor de nuestra fe nos mueve a proclamar. Por Jesucristo, nuestro Señor.",
+    "antifona_comunion": "De su plenitud todos hemos recibido gracia sobre gracia. (Jn 1, 16)",
+    "oracion_comunion": "Señor Dios, que nos unes a ti al permitirnos participar en tus sacramentos, realiza su poderoso efecto en nuestros corazones, y que la misma recepción de este don tuyo nos haga más dignos de seguirlo recibiendo. Por Jesucristo, nuestro Señor.",
+    "prefacio": {
+      "titulo": "Prefacio I-III de Navidad",
+      "texto": "Se emplea el Prefacio I-III de Navidad del Misal Romano."
+    },
+    "reflexion_homiletica": [
+      "La ley judía requería la presencia de, al menos, dos testigos para garantizar la autenticidad de un hecho importante. Simeón y Ana expresan aquí la larga espera de los «pobres del Señor» que –a lo largo de los siglos (Cfr. Miq 2, 12-13)– aguardaban la salvación. La profetisa Ana reconoce a Jesús como el Mesías y, por ello, no duda en glorificar con gran entusiasmo al Señor. Ella y Simeón son figura de las almas humildes y sencillas que el mundo normalmente desprecia o ignora. A éstas Dios suele revelar los secretos que, en cambio, permanecen ocultos a los engreídos y orgullosos (Cfr. Mt, 11, 25)."
+    ]
+  },
+  "2026-12-31": {
+    "fecha": "2026-12-31",
+    "dia_semana": "Jueves",
+    "tiempo_liturgico": "Octava de Navidad",
+    "color": "Blanco",
+    "grado": "Feria",
+    "titulo_celebracion": "SÉPTIMA FERIA DENTRO DE LA OCTAVA DE NAVIDAD, o Conmemoración de SAN SILVESTRE I, Papa",
+    "celebracion": "SÉPTIMA FERIA DENTRO DE LA OCTAVA DE NAVIDAD, o Conmemoración de SAN SILVESTRE I, Papa",
+    "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
+    "antifona_entrada": "Un niño nos ha nacido, un hijo se nos ha dado; lleva sobre sus hombros el imperio y su nombre será Ángel del gran consejo. (Is 9, 6)",
+    "gloria": true,
+    "oracion_colecta": "Ayuda, Señor, a tu pueblo, que confía en la intercesión del Papa san Silvestre, para que la vida presente transcurra bajo tu guía, y merezcamos alcanzar felizmente la eterna. Por nuestro Señor Jesucristo...",
+    "liturgia_palabra": {
+      "primera_lectura": {
+        "titulo": "Han recibido ustedes la unción del Espíritu Santo.",
+        "cita": "De la primera carta del apóstol san Juan 2, 18-21",
+        "texto": "Hijos míos: Esta es la última hora. Han oído ustedes que iba a venir el anticristo; pues bien, muchos anticristos han aparecido ya, por lo cual nos damos cuenta de que es la última hora.\n\nDe entre ustedes salieron, pero no eran de los nuestros; pues si hubieran sido de los nuestros, habrían permanecido con nosotros. Pero sucedió así para que se pusiera de manifiesto que ninguno de ellos es de los nuestros.\n\nPor lo que a ustedes toca, han recibido la unción del Espíritu Santo y tienen así el verdadero conocimiento. Les he escrito, no porque ignoren la verdad, sino porque la conocen y porque ninguna mentira viene de la verdad.\n\nPalabra de Dios."
+      },
+      "salmo_responsorial": {
+        "cita": "del salmo 95",
+        "respuesta": "Alégrense los cielos y la tierra.",
+        "texto": "Cantemos al Señor un nuevo canto, que le cante al Señor toda la tierra; cantemos al Señor y bendigámoslo, proclamemos su amor día tras día.\n\nAlégrense los cielos y la tierra, retumbe el mar y el mundo submarino. Salten de gozo el campo y cuanto encierra, manifiesten los bosques regocijo.\n\nRegocíjese todo ante el Señor, porque ya viene a gobernar el orbe. Justicia y rectitud serán las normas con las que rija a todas las naciones."
+      },
+      "aclamacion_evangelio": {
+        "texto": "R. Aleluya, aleluya.\nAquel que es la Palabra se hizo hombre y habitó entre nosotros. A todos los que lo recibieron les concedió poder llegar a ser hijos de Dios.\nR. Aleluya.",
+        "cita": "Jn 1, 14. 12"
+      },
+      "evangelio": {
+        "titulo": "Aquel que es la Palabra se hizo hombre.",
+        "cita": "Del santo Evangelio según san Juan 1, 1-18",
+        "texto": "En el principio ya existía aquel que es la Palabra, y aquel que es la Palabra estaba con Dios y era Dios. Ya en el principio él estaba con Dios. Todas las cosas vinieron a la existencia por él y sin él nada empezó de cuanto existe. Él era la vida, y la vida era la luz de los hombres. La luz brilla en las tinieblas las tinieblas no la recibieron.\n\nHubo un hombre enviado por Dios, que se llamaba Juan. Este vino como testigo, para dar testimonio de la luz, para que todos creyeran por medio de él. Él no era la luz, sino testigo de la luz.\n\nAquel que es la Palabra era la luz verdadera, que ilumina a todo hombre que viene a este mundo. En el mundo estaba; el mundo había sido hecho por él y, sin embargo, el mundo no lo conoció.\n\nVino a los suyos y los suyos no lo recibieron; pero a todos los que lo recibieron les concedió poder llegar a ser hijos de Dios, a los que creen en su nombre, los cuales no nacieron de la sangre, ni del deseo de la carne, ni por voluntad del hombre, sino que nacieron de Dios.\n\nY aquel que es la Palabra se hizo hombre y habitó entre nosotros. Hemos visto su gloria, gloria que le corresponde como a Unigénito del Padre, lleno de gracia y de verdad.\n\nJuan el Bautista dio testimonio de él, clamando: “A éste me refería cuando dije: ‘El que viene después de mí, tiene precedencia sobre mí, porque ya existía antes que yo’\n\nDe su plenitud hemos recibido todos gracia sobre gracia. Porque la ley fue dada por medio de Moisés, mientras que la gracia y la verdad vinieron por Jesucristo. A Dios nadie lo ha visto jamás. El Hijo unigénito, que está en el seno del Padre, es quien lo ha revelado.\n\nPalabra del Señor."
+      }
+    },
+    "credo": false,
+    "oracion_ofrendas": "Señor Dios, fuente de toda devoción sincera y de la paz, concédenos honrar de tal manera tu majestad con estos dones, que, al participar en estos santos misterios, todos quedemos unidos en un mismo sentir. Por Jesucristo, nuestro Señor. Si se utiliza el Canon romano, se dice Reunidos en comunión... propio, p. 557 [559]. En las otras Plegarias eucarísticas también se dicen las partes propias para esta Misa.",
+    "antifona_comunion": "Dios envió al mundo a su Hijo unigénito, para que vivamos por él. (1 Jn 4, 9)",
+    "oracion_comunion": "Señor, que tu pueblo, al que acompañas con variados auxilios, obtenga de tu misericordia la ayuda presente y la futura, para que, mientras se afana en procurar el necesario consuelo de las cosas pasajeras, más confiadamente aspire a las eternas. Por Jesucristo, nuestro Señor.",
+    "prefacio": {
+      "titulo": "Prefacio I-III de Navidad",
+      "texto": "Se emplea el Prefacio I-III de Navidad del Misal Romano."
+    },
+    "reflexion_homiletica": [
+      "Jesucristo, «Palabra» eterna de Dios por quien el mundo mismo fue hecho, se encarna en la naturaleza humana. A partir de entonces esta naturaleza quedará transformada radicalmente, como nos lo recuerda hoy el célebre Prólogo del Evangelio de san Juan. El «Hijo de Dios» se ha hecho también «Hijo del hombre» y vive entre los humanos que –gracias a la fe en Él– pueden «llegar a ser hijos de Dios». Así podrán alcanzar la felicidad en una «vida eterna». Sólo de esta manera podrán unirse, ya desde ahora, a quien es «el Alfa y la Omega, el principio y el fin» de todas las cosas. (Cfr. Jn 1, 12 y 17, 3; Ap 22, 13)."
+    ],
+    "monicion_entrada": "Fue elegido Papa inmediatamente después de la paz constantiniana y gobernó la Iglesia romana durante 21 años (314-335). Le tocó presenciar la difusión del cristianismo en todas las clases sociales. Pero asistió también, sin poder hacer nada, a la crisis desencadenada por el sacerdote de Alejandría, Arrio, que negaba la divinidad de Cristo. Por medio de sus legados, estuvo presente en el Concilio de Nicea, primer concilio ecuménico (325)."
   }
 };
