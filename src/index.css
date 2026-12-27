@@ -2,20 +2,23 @@
 
 @layer base {
   :root {
-    --font-serif: 'EB Garamond', Georgia, Cambria, 'Times New Roman', serif;
+    --font-serif: 'EB Garamond', 'Crimson Pro', Georgia, Cambria, 'Times New Roman', serif;
+    --font-reading: 'Crimson Pro', 'EB Garamond', Georgia, serif;
+    --font-display: 'Cormorant Garamond', 'EB Garamond', Georgia, serif;
     --font-cinzel: 'Cinzel', Georgia, serif;
     --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --color-parchment: #F9F7F2;
-    --color-parchment-muted: #F0EDE6;
-    --color-ink: #2D2926;
-    --color-burgundy: #800020;
-    --color-border: #D9D1C3;
+    --color-parchment: #FAF8F5;
+    --color-parchment-muted: #F2EFE9;
+    --color-ink: #1A1A1A;
+    --color-burgundy: #9E1B1B;
+    --color-gold-aged: #B89758;
+    --color-border: #E0D8CC;
   }
 
   body {
     font-family: var(--font-sans);
-    background-color: #F9F7F2;
-    color: #2D2926;
+    background-color: #FAF8F5;
+    color: #1A1A1A;
     -webkit-font-smoothing: antialiased;
   }
 }
@@ -32,15 +35,25 @@
   font-family: var(--font-serif);
 }
 
+.font-missal-reading {
+  font-family: var(--font-reading);
+  font-feature-settings: "liga" 1, "kern" 1;
+}
+
+.font-missal-display {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
 /* ============================================================================
-   LUX NOVA — Sistema Visual Gótico de la Luz + Geometría Sagrada Árabe + Códice
+   MISAL ROMANO MEXICANO × LUX NOVA — Editorial Clásico + Vitral Sacro
    ============================================================================ */
 .lux-vellum-bg {
-  background-color: #f7f1e3;
+  background-color: #FAF8F5;
   background-image:
-    radial-gradient(circle at 12% 0%, rgba(226, 188, 106, 0.16), transparent 42%),
-    radial-gradient(circle at 88% 12%, rgba(128, 0, 32, 0.06), transparent 36%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%239B7738' stroke-opacity='0.085' stroke-width='0.8'%3E%3Crect x='16' y='16' width='32' height='32'/%3E%3Crect x='16' y='16' width='32' height='32' transform='rotate(45 32 32)'/%3E%3Ccircle cx='32' cy='32' r='6'/%3E%3C/g%3E%3C/svg%3E");
+    radial-gradient(circle at 12% 0%, rgba(184, 151, 88, 0.09), transparent 44%),
+    radial-gradient(circle at 88% 12%, rgba(158, 27, 27, 0.035), transparent 38%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23B89758' stroke-opacity='0.06' stroke-width='0.75'%3E%3Crect x='16' y='16' width='32' height='32'/%3E%3Crect x='16' y='16' width='32' height='32' transform='rotate(45 32 32)'/%3E%3Ccircle cx='32' cy='32' r='5'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 .lux-cathedral-pattern {
@@ -49,21 +62,78 @@
 }
 
 .lux-codex-card {
-  background: linear-gradient(180deg, #fffdf8 0%, #f9f3e6 100%);
-  border: 1px solid #d7c39c;
+  background: #FAF8F5;
+  border: 1px solid #E0D8CC;
   box-shadow:
-    0 14px 32px rgba(45, 29, 14, 0.09),
-    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    0 10px 28px rgba(34, 24, 14, 0.055),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.missal-surface {
+  background-color: #F2EFE9;
+  border: 1px solid #E0D8CC;
+}
+
+.missal-reading-column {
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+.missal-small-caps {
+  font-family: var(--font-serif);
+  font-variant-caps: small-caps;
+  letter-spacing: 0.08em;
+  text-wrap: balance;
+}
+
+.missal-lead-smallcaps {
+  font-variant-caps: small-caps;
+  letter-spacing: 0.045em;
+  font-weight: 600;
+}
+
+.missal-prose {
+  font-family: var(--font-serif);
+  color: #1A1A1A;
+  font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.25rem);
+  line-height: 1.68;
+  font-feature-settings: "liga" 1, "kern" 1;
+}
+
+.btn-missal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background-color: transparent;
+  color: #9E1B1B;
+  border: 1px solid #9E1B1B;
+  font-family: var(--font-serif);
+  font-variant-caps: small-caps;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+  cursor: pointer;
+}
+
+.btn-missal:hover {
+  background-color: #9E1B1B;
+  color: #FAF8F5;
+}
+
+.btn-missal-active {
+  background-color: #9E1B1B;
+  color: #FAF8F5;
+  border-color: #9E1B1B;
 }
 
 .lux-gospel-frame {
   background:
-    radial-gradient(circle at top right, rgba(226, 188, 106, 0.14), transparent 46%),
-    linear-gradient(180deg, #fffcf3 0%, #f6eedc 100%);
-  border: 1px solid #cfa960;
+    radial-gradient(circle at top right, rgba(184, 151, 88, 0.11), transparent 48%),
+    linear-gradient(180deg, #FCFBF7 0%, #F4EFE5 100%);
+  border: 1px solid #D8C59B;
   box-shadow:
-    0 12px 26px rgba(68, 42, 16, 0.11),
-    inset 0 0 0 4px rgba(212, 175, 55, 0.14);
+    0 10px 24px rgba(48, 32, 16, 0.07),
+    inset 0 0 0 3px rgba(184, 151, 88, 0.14);
 }
 
 .lux-pointed-arch {
@@ -110,12 +180,36 @@
 
 .lux-vigilia .priest-voice,
 .lux-vigilia .assembly-response,
-.lux-vigilia .lux-body-text {
+.lux-vigilia .lux-body-text,
+.lux-vigilia .missal-prose {
   color: #f3ead7 !important;
 }
 
 .lux-vigilia .rubric {
   color: #f0a4a8 !important;
+}
+
+.lux-vigilia .missal-surface {
+  background-color: #1b2234 !important;
+  border-color: rgba(228, 191, 104, 0.28) !important;
+  color: #f3ead7 !important;
+}
+
+.lux-vigilia .missal-dropcap-letter {
+  color: #f2cf7e !important;
+}
+
+.lux-vigilia .btn-missal {
+  color: #f5dfaa !important;
+  border-color: rgba(232, 195, 106, 0.65) !important;
+  background-color: transparent !important;
+}
+
+.lux-vigilia .btn-missal:hover,
+.lux-vigilia .btn-missal-active {
+  background-color: #e8c36a !important;
+  color: #151210 !important;
+  border-color: #e8c36a !important;
 }
 
 /* Coherencia global del Modo Vigilia en todas las vistas internas */
@@ -130,6 +224,7 @@
 }
 
 .lux-vigilia main [class*="bg-[#F0EDE6]"],
+.lux-vigilia main [class*="bg-[#F2EFE9]"],
 .lux-vigilia main [class*="bg-[#F5F2EB]"],
 .lux-vigilia main [class*="bg-[#ECE7DC]"],
 .lux-vigilia main [class*="bg-[#EAE5DC]"] {
@@ -139,6 +234,7 @@
 }
 
 .lux-vigilia main [class*="text-[#2D2926]"],
+.lux-vigilia main [class*="text-[#1A1A1A]"],
 .lux-vigilia main [class*="text-[#1A1715]"],
 .lux-vigilia main [class*="text-[#333]"] {
   color: #f4ecd9 !important;
@@ -151,7 +247,8 @@
   color: #cbbda3 !important;
 }
 
-.lux-vigilia main [class*="text-[#800020]"] {
+.lux-vigilia main [class*="text-[#800020]"],
+.lux-vigilia main [class*="text-[#9E1B1B]"] {
   color: #f2cf7e !important;
 }
 
@@ -181,32 +278,33 @@
   }
 }
 
-/* Editorial Aesthetic Liturgical Rubrics and Missal Styling */
+/* Editorial Aesthetic Liturgical Rubrics and Missal Styling (Misal Romano Mexicano) */
 .rubric {
-  color: #800020;
+  color: #9E1B1B;
+  font-family: var(--font-serif);
   font-style: italic;
-  font-size: 0.9em;
+  font-size: 0.94em;
 }
 
 .priest-voice {
-  color: #2D2926;
-  font-weight: 500;
+  color: #1A1A1A;
+  font-weight: 400;
 }
 
 .assembly-response {
-  color: #1A1715;
-  font-weight: 700;
+  color: #1A1A1A;
+  font-weight: 600;
 }
 
 .capitular-letter::first-letter {
-  font-family: var(--font-cinzel);
+  font-family: 'Cinzel Decorative', var(--font-cinzel), Georgia, serif;
   float: left;
-  font-size: 3.4rem;
-  line-height: 0.8;
-  padding-top: 4px;
-  padding-right: 10px;
+  font-size: 3.85rem;
+  line-height: 0.78;
+  padding-top: 6px;
+  padding-right: 11px;
   padding-bottom: 2px;
-  color: #800020;
+  color: #9E1B1B;
   font-weight: 700;
 }
 

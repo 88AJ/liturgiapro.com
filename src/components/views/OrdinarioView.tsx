@@ -80,19 +80,18 @@ export const OrdinarioView: React.FC<OrdinarioViewProps> = ({ onOpenImpresor }) 
         </div>
       </div>
 
-      {/* Canon Eucharistic Quick Switcher */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-1 font-sans">
-        <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#800020] mr-1 hidden sm:inline">
+      {/* Canon Eucharistic Quick Switcher — Botones sobrios estilo Misal Romano */}
+      <div className="flex items-center gap-2 overflow-x-auto pb-1">
+        <span className="missal-small-caps text-xs font-semibold text-[#9E1B1B] mr-1 hidden sm:inline">
           Plegaria Eucarística:
         </span>
         {(['canon1', 'canon2', 'canon3', 'canon4'] as const).map((c) => (
           <button
             key={c}
+            type="button"
             onClick={() => setSelectedCanon(c)}
-            className={`px-3 py-1.5 rounded-sm text-xs font-medium border whitespace-nowrap transition ${
-              selectedCanon === c
-                ? 'bg-[#2D2926] text-[#F9F7F2] border-[#2D2926] font-bold'
-                : 'bg-[#F0EDE6] text-[#444] border-[#D9D1C3] hover:bg-[#EAE5DC]'
+            className={`btn-missal px-3.5 py-1.5 rounded-sm text-xs whitespace-nowrap ${
+              selectedCanon === c ? 'btn-missal-active' : ''
             }`}
           >
             {canonNames[c]}
@@ -101,7 +100,7 @@ export const OrdinarioView: React.FC<OrdinarioViewProps> = ({ onOpenImpresor }) 
       </div>
 
       {/* Missal Canvas Sheet */}
-      <div className="lux-codex-card rounded-2xl p-5 sm:p-10 md:p-12 space-y-12 max-w-4xl mx-auto text-[#2D2926] text-lg leading-relaxed">
+      <div className="lux-codex-card rounded-2xl p-6 sm:p-10 md:p-12 space-y-12 max-w-4xl mx-auto missal-prose">
         
         {/* I. RITUS INITIALES */}
         <section className="space-y-6">
@@ -123,14 +122,14 @@ export const OrdinarioView: React.FC<OrdinarioViewProps> = ({ onOpenImpresor }) 
                 </div>
                 <div className="rubric text-sm">El sacerdote dice:</div>
                 <p className="priest-voice">
-                  <strong className="text-[#800020]">✠</strong> En el nombre del Padre, y del Hijo, y del Espíritu Santo.
+                  <strong className="text-[#9E1B1B]">✠</strong> En el nombre del Padre, y del Hijo, y del Espíritu Santo.
                 </p>
-                <p className="assembly-response pl-4"><span className="rubric font-sans">R.</span> Amén.</p>
+                <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Amén.</p>
                 
                 <p className="priest-voice pt-2">
-                  La gracia de nuestro Señor Jesucristo, el amor del Padre y la comunión del Espíritu Santo estén con todos ustedes.
+                  <span className="rubric mr-1.5">℣.</span>La gracia de nuestro Señor Jesucristo, el amor del Padre y la comunión del Espíritu Santo estén con todos ustedes.
                 </p>
-                <p className="assembly-response pl-4"><span className="rubric font-sans">R.</span> Y con tu espíritu.</p>
+                <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Y con tu espíritu.</p>
               </div>
             )}
 
@@ -144,48 +143,45 @@ export const OrdinarioView: React.FC<OrdinarioViewProps> = ({ onOpenImpresor }) 
                 </div>
                 <div className="rubric text-sm">Sacerdos dicit:</div>
                 <p className="priest-voice italic">
-                  <strong className="text-[#800020]">✠</strong> In nómine Patris, et Fílii, et Spíritus Sancti.
+                  <strong className="text-[#9E1B1B]">✠</strong> In nómine Patris, et Fílii, et Spíritus Sancti.
                 </p>
-                <p className="assembly-response pl-4"><span className="rubric font-sans">R.</span> Amen.</p>
+                <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Amen.</p>
                 
                 <p className="priest-voice italic pt-2">
-                  Grátia Dómini nostri Iesu Christi, et cáritas Dei, et communicátio Sancti Spíritus sit cum ómnibus vobis.
+                  <span className="rubric mr-1.5">℣.</span>Grátia Dómini nostri Iesu Christi, et cáritas Dei, et communicátio Sancti Spíritus sit cum ómnibus vobis.
                 </p>
-                <p className="assembly-response pl-4"><span className="rubric font-sans">R.</span> Et cum spíritu tuo.</p>
+                <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Et cum spíritu tuo.</p>
               </div>
             )}
           </div>
         </section>
 
         {/* II. PREX EUCHARISTICA */}
-        <section className="space-y-6 pt-6 border-t border-[#D9D1C3]">
-          <div className="border-b border-[#D9D1C3] pb-3 flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <span className="h-[1px] w-8 bg-[#800020]"></span>
-              <h2 className="uppercase font-sans text-[11px] tracking-[0.2em] font-bold text-[#800020]">
-                II. {canonNames[selectedCanon]}
-              </h2>
+        <section className="space-y-6 pt-4">
+          <div className="space-y-1">
+            <ArabesqueDivider label={`II. ${canonNames[selectedCanon]}`} />
+            <div className="text-right">
+              <span className="rubric text-xs">Consagración</span>
             </div>
-            <span className="rubric text-xs font-sans uppercase tracking-widest font-semibold">Consagración</span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {(displayLanguage === 'es' || displayLanguage === 'both') && (
               <div className="space-y-4">
-                <div className="bg-[#F5F2EB] p-6 rounded-sm border border-[#D9D1C3] space-y-3">
-                  <span className="font-sans text-[10px] font-bold text-[#800020] uppercase tracking-[0.2em] block">
+                <div className="missal-surface p-6 rounded-sm space-y-3">
+                  <span className="missal-small-caps text-xs font-semibold text-[#9E1B1B] block">
                     Consagración del Pan
                   </span>
-                  <p className="text-lg font-cinzel font-bold text-[#800020] leading-snug">
+                  <p className="text-lg font-cinzel font-bold text-[#9E1B1B] leading-snug">
                     TOMEN Y COMAN TODOS DE ÉL, PORQUE ESTO ES MI CUERPO, QUE SERÁ ENTREGADO POR USTEDES.
                   </p>
                 </div>
 
-                <div className="bg-[#F5F2EB] p-6 rounded-sm border border-[#D9D1C3] space-y-3">
-                  <span className="font-sans text-[10px] font-bold text-[#800020] uppercase tracking-[0.2em] block">
+                <div className="missal-surface p-6 rounded-sm space-y-3">
+                  <span className="missal-small-caps text-xs font-semibold text-[#9E1B1B] block">
                     Consagración del Cáliz
                   </span>
-                  <p className="text-lg font-cinzel font-bold text-[#800020] leading-snug">
+                  <p className="text-lg font-cinzel font-bold text-[#9E1B1B] leading-snug">
                     TOMEN Y BEBAN TODOS DE ÉL, PORQUE ÉSTE ES EL CÁLIZ DE MI SANGRE, SANGRE DE LA ALIANZA NUEVA Y ETERNA, QUE SERÁ DERRAMADA POR USTEDES Y POR MUCHOS PARA EL PERDÓN DE LOS PECADOS. HAGAN ESTO EN CONMEMORACIÓN MÍA.
                   </p>
                 </div>
@@ -193,21 +189,21 @@ export const OrdinarioView: React.FC<OrdinarioViewProps> = ({ onOpenImpresor }) 
             )}
 
             {(displayLanguage === 'la' || displayLanguage === 'both') && (
-              <div className={`space-y-4 ${displayLanguage === 'both' ? 'border-t md:border-t-0 md:border-l border-[#D9D1C3] md:pl-8' : ''}`}>
-                <div className="bg-[#F5F2EB] p-6 rounded-sm border border-[#800020]/40 space-y-3">
-                  <span className="font-sans text-[10px] font-bold text-[#800020] uppercase tracking-[0.2em] block">
+              <div className={`space-y-4 ${displayLanguage === 'both' ? 'border-t md:border-t-0 md:border-l border-[#E0D8CC] md:pl-8' : ''}`}>
+                <div className="missal-surface p-6 rounded-sm border-[#9E1B1B]/35 space-y-3">
+                  <span className="missal-small-caps text-xs font-semibold text-[#9E1B1B] block">
                     Consecratio Panis
                   </span>
-                  <p className="text-lg font-cinzel font-bold text-[#800020] leading-snug italic">
+                  <p className="text-lg font-cinzel font-bold text-[#9E1B1B] leading-snug italic">
                     ACCÍPITE ET MANDUCÁTE EX HOC OMNES: HOC EST ENIM CORPUS MEUM, QUOD PRO VOBIS TRADÉTUR.
                   </p>
                 </div>
 
-                <div className="bg-[#F5F2EB] p-6 rounded-sm border border-[#800020]/40 space-y-3">
-                  <span className="font-sans text-[10px] font-bold text-[#800020] uppercase tracking-[0.2em] block">
+                <div className="missal-surface p-6 rounded-sm border-[#9E1B1B]/35 space-y-3">
+                  <span className="missal-small-caps text-xs font-semibold text-[#9E1B1B] block">
                     Consecratio Calicis
                   </span>
-                  <p className="text-lg font-cinzel font-bold text-[#800020] leading-snug italic">
+                  <p className="text-lg font-cinzel font-bold text-[#9E1B1B] leading-snug italic">
                     ACCÍPITE ET BÍBITE EX EO OMNES: HIC EST ENIM CALIX SÁNGUINIS MEI NOVI ET AETÉRNI TESTAMÉNTI, QUI PRO VOBIS ET PRO MULTIS EFFUNDÉTUR IN REMISSIÓNEM PECCATÓRUM. HOC FÁCITE IN MEAM COMMEMORATIÓNEM.
                   </p>
                 </div>

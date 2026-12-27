@@ -159,7 +159,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                             style={{ color: item.active ? luxTheme.goldSoft : '#B8A88D' }}
                             className="shrink-0"
                           />
-                          <span className="truncate">{item.label}</span>
+                          <span className="truncate missal-small-caps text-[14.5px] leading-tight">{item.label}</span>
                         </div>
                         {item.badge && (
                           <span

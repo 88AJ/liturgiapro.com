@@ -259,7 +259,7 @@ export const SacredStarSeal: React.FC<{
 };
 
 /**
- * Separador ornamental gótico-árabe para dividir las partes solemnes de la Misa.
+ * Separador ornamental gótico-árabe para dividir las grandes partes de la Misa.
  */
 export const ArabesqueDivider: React.FC<{
   label?: string;
@@ -267,30 +267,27 @@ export const ArabesqueDivider: React.FC<{
   vigilia?: boolean;
 }> = ({ label, color, vigilia = false }) => {
   const theme = getLiturgicalLuxTheme(color);
-  const strokeColor = vigilia ? theme.gold : '#B4883C';
+  const strokeColor = vigilia ? theme.gold : '#B89758';
+  const crimsonColor = vigilia ? theme.goldSoft : '#9E1B1B';
 
   return (
-    <div className="flex items-center gap-3 my-4 select-none" aria-hidden={!label}>
+    <div className="flex items-center gap-3 my-5 select-none" aria-hidden={!label}>
       <div className="flex-1 h-[1px]" style={{ background: `linear-gradient(90deg, transparent, ${strokeColor})` }} />
       <div className="flex items-center gap-2.5">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-          <rect x="6" y="6" width="12" height="12" stroke={strokeColor} strokeWidth="1.2" />
-          <rect x="6" y="6" width="12" height="12" transform="rotate(45 12 12)" stroke={strokeColor} strokeWidth="1.2" />
-          <circle cx="12" cy="12" r="2" fill={strokeColor} />
-        </svg>
+        <span style={{ color: crimsonColor }} className="text-sm leading-none">
+          ✠
+        </span>
         {label && (
           <span
-            className="font-cinzel text-[11px] sm:text-xs font-bold uppercase tracking-[0.26em] whitespace-nowrap"
-            style={{ color: vigilia ? theme.goldSoft : '#800020' }}
+            className="missal-small-caps text-base sm:text-lg font-semibold whitespace-nowrap"
+            style={{ color: crimsonColor }}
           >
             {label}
           </span>
         )}
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-          <rect x="6" y="6" width="12" height="12" stroke={strokeColor} strokeWidth="1.2" />
-          <rect x="6" y="6" width="12" height="12" transform="rotate(45 12 12)" stroke={strokeColor} strokeWidth="1.2" />
-          <circle cx="12" cy="12" r="2" fill={strokeColor} />
-        </svg>
+        <span style={{ color: crimsonColor }} className="text-sm leading-none">
+          ✠
+        </span>
       </div>
       <div className="flex-1 h-[1px]" style={{ background: `linear-gradient(90deg, ${strokeColor}, transparent)` }} />
     </div>
@@ -298,7 +295,104 @@ export const ArabesqueDivider: React.FC<{
 };
 
 /**
- * Letra Capitular Iluminada estilo códice / Misal Romano clásico a color con geometría dorada.
+ * Separador editorial minimalista del Misal Romano Mexicano:
+ * línea horizontal fina carmesí/oro con símbolo clásico centrado (✠ o ❖).
+ */
+export const MissalDivider: React.FC<{
+  symbol?: '✠' | '❖' | '❦';
+  label?: string;
+  vigilia?: boolean;
+}> = ({ symbol = '❖', label, vigilia = false }) => {
+  const lineColor = vigilia ? 'rgba(232, 195, 106, 0.4)' : 'rgba(158, 27, 27, 0.28)';
+  const accentColor = vigilia ? '#E8C36A' : '#9E1B1B';
+
+  return (
+    <div className="flex items-center justify-center gap-3 my-6 select-none" aria-hidden={!label}>
+      <span className="h-[1px] w-14 sm:w-20" style={{ backgroundColor: lineColor }} />
+      <span className="text-xs leading-none" style={{ color: accentColor }}>
+        {symbol}
+      </span>
+      {label && (
+        <span
+          className="missal-small-caps text-xs sm:text-sm font-semibold"
+          style={{ color: accentColor }}
+        >
+          {label}
+        </span>
+      )}
+      {label && (
+        <span className="text-xs leading-none" style={{ color: accentColor }}>
+          {symbol}
+        </span>
+      )}
+      <span className="h-[1px] w-14 sm:w-20" style={{ backgroundColor: lineColor }} />
+    </div>
+  );
+};
+
+/**
+ * Separa la primera letra y las primeras 2–3 palabras para aplicar versalitas
+ * reales estilo Misal Romano / Libreria Editrice Vaticana.
+ */
+function splitMissalOpening(cleaned: string): {
+  leadingPunct: string;
+  initialChar: string;
+  leadSmallCaps: string;
+  restBody: string;
+} | null {
+  const match = /^([¡¿"«“'—–\s]*)([A-Za-zÁÉÍÓÚÜÑáéíóúüñ])([\s\S]*)$/.exec(cleaned);
+  if (!match) return null;
+
+  const [, leadingPunct, initialChar, remainder] = match;
+  // Tomar la continuación de la primera palabra + 2 palabras siguientes para versalitas
+  const wordsMatch = /^([^\s\n]+(?:\s+[^\s\n]+){0,2})([\s\S]*)$/.exec(remainder);
+  if (!wordsMatch) {
+    return { leadingPunct, initialChar, leadSmallCaps: remainder, restBody: '' };
+  }
+  return {
+    leadingPunct,
+    initialChar,
+    leadSmallCaps: wordsMatch[1],
+    restBody: wordsMatch[2],
+  };
+}
+
+/**
+ * Párrafo clásico del Misal Romano Mexicano:
+ * Letra capitular roja carmesí (#9E1B1B) de 3 líneas de altura en 'Cinzel Decorative'
+ * seguida de versalitas reales al inicio del texto.
+ */
+export const MissalParagraph: React.FC<{
+  text: string;
+  className?: string;
+}> = ({ text, className = '' }) => {
+  const cleaned = (text || '').trim();
+  if (!cleaned) return null;
+
+  const parts = splitMissalOpening(cleaned);
+  if (!parts) {
+    return <div className={className}>{cleaned}</div>;
+  }
+
+  return (
+    <div className={`relative clearfix ${className}`}>
+      <span
+        aria-hidden="true"
+        className="missal-dropcap-letter font-cinzel-decorative float-left mr-3 mt-1.5 mb-0.5 text-[3.5rem] sm:text-[4.15rem] leading-[0.76] font-bold text-[#9E1B1B] select-none"
+      >
+        {parts.initialChar.toUpperCase()}
+      </span>
+      <span className="sr-only">{parts.initialChar}</span>
+      {parts.leadingPunct}
+      <span className="missal-lead-smallcaps">{parts.leadSmallCaps}</span>
+      {parts.restBody}
+    </div>
+  );
+};
+
+/**
+ * Letra Capitular Iluminada estilo códice / Lux Nova (reservada para el Evangelio y momentos solemnes)
+ * con geometría sagrada dorada y versalitas al inicio.
  */
 export const IlluminatedParagraph: React.FC<{
   text: string;
@@ -310,16 +404,14 @@ export const IlluminatedParagraph: React.FC<{
   if (!cleaned) return null;
 
   const theme = getLiturgicalLuxTheme(color);
-  // Conservar signos de apertura (¡ ¿ « “) si existen antes de la primera letra
-  const match = /^([¡¿"«“'—–\s]*)([A-Za-zÁÉÍÓÚÜÑáéíóúüñ])([\s\S]*)$/.exec(cleaned);
-  if (!match) {
+  const parts = splitMissalOpening(cleaned);
+  if (!parts) {
     return <div className={className}>{cleaned}</div>;
   }
 
-  const [, leadingPunct, initialChar, rest] = match;
   const boxBg =
     accentOverride === 'crimson'
-      ? 'linear-gradient(145deg, #8F1724 0%, #5B0D16 100%)'
+      ? 'linear-gradient(145deg, #9E1B1B 0%, #5B0D16 100%)'
       : accentOverride === 'lapis'
         ? 'linear-gradient(145deg, #1B417E 0%, #0E244B 100%)'
         : `linear-gradient(145deg, ${theme.enamel} 0%, #141219 100%)`;
@@ -328,14 +420,13 @@ export const IlluminatedParagraph: React.FC<{
     <div className={`relative clearfix ${className}`}>
       <span
         aria-hidden="true"
-        className="lux-initial-box float-left mr-3.5 mb-1.5 mt-1 relative inline-flex items-center justify-center w-[54px] h-[54px] sm:w-[60px] sm:h-[60px] rounded-md select-none shrink-0"
+        className="lux-initial-box float-left mr-3.5 mb-1.5 mt-1 relative inline-flex items-center justify-center w-[58px] h-[58px] sm:w-[64px] sm:h-[64px] rounded-md select-none shrink-0"
         style={{
           background: boxBg,
           border: `2px solid ${theme.gold}`,
-          boxShadow: `inset 0 0 0 3px rgba(245, 223, 170, 0.25), 0 6px 14px rgba(24, 15, 10, 0.22)`,
+          boxShadow: `inset 0 0 0 3px rgba(245, 223, 170, 0.25), 0 6px 14px rgba(24, 15, 10, 0.18)`,
         }}
       >
-        {/* Estrella geométrica sutil detrás de la letra */}
         <svg
           viewBox="0 0 60 60"
           className="absolute inset-0 w-full h-full opacity-25 pointer-events-none"
@@ -353,18 +444,19 @@ export const IlluminatedParagraph: React.FC<{
           />
         </svg>
         <span
-          className="font-cinzel-decorative relative z-10 text-[32px] sm:text-[36px] leading-none font-bold"
+          className="font-cinzel-decorative relative z-10 text-[34px] sm:text-[38px] leading-none font-bold"
           style={{
             color: theme.goldSoft,
-            textShadow: '0 2px 6px rgba(0, 0, 0, 0.55)',
+            textShadow: '0 2px 6px rgba(0, 0, 0, 0.5)',
           }}
         >
-          {initialChar.toUpperCase()}
+          {parts.initialChar.toUpperCase()}
         </span>
       </span>
-      <span className="sr-only">{initialChar}</span>
-      {leadingPunct}
-      {rest}
+      <span className="sr-only">{parts.initialChar}</span>
+      {parts.leadingPunct}
+      <span className="missal-lead-smallcaps">{parts.leadSmallCaps}</span>
+      {parts.restBody}
     </div>
   );
 };
