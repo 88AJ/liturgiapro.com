@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { Menu, Newspaper } from 'lucide-react';
+import { BookOpen, Scroll, Cross, Music, Newspaper } from 'lucide-react';
 import { Navbar } from './components/Navbar';
 import { Sidebar, ActiveView } from './components/Sidebar';
 import { MisaView } from './components/views/MisaView';
@@ -10,14 +10,13 @@ import { CancioneroView } from './components/views/CancioneroView';
 import { BoletinView } from './components/views/BoletinView';
 import { ImpresorView } from './components/views/ImpresorView';
 import { AtrilModal } from './components/views/AtrilModal';
-import { PadreProDrawer } from './components/views/PadreProDrawer';
-import { BibliotecarioModal } from './components/views/BibliotecarioModal';
 import { CeremonieroDrawer } from './components/views/CeremonieroDrawer';
 import { getLiturgicalDay } from './data/liturgyData';
 import { getSuggestedChantsForDay } from './utils/musicSelector';
 import { LiturgicalDay, LiturgicalColor, SacramentoType } from './types/liturgia';
 import { getCachedLiturgicalDay, saveLiturgicalDayToCache, isDayGeneric } from './utils/liturgicalCache';
 import { autoCorrectLiturgicalDay } from './utils/ceremonieroEngine';
+import { getLiturgicalLuxTheme } from './components/sacred/SacredOrnaments';
 
 function detectParishionerRoute(): boolean {
   if (typeof window === 'undefined') return false;
@@ -51,14 +50,59 @@ function getLocalMonterreyIsoDate(): string {
   }
 }
 
+const SACRAMENT_VIEWS: SacramentoType[] = [
+  'bautismo',
+  'primeracomunion',
+  'confirmacion',
+  'matrimonio',
+  'reconciliacion',
+  'uncion',
+  'orden',
+  'xvanos',
+  'exequias',
+];
+
 export function App() {
   const [selectedDate, setSelectedDate] = useState<string>(() => getLocalMonterreyIsoDate());
   const [isParishionerMode, setIsParishionerMode] = useState<boolean>(() => detectParishionerRoute());
 
   const [customDays, setCustomDays] = useState<Record<string, LiturgicalDay>>({});
   const [officialMissalDays, setOfficialMissalDays] = useState<Record<string, Partial<LiturgicalDay>>>({});
-  const [region, setRegion] = useState<string>('mx');
+  const [compiledHomilies, setCompiledHomilies] = useState<Record<string, string[]>>({});
+  const [activeView, setActiveView] = useState<ActiveView>('misa');
 
+  const [isAtrilOpen, setIsAtrilOpen] = useState(false);
+  const [isCeremonieroOpen, setIsCeremonieroOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isVigiliaMode, setIsVigiliaMode] = useState<boolean>(() => {
+    try {
+      return typeof window !== 'undefined' && window.localStorage.getItem('liturgia_pro_vigilia') === '1';
+    } catch {
+      return false;
+    }
+  });
+
+  const handleToggleVigilia = () => {
+    setIsVigiliaMode((prev) => {
+      const next = !prev;
+      try {
+        window.localStorage.setItem('liturgia_pro_vigilia', next ? '1' : '0');
+      } catch (_) {}
+      return next;
+    });
+  };
+
+  useEffect(() => {
+    const onHashOrPop = () => setIsParishionerMode(detectParishionerRoute());
+    window.addEventListener('hashchange', onHashOrPop);
+    window.addEventListener('popstate', onHashOrPop);
+    return () => {
+      window.removeEventListener('hashchange', onHashOrPop);
+      window.removeEventListener('popstate', onHashOrPop);
+    };
+  }, []);
+
+  // Cargar textos oficiales del Misal Romano y Leccionario de México (CEM)
   useEffect(() => {
     let active = true;
     const cacheBust = `?v=${Date.now().toString().slice(0, 8)}`;
@@ -75,36 +119,37 @@ export function App() {
     };
   }, []);
 
+  // Cargar homilía precompilada diaria si existe para la fecha seleccionada
   useEffect(() => {
-    const onHashOrPop = () => setIsParishionerMode(detectParishionerRoute());
-    window.addEventListener('hashchange', onHashOrPop);
-    window.addEventListener('popstate', onHashOrPop);
+    let active = true;
+    if (compiledHomilies[selectedDate]) return;
+    fetch(`/data/dias/${selectedDate}.json`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        const parrafos = data?.motor_homiletico?.homilia_adultos;
+        if (active && Array.isArray(parrafos) && parrafos.length > 0) {
+          setCompiledHomilies((prev) => ({
+            ...prev,
+            [selectedDate]: parrafos.map((p: string) => p.replace(/\*\*/g, '')),
+          }));
+        }
+      })
+      .catch(() => {});
     return () => {
-      window.removeEventListener('hashchange', onHashOrPop);
-      window.removeEventListener('popstate', onHashOrPop);
+      active = false;
     };
-  }, []);
-
-  useEffect(() => {
-    try {
-      if (typeof window !== 'undefined' && window.localStorage) {
-        window.localStorage.removeItem('liturgia_pro_cached_days_v1');
-        window.localStorage.removeItem('liturgia_pro_cached_days_v2');
-      }
-    } catch (_) {}
-  }, []);
+  }, [selectedDate, compiledHomilies]);
 
   useEffect(() => {
     let isMounted = true;
-    getCachedLiturgicalDay(selectedDate).then(cached => {
+    getCachedLiturgicalDay(selectedDate).then((cached) => {
       if (isMounted && cached && !isDayGeneric(cached)) {
-        setCustomDays(prev => ({
-          ...prev,
-          [selectedDate]: cached
-        }));
+        setCustomDays((prev) => ({ ...prev, [selectedDate]: cached }));
       }
     });
-    return () => { isMounted = false; };
+    return () => {
+      isMounted = false;
+    };
   }, [selectedDate]);
 
   const { currentDay, ceremonieroAudit } = useMemo(() => {
@@ -128,6 +173,8 @@ export function App() {
         titulo_celebracion: mergedTitulo,
         celebracion: mergedTitulo,
         liturgia_palabra: mergedPalabra,
+        reflexion_homiletica:
+          compiledHomilies[selectedDate] || officialDay.reflexion_homiletica || baseDay.reflexion_homiletica,
         fuente_oficial: 'Misal Romano y Leccionario Oficial de México (CEM)',
         cantos_sugeridos: getSuggestedChantsForDay(
           mergedTiempo,
@@ -138,47 +185,22 @@ export function App() {
         ),
       };
     } else {
-      rawDay = baseDay;
+      rawDay = {
+        ...baseDay,
+        reflexion_homiletica: compiledHomilies[selectedDate] || baseDay.reflexion_homiletica,
+      };
     }
 
-    const { day: perfectedDay, audit } = autoCorrectLiturgicalDay(rawDay, { region });
+    const { day: perfectedDay, audit } = autoCorrectLiturgicalDay(rawDay, { region: 'mx' });
     return { currentDay: perfectedDay, ceremonieroAudit: audit };
-  }, [selectedDate, customDays, officialMissalDays, region]);
+  }, [selectedDate, customDays, officialMissalDays, compiledHomilies]);
 
   const handleUpdateDay = (updated: LiturgicalDay) => {
-    setCustomDays(prev => ({
-      ...prev,
-      [updated.fecha]: updated
-    }));
+    setCustomDays((prev) => ({ ...prev, [updated.fecha]: updated }));
     saveLiturgicalDayToCache(updated);
   };
 
-  const [activeView, setActiveView] = useState<ActiveView>('misa');
-
-  const [isAtrilOpen, setIsAtrilOpen] = useState(false);
-  const [isPadreProOpen, setIsPadreProOpen] = useState(false);
-  const [isBibliotecarioOpen, setIsBibliotecarioOpen] = useState(false);
-  const [isCeremonieroOpen, setIsCeremonieroOpen] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isVigiliaMode, setIsVigiliaMode] = useState<boolean>(() => {
-    try {
-      return typeof window !== 'undefined' && window.localStorage.getItem('liturgia_pro_vigilia') === '1';
-    } catch {
-      return false;
-    }
-  });
-
-  const handleToggleVigilia = () => {
-    setIsVigiliaMode((prev) => {
-      const next = !prev;
-      try {
-        window.localStorage.setItem('liturgia_pro_vigilia', next ? '1' : '0');
-      } catch (_) {}
-      return next;
-    });
-  };
-
-  // Vista limpia móvil directa para feligreses vía WhatsApp (/allende, #allende o ?boletin=allende)
+  // Vista independiente limpia para /sembrando y /allende
   if (isParishionerMode) {
     return (
       <div className="min-h-screen bg-[#FAF7F2] text-[#231F20]">
@@ -198,6 +220,9 @@ export function App() {
     );
   }
 
+  const luxTheme = getLiturgicalLuxTheme(currentDay.color);
+  const isSacramentActive = SACRAMENT_VIEWS.includes(activeView as SacramentoType);
+
   return (
     <div
       className={`min-h-screen flex flex-col font-sans selection:bg-[#C89F4D]/30 selection:text-[#2A1E10] transition-colors duration-300 ${
@@ -208,13 +233,9 @@ export function App() {
         currentDay={currentDay}
         selectedDate={selectedDate}
         onDateChange={setSelectedDate}
+        onGoHome={() => setActiveView('misa')}
         onOpenAtril={() => setIsAtrilOpen(true)}
         onOpenImpresor={() => setActiveView('impresor')}
-        onOpenBibliotecario={() => setIsBibliotecarioOpen(true)}
-        onTogglePadrePro={() => setIsPadreProOpen(!isPadreProOpen)}
-        isPadreProOpen={isPadreProOpen}
-        region={region}
-        onRegionChange={setRegion}
         isVigiliaMode={isVigiliaMode}
         onToggleVigiliaMode={handleToggleVigilia}
       />
@@ -228,27 +249,7 @@ export function App() {
           liturgicalColor={currentDay.color}
         />
 
-        <main className="flex-1 p-3 sm:p-6 lg:p-8 overflow-y-auto max-w-5xl">
-          <div className="lg:hidden flex items-center justify-between gap-2 mb-4 px-3 py-2.5 rounded-xl border border-[#C89F4D]/45 bg-[#161A27] text-[#FFF7E2] shadow-md no-print">
-            <button
-              onClick={() => setIsMobileMenuOpen(true)}
-              className="flex items-center gap-2 text-xs font-cinzel font-bold uppercase tracking-wider text-[#F5DFAA] hover:text-white cursor-pointer"
-            >
-              <Menu size={16} className="text-[#E8C36A]" />
-              <span>Menú Litúrgico</span>
-            </button>
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setActiveView(activeView === 'boletin' ? 'misa' : 'boletin')}
-                className="inline-flex items-center gap-1 text-[10px] font-sans font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#C89F4D] text-[#1A130D] cursor-pointer"
-              >
-                <Newspaper size={11} />
-                <span>{activeView === 'boletin' ? 'Misa Hoy' : 'Sembrando'}</span>
-              </button>
-            </div>
-          </div>
-
+        <main className="flex-1 p-3 sm:p-6 lg:p-8 pb-24 lg:pb-10 overflow-y-auto max-w-5xl w-full">
           {activeView === 'misa' && (
             <MisaView
               day={currentDay}
@@ -257,7 +258,7 @@ export function App() {
               onOpenImpresor={() => setActiveView('impresor')}
               onOpenCeremoniero={() => setIsCeremonieroOpen(true)}
               ceremonieroAudit={ceremonieroAudit}
-              region={region}
+              region="mx"
               isVigiliaMode={isVigiliaMode}
             />
           )}
@@ -266,11 +267,9 @@ export function App() {
             <OrdinarioView onOpenImpresor={() => setActiveView('impresor')} />
           )}
 
-          {activeView === 'semana-santa' && (
-            <SemanaSantaView />
-          )}
+          {activeView === 'semana-santa' && <SemanaSantaView />}
 
-          {(['bautismo', 'primeracomunion', 'confirmacion', 'matrimonio', 'reconciliacion', 'uncion', 'orden', 'xvanos', 'exequias'] as SacramentoType[]).includes(activeView as SacramentoType) && (
+          {isSacramentActive && (
             <SacramentosView
               initialType={activeView as SacramentoType}
               onOpenImpresor={() => setActiveView('impresor')}
@@ -288,40 +287,56 @@ export function App() {
             />
           )}
 
-          {activeView === 'impresor' && (
-            <ImpresorView
-              day={currentDay}
-              region={region}
-            />
-          )}
+          {activeView === 'impresor' && <ImpresorView day={currentDay} region="mx" />}
         </main>
       </div>
 
-      <AtrilModal
-        day={currentDay}
-        isOpen={isAtrilOpen}
-        onClose={() => setIsAtrilOpen(false)}
-      />
+      {/* Barra de Navegación Inferior Nativa para iPhone / Celular */}
+      <nav
+        aria-label="Navegación rápida móvil"
+        className="lg:hidden no-print fixed bottom-0 inset-x-0 z-40 border-t border-[#C89F4D]/45 backdrop-blur-md"
+        style={{
+          background: 'rgba(16, 19, 30, 0.96)',
+          paddingBottom: 'env(safe-area-inset-bottom, 0px)',
+        }}
+      >
+        <div className="grid grid-cols-5 h-16 max-w-md mx-auto">
+          {[
+            { id: 'misa' as ActiveView, label: 'Misa', icon: BookOpen, active: activeView === 'misa' },
+            { id: 'ordinario' as ActiveView, label: 'Ordinario', icon: Scroll, active: activeView === 'ordinario' },
+            { id: 'bautismo' as ActiveView, label: 'Ritos', icon: Cross, active: isSacramentActive || activeView === 'semana-santa' },
+            { id: 'cancionero' as ActiveView, label: 'Cantoral', icon: Music, active: activeView === 'cancionero' },
+            { id: 'boletin' as ActiveView, label: 'Sembrando', icon: Newspaper, active: activeView === 'boletin' },
+          ].map((tab) => {
+            const Icon = tab.icon;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => {
+                  setActiveView(tab.id);
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="flex flex-col items-center justify-center gap-1 transition cursor-pointer"
+                style={{
+                  color: tab.active ? luxTheme.goldSoft : '#A79B86',
+                }}
+              >
+                <Icon size={18} strokeWidth={tab.active ? 2.4 : 1.8} />
+                <span className="text-[10px] font-bold tracking-wide">{tab.label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </nav>
 
-      <PadreProDrawer
-        isOpen={isPadreProOpen}
-        onClose={() => setIsPadreProOpen(false)}
-        currentDay={currentDay}
-      />
-
-      <BibliotecarioModal
-        isOpen={isBibliotecarioOpen}
-        onClose={() => setIsBibliotecarioOpen(false)}
-        currentDay={currentDay}
-        onApplyDay={handleUpdateDay}
-        region={region}
-      />
-
+      {/* Modales útiles y 100% funcionales */}
+      <AtrilModal day={currentDay} isOpen={isAtrilOpen} onClose={() => setIsAtrilOpen(false)} />
       <CeremonieroDrawer
         isOpen={isCeremonieroOpen}
         onClose={() => setIsCeremonieroOpen(false)}
+        audit={ceremonieroAudit}
         day={currentDay}
-        auditReport={ceremonieroAudit}
       />
     </div>
   );

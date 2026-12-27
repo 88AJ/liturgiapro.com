@@ -118,6 +118,51 @@
   color: #f0a4a8 !important;
 }
 
+/* Coherencia global del Modo Vigilia en todas las vistas internas */
+.lux-vigilia main [class*="bg-[#FDFBF7]"],
+.lux-vigilia main [class*="bg-[#F9F7F2]"],
+.lux-vigilia main [class*="bg-[#FAF8F5]"],
+.lux-vigilia main [class*="bg-[#FFFDF7]"],
+.lux-vigilia main [class*="bg-white"] {
+  background-color: #161b29 !important;
+  border-color: rgba(228, 191, 104, 0.28) !important;
+  color: #f3ead7 !important;
+}
+
+.lux-vigilia main [class*="bg-[#F0EDE6]"],
+.lux-vigilia main [class*="bg-[#F5F2EB]"],
+.lux-vigilia main [class*="bg-[#ECE7DC]"],
+.lux-vigilia main [class*="bg-[#EAE5DC]"] {
+  background-color: #1d2336 !important;
+  border-color: rgba(228, 191, 104, 0.3) !important;
+  color: #f3ead7 !important;
+}
+
+.lux-vigilia main [class*="text-[#2D2926]"],
+.lux-vigilia main [class*="text-[#1A1715]"],
+.lux-vigilia main [class*="text-[#333]"] {
+  color: #f4ecd9 !important;
+}
+
+.lux-vigilia main [class*="text-[#444]"],
+.lux-vigilia main [class*="text-[#555]"],
+.lux-vigilia main [class*="text-[#666]"],
+.lux-vigilia main [class*="text-[#777]"] {
+  color: #cbbda3 !important;
+}
+
+.lux-vigilia main [class*="text-[#800020]"] {
+  color: #f2cf7e !important;
+}
+
+.lux-vigilia main input,
+.lux-vigilia main select,
+.lux-vigilia main textarea {
+  background-color: #111521 !important;
+  color: #f6efdf !important;
+  border-color: rgba(228, 191, 104, 0.35) !important;
+}
+
 @media print {
   .lux-vellum-bg,
   .lux-vigilia,

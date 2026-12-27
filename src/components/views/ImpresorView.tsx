@@ -40,27 +40,27 @@ export const ImpresorView: React.FC<ImpresorViewProps> = ({ day, region }) => {
 
   return (
     <div className="space-y-8 font-serif">
-      {/* Top Banner & Print Trigger - Editorial Aesthetic */}
-      <div className="bg-[#F0EDE6] p-6 sm:p-10 rounded-md border border-[#D9D1C3] shadow-xs flex flex-col sm:flex-row sm:items-end justify-between gap-6 no-print">
+      {/* Top Banner & Print Trigger — Lux Nova */}
+      <div
+        className="lux-pointed-arch lux-cathedral-pattern rounded-2xl p-6 sm:p-8 text-[#FFF8E6] flex flex-col sm:flex-row sm:items-end justify-between gap-5 no-print"
+        style={{ background: 'linear-gradient(155deg, #16131D 0%, #3A1A22 50%, #14121B 100%)' }}
+      >
         <div>
-          <div className="flex items-center gap-3 mb-2">
-            <span className="h-[1px] w-6 bg-[#800020]"></span>
-            <span className="uppercase font-sans text-[11px] tracking-[0.3em] text-[#800020] font-bold">
-              Officina Typographica Sacra
-            </span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl font-light font-serif leading-tight italic text-[#2D2926]">
-            Maestro Impresor & Exportación PDF
+          <span className="uppercase font-cinzel text-[10px] tracking-[0.28em] text-[#E8C36A] font-bold block mb-1.5">
+            Officina Typographica Sacra
+          </span>
+          <h1 className="font-cinzel-decorative text-2xl sm:text-4xl font-bold leading-tight text-[#FFF9EA]">
+            Maestro Impresor & PDF
           </h1>
-          <p className="text-xs text-[#555] font-sans mt-1">
-            Configuración tipográfica de alta fidelidad para atril, ambón o folleto de asamblea.
+          <p className="text-xs sm:text-sm text-[#E7D7B7] font-sans mt-1">
+            Hoja de Misa configurable a 1 o 2 columnas lista para atril, ambón o folleto.
           </p>
         </div>
 
         <div className="flex items-center gap-2 font-sans">
           <button
             onClick={handlePrint}
-            className="flex items-center gap-2 px-6 py-2.5 rounded-sm text-xs font-bold bg-[#800020] hover:bg-[#660019] text-[#F9F7F2] transition shadow-xs"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs font-extrabold bg-[#E8C36A] hover:brightness-110 text-[#1A130D] transition shadow-md cursor-pointer"
           >
             <Printer size={15} />
             <span>Imprimir Hoja (Ctrl + P)</span>

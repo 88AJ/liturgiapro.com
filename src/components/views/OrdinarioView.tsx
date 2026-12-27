@@ -8,6 +8,7 @@ import {
   Check 
 } from 'lucide-react';
 import { ORDINARIO_DB } from '../../data/liturgyData';
+import { ArabesqueDivider } from '../sacred/SacredOrnaments';
 
 interface OrdinarioViewProps {
   onOpenImpresor: () => void;
@@ -26,56 +27,52 @@ export const OrdinarioView: React.FC<OrdinarioViewProps> = ({ onOpenImpresor }) 
 
   return (
     <div className="space-y-8 font-serif">
-      {/* Top Banner - Editorial Aesthetic */}
-      <div className="bg-[#F0EDE6] p-6 sm:p-10 rounded-md border border-[#D9D1C3] shadow-xs flex flex-col md:flex-row md:items-end justify-between gap-6">
+      {/* Top Banner — Lux Nova */}
+      <div className="lux-pointed-arch lux-cathedral-pattern rounded-2xl p-6 sm:p-8 text-[#FFF8E6] flex flex-col md:flex-row md:items-end justify-between gap-5 no-print" style={{ background: 'linear-gradient(155deg, #160E1F 0%, #31172D 50%, #14121C 100%)' }}>
         <div>
-          <div className="flex items-center gap-3 mb-2">
-            <span className="h-[1px] w-6 bg-[#800020]"></span>
-            <span className="uppercase font-sans text-[11px] tracking-[0.3em] text-[#800020] font-bold">
-              Missale Romanum Editio Typica Tertia
-            </span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl font-light font-serif leading-tight italic text-[#2D2926]">
+          <span className="uppercase font-cinzel text-[10px] tracking-[0.28em] text-[#E8C36A] font-bold block mb-1.5">
+            Missale Romanum · Editio Typica Tertia
+          </span>
+          <h1 className="font-cinzel-decorative text-2xl sm:text-4xl font-bold leading-tight text-[#FFF9EA]">
             Ordinario de la Santa Misa
           </h1>
-          <p className="text-xs text-[#555] font-sans mt-1">
-            Texto canónico oficial del Misal Romano en Español y Latín con rúbricas completas.
+          <p className="text-xs sm:text-sm text-[#E7D7B7] font-sans mt-1.5">
+            Texto canónico oficial en Español y Latín con las cuatro Plegarias Eucarísticas.
           </p>
         </div>
 
-        {/* Controls: Language and Print */}
+        {/* Controls: Language and Real Print */}
         <div className="flex flex-wrap items-center gap-2 font-sans">
-          {/* Language Toggle */}
-          <div className="flex items-center bg-[#F9F7F2] p-1 rounded-sm border border-[#D9D1C3] text-xs">
+          <div className="flex items-center bg-black/45 p-1 rounded-lg border border-[#E8C36A]/40 text-xs">
             <button
               onClick={() => setDisplayLanguage('es')}
-              className={`px-2.5 py-1 rounded-sm font-medium transition ${
-                displayLanguage === 'es' ? 'bg-[#800020] text-[#F9F7F2] font-bold' : 'text-[#444] hover:text-[#2D2926]'
+              className={`px-2.5 py-1 rounded-md font-semibold transition cursor-pointer ${
+                displayLanguage === 'es' ? 'bg-[#E8C36A] text-[#1A130D] font-extrabold' : 'text-[#EBD8B0] hover:text-white'
               }`}
             >
               Español
             </button>
             <button
               onClick={() => setDisplayLanguage('both')}
-              className={`px-2.5 py-1 rounded-sm font-medium transition ${
-                displayLanguage === 'both' ? 'bg-[#800020] text-[#F9F7F2] font-bold' : 'text-[#444] hover:text-[#2D2926]'
+              className={`px-2.5 py-1 rounded-md font-semibold transition cursor-pointer ${
+                displayLanguage === 'both' ? 'bg-[#E8C36A] text-[#1A130D] font-extrabold' : 'text-[#EBD8B0] hover:text-white'
               }`}
             >
-              Bilingüe (Paralelo)
+              Bilingüe
             </button>
             <button
               onClick={() => setDisplayLanguage('la')}
-              className={`px-2.5 py-1 rounded-sm font-medium transition ${
-                displayLanguage === 'la' ? 'bg-[#800020] text-[#F9F7F2] font-bold' : 'text-[#444] hover:text-[#2D2926]'
+              className={`px-2.5 py-1 rounded-md font-semibold transition cursor-pointer ${
+                displayLanguage === 'la' ? 'bg-[#E8C36A] text-[#1A130D] font-extrabold' : 'text-[#EBD8B0] hover:text-white'
               }`}
             >
-              Latina
+              Latín
             </button>
           </div>
 
           <button
-            onClick={onOpenImpresor}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-sm text-xs font-bold bg-[#800020] hover:bg-[#660019] text-[#F9F7F2] transition shadow-xs"
+            onClick={() => window.print()}
+            className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-extrabold bg-[#8F1624] hover:bg-[#73101C] text-[#FFF8E6] border border-[#E8C36A]/50 transition shadow-md cursor-pointer"
           >
             <Printer size={13} />
             <span>Imprimir Ordinario</span>
@@ -104,18 +101,15 @@ export const OrdinarioView: React.FC<OrdinarioViewProps> = ({ onOpenImpresor }) 
       </div>
 
       {/* Missal Canvas Sheet */}
-      <div className="bg-[#FDFBF7] rounded-md p-6 sm:p-12 border border-[#D9D1C3] shadow-xs space-y-12 max-w-4xl mx-auto text-[#2D2926] text-lg leading-relaxed">
+      <div className="lux-codex-card rounded-2xl p-5 sm:p-10 md:p-12 space-y-12 max-w-4xl mx-auto text-[#2D2926] text-lg leading-relaxed">
         
         {/* I. RITUS INITIALES */}
         <section className="space-y-6">
-          <div className="border-b border-[#D9D1C3] pb-3 flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <span className="h-[1px] w-8 bg-[#800020]"></span>
-              <h2 className="uppercase font-sans text-[11px] tracking-[0.2em] font-bold text-[#800020]">
-                I. Ritus Initiales / Ritos Iniciales
-              </h2>
+          <div className="space-y-1">
+            <ArabesqueDivider label="I. Ritus Initiales · Ritos Iniciales" />
+            <div className="text-right">
+              <span className="rubric text-xs font-sans uppercase tracking-widest font-semibold">Stantes / De pie</span>
             </div>
-            <span className="rubric text-xs font-sans uppercase tracking-widest font-semibold">Stantes / De pie</span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">

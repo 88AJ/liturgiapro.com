@@ -2,18 +2,11 @@ import React from 'react';
 import {
   BookOpen,
   Scroll,
-  Heart,
-  Baby,
   Flame,
-  ShieldCheck,
   Cross,
-  Sparkles,
   Music,
   Newspaper,
   Printer,
-  Award,
-  Users,
-  Wine,
 } from 'lucide-react';
 import { LiturgicalColor } from '../types/liturgia';
 import { getLiturgicalLuxTheme } from './sacred/SacredOrnaments';
@@ -43,6 +36,18 @@ interface SidebarProps {
   liturgicalColor?: LiturgicalColor;
 }
 
+const SACRAMENT_VIEWS: ActiveView[] = [
+  'bautismo',
+  'primeracomunion',
+  'confirmacion',
+  'matrimonio',
+  'reconciliacion',
+  'uncion',
+  'orden',
+  'xvanos',
+  'exequias',
+];
+
 export const Sidebar: React.FC<SidebarProps> = ({
   activeView,
   onSelectView,
@@ -57,45 +62,24 @@ export const Sidebar: React.FC<SidebarProps> = ({
     onCloseMobile();
   };
 
-  const navItems = [
+  const isSacramentActive = SACRAMENT_VIEWS.includes(activeView);
+
+  const navGroups = [
     {
-      category: 'MISA Y LECCIONARIO',
+      category: 'LITURGIA',
       items: [
-        { id: 'misa' as ActiveView, label: 'Misa Diaria', icon: BookOpen, badge: 'Hoy' },
-        { id: 'ordinario' as ActiveView, label: 'Ordinario de la Misa', icon: Scroll },
+        { id: 'misa' as ActiveView, label: 'Misa de Hoy', icon: BookOpen, badge: 'CEM', active: activeView === 'misa' },
+        { id: 'ordinario' as ActiveView, label: 'Ordinario de la Misa', icon: Scroll, active: activeView === 'ordinario' },
+        { id: 'bautismo' as ActiveView, label: 'Sacramentos y Ritos', icon: Cross, badge: '9', active: isSacramentActive },
+        { id: 'semana-santa' as ActiveView, label: 'Semana Santa y Pascua', icon: Flame, active: activeView === 'semana-santa' },
       ],
     },
     {
-      category: 'SEMANA SANTA Y PASCUA',
+      category: 'PARROQUIA Y CORO',
       items: [
-        { id: 'semana-santa' as ActiveView, label: 'Semana Santa & Pascua', icon: Flame, badge: 'TRIDUO' },
-      ],
-    },
-    {
-      category: 'SACRAMENTOS Y RITOS',
-      items: [
-        { id: 'bautismo' as ActiveView, label: 'Bautismo de Niños', icon: Baby },
-        { id: 'primeracomunion' as ActiveView, label: 'Primera Comunión (Bilingüe)', icon: Wine },
-        { id: 'confirmacion' as ActiveView, label: 'Confirmación', icon: Flame },
-        { id: 'matrimonio' as ActiveView, label: 'Matrimonio Católico', icon: Heart },
-        { id: 'reconciliacion' as ActiveView, label: 'Reconciliación (Confesión)', icon: ShieldCheck },
-        { id: 'uncion' as ActiveView, label: 'Unción de los Enfermos', icon: Cross },
-        { id: 'orden' as ActiveView, label: 'Orden Sacerdotal', icon: Award },
-        { id: 'xvanos' as ActiveView, label: 'XV Años (Acción de Gracias)', icon: Sparkles },
-        { id: 'exequias' as ActiveView, label: 'Exequias / Difuntos', icon: Users },
-      ],
-    },
-    {
-      category: 'PASTORAL Y CORO',
-      items: [
-        { id: 'cancionero' as ActiveView, label: 'Cantoral PRO (Acordes)', icon: Music },
-        { id: 'boletin' as ActiveView, label: 'Boletín «Sembrando»', icon: Newspaper, badge: 'Allende' },
-      ],
-    },
-    {
-      category: 'PRODUCCIÓN SACRA',
-      items: [
-        { id: 'impresor' as ActiveView, label: 'Maestro Impresor & PDF', icon: Printer, badge: 'PRO' },
+        { id: 'cancionero' as ActiveView, label: 'Cantoral con Acordes', icon: Music, active: activeView === 'cancionero' },
+        { id: 'boletin' as ActiveView, label: 'Boletín «Sembrando»', icon: Newspaper, badge: 'Allende', active: activeView === 'boletin' },
+        { id: 'impresor' as ActiveView, label: 'Impresor de Misa / PDF', icon: Printer, active: activeView === 'impresor' },
       ],
     },
   ];
@@ -122,10 +106,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
           boxShadow: '4px 0 24px rgba(0, 0, 0, 0.25)',
         }}
       >
-        <div className="p-4 space-y-6">
-          {navItems.map((section, sIdx) => (
-            <div key={sIdx}>
-              <div className="flex items-center gap-2 mb-2 px-2">
+        <div className="p-4 space-y-7">
+          {navGroups.map((group, gIdx) => (
+            <div key={gIdx}>
+              <div className="flex items-center gap-2 mb-2.5 px-2">
                 <svg width="10" height="10" viewBox="0 0 16 16" fill="none" className="shrink-0">
                   <rect x="4" y="4" width="8" height="8" stroke={luxTheme.gold} strokeWidth="1.2" />
                   <rect
@@ -139,28 +123,28 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   />
                 </svg>
                 <span
-                  className="text-[10px] font-cinzel font-bold tracking-[0.2em] uppercase"
+                  className="text-[10px] font-cinzel font-bold tracking-[0.22em] uppercase"
                   style={{ color: luxTheme.gold }}
                 >
-                  {section.category}
+                  {group.category}
                 </span>
               </div>
 
-              <ul className="space-y-1">
-                {section.items.map((item) => {
+              <ul className="space-y-1.5">
+                {group.items.map((item) => {
                   const Icon = item.icon;
-                  const isActive = activeView === item.id;
                   return (
                     <li key={item.id}>
                       <button
+                        type="button"
                         onClick={() => handleNav(item.id)}
-                        className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium transition group cursor-pointer ${
-                          isActive
+                        className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-[13px] font-medium transition group cursor-pointer ${
+                          item.active
                             ? 'text-[#FFF8E6] font-bold shadow-md'
                             : 'text-[#D8CBB3] hover:text-[#FFF8E6] hover:bg-white/[0.06]'
                         }`}
                         style={
-                          isActive
+                          item.active
                             ? {
                                 background: `linear-gradient(90deg, ${luxTheme.enamel} 0%, rgba(255,255,255,0.06) 100%)`,
                                 borderLeft: `3px solid ${luxTheme.gold}`,
@@ -171,9 +155,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
                           <Icon
-                            size={15}
-                            style={{ color: isActive ? luxTheme.goldSoft : '#B8A88D' }}
-                            className="shrink-0 group-hover:brightness-125 transition"
+                            size={16}
+                            style={{ color: item.active ? luxTheme.goldSoft : '#B8A88D' }}
+                            className="shrink-0"
                           />
                           <span className="truncate">{item.label}</span>
                         </div>
@@ -181,8 +165,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
                           <span
                             className="text-[9px] font-sans font-extrabold px-1.5 py-0.5 uppercase tracking-wider rounded"
                             style={{
-                              backgroundColor: isActive ? luxTheme.gold : 'rgba(228, 191, 104, 0.16)',
-                              color: isActive ? '#1A130D' : luxTheme.goldSoft,
+                              backgroundColor: item.active ? luxTheme.gold : 'rgba(228, 191, 104, 0.16)',
+                              color: item.active ? '#1A130D' : luxTheme.goldSoft,
                             }}
                           >
                             {item.badge}
@@ -197,9 +181,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
           ))}
         </div>
 
-        {/* Sello inferior de Códice */}
-        <div className="p-4 border-t border-[#C89F4D]/30 bg-black/35 text-[11px]">
-          <div className="flex items-center justify-between mb-1">
+        {/* Sello inferior */}
+        <div className="p-4 border-t border-[#C89F4D]/30 bg-black/35 text-[11px] space-y-2">
+          <div className="flex items-center justify-between">
             <span className="font-cinzel text-[#F5DFAA] font-bold tracking-wider">Rito Romano</span>
             <span
               className="text-[9px] font-sans font-extrabold uppercase tracking-widest px-1.5 py-0.5 rounded"
@@ -214,6 +198,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <p className="text-[11px] font-serif italic text-[#CBBCA2] leading-relaxed">
             Misal Romano y Leccionario Oficial de México (CEM).
           </p>
+          <a
+            href="/sembrando/"
+            className="block text-center py-1.5 rounded-lg bg-[#E8C36A]/15 hover:bg-[#E8C36A]/25 border border-[#E8C36A]/40 text-[#F5DFAA] text-[10px] font-bold uppercase tracking-wider transition"
+          >
+            Abrir Boletín Independiente ↗
+          </a>
         </div>
       </aside>
     </>

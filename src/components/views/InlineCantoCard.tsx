@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Music, ChevronDown, ChevronUp, RefreshCw, Volume2 } from 'lucide-react';
 import { Cantico, SchemaCantosMisa } from '../../types/liturgia';
 import { CANTICOS_LIST } from '../../data/liturgyData';
@@ -21,6 +21,10 @@ export const InlineCantoCard: React.FC<InlineCantoCardProps> = ({
   defaultExpanded = false
 }) => {
   const [isExpanded, setIsExpanded] = useState(defaultExpanded);
+
+  useEffect(() => {
+    setIsExpanded(defaultExpanded);
+  }, [defaultExpanded]);
 
   if (!cantoTitle) return null;
 

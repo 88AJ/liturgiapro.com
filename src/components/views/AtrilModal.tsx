@@ -129,7 +129,8 @@ export const AtrilModal: React.FC<AtrilModalProps> = ({ day, isOpen, onClose }) 
           { id: 'salmo', label: 'Salmo' },
           ...(p.segunda_lectura ? [{ id: 'lectura2', label: '2da Lectura' }] : []),
           { id: 'evangelio', label: 'Evangelio' },
-          { id: 'fieles', label: 'Oración Universal' },
+          ...(day.oracion_fieles && day.oracion_fieles.length > 0 ? [{ id: 'fieles', label: 'Oración Universal' }] : []),
+          ...(day.oracion_ofrendas ? [{ id: 'ofrendas', label: 'Ofrendas' }] : []),
           { id: 'eucaristia', label: 'Consagración' },
           { id: 'postcomunion', label: 'Postcomunión' },
         ].map((sec) => (
@@ -263,6 +264,30 @@ export const AtrilModal: React.FC<AtrilModalProps> = ({ day, isOpen, onClose }) 
                 <p className="font-bold">Palabra del Señor.</p>
                 <p className={`${rubricClasses} pl-4`}>R. Gloria a ti, Señor Jesús.</p>
               </div>
+            </section>
+          )}
+
+          {/* Oración Universal */}
+          {day.oracion_fieles && day.oracion_fieles.length > 0 && (
+            <section id="atril-fieles" className="space-y-4 pt-6 border-t border-current/20">
+              <h2 className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-[#800020]">
+                Oración de los Fieles
+              </h2>
+              <ol className="list-decimal pl-6 space-y-3 leading-relaxed">
+                {day.oracion_fieles.map((pet, idx) => (
+                  <li key={idx}>{pet}</li>
+                ))}
+              </ol>
+            </section>
+          )}
+
+          {/* Ofrendas */}
+          {day.oracion_ofrendas && (
+            <section id="atril-ofrendas" className="space-y-3 pt-6 border-t border-current/20">
+              <h2 className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-[#800020]">
+                Oración sobre las Ofrendas
+              </h2>
+              <p className="whitespace-pre-line leading-relaxed">{day.oracion_ofrendas}</p>
             </section>
           )}
 

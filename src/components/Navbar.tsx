@@ -1,12 +1,9 @@
 import React from 'react';
 import {
-  BookOpen,
   Printer,
-  Sparkles,
   ChevronLeft,
   ChevronRight,
   Maximize2,
-  Globe,
   Sun,
   Moon,
 } from 'lucide-react';
@@ -18,13 +15,9 @@ interface NavbarProps {
   currentDay: LiturgicalDay;
   selectedDate: string;
   onDateChange: (date: string) => void;
+  onGoHome?: () => void;
   onOpenAtril: () => void;
   onOpenImpresor: () => void;
-  onTogglePadrePro: () => void;
-  isPadreProOpen: boolean;
-  onOpenBibliotecario: () => void;
-  region: string;
-  onRegionChange: (reg: string) => void;
   isVigiliaMode?: boolean;
   onToggleVigiliaMode?: () => void;
 }
@@ -33,13 +26,9 @@ export const Navbar: React.FC<NavbarProps> = ({
   currentDay,
   selectedDate,
   onDateChange,
+  onGoHome,
   onOpenAtril,
   onOpenImpresor,
-  onTogglePadrePro,
-  isPadreProOpen,
-  onOpenBibliotecario,
-  region,
-  onRegionChange,
   isVigiliaMode = false,
   onToggleVigiliaMode,
 }) => {
@@ -81,17 +70,22 @@ export const Navbar: React.FC<NavbarProps> = ({
         boxShadow: '0 8px 26px rgba(8, 10, 18, 0.35)',
       }}
     >
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-5">
-        {/* Emblema Gótico-Árabe y Marca */}
-        <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-          <SacredStarSeal color={currentDay.color} size={38} />
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
+        {/* Marca + Emblema Gótico-Árabe */}
+        <button
+          type="button"
+          onClick={onGoHome}
+          className="flex items-center gap-2 sm:gap-3 min-w-0 text-left cursor-pointer group"
+          title="Ir a la Misa de Hoy"
+        >
+          <SacredStarSeal color={currentDay.color} size={36} />
           <div className="min-w-0">
-            <div className="flex items-center gap-2">
-              <span className="font-cinzel-decorative text-base sm:text-xl font-bold tracking-wider text-[#FFF7E2] leading-none">
+            <div className="flex items-center gap-1.5">
+              <span className="font-cinzel-decorative text-sm sm:text-xl font-bold tracking-wider text-[#FFF7E2] leading-none group-hover:text-white">
                 LITURGIA
               </span>
               <span
-                className="text-[9px] sm:text-[10px] font-sans font-extrabold tracking-[0.22em] uppercase px-1.5 py-0.5 rounded-sm"
+                className="text-[9px] font-sans font-extrabold tracking-[0.2em] uppercase px-1.5 py-0.5 rounded-sm hidden xs:inline"
                 style={{
                   backgroundColor: 'rgba(232, 195, 106, 0.18)',
                   color: luxTheme.goldSoft,
@@ -101,56 +95,59 @@ export const Navbar: React.FC<NavbarProps> = ({
                 PRO
               </span>
             </div>
-            <p className="text-[10px] text-[#DECBA3] font-serif italic tracking-wide mt-0.5 hidden sm:block truncate">
-              Lux Nova · Misal Romano y Leccionario CEM
+            <p className="text-[10px] text-[#DECBA3] font-serif italic tracking-wide mt-0.5 hidden md:block truncate">
+              Misal Romano y Leccionario Oficial de México (CEM)
             </p>
           </div>
-        </div>
+        </button>
 
         {/* Selector de Fecha tipo Relicario */}
         <div
-          className="flex items-center rounded-lg px-1.5 sm:px-2.5 py-1 gap-1 sm:gap-2 backdrop-blur-sm"
+          className="flex items-center rounded-lg px-1 sm:px-2.5 py-1 gap-0.5 sm:gap-1.5 backdrop-blur-sm"
           style={{
             backgroundColor: 'rgba(9, 12, 20, 0.56)',
             border: `1px solid ${luxTheme.gold}55`,
           }}
         >
           <button
+            type="button"
             onClick={handlePrevDay}
             title="Día anterior"
             className="p-1 rounded text-[#EBD6A7] hover:text-white hover:bg-white/10 transition cursor-pointer"
           >
-            <ChevronLeft size={16} />
+            <ChevronLeft size={15} />
           </button>
 
-          <div className="flex items-center gap-1.5 sm:gap-2 px-0.5">
-            <input
-              type="date"
-              value={selectedDate}
-              onChange={(e) => e.target.value && onDateChange(e.target.value)}
-              className="bg-transparent text-xs sm:text-sm font-sans font-semibold text-[#FFF7E2] focus:outline-none cursor-pointer [color-scheme:dark]"
-            />
-            <button
-              onClick={handleToday}
-              className="text-[10px] font-sans uppercase tracking-widest font-extrabold px-1.5 py-0.5 rounded hidden md:inline cursor-pointer transition hover:brightness-110"
-              style={{
-                backgroundColor: `${luxTheme.gold}28`,
-                color: luxTheme.goldSoft,
-              }}
-            >
-              Hoy
-            </button>
-          </div>
+          <input
+            type="date"
+            value={selectedDate}
+            onChange={(e) => e.target.value && onDateChange(e.target.value)}
+            aria-label="Seleccionar fecha litúrgica"
+            className="bg-transparent text-[11px] sm:text-sm font-sans font-semibold text-[#FFF7E2] focus:outline-none cursor-pointer [color-scheme:dark] max-w-[115px] sm:max-w-none"
+          />
 
           <button
+            type="button"
+            onClick={handleToday}
+            className="text-[10px] font-sans uppercase tracking-wider font-extrabold px-1.5 py-0.5 rounded hidden md:inline cursor-pointer transition hover:brightness-110"
+            style={{
+              backgroundColor: `${luxTheme.gold}28`,
+              color: luxTheme.goldSoft,
+            }}
+          >
+            Hoy
+          </button>
+
+          <button
+            type="button"
             onClick={handleNextDay}
             title="Día siguiente"
             className="p-1 rounded text-[#EBD6A7] hover:text-white hover:bg-white/10 transition cursor-pointer"
           >
-            <ChevronRight size={16} />
+            <ChevronRight size={15} />
           </button>
 
-          {/* Joya del Tiempo Litúrgico */}
+          {/* Joya del Color Litúrgico */}
           <div className="hidden lg:flex items-center gap-2 pl-2.5 border-l border-white/15">
             <span
               className="w-2.5 h-2.5 rounded-full ring-2 ring-white/40"
@@ -166,26 +163,13 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
         </div>
 
-        {/* Herramientas y Modo Vigilia */}
-        <div className="flex items-center gap-1.5 sm:gap-2">
-          <div className="hidden xl:flex items-center rounded-lg px-2 py-1 text-xs bg-black/35 border border-[#E4BF68]/30">
-            <Globe size={13} className="text-[#E4BF68] mr-1.5" />
-            <select
-              value={region}
-              onChange={(e) => onRegionChange(e.target.value)}
-              className="bg-transparent text-[#FFF7E2] text-xs font-sans focus:outline-none cursor-pointer"
-            >
-              <option value="mx" className="text-black">🇲🇽 México (CEM)</option>
-              <option value="us_es" className="text-black">🇺🇸 USA (Español)</option>
-              <option value="es" className="text-black">🇪🇸 España (CEE)</option>
-              <option value="latam" className="text-black">🌎 Latinoamérica</option>
-            </select>
-          </div>
-
+        {/* Solo 3 acciones reales, útiles y sin duplicados */}
+        <div className="flex items-center gap-1.5">
           {onToggleVigiliaMode && (
             <button
+              type="button"
               onClick={onToggleVigiliaMode}
-              title={isVigiliaMode ? 'Cambiar a Vitela de Día' : 'Cambiar a Modo Vigilia (Catedral Nocturna)'}
+              title={isVigiliaMode ? 'Cambiar a Vitela de Día' : 'Cambiar a Modo Vigilia (Noche)'}
               className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-sans font-bold transition cursor-pointer border"
               style={{
                 backgroundColor: isVigiliaMode ? 'rgba(232, 195, 106, 0.22)' : 'rgba(255, 255, 255, 0.08)',
@@ -194,50 +178,32 @@ export const Navbar: React.FC<NavbarProps> = ({
               }}
             >
               {isVigiliaMode ? <Sun size={14} /> : <Moon size={14} />}
-              <span className="hidden lg:inline">{isVigiliaMode ? 'Vitela' : 'Vigilia'}</span>
+              <span className="hidden md:inline">{isVigiliaMode ? 'Vitela' : 'Vigilia'}</span>
             </button>
           )}
 
           <button
-            onClick={onOpenBibliotecario}
-            title="El Bibliotecario Litúrgico: Textos Oficiales CEM"
-            className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[#FFF5DD] border border-[#E4BF68]/35 text-xs font-sans font-semibold transition cursor-pointer"
-          >
-            <BookOpen size={13} className="text-[#E8C36A]" />
-            <span className="hidden md:inline">CEM</span>
-          </button>
-
-          <button
+            type="button"
             onClick={onOpenAtril}
-            title="Modo Atril de Altar / Tablet"
-            className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[#FFF5DD] border border-[#E4BF68]/35 text-xs font-sans font-semibold transition cursor-pointer"
-          >
-            <Maximize2 size={13} className="text-[#E8C36A]" />
-            <span className="hidden md:inline">Atril</span>
-          </button>
-
-          <button
-            onClick={onOpenImpresor}
-            title="Panel de Impresión y Folletos"
-            className="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[#FFF5DD] border border-[#E4BF68]/35 text-xs font-sans font-semibold transition cursor-pointer"
-          >
-            <Printer size={13} className="text-[#E8C36A]" />
-            <span>Imprimir</span>
-          </button>
-
-          <button
-            onClick={onTogglePadrePro}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-sans font-extrabold tracking-wide transition shadow-md cursor-pointer"
+            title="Modo Atril de Altar / Ambón"
+            className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-sans font-extrabold transition shadow-md cursor-pointer"
             style={{
-              background: isPadreProOpen
-                ? 'linear-gradient(135deg, #9C1B28 0%, #6B0E18 100%)'
-                : `linear-gradient(135deg, ${luxTheme.gold} 0%, #B88B38 100%)`,
-              color: isPadreProOpen ? '#FFF7E2' : '#1A130D',
+              background: `linear-gradient(135deg, ${luxTheme.gold} 0%, #B88B38 100%)`,
+              color: '#1A130D',
             }}
           >
-            <Sparkles size={13} />
-            <span className="hidden sm:inline">Padre PRO</span>
-            <span className="sm:hidden">IA</span>
+            <Maximize2 size={13} />
+            <span className="hidden sm:inline">Atril</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenImpresor}
+            title="Impresor de Misa / PDF"
+            className="hidden sm:flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-[#8F1624] hover:bg-[#73101C] text-[#FFF8E6] border border-[#E8C36A]/50 text-xs font-sans font-bold transition cursor-pointer"
+          >
+            <Printer size={13} />
+            <span className="hidden md:inline">Imprimir</span>
           </button>
         </div>
       </div>

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { 
   Baby, 
   Flame, 
@@ -40,6 +40,10 @@ export const SacramentosView: React.FC<SacramentosViewProps> = ({
 }) => {
   const [activeSacramento, setActiveSacramento] = useState<SacramentoType>(initialType);
   const [showForm, setShowForm] = useState<boolean>(true);
+
+  useEffect(() => {
+    setActiveSacramento(initialType);
+  }, [initialType]);
 
   // Form State - Inicializados limpios para personalización
   const [bautismoData, setBautismoData] = useState<BautismoParams>({
@@ -144,29 +148,29 @@ export const SacramentosView: React.FC<SacramentosViewProps> = ({
 
   return (
     <div className="space-y-8 font-serif">
-      {/* Header Banner - Editorial Aesthetic */}
-      <div className="bg-[#F0EDE6] p-6 sm:p-10 rounded-md border border-[#D9D1C3] shadow-xs flex flex-col md:flex-row md:items-end justify-between gap-6">
+      {/* Header Banner — Lux Nova */}
+      <div
+        className="lux-pointed-arch lux-cathedral-pattern rounded-2xl p-6 sm:p-8 text-[#FFF8E6] flex flex-col md:flex-row md:items-end justify-between gap-5 no-print"
+        style={{ background: 'linear-gradient(155deg, #1E0E24 0%, #3E1832 50%, #14121C 100%)' }}
+      >
         <div>
-          <div className="flex items-center gap-3 mb-2">
-            <span className="h-[1px] w-6 bg-[#800020]"></span>
-            <span className="uppercase font-sans text-[11px] tracking-[0.3em] text-[#800020] font-bold">
-              Rituale Romanum
-            </span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl font-light font-serif leading-tight italic text-[#2D2926]">
+          <span className="uppercase font-cinzel text-[10px] tracking-[0.28em] text-[#E8C36A] font-bold block mb-1.5">
+            Rituale Romanum · Sacramentos y Bendiciones
+          </span>
+          <h1 className="font-cinzel-decorative text-2xl sm:text-4xl font-bold leading-tight text-[#FFF9EA]">
             Rituales y Sacramentos
           </h1>
-          <p className="text-xs font-sans text-[#555] mt-1">
-            Formularios y guiones pastorales personalizados para la administración sacramental.
+          <p className="text-xs sm:text-sm font-sans text-[#E7D7B7] mt-1">
+            Guiones completos con personalización de nombres e impresión limpia.
           </p>
         </div>
 
-        <div className="flex items-center gap-2 font-sans">
+        <div className="flex flex-wrap items-center gap-2 font-sans">
           <button
             onClick={() => setShowForm(!showForm)}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-xs font-medium bg-[#F9F7F2] hover:bg-[#EAE5DC] text-[#2D2926] border border-[#D9D1C3] transition"
+            className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold bg-white/10 hover:bg-white/20 text-[#FFF8E6] border border-[#E8C36A]/40 transition cursor-pointer"
           >
-            <Sliders size={13} />
+            <Sliders size={13} className="text-[#E8C36A]" />
             <span>{showForm ? 'Ocultar Datos' : 'Personalizar Nombres'}</span>
           </button>
           <button

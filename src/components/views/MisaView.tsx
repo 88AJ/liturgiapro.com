@@ -75,8 +75,8 @@ export const MisaView: React.FC<MisaViewProps> = ({
   const [loadingAi, setLoadingAi] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [showConfig, setShowConfig] = useState(false);
-  const [showMusicProgram, setShowMusicProgram] = useState(true);
-  const [showAllLyrics, setShowAllLyrics] = useState(true); // Default to true so people can follow hymns!
+  const [activeTab, setActiveTab] = useState<'completa' | 'palabra' | 'altar' | 'cantos'>('completa');
+  const [showInlineChants, setShowInlineChants] = useState(false);
   const [credoFormula, setCredoFormula] = useState<'niceno' | 'apostoles'>('niceno');
 
   // Canonical rubrics determination
@@ -440,51 +440,41 @@ ${day.oracion_comunion || ''}`;
             </div>
           </div>
 
-          {/* Listones Marcadores de Seda de Misal + Acciones Rápidas */}
+          {/* Listones Marcadores de Misal (4 Vistas Prácticas) + Acciones sin redundancia */}
           <div className="mt-6 pt-5 border-t border-[#E8C36A]/25 flex flex-wrap items-center justify-between gap-3 font-sans">
             <div className="flex flex-wrap items-center gap-1.5">
-              {[
-                { href: '#ritos-iniciales', label: 'I. Ritos' },
-                { href: '#liturgia-palabra', label: 'II. Palabra' },
-                { href: '#liturgia-eucaristica', label: 'III. Eucaristía' },
-              ].map((ribbon) => (
-                <a
-                  key={ribbon.href}
-                  href={ribbon.href}
-                  className="px-3 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider bg-black/40 hover:bg-black/65 text-[#F6E3B6] border border-[#E8C36A]/35 transition"
-                >
-                  {ribbon.label}
-                </a>
-              ))}
+              {(
+                [
+                  { id: 'completa', label: 'Misa Completa' },
+                  { id: 'palabra', label: 'Solo Palabra' },
+                  { id: 'altar', label: 'Oraciones del Altar' },
+                  { id: 'cantos', label: `Cantos (${Object.values(currentCantos).filter(Boolean).length})` },
+                ] as const
+              ).map((tab) => {
+                const isSelected = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setActiveTab(tab.id)}
+                    className="px-3.5 py-2 rounded-lg text-xs font-extrabold uppercase tracking-wider transition cursor-pointer border"
+                    style={{
+                      backgroundColor: isSelected ? luxTheme.gold : 'rgba(9, 12, 20, 0.45)',
+                      color: isSelected ? '#1A130D' : '#F6E3B6',
+                      borderColor: isSelected ? luxTheme.goldSoft : 'rgba(232, 195, 106, 0.35)',
+                    }}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
             </div>
 
-            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <div className="flex flex-wrap items-center gap-1.5">
               <button
-                onClick={() => setShowMusicProgram(!showMusicProgram)}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition border cursor-pointer"
-                style={{
-                  backgroundColor: showMusicProgram ? luxTheme.gold : 'rgba(255,255,255,0.08)',
-                  color: showMusicProgram ? '#1A130D' : '#FFF6E0',
-                  borderColor: `${luxTheme.gold}80`,
-                }}
-                title="Mostrar u ocultar programa musical completo"
-              >
-                <Music size={13} />
-                <span>Música ({Object.values(currentCantos).filter(Boolean).length})</span>
-              </button>
-
-              <button
-                onClick={() => setShowAllLyrics(!showAllLyrics)}
-                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold transition border cursor-pointer bg-white/10 hover:bg-white/20 text-[#FFF6E0] border-[#E8C36A]/35"
-                title="Desplegar u ocultar la letra completa y acordes de los cantos en el texto de la Misa"
-              >
-                <FileText size={13} className="text-[#E8C36A]" />
-                <span className="hidden sm:inline">{showAllLyrics ? 'Letras: ON' : 'Letras: OFF'}</span>
-              </button>
-
-              <button
+                type="button"
                 onClick={() => setShowConfig(!showConfig)}
-                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/20 text-[#FFF6E0] border border-[#E8C36A]/35 transition cursor-pointer"
+                className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/20 text-[#FFF6E0] border border-[#E8C36A]/35 transition cursor-pointer"
               >
                 <Sliders size={13} className="text-[#E8C36A]" />
                 <span>Opciones</span>
@@ -492,140 +482,87 @@ ${day.oracion_comunion || ''}`;
               </button>
 
               <button
+                type="button"
                 onClick={handleCopyText}
-                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/20 text-[#FFF6E0] border border-[#E8C36A]/35 transition cursor-pointer"
-                title="Copiar texto litúrgico y cantos"
+                className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/20 text-[#FFF6E0] border border-[#E8C36A]/35 transition cursor-pointer"
+                title="Copiar texto litúrgico del día"
               >
                 {copied ? <Check size={13} className="text-emerald-300" /> : <Copy size={13} className="text-[#E8C36A]" />}
                 <span>{copied ? 'Copiado' : 'Copiar'}</span>
               </button>
-
-              <button
-                onClick={onOpenAtril}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-extrabold transition shadow-md cursor-pointer"
-                style={{
-                  background: `linear-gradient(135deg, ${luxTheme.gold} 0%, #B88A38 100%)`,
-                  color: '#1A130D',
-                }}
-              >
-                <Maximize2 size={13} />
-                <span>Atril</span>
-              </button>
-
-              <button
-                onClick={onOpenImpresor}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-extrabold bg-[#8F1624] hover:bg-[#73101C] text-[#FFF8E6] border border-[#E8C36A]/50 transition shadow-md cursor-pointer"
-              >
-                <Printer size={13} />
-                <span>Imprimir</span>
-              </button>
             </div>
           </div>
 
-          {isGeneric && (
-            <div className="mt-4 rounded-xl bg-black/45 border border-amber-300/40 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-sans">
-              <p className="text-xs text-[#F5DFAA]">
-                Este día aún tiene textos base locales. Puedes descargar el formulario oficial de la CEM al instante.
-              </p>
-              <button
-                onClick={handleSyncWithLibrarian}
-                disabled={loadingAi === 'librarian'}
-                className="px-3.5 py-2 rounded-lg bg-[#E8C36A] text-[#1A130D] text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-1.5 shrink-0 cursor-pointer disabled:opacity-50"
-              >
-                <RefreshCw size={13} className={loadingAi === 'librarian' ? 'animate-spin' : ''} />
-                <span>{loadingAi === 'librarian' ? 'Sincronizando...' : 'Sincronizar CEM'}</span>
-              </button>
-            </div>
-          )}
-
-          {/* Collapsible Options & AI Studio */}
+          {/* Opciones limpias y 100% locales (sin llamadas rotas a backend) */}
           {showConfig && (
-            <div className="mt-6 pt-5 border-t border-[#E8C36A]/30 rounded-xl bg-[#FAF6EC] text-[#2D2926] p-5 grid grid-cols-1 md:grid-cols-2 gap-6 animate-in fade-in duration-200 font-sans">
-              <div>
-                <h4 className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#800020] mb-3">
-                  Elementos de la Celebración
-                </h4>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
-                  <label className="flex items-center gap-2 text-[#444] cursor-pointer">
-                    <input
-                      type="checkbox" 
-                    checked={includeMoniciones} 
+            <div className="mt-5 pt-4 border-t border-[#E8C36A]/30 rounded-xl bg-[#FAF6EC] text-[#2D2926] p-4 sm:p-5 animate-in fade-in duration-200 font-sans">
+              <h4 className="text-[10px] font-cinzel font-bold uppercase tracking-[0.2em] text-[#800020] mb-3">
+                Personalizar Celebración
+              </h4>
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5 text-xs">
+                <label className="flex items-center gap-2 text-[#333] cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={includeMoniciones}
                     onChange={(e) => setIncludeMoniciones(e.target.checked)}
                     className="accent-[#800020]"
                   />
                   <span>Moniciones</span>
                 </label>
-                <label className="flex items-center gap-2 text-[#444] cursor-pointer">
-                  <input 
-                    type="checkbox" 
-                    checked={includeGloria} 
+                <label className="flex items-center gap-2 text-[#333] cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={includeGloria}
                     onChange={(e) => setIncludeGloria(e.target.checked)}
                     className="accent-[#800020]"
                   />
                   <span>Gloria</span>
                 </label>
-                <label className="flex items-center gap-2 text-[#444] cursor-pointer">
-                  <input 
-                    type="checkbox" 
-                    checked={includeCredo} 
+                <label className="flex items-center gap-2 text-[#333] cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={includeCredo}
                     onChange={(e) => setIncludeCredo(e.target.checked)}
                     className="accent-[#800020]"
                   />
                   <span>Credo</span>
                 </label>
-                <label className="flex items-center gap-2 text-[#444] cursor-pointer">
-                  <input 
-                    type="checkbox" 
-                    checked={includeOracionFieles} 
+                <label className="flex items-center gap-2 text-[#333] cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={includeOracionFieles}
                     onChange={(e) => setIncludeOracionFieles(e.target.checked)}
                     className="accent-[#800020]"
                   />
-                  <span>Oración Universal</span>
+                  <span>Oración Fieles</span>
                 </label>
-                <label className="flex items-center gap-2 text-[#444] cursor-pointer">
-                  <input 
-                    type="checkbox" 
-                    checked={includeHomilia} 
+                <label className="flex items-center gap-2 text-[#333] cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={includeHomilia}
                     onChange={(e) => setIncludeHomilia(e.target.checked)}
                     className="accent-[#800020]"
                   />
-                  <span>Subsidio Homilético</span>
+                  <span>Reflexión</span>
+                </label>
+                <label className="flex items-center gap-2 text-[#333] cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={showInlineChants}
+                    onChange={(e) => setShowInlineChants(e.target.checked)}
+                    className="accent-[#800020]"
+                  />
+                  <span>Cantos en Misa</span>
                 </label>
               </div>
             </div>
-
-            <div>
-              <h4 className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#800020] mb-3">
-                Generador Teológico (Gemini IA)
-              </h4>
-              <div className="flex flex-wrap gap-2">
-                <button
-                  onClick={handleGenerateMonicionesAi}
-                  disabled={loadingAi !== null}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-xs font-semibold bg-[#F9F7F2] text-[#800020] border border-[#800020]/40 hover:bg-[#EAE5DC] transition disabled:opacity-50"
-                >
-                  <Sparkles size={13} className="text-[#800020]" />
-                  <span>{loadingAi === 'moniciones' ? 'Redactando...' : 'Redactar Moniciones'}</span>
-                </button>
-
-                <button
-                  onClick={handleGenerateHomiliaAi}
-                  disabled={loadingAi !== null}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-xs font-semibold bg-[#2D2926] text-[#F9F7F2] hover:bg-[#1A1715] transition disabled:opacity-50"
-                >
-                  <Sparkles size={13} className="text-amber-400" />
-                  <span>{loadingAi === 'homilia' ? 'Generando...' : 'Subsidio Homilético'}</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
+          )}
         </div>
       </div>
 
-      {/* GUIÓN MUSICAL & CANTOS DEL DÍA (Collapsible Hero Section) */}
-      {showMusicProgram && (
-        <div className="lux-codex-card rounded-2xl p-6 space-y-4 max-w-4xl mx-auto font-sans animate-in fade-in duration-200">
+      {/* PESTAÑA 4: CANTOS DEL DÍA (Programa Musical Completo y Limpio para el Coro) */}
+      {activeTab === 'cantos' && (
+        <div className="lux-codex-card rounded-2xl p-5 sm:p-8 space-y-5 max-w-4xl mx-auto font-sans animate-in fade-in duration-200">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#D9D1C3] pb-3">
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-full bg-[#800020] text-[#F9F7F2] flex items-center justify-center shadow-xs">
@@ -707,11 +644,106 @@ ${day.oracion_comunion || ''}`;
         </div>
       )}
 
-      {/* Liturgical Missal Sheet — Códice Iluminado sobre Vitela / Vigilia */}
+      {/* PESTAÑA 3: ORACIONES DEL ALTAR (Vista limpia exclusiva para Sede / Altar) */}
+      {activeTab === 'altar' && (
+        <div className="lux-codex-card rounded-2xl p-5 sm:p-10 space-y-8 max-w-4xl mx-auto text-[#2D2926] text-lg leading-relaxed animate-in fade-in duration-200">
+          <ArabesqueDivider label="Oraciones Propias del Altar" color={day.color} vigilia={isVigiliaMode} />
+
+          {day.antifona_entrada && (
+            <div className="space-y-1.5">
+              <span className="font-cinzel text-[11px] font-bold text-[#800020] uppercase tracking-[0.2em] block">
+                Antífona de Entrada
+              </span>
+              <p className="font-serif italic text-[18px]">{day.antifona_entrada}</p>
+            </div>
+          )}
+
+          {day.oracion_colecta && (
+            <div className="space-y-2.5 pt-4 border-t border-[#D9C7A3]">
+              <span className="font-cinzel text-[11px] font-bold text-[#800020] uppercase tracking-[0.2em] block">
+                Oración Colecta
+              </span>
+              <p className="priest-voice">Oremos.</p>
+              <IlluminatedParagraph
+                text={day.oracion_colecta}
+                color={day.color}
+                accentOverride="crimson"
+                className="priest-voice lux-body-text text-[18.5px] leading-[1.85]"
+              />
+              <p className="assembly-response pl-4"><span className="rubric font-sans">R.</span> Amén.</p>
+            </div>
+          )}
+
+          {day.oracion_fieles && day.oracion_fieles.length > 0 && (
+            <div className="space-y-2.5 pt-4 border-t border-[#D9C7A3]">
+              <span className="font-cinzel text-[11px] font-bold text-[#800020] uppercase tracking-[0.2em] block">
+                Oración Universal (Peticiones)
+              </span>
+              <ol className="list-decimal pl-5 space-y-2 text-[17px]">
+                {day.oracion_fieles.map((pet, idx) => (
+                  <li key={idx}>{pet}</li>
+                ))}
+              </ol>
+            </div>
+          )}
+
+          {day.oracion_ofrendas && (
+            <div className="space-y-2.5 pt-4 border-t border-[#D9C7A3]">
+              <span className="font-cinzel text-[11px] font-bold text-[#800020] uppercase tracking-[0.2em] block">
+                Oración sobre las Ofrendas
+              </span>
+              <IlluminatedParagraph
+                text={day.oracion_ofrendas}
+                color={day.color}
+                accentOverride="lapis"
+                className="priest-voice lux-body-text text-[18.5px] leading-[1.85]"
+              />
+              <p className="assembly-response pl-4"><span className="rubric font-sans">R.</span> Amén.</p>
+            </div>
+          )}
+
+          {day.prefacio?.titulo && (
+            <div className="rounded-xl bg-[#FAF6EC] border border-[#D9C7A3] p-4">
+              <span className="font-cinzel text-[10px] font-bold text-[#800020] uppercase tracking-[0.2em] block">
+                Prefacio Indicado
+              </span>
+              <p className="font-serif font-bold text-base mt-1">{day.prefacio.titulo}</p>
+            </div>
+          )}
+
+          {day.antifona_comunion && (
+            <div className="space-y-1.5 pt-4 border-t border-[#D9C7A3]">
+              <span className="font-cinzel text-[11px] font-bold text-[#800020] uppercase tracking-[0.2em] block">
+                Antífona de la Comunión
+              </span>
+              <p className="font-serif italic text-[18px]">{day.antifona_comunion}</p>
+            </div>
+          )}
+
+          {day.oracion_comunion && (
+            <div className="space-y-2.5 pt-4 border-t border-[#D9C7A3]">
+              <span className="font-cinzel text-[11px] font-bold text-[#800020] uppercase tracking-[0.2em] block">
+                Oración después de la Comunión
+              </span>
+              <p className="priest-voice">Oremos.</p>
+              <IlluminatedParagraph
+                text={day.oracion_comunion}
+                color={day.color}
+                accentOverride="liturgical"
+                className="priest-voice lux-body-text text-[18.5px] leading-[1.85]"
+              />
+              <p className="assembly-response pl-4"><span className="rubric font-sans">R.</span> Amén.</p>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* PESTAÑAS 1 Y 2: MISA COMPLETA / SOLO PALABRA */}
+      {(activeTab === 'completa' || activeTab === 'palabra') && (
       <div className="lux-codex-card rounded-2xl p-5 sm:p-10 md:p-12 space-y-12 max-w-4xl mx-auto text-[#2D2926] text-lg leading-relaxed">
         
-        {/* I. RITOS INICIALES */}
-        <section id="ritos-iniciales" className="space-y-6">
+        {/* I. RITOS INICIALES (oculto en pestaña Solo Palabra) */}
+        <section id="ritos-iniciales" className={`space-y-6 ${activeTab === 'palabra' ? 'hidden' : ''}`}>
           <div className="space-y-1">
             <ArabesqueDivider label="I. Ritos Iniciales" color={day.color} vigilia={isVigiliaMode} />
             <div className="text-right">
@@ -719,15 +751,15 @@ ${day.oracion_comunion || ''}`;
             </div>
           </div>
 
-          {/* Canto de Entrada Integrado con Letra y Acordes */}
-          {currentCantos.entrada && (
+          {/* Canto de Entrada (solo si el usuario activa "Cantos en Misa") */}
+          {showInlineChants && currentCantos.entrada && (
             <InlineCantoCard
               momentoLabel="Canto de Entrada"
               cantoTitle={currentCantos.entrada}
               momentoKey="entrada"
               onOpenModal={setSelectedCantoModal}
               onChangeCanto={setChangingMomento}
-              defaultExpanded={showAllLyrics}
+              defaultExpanded={true}
             />
           )}
 
@@ -796,14 +828,14 @@ ${day.oracion_comunion || ''}`;
             </p>
 
             {/* Canto de Kyrie / Piedad */}
-            {currentCantos.kyrie && (
+            {showInlineChants && currentCantos.kyrie && (
               <InlineCantoCard
                 momentoLabel="Canto Penitencial / Kyrie"
                 cantoTitle={currentCantos.kyrie}
                 momentoKey="kyrie"
                 onOpenModal={setSelectedCantoModal}
                 onChangeCanto={setChangingMomento}
-                defaultExpanded={showAllLyrics}
+                defaultExpanded={true}
               />
             )}
 
@@ -855,14 +887,14 @@ ${day.oracion_comunion || ''}`;
             {includeGloria ? (
               <div className="space-y-4 animate-in fade-in duration-200">
                 {/* Versión Musical con Acordes */}
-                {currentCantos.gloria && (
+                {showInlineChants && currentCantos.gloria && (
                   <InlineCantoCard
                     momentoLabel="Gloria Musical"
                     cantoTitle={currentCantos.gloria}
                     momentoKey="gloria"
                     onOpenModal={setSelectedCantoModal}
                     onChangeCanto={setChangingMomento}
-                    defaultExpanded={showAllLyrics}
+                    defaultExpanded={true}
                   />
                 )}
 
@@ -1051,14 +1083,14 @@ ${day.oracion_comunion || ''}`;
               <span className="rubric text-xs font-sans">De pie</span>
             </div>
 
-            {currentCantos.aleluya && (
+            {showInlineChants && currentCantos.aleluya && (
               <InlineCantoCard
                 momentoLabel={day.tiempo_liturgico === 'Cuaresma' ? 'Aclamación Cuaresmal' : 'Aclamación / Aleluya'}
                 cantoTitle={currentCantos.aleluya}
                 momentoKey="aleluya"
                 onOpenModal={setSelectedCantoModal}
                 onChangeCanto={setChangingMomento}
-                defaultExpanded={showAllLyrics}
+                defaultExpanded={true}
               />
             )}
 
@@ -1271,8 +1303,8 @@ ${day.oracion_comunion || ''}`;
           )}
         </section>
 
-        {/* III. LITURGIA EUCARÍSTICA */}
-        <section id="liturgia-eucaristica" className="space-y-8 pt-4">
+        {/* III. LITURGIA EUCARÍSTICA (oculto en pestaña Solo Palabra) */}
+        <section id="liturgia-eucaristica" className={`space-y-8 pt-4 ${activeTab === 'palabra' ? 'hidden' : ''}`}>
           <div className="space-y-1">
             <ArabesqueDivider label="III. Liturgia Eucarística" color={day.color} vigilia={isVigiliaMode} />
             <div className="text-right">
@@ -1280,15 +1312,15 @@ ${day.oracion_comunion || ''}`;
             </div>
           </div>
 
-          {/* Canto de Ofertorio Integrado con Letra y Acordes */}
-          {currentCantos.ofertorio && (
+          {/* Canto de Ofertorio (solo si el usuario activa "Cantos en Misa") */}
+          {showInlineChants && currentCantos.ofertorio && (
             <InlineCantoCard
               momentoLabel="Canto de Ofertorio / Dones"
               cantoTitle={currentCantos.ofertorio}
               momentoKey="ofertorio"
               onOpenModal={setSelectedCantoModal}
               onChangeCanto={setChangingMomento}
-              defaultExpanded={showAllLyrics}
+              defaultExpanded={true}
             />
           )}
 
@@ -1350,14 +1382,14 @@ ${day.oracion_comunion || ''}`;
                 <span className="rubric text-xs font-sans">De pie • Se canta o se recita</span>
               </div>
 
-              {currentCantos.santo && (
+              {showInlineChants && currentCantos.santo && (
                 <InlineCantoCard
                   momentoLabel="Santo Musical"
                   cantoTitle={currentCantos.santo}
                   momentoKey="santo"
                   onOpenModal={setSelectedCantoModal}
                   onChangeCanto={setChangingMomento}
-                  defaultExpanded={showAllLyrics}
+                  defaultExpanded={true}
                 />
               )}
 
@@ -1404,16 +1436,13 @@ ${day.oracion_comunion || ''}`;
           </div>
         </section>
 
-        {/* IV. RITO DE LA COMUNIÓN */}
-        <section id="rito-comunion" className="space-y-6 pt-6 border-t border-[#D9D1C3]">
-          <div className="border-b border-[#D9D1C3] pb-3 flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <span className="h-[1px] w-8 bg-[#800020]"></span>
-              <h2 className="uppercase font-sans text-[11px] tracking-[0.2em] font-bold text-[#800020]">
-                IV. Rito de la Comunión
-              </h2>
+        {/* IV. RITO DE LA COMUNIÓN (oculto en pestaña Solo Palabra) */}
+        <section id="rito-comunion" className={`space-y-6 pt-4 ${activeTab === 'palabra' ? 'hidden' : ''}`}>
+          <div className="space-y-1">
+            <ArabesqueDivider label="IV. Rito de la Comunión" color={day.color} vigilia={isVigiliaMode} />
+            <div className="text-right">
+              <span className="rubric text-xs font-sans uppercase tracking-widest font-semibold">De pie</span>
             </div>
-            <span className="rubric text-xs font-sans uppercase tracking-widest font-semibold">De pie</span>
           </div>
 
           <div className="space-y-2">
@@ -1438,14 +1467,14 @@ ${day.oracion_comunion || ''}`;
               <span className="rubric text-xs font-sans">De pie</span>
             </div>
 
-            {currentCantos.cordero && (
+            {showInlineChants && currentCantos.cordero && (
               <InlineCantoCard
                 momentoLabel="Cordero de Dios Musical"
                 cantoTitle={currentCantos.cordero}
                 momentoKey="cordero"
                 onOpenModal={setSelectedCantoModal}
                 onChangeCanto={setChangingMomento}
-                defaultExpanded={showAllLyrics}
+                defaultExpanded={true}
               />
             )}
 
@@ -1465,14 +1494,14 @@ ${day.oracion_comunion || ''}`;
           </div>
 
           {/* Canto de Comunión Sugerido con Letra y Acordes */}
-          {currentCantos.comunion && (
+          {showInlineChants && currentCantos.comunion && (
             <InlineCantoCard
               momentoLabel="Canto de Comunión"
               cantoTitle={currentCantos.comunion}
               momentoKey="comunion"
               onOpenModal={setSelectedCantoModal}
               onChangeCanto={setChangingMomento}
-              defaultExpanded={showAllLyrics}
+              defaultExpanded={true}
             />
           )}
 
@@ -1499,16 +1528,13 @@ ${day.oracion_comunion || ''}`;
           )}
         </section>
 
-        {/* V. RITOS DE CONCLUSIÓN */}
-        <section id="ritos-conclusion" className="space-y-4 pt-6 border-t border-[#D9D1C3]">
-          <div className="border-b border-[#D9D1C3] pb-3 flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <span className="h-[1px] w-8 bg-[#800020]"></span>
-              <h2 className="uppercase font-sans text-[11px] tracking-[0.2em] font-bold text-[#800020]">
-                V. Ritos de Conclusión
-              </h2>
+        {/* V. RITOS DE CONCLUSIÓN (oculto en pestaña Solo Palabra) */}
+        <section id="ritos-conclusion" className={`space-y-4 pt-4 ${activeTab === 'palabra' ? 'hidden' : ''}`}>
+          <div className="space-y-1">
+            <ArabesqueDivider label="V. Ritos de Conclusión" color={day.color} vigilia={isVigiliaMode} />
+            <div className="text-right">
+              <span className="rubric text-xs font-sans uppercase tracking-widest font-semibold">De pie</span>
             </div>
-            <span className="rubric text-xs font-sans uppercase tracking-widest font-semibold">De pie</span>
           </div>
 
           <div className="space-y-2 text-base">
@@ -1523,19 +1549,20 @@ ${day.oracion_comunion || ''}`;
           </div>
 
           {/* Canto de Salida / Mariano Integrado con Letra y Acordes */}
-          {(currentCantos.salida || currentCantos.mariano) && (
+          {showInlineChants && (currentCantos.salida || currentCantos.mariano) && (
             <InlineCantoCard
               momentoLabel="Canto de Salida / Mariano"
               cantoTitle={currentCantos.salida || currentCantos.mariano}
               momentoKey="salida"
               onOpenModal={setSelectedCantoModal}
               onChangeCanto={setChangingMomento}
-              defaultExpanded={showAllLyrics}
+              defaultExpanded={true}
             />
           )}
         </section>
 
       </div>
+      )}
 
       {/* MODAL: VER ACORDES Y LETRA DEL CANTO */}
       {selectedCantoModal && (
