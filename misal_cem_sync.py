@@ -61,8 +61,10 @@ SECTION_MARKERS = [
     ("secuencia", r"^SECUENCIA\b"),
     ("aclamacion_evangelio", r"^ACLAMACI[OÓ]N\s+ANTES\s+DEL\s+EVANGELIO\b"),
     ("evangelio", r"^EVANGELIO\b"),
+    ("oracion_fieles", r"^ORACI[OÓ]N\s+DE\s+LOS\s+FIELES\b"),
     ("reflexion", r"^REFLEXI[OÓ]N\b"),
     ("oracion_ofrendas", r"^ORACI[OÓ]N\s+SOBRE\s+LAS\s+OFRENDAS\b"),
+    ("prefacio", r"^PREFACIO\b"),
     ("antifona_comunion", r"^ANT[IÍ]FONA\s+DE\s+LA\s+COMUNI[OÓ]N\b"),
     ("oracion_comunion", r"^ORACI[OÓ]N\s+DESPU[EÉ]S\s+DE\s+LA\s+COMUNI[OÓ]N\b"),
     ("stop", r"^ACTIVIDAD\s+DIOCESANA\b"),
@@ -73,6 +75,87 @@ FORBIDDEN_DIOCESE_RE = re.compile(
     r"santuario\s+de\s+los\s+m[aá]rtires|decanato\s+de\s+|alfredo\s+r\.\s+plascencia|"
     r"arquidiocesisgdl\.org|todos\s+los\s+derechos\s+reservados)"
 )
+
+
+def expand_missal_conclusion(text: str, is_colecta: bool = False) -> str:
+    """Expande las conclusiones abreviadas del Misal Romano Mexicano (3.ª ed. típica)."""
+    t = (text or "").strip()
+    if not t:
+        return t
+    # Quitar notas rubricales que a veces vienen al final de la oración
+    t = re.sub(
+        r"\s*(?:Si\s+se\s+utiliza\s+el\s+Canon\s+romano|En\s+el\s+Canon\s+Romano|"
+        r"En\s+las\s+otras\s+Plegarias\s+eucar[ií]sticas|Cuando\s+se\s+usa\s+la\s+Plegaria|"
+        r"Puede\s+utilizarse\s+la\s+f[oó]rmula\s+de\s+bendici[oó]n)[\s\S]*$",
+        "",
+        t,
+        flags=re.I,
+    ).strip()
+    t = re.sub(
+        r"Por\s+nuestro\s+Se[ñn]or\s+Jesucristo(?:\.{2,}|…)$",
+        "Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios por los siglos de los siglos.",
+        t,
+        flags=re.I,
+    )
+    t = re.sub(
+        r"[EÉ]l,?\s+que\s+vive\s+y\s+reina(?:\.{2,}|…)$",
+        "Él, que vive y reina contigo en la unidad del Espíritu Santo y es Dios por los siglos de los siglos.",
+        t,
+        flags=re.I,
+    )
+    t = re.sub(
+        r"T[uú],?\s+que\s+vives\s+y\s+reinas(?:\.{2,}|…)$",
+        "Tú, que vives y reinas con Dios Padre en la unidad del Espíritu Santo y eres Dios por los siglos de los siglos.",
+        t,
+        flags=re.I,
+    )
+    t = re.sub(
+        r"Por\s+Jesucristo(?:\.{2,}|…)$",
+        "Por Jesucristo, nuestro Señor.",
+        t,
+        flags=re.I,
+    )
+    return t
+
+
+def clean_celebration_title(raw: str) -> str:
+    """Limpia referencias editoriales (MR pp., Lecc., LH, Moniciones) del título litúrgico."""
+    t = (raw or "").strip()
+    t = re.sub(r"\s*MR\s+pp?\.\s*[\s\S]*$", "", t, flags=re.I)
+    t = re.sub(r"\s*/\s*Lecc[\s\S]*$", "", t, flags=re.I)
+    t = re.sub(r"\s*LH\s+[\s\S]*$", "", t, flags=re.I)
+    t = re.sub(r"\s*MISA\s+DE\s+NOCHE\s+BUENA\s+MONICIONES[\s\S]*$", "", t, flags=re.I)
+    t = re.sub(r"\s*MONICIONES:[\s\S]*$", "", t, flags=re.I)
+    t = re.sub(r"\s*\[Se\s+omite[^\]]*\]", "", t, flags=re.I)
+    t = re.sub(r"\s*¡Oh\s+[\s\S]*$", "", t)
+    t = re.sub(r"\s*Esta\s+venerable[\s\S]*$", "", t)
+    t = re.sub(r"\s+", " ", t).strip(" ,.;:")
+    return t
+
+
+def clean_liturgical_body(text: str) -> str:
+    """Elimina artefactos de raspado ([Forma] breve], Palabra de Dios, Se dice Credo, etc.)."""
+    t = (text or "").strip()
+    # Unir corchetes rotos de Forma breve / larga
+    t = re.sub(r"^\s*\[?\s*Forma\s*\]?\s*\n*\s*(?:breve|larga)\s*\]\s*", "", t, flags=re.I)
+    t = re.sub(r"^\s*\[\s*Forma\s+(?:breve|larga)\s*\]\s*", "", t, flags=re.I)
+    # Quitar número de versículo suelto al principio (ej. "1, 1-8 Este es el principio...")
+    t = re.sub(r"^\s*\d{1,3}\s*,\s*\d{1,3}(?:[\-\.\s;\d]*)?(?=[A-ZÁÉÍÓÚÑ¡¿“\"])", "", t)
+    # Cortar cualquier bloque de Credo u Oración de los Fieles pegado al final del Evangelio
+    t = re.split(r"\n+\s*(?:Se\s+dice\s*\n*\s*Credo|ORACI[OÓ]N\s+DE\s+LOS\s+FIELES)\b", t, maxsplit=1, flags=re.I)[0]
+    # Quitar cierre redundante "Palabra de Dios." / "Palabra del Señor." (lo muestra la plantilla del Misal)
+    t = re.sub(r"\s*(?:Palabra\s+de\s+Dios|Palabra\s+del\s+Se[ñn]or)\.?\s*$", "", t, flags=re.I)
+    return t.strip()
+
+
+def parse_oracion_fieles_lines(lines: list[str]) -> list[str]:
+    peticiones: list[str] = []
+    for l in sanitize_paragraphs(lines):
+        if re.match(r"^(?:\d+[\.\)]\s*|[-•❖]\s*)", l):
+            pet = re.sub(r"^(?:\d+[\.\)]\s*|[-•❖]\s*)", "", l).strip()
+            if len(pet) > 15:
+                peticiones.append(pet)
+    return peticiones
 
 
 def clean_line(text: str) -> str:
@@ -189,8 +272,7 @@ def parse_reading_block(lines: list[str], default_title: str) -> dict | None:
             idx += 1
 
     body_lines = [l for l in merged[idx:] if l not in ("R.",)]
-    # Eliminar cierre repetido si se quiere limpio, o conservar "Palabra de Dios." / "Palabra del Señor."
-    texto = "\n\n".join(body_lines).strip()
+    texto = clean_liturgical_body("\n\n".join(body_lines))
     if not texto:
         return None
 
@@ -212,7 +294,11 @@ def parse_salmo_block(lines: list[str]) -> dict | None:
     estrofas: list[str] = []
     idx = 0
     if idx < len(cleaned) and re.search(r"(?i)salmo|c[aá]ntico|is\s*\d|lc\s*\d|ex\s*\d|dn\s*\d", cleaned[idx]) and len(cleaned[idx]) <= 60:
-        cita = cleaned[idx]
+        cita_raw = cleaned[idx]
+        cita_raw = re.sub(r"(?i)^del\s+salmo\s+", "Salmo ", cita_raw).strip()
+        if re.match(r"^(Lc|Is|Ex|Dn|1\s*S)\b", cita_raw):
+            cita_raw = f"Cántico ({cita_raw})"
+        cita = cita_raw
         idx += 1
     if idx < len(cleaned) and re.match(r"(?i)^R[\./]?\s*", cleaned[idx]):
         respuesta = re.sub(r"(?i)^R[\./]?\s*", "", cleaned[idx]).strip()
@@ -337,6 +423,7 @@ def parse_gdl_html(raw_html: str) -> dict | None:
     titulo_raw = re.sub(r",\s*", ", ", titulo_raw)
     titulo_raw = re.sub(r"\s+", " ", titulo_raw).strip(" ,")
     titulo_raw = re.sub(r"^(FIESTA|SOLEMNIDAD|MEMORIA|MEMORIA LIBRE|MEMORIA OBLIGATORIA),\s*", lambda m: f"{m.group(1).title()}: ", titulo_raw, flags=re.I)
+    titulo_raw = clean_celebration_title(titulo_raw)
     if not titulo_raw:
         titulo_raw = f"Feria del {dt.day} de {list(MESES_MAP.keys())[dt.month - 1]}"
 
@@ -375,7 +462,10 @@ def parse_gdl_html(raw_html: str) -> dict | None:
         antifona_entrada = " ".join(ant_entrada_clean).strip()
 
     # Oración colecta
-    oracion_colecta = " ".join(sanitize_paragraphs(sections.get("oracion_colecta", []))).strip()
+    oracion_colecta = expand_missal_conclusion(
+        " ".join(sanitize_paragraphs(sections.get("oracion_colecta", []))).strip(),
+        is_colecta=True,
+    )
 
     # Lecturas
     primera = parse_reading_block(sections.get("primera_lectura", []), "Primera Lectura")
@@ -383,6 +473,7 @@ def parse_gdl_html(raw_html: str) -> dict | None:
     segunda = parse_reading_block(sections.get("segunda_lectura", []), "Segunda Lectura")
     aclamacion = parse_aclamacion_block(sections.get("aclamacion_evangelio", []))
     evangelio = parse_reading_block(sections.get("evangelio", []), "Santo Evangelio")
+    oracion_fieles = parse_oracion_fieles_lines(sections.get("oracion_fieles", []))
 
     # Credo detection in evangelio/reflexion/header
     all_text_lower = " ".join(lines).lower()
@@ -399,18 +490,28 @@ def parse_gdl_html(raw_html: str) -> dict | None:
 
     # Oración sobre las ofrendas y Prefacio
     ofrendas_lines = sanitize_paragraphs(sections.get("oracion_ofrendas", []))
+    prefacio_lines = sanitize_paragraphs(sections.get("prefacio", []))
     prefacio_obj = None
     ofrendas_clean = []
+    in_prefacio = False
     for l in ofrendas_lines:
         if re.match(r"(?i)^prefacio\b", l):
+            in_prefacio = True
             pref_title = re.sub(r",?\s*pp?\.\s*[\d\-\[\]\s\.]+$", "", l).strip(" .")
             prefacio_obj = {
                 "titulo": pref_title,
                 "texto": f"Se emplea el {pref_title} del Misal Romano.",
             }
+        elif in_prefacio:
+            prefacio_lines.append(l)
         else:
             ofrendas_clean.append(l)
-    oracion_ofrendas = " ".join(ofrendas_clean).strip()
+    if prefacio_lines:
+        if not prefacio_obj:
+            prefacio_obj = {"titulo": "Prefacio propio", "texto": "\n\n".join(prefacio_lines)}
+        else:
+            prefacio_obj["texto"] = "\n\n".join(prefacio_lines)
+    oracion_ofrendas = expand_missal_conclusion(" ".join(ofrendas_clean).strip())
 
     # Antífona de comunión
     ant_com_lines = sanitize_paragraphs(sections.get("antifona_comunion", []))
@@ -420,7 +521,9 @@ def parse_gdl_html(raw_html: str) -> dict | None:
         antifona_comunion = " ".join(ant_com_lines).strip()
 
     # Oración después de la comunión
-    oracion_comunion = " ".join(sanitize_paragraphs(sections.get("oracion_comunion", []))).strip()
+    oracion_comunion = expand_missal_conclusion(
+        " ".join(sanitize_paragraphs(sections.get("oracion_comunion", []))).strip()
+    )
 
     # Reflexión limpia (sin referencias diocesanas ajenas)
     reflexion_lines = sanitize_paragraphs(sections.get("reflexion", []))
@@ -454,6 +557,8 @@ def parse_gdl_html(raw_html: str) -> dict | None:
     }
     if prefacio_obj:
         day_entry["prefacio"] = prefacio_obj
+    if oracion_fieles:
+        day_entry["oracion_fieles"] = oracion_fieles
     if reflexion_lines:
         day_entry["reflexion_homiletica"] = reflexion_lines
     if resena_parts:

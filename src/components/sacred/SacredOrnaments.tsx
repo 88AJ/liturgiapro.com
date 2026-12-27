@@ -340,7 +340,13 @@ function splitMissalOpening(cleaned: string): {
   leadSmallCaps: string;
   restBody: string;
 } | null {
-  const match = /^([¡¿"«“'—–\s]*)([A-Za-zÁÉÍÓÚÜÑáéíóúüñ])([\s\S]*)$/.exec(cleaned);
+  // Defensa litúrgica: retirar cualquier etiqueta editorial entre corchetes al inicio (ej. [Forma breve])
+  const sanitized = cleaned
+    .replace(/^\s*\[?\s*Forma\s*\]?\s*\n*\s*(?:breve|larga)\s*\]\s*/i, '')
+    .replace(/^\s*\[[^\]]{1,40}\]\s*/, '')
+    .trim();
+
+  const match = /^([¡¿"«“'—–\s]*)([A-Za-zÁÉÍÓÚÜÑáéíóúüñ])([\s\S]*)$/.exec(sanitized);
   if (!match) return null;
 
   const [, leadingPunct, initialChar, remainder] = match;

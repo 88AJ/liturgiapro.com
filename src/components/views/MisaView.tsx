@@ -27,7 +27,13 @@ import { requestMoniciones, requestHomilia, fetchOfficialLiturgicalDay } from '.
 import { isDayGeneric } from '../../utils/liturgicalCache';
 import { CANTICOS_LIST } from '../../data/liturgyData';
 import { getSuggestedChantsForDay } from '../../utils/musicSelector';
-import { getLectionaryIntroduction, getGospelEvangelistName, cleanReadingText } from '../../utils/lectionaryFormatter';
+import {
+  getLectionaryIntroduction,
+  getGospelEvangelistName,
+  cleanReadingText,
+  extractCleanCitation,
+  parseGospelAcclamation,
+} from '../../utils/lectionaryFormatter';
 import { CeremonieroAuditReport } from '../../utils/ceremonieroEngine';
 import { InlineCantoCard } from './InlineCantoCard';
 import {
@@ -666,7 +672,7 @@ ${day.oracion_comunion || ''}`;
                 <span className="missal-small-caps text-sm font-semibold text-[#9E1B1B] block">
                   Oración Colecta
                 </span>
-                <p className="priest-voice"><span className="rubric mr-1.5">℣.</span>Oremos.</p>
+                <p className="priest-voice">Oremos.</p>
                 <MissalParagraph
                   text={day.oracion_colecta}
                   className="priest-voice missal-prose"
@@ -708,11 +714,16 @@ ${day.oracion_comunion || ''}`;
             )}
 
             {day.prefacio?.titulo && (
-              <div className="missal-surface rounded-sm p-4 border-l-2 border-l-[#B89758]">
+              <div className="missal-surface rounded-sm p-5 border-l-2 border-l-[#B89758] space-y-2">
                 <span className="missal-small-caps text-xs font-semibold text-[#9E1B1B] block">
                   Prefacio Indicado
                 </span>
-                <p className="font-serif font-semibold text-[18px] mt-1">{day.prefacio.titulo}</p>
+                <p className="font-serif font-semibold text-[18px]">{day.prefacio.titulo}</p>
+                {day.prefacio.texto && day.prefacio.texto.length > 90 && (
+                  <p className="font-serif text-[17px] leading-relaxed text-[#1A1A1A] whitespace-pre-line pt-1">
+                    {day.prefacio.texto}
+                  </p>
+                )}
               </div>
             )}
 
@@ -732,7 +743,7 @@ ${day.oracion_comunion || ''}`;
                   <span className="missal-small-caps text-sm font-semibold text-[#9E1B1B] block">
                     Oración después de la Comunión
                   </span>
-                  <p className="priest-voice"><span className="rubric mr-1.5">℣.</span>Oremos.</p>
+                  <p className="priest-voice">Oremos.</p>
                   <MissalParagraph
                     text={day.oracion_comunion}
                     className="priest-voice missal-prose"
@@ -793,7 +804,7 @@ ${day.oracion_comunion || ''}`;
               <span className="rubric mr-1.5">℟.</span>Amén.
             </p>
             <p className="priest-voice pt-1">
-              <span className="rubric mr-1.5">℣.</span>La gracia de nuestro Señor Jesucristo, el amor del Padre y la comunión del Espíritu Santo estén con todos ustedes.
+              La gracia de nuestro Señor Jesucristo, el amor del Padre y la comunión del Espíritu Santo estén con todos ustedes.
             </p>
             <p className="assembly-response pl-4">
               <span className="rubric mr-1.5">℟.</span>Y con tu espíritu.
@@ -832,7 +843,7 @@ ${day.oracion_comunion || ''}`;
               Dios todopoderoso tenga misericordia de nosotros, perdone nuestros pecados y nos lleve a la vida eterna.
             </p>
             <p className="assembly-response pl-4">
-              <span className="rubric font-sans">R.</span> Amén.
+              <span className="rubric mr-1.5">℟.</span>Amén.
             </p>
 
             {/* Canto de Kyrie / Piedad */}
@@ -847,10 +858,10 @@ ${day.oracion_comunion || ''}`;
               />
             )}
 
-            <div className="pt-2 text-base space-y-1">
-              <p className="priest-voice">Señor, ten piedad. <span className="assembly-response font-bold">R. Señor, ten piedad.</span></p>
-              <p className="priest-voice">Cristo, ten piedad. <span className="assembly-response font-bold">R. Cristo, ten piedad.</span></p>
-              <p className="priest-voice">Señor, ten piedad. <span className="assembly-response font-bold">R. Señor, ten piedad.</span></p>
+            <div className="pt-2 text-[17.5px] space-y-1">
+              <p className="priest-voice">Señor, ten piedad. <span className="assembly-response"><span className="rubric mx-1.5">℟.</span>Señor, ten piedad.</span></p>
+              <p className="priest-voice">Cristo, ten piedad. <span className="assembly-response"><span className="rubric mx-1.5">℟.</span>Cristo, ten piedad.</span></p>
+              <p className="priest-voice">Señor, ten piedad. <span className="assembly-response"><span className="rubric mx-1.5">℟.</span>Señor, ten piedad.</span></p>
             </div>
           </div>
 
@@ -939,7 +950,7 @@ ${day.oracion_comunion || ''}`;
           {day.oracion_colecta && (
             <div className="space-y-3 pt-2">
               <MissalDivider symbol="❖" label="Oración Colecta" vigilia={isVigiliaMode} />
-              <p className="priest-voice"><span className="rubric mr-1.5">℣.</span>Oremos.</p>
+              <p className="priest-voice">Oremos.</p>
               <div className="rubric">Y todos oran en silencio durante unos momentos.</div>
               <MissalParagraph
                 text={day.oracion_colecta}
@@ -972,14 +983,15 @@ ${day.oracion_comunion || ''}`;
               )}
 
               <div>
-                <h3 className="missal-small-caps text-base sm:text-lg font-semibold text-[#9E1B1B] mb-0.5">
-                  Primera Lectura
-                </h3>
-                <p className="rubric text-[14px] mb-1.5">
-                  {p.primera_lectura.cita}
-                </p>
-                {/* Canonical Lectionary Proclamation Title */}
-                <p className="font-serif italic font-semibold text-[#9E1B1B] text-[17px] mb-3">
+                <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+                  <h3 className="missal-small-caps text-base sm:text-lg font-semibold text-[#9E1B1B]">
+                    Primera Lectura
+                  </h3>
+                  <span className="rubric text-[14px]">
+                    {extractCleanCitation(p.primera_lectura.cita)}
+                  </span>
+                </div>
+                <p className="font-serif italic font-semibold text-[#9E1B1B] text-[17.5px] mb-3">
                   {getLectionaryIntroduction(p.primera_lectura.cita, 'primera')}
                 </p>
               </div>
@@ -990,7 +1002,7 @@ ${day.oracion_comunion || ''}`;
               />
 
               <div className="pt-2">
-                <p className="priest-voice text-[17px]"><span className="rubric mr-1.5">℣.</span>Palabra de Dios.</p>
+                <p className="priest-voice text-[17px]">Palabra de Dios.</p>
                 <p className="assembly-response pl-4 text-[17px]">
                   <span className="rubric mr-1.5">℟.</span>Te alabamos, Señor.
                 </p>
@@ -1020,7 +1032,7 @@ ${day.oracion_comunion || ''}`;
                 )}
               </div>
 
-              <div className="p-3.5 bg-[#FAF8F5] border-l-2 border-l-[#9E1B1B] border border-[#E0D8CC] rounded-sm text-[#9E1B1B] font-serif font-semibold text-[18.5px] leading-snug">
+              <div className="p-3.5 bg-[#FAF8F5] border-l-2 border-l-[#9E1B1B] border border-[#E0D8CC] rounded-sm text-[#1A1A1A] font-serif font-semibold text-[18.5px] leading-snug">
                 <span className="rubric font-normal mr-2">℟.</span>
                 {p.salmo_responsorial.respuesta}
               </div>
@@ -1042,14 +1054,15 @@ ${day.oracion_comunion || ''}`;
               )}
 
               <div>
-                <h3 className="missal-small-caps text-base sm:text-lg font-semibold text-[#9E1B1B] mb-0.5">
-                  Segunda Lectura
-                </h3>
-                <p className="rubric text-[14px] mb-1.5">
-                  {p.segunda_lectura.cita}
-                </p>
-                {/* Canonical Lectionary Proclamation Title */}
-                <p className="font-serif italic font-semibold text-[#9E1B1B] text-[17px] mb-3">
+                <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+                  <h3 className="missal-small-caps text-base sm:text-lg font-semibold text-[#9E1B1B]">
+                    Segunda Lectura
+                  </h3>
+                  <span className="rubric text-[14px]">
+                    {extractCleanCitation(p.segunda_lectura.cita)}
+                  </span>
+                </div>
+                <p className="font-serif italic font-semibold text-[#9E1B1B] text-[17.5px] mb-3">
                   {getLectionaryIntroduction(p.segunda_lectura.cita, 'segunda')}
                 </p>
               </div>
@@ -1060,7 +1073,7 @@ ${day.oracion_comunion || ''}`;
               />
 
               <div className="pt-2">
-                <p className="priest-voice text-[17px]"><span className="rubric mr-1.5">℣.</span>Palabra de Dios.</p>
+                <p className="priest-voice text-[17px]">Palabra de Dios.</p>
                 <p className="assembly-response pl-4 text-[17px]">
                   <span className="rubric mr-1.5">℟.</span>Te alabamos, Señor.
                 </p>
@@ -1068,65 +1081,85 @@ ${day.oracion_comunion || ''}`;
             </div>
           )}
 
-          {/* Aclamación antes del Evangelio */}
-          <div className="space-y-2">
-            <div className="flex items-center justify-between">
-              <span className="font-sans text-[10px] font-bold text-[#800020] uppercase tracking-[0.2em]">
-                Aclamación antes del Evangelio
-              </span>
-              <span className="rubric text-xs font-sans">De pie</span>
-            </div>
+          {/* Aclamación antes del Evangelio — Tinta negra para la Escritura, rojo solo en rúbricas y ℟. */}
+          {(() => {
+            const isLent = day.tiempo_liturgico === 'Cuaresma' || day.tiempo_liturgico === 'Semana Santa';
+            const acl = parseGospelAcclamation(p.aclamacion_evangelio?.texto, isLent);
+            return (
+              <div className="space-y-2.5 pt-2">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <div className="flex items-baseline gap-2.5">
+                    <span className="missal-small-caps text-sm font-semibold text-[#9E1B1B]">
+                      Aclamación antes del Evangelio
+                    </span>
+                    {p.aclamacion_evangelio?.cita && (
+                      <span className="rubric text-[13px]">{p.aclamacion_evangelio.cita}</span>
+                    )}
+                  </div>
+                  <span className="rubric text-sm">De pie</span>
+                </div>
 
-            {showInlineChants && currentCantos.aleluya && (
-              <InlineCantoCard
-                momentoLabel={day.tiempo_liturgico === 'Cuaresma' ? 'Aclamación Cuaresmal' : 'Aclamación / Aleluya'}
-                cantoTitle={currentCantos.aleluya}
-                momentoKey="aleluya"
-                onOpenModal={setSelectedCantoModal}
-                onChangeCanto={setChangingMomento}
-                defaultExpanded={true}
-              />
-            )}
+                {showInlineChants && currentCantos.aleluya && (
+                  <InlineCantoCard
+                    momentoLabel={isLent ? 'Aclamación Cuaresmal' : 'Aclamación / Aleluya'}
+                    cantoTitle={currentCantos.aleluya}
+                    momentoKey="aleluya"
+                    onOpenModal={setSelectedCantoModal}
+                    onChangeCanto={setChangingMomento}
+                    defaultExpanded={true}
+                  />
+                )}
 
-            <p className="text-[#800020] font-serif font-bold text-[17px] italic">
-              {p.aclamacion_evangelio?.texto || (day.tiempo_liturgico === 'Cuaresma' ? 'R. Honor y gloria a ti, Señor Jesús.' : 'R. Aleluya, aleluya.')}
-            </p>
-          </div>
+                <div className="space-y-1.5 pl-1 font-serif text-[18px] leading-relaxed text-[#1A1A1A]">
+                  <p className="assembly-response">
+                    <span className="rubric font-normal mr-1.5">℟.</span>
+                    {acl.refrainOpen}
+                  </p>
+                  {acl.verse && (
+                    <p className="priest-voice pl-4">{acl.verse}</p>
+                  )}
+                  {acl.verse && (
+                    <p className="assembly-response">
+                      <span className="rubric font-normal mr-1.5">℟.</span>
+                      {acl.refrainClose}
+                    </p>
+                  )}
+                </div>
+              </div>
+            );
+          })()}
 
-          {/* Santo Evangelio en Marco de Códice Iluminado con Doble Filete de Oro */}
+          {/* Santo Evangelio — Fórmula única del Misal Romano Mexicano (sin triple repetición) */}
           {p.evangelio && (
             <div className="lux-gospel-frame space-y-4 p-5 sm:p-8 rounded-xl">
               {includeMoniciones && p.evangelio.monicion && (
-                <div className="bg-[#FDFBF7] p-3 rounded-sm border border-[#D9D1C3] text-xs font-sans text-[#555]">
-                  <span className="font-bold text-[#800020] uppercase tracking-wider block text-[10px] mb-0.5">Monición al Evangelio:</span>
+                <div className="bg-[#FAF8F5] p-3 rounded-sm border border-[#E0D8CC] text-xs font-sans text-[#555]">
+                  <span className="font-bold text-[#9E1B1B] uppercase tracking-wider block text-[10px] mb-0.5">Monición al Evangelio:</span>
                   {p.evangelio.monicion}
                 </div>
               )}
 
-              <div>
-                <div className="flex items-center gap-2.5 mb-1">
+              <div className="flex flex-wrap items-baseline justify-between gap-2 pb-1">
+                <div className="flex items-center gap-2.5">
                   <span className="text-[#9E1B1B] text-base leading-none">✠</span>
                   <h3 className="missal-small-caps text-lg sm:text-xl font-semibold text-[#9E1B1B]">
                     Santo Evangelio
                   </h3>
                 </div>
-                <p className="rubric text-[14px] mb-1">
-                  {p.evangelio.cita}
-                </p>
-                {/* Canonical Title */}
-                <p className="font-serif italic font-semibold text-[#9E1B1B] text-[18px] mb-2">
-                  {getLectionaryIntroduction(p.evangelio.cita, 'evangelio')}
-                </p>
+                <span className="rubric text-[15px]">
+                  {extractCleanCitation(p.evangelio.cita)}
+                </span>
               </div>
 
-              <div className="missal-surface space-y-1.5 text-[17px] p-4 rounded-sm">
+              <div className="missal-surface space-y-1.5 text-[17.5px] p-4 rounded-sm">
                 <p className="priest-voice"><span className="rubric mr-1.5">℣.</span>El Señor esté con ustedes.</p>
                 <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Y con tu espíritu.</p>
-                <p className="priest-voice pt-1">
-                  <strong className="text-[#9E1B1B]">✠</strong> Proclamación del santo Evangelio según {getGospelEvangelistName(p.evangelio.cita)}.
+                <p className="priest-voice font-semibold pt-1">
+                  <strong className="text-[#9E1B1B] mr-1">✠</strong>
+                  Del santo Evangelio según {getGospelEvangelistName(p.evangelio.cita)}.
                 </p>
                 <div className="rubric pl-4 text-[14px]">
-                  El sacerdote o diácono hace la señal de la cruz sobre el libro, y luego sobre su frente, boca y pecho; los fieles hacen lo mismo.
+                  Mientras dice estas palabras, hace la señal de la cruz sobre el libro, y después sobre su frente, boca y pecho; el pueblo hace lo mismo.
                 </div>
                 <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Gloria a ti, Señor.</p>
               </div>
@@ -1139,8 +1172,8 @@ ${day.oracion_comunion || ''}`;
               />
 
               <div className="pt-2">
-                <p className="priest-voice text-[17px]"><span className="rubric mr-1.5">℣.</span>Palabra del Señor.</p>
-                <p className="assembly-response pl-4 text-[17px]">
+                <p className="priest-voice text-[17.5px]">Palabra del Señor.</p>
+                <p className="assembly-response pl-4 text-[17.5px]">
                   <span className="rubric mr-1.5">℟.</span>Gloria a ti, Señor Jesús.
                 </p>
               </div>
@@ -1279,9 +1312,9 @@ ${day.oracion_comunion || ''}`;
                   <div key={idx} className="flex items-start gap-2.5">
                     <span className="text-[#800020] font-bold text-xs mt-1">❖</span>
                     <div>
-                      <p className="text-[#2D2926]">{pet}</p>
-                      <p className="text-xs text-[#800020] font-bold font-sans mt-0.5">
-                        R. Te rogamos, óyenos.
+                      <p className="text-[#1A1A1A]">{pet}</p>
+                      <p className="text-[15.5px] assembly-response mt-0.5">
+                        <span className="rubric mr-1.5">℟.</span>Te rogamos, óyenos.
                       </p>
                     </div>
                   </div>
@@ -1324,13 +1357,13 @@ ${day.oracion_comunion || ''}`;
               Bendito seas, Señor, Dios del universo, por este pan, fruto de la tierra y del trabajo del hombre, que recibimos de tu generosidad y ahora te presentamos; él será para nosotros pan de vida.
             </p>
             <p className="assembly-response pl-4">
-              <span className="rubric font-sans">R.</span> Bendito seas por siempre, Señor.
+              <span className="rubric mr-1.5">℟.</span>Bendito seas por siempre, Señor.
             </p>
             <p className="priest-voice pt-2">
               Bendito seas, Señor, Dios del universo, por este vino, fruto de la vid y del trabajo del hombre, que recibimos de tu generosidad y ahora te presentamos; él será para nosotros bebida de salvación.
             </p>
             <p className="assembly-response pl-4">
-              <span className="rubric font-sans">R.</span> Bendito seas por siempre, Señor.
+              <span className="rubric mr-1.5">℟.</span>Bendito seas por siempre, Señor.
             </p>
           </div>
 
@@ -1361,10 +1394,10 @@ ${day.oracion_comunion || ''}`;
               <span className="rubric text-xs font-sans">De pie</span>
             </div>
 
-            <div className="space-y-1.5 text-base">
-              <p className="priest-voice">El Señor esté con ustedes. <span className="assembly-response">R. Y con tu espíritu.</span></p>
-              <p className="priest-voice">Levantemos el corazón. <span className="assembly-response">R. Lo tenemos levantado hacia el Señor.</span></p>
-              <p className="priest-voice">Demos gracias al Señor, nuestro Dios. <span className="assembly-response">R. Es justo y necesario.</span></p>
+            <div className="space-y-1.5 text-[17.5px]">
+              <p className="priest-voice"><span className="rubric mr-1.5">℣.</span>El Señor esté con ustedes. <span className="assembly-response"><span className="rubric mx-1.5">℟.</span>Y con tu espíritu.</span></p>
+              <p className="priest-voice"><span className="rubric mr-1.5">℣.</span>Levantemos el corazón. <span className="assembly-response"><span className="rubric mx-1.5">℟.</span>Lo tenemos levantado hacia el Señor.</span></p>
+              <p className="priest-voice"><span className="rubric mr-1.5">℣.</span>Demos gracias al Señor, nuestro Dios. <span className="assembly-response"><span className="rubric mx-1.5">℟.</span>Es justo y necesario.</span></p>
             </div>
 
             {/* Santo */}
@@ -1421,8 +1454,8 @@ ${day.oracion_comunion || ''}`;
               <p className="priest-voice font-bold text-lg">
                 Por Cristo, con él y en él, a ti, Dios Padre omnipotente, en la unidad del Espíritu Santo, todo honor y toda gloria por los siglos de los siglos.
               </p>
-              <p className="assembly-response pl-4 text-xl font-cinzel font-bold text-[#800020]">
-                <span className="rubric font-sans text-sm">R.</span> ¡AMÉN!
+              <p className="assembly-response pl-4 text-xl font-cinzel font-bold text-[#1A1A1A]">
+                <span className="rubric font-normal text-base mr-1.5">℟.</span>¡AMÉN!
               </p>
             </div>
           </div>
@@ -1448,7 +1481,7 @@ ${day.oracion_comunion || ''}`;
 
           {/* Rito de la Paz */}
           <div className="space-y-2">
-            <p className="priest-voice">La paz del Señor esté siempre con ustedes. <span className="assembly-response">R. Y con tu espíritu.</span></p>
+            <p className="priest-voice"><span className="rubric mr-1.5">℣.</span>La paz del Señor esté siempre con ustedes. <span className="assembly-response"><span className="rubric mx-1.5">℟.</span>Y con tu espíritu.</span></p>
             <p className="priest-voice">Dense fraternalmente la paz.</p>
           </div>
 
@@ -1511,7 +1544,7 @@ ${day.oracion_comunion || ''}`;
           {day.oracion_comunion && (
             <div className="space-y-3 pt-2">
               <MissalDivider symbol="❖" label="Oración después de la Comunión" vigilia={isVigiliaMode} />
-              <p className="priest-voice"><span className="rubric mr-1.5">℣.</span>Oremos.</p>
+              <p className="priest-voice">Oremos.</p>
               <MissalParagraph text={day.oracion_comunion} className="priest-voice missal-prose" />
               <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Amén.</p>
             </div>
@@ -1523,18 +1556,18 @@ ${day.oracion_comunion || ''}`;
           <div className="space-y-1">
             <ArabesqueDivider label="V. Ritos de Conclusión" color={day.color} vigilia={isVigiliaMode} />
             <div className="text-right">
-              <span className="rubric text-xs font-sans uppercase tracking-widest font-semibold">De pie</span>
+              <span className="rubric text-sm">De pie</span>
             </div>
           </div>
 
           <div className="space-y-2 text-[18px]">
             <p className="priest-voice"><span className="rubric mr-1.5">℣.</span>El Señor esté con ustedes. <span className="assembly-response"><span className="rubric mx-1.5">℟.</span>Y con tu espíritu.</span></p>
             <p className="priest-voice">
-              <span className="rubric mr-1.5">℣.</span>La bendición de Dios todopoderoso, <strong className="text-[#9E1B1B]">✠</strong> Padre, Hijo y Espíritu Santo, descienda sobre ustedes y permanezca para siempre.
+              La bendición de Dios todopoderoso, <strong className="text-[#9E1B1B]">✠</strong> Padre, Hijo y Espíritu Santo, descienda sobre ustedes y permanezca para siempre.
             </p>
             <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Amén.</p>
             
-            <p className="priest-voice pt-2"><span className="rubric mr-1.5">℣.</span>Pueden ir en paz.</p>
+            <p className="priest-voice pt-2">Pueden ir en paz.</p>
             <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Demos gracias a Dios.</p>
           </div>
 

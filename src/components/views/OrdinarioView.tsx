@@ -127,7 +127,7 @@ export const OrdinarioView: React.FC<OrdinarioViewProps> = ({ onOpenImpresor }) 
                 <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Amén.</p>
                 
                 <p className="priest-voice pt-2">
-                  <span className="rubric mr-1.5">℣.</span>La gracia de nuestro Señor Jesucristo, el amor del Padre y la comunión del Espíritu Santo estén con todos ustedes.
+                  La gracia de nuestro Señor Jesucristo, el amor del Padre y la comunión del Espíritu Santo estén con todos ustedes.
                 </p>
                 <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Y con tu espíritu.</p>
               </div>
@@ -148,7 +148,7 @@ export const OrdinarioView: React.FC<OrdinarioViewProps> = ({ onOpenImpresor }) 
                 <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Amen.</p>
                 
                 <p className="priest-voice italic pt-2">
-                  <span className="rubric mr-1.5">℣.</span>Grátia Dómini nostri Iesu Christi, et cáritas Dei, et communicátio Sancti Spíritus sit cum ómnibus vobis.
+                  Grátia Dómini nostri Iesu Christi, et cáritas Dei, et communicátio Sancti Spíritus sit cum ómnibus vobis.
                 </p>
                 <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Et cum spíritu tuo.</p>
               </div>
