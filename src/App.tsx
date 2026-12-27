@@ -249,7 +249,7 @@ export function App() {
           liturgicalColor={currentDay.color}
         />
 
-        <main className="flex-1 p-3 sm:p-6 lg:p-8 pb-24 lg:pb-10 overflow-y-auto max-w-5xl w-full">
+        <main className="flex-1 px-1.5 py-3 sm:p-6 lg:p-8 pb-24 lg:pb-10 overflow-y-auto max-w-5xl w-full">
           {activeView === 'misa' && (
             <MisaView
               day={currentDay}

@@ -156,6 +156,184 @@
   }
 }
 
+/* ============================================================================
+   MARGINALES ILUMINADOS «CÁNTICO DE LA LUZ» — Cenefas vivas + Destello dorado
+   ============================================================================ */
+.lux-illuminated-sheet {
+  --lux-scroll-px: 140px;
+  --lux-scroll-pct: 10%;
+}
+
+.lux-margin-art-left {
+  background-image: url('/arte/margen-gotico-arabe.webp');
+  background-repeat: repeat-y;
+  background-position: left top;
+  background-size: 100% auto;
+  opacity: 0.94;
+}
+
+.lux-margin-art-right {
+  background-image: url('/arte/margen-filigrana-oro.webp');
+  background-repeat: repeat-y;
+  background-position: right top;
+  background-size: 100% auto;
+  opacity: 0.92;
+}
+
+.lux-arch-artwork {
+  opacity: 0.95;
+  filter: drop-shadow(0 2px 6px rgba(120, 86, 32, 0.12));
+}
+
+/* Luz cálida de vitral que recorre las cenefas al abrir la página */
+.lux-margin-open-sweep {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(255, 224, 130, 0.08) 25%,
+    rgba(255, 240, 185, 0.62) 50%,
+    rgba(255, 224, 130, 0.08) 75%,
+    transparent 100%
+  );
+  background-size: 100% 380px;
+  background-repeat: no-repeat;
+  mix-blend-mode: soft-light;
+  opacity: 0;
+  animation: luxOpenLightSweep 2.6s cubic-bezier(0.22, 0.61, 0.36, 1) 0.15s 1 forwards;
+}
+
+.lux-sweep-delayed {
+  animation-delay: 0.35s;
+}
+
+@keyframes luxOpenLightSweep {
+  0% {
+    background-position: 0 -380px;
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.95;
+  }
+  82% {
+    opacity: 0.75;
+  }
+  100% {
+    background-position: 0 115%;
+    opacity: 0;
+  }
+}
+
+/* Haz de luz dorado que sigue suavemente el scroll sobre los contornos */
+.lux-margin-scroll-beam {
+  background: radial-gradient(
+    ellipse 140% 190px at 50% var(--lux-scroll-px),
+    rgba(255, 232, 152, 0.62) 0%,
+    rgba(232, 188, 92, 0.24) 42%,
+    transparent 76%
+  );
+  mix-blend-mode: overlay;
+  transition: opacity 250ms ease;
+}
+
+/* Destello que acaricia el arco ojival al abrir */
+.lux-arch-shimmer {
+  background: linear-gradient(
+    112deg,
+    transparent 24%,
+    rgba(255, 242, 194, 0.55) 48%,
+    rgba(255, 255, 255, 0.72) 52%,
+    rgba(255, 242, 194, 0.45) 56%,
+    transparent 78%
+  );
+  transform: translateX(-120%);
+  mix-blend-mode: soft-light;
+  animation: luxArchLightPass 2.2s ease-out 0.2s 1 forwards;
+}
+
+@keyframes luxArchLightPass {
+  0% {
+    transform: translateX(-115%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(125%);
+    opacity: 0;
+  }
+}
+
+/* Motas de luz dorada tipo polvo en rayo de vitral */
+.lux-sparkle-mote {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(circle, #fff8dc 0%, #f5cb64 52%, rgba(245, 203, 100, 0) 100%);
+  box-shadow: 0 0 8px 2px rgba(245, 203, 100, 0.68);
+  opacity: 0;
+  animation-name: luxMoteFloat;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@keyframes luxMoteFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 6px, 0) scale(0.55);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.92;
+  }
+  55% {
+    transform: translate3d(2px, -10px, 0) scale(1.15);
+    opacity: 0.78;
+  }
+  80% {
+    opacity: 0.35;
+  }
+}
+
+/* En Modo Vigilia (noche), el pan de oro y vitral brillan suavemente a la luz de vela */
+.lux-vigilia .lux-margin-art-left,
+.lux-vigilia .lux-margin-art-right {
+  opacity: 0.88;
+  filter: brightness(1.08) contrast(1.06) drop-shadow(0 0 6px rgba(232, 195, 106, 0.22));
+}
+
+.lux-vigilia .lux-arch-artwork {
+  opacity: 0.92;
+  filter: brightness(1.1) contrast(1.05) drop-shadow(0 0 12px rgba(232, 195, 106, 0.28));
+}
+
+.lux-vigilia .lux-margin-scroll-beam {
+  background: radial-gradient(
+    ellipse 150% 210px at 50% var(--lux-scroll-px),
+    rgba(255, 224, 130, 0.45) 0%,
+    rgba(232, 188, 92, 0.16) 45%,
+    transparent 78%
+  );
+  mix-blend-mode: screen;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lux-margin-open-sweep,
+  .lux-arch-shimmer,
+  .lux-sparkle-mote {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+}
+
+@media print {
+  .lux-margin-open-sweep,
+  .lux-margin-scroll-beam,
+  .lux-arch-shimmer,
+  .lux-motes-layer {
+    display: none !important;
+  }
+}
+
 /* Modo Vigilia (Catedral Nocturna para lectura serena de noche) */
 .lux-vigilia {
   background-color: #0e111a !important;

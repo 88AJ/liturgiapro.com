@@ -43,6 +43,7 @@ import {
   MissalParagraph,
   getLiturgicalLuxTheme,
 } from '../sacred/SacredOrnaments';
+import { IlluminatedMissalFrame } from '../sacred/IlluminatedMissalFrame';
 import { getProperEucharisticGuidance } from '../../data/prefaciosMisal';
 
 const CREDO_NICENO = `Creo en un solo Dios, Padre todopoderoso, Creador del cielo y de la tierra, de todo lo visible y lo invisible.
@@ -659,9 +660,15 @@ ${day.oracion_comunion || ''}`;
 
       {/* PESTAÑA 3: ORACIONES DEL ALTAR (Vista limpia exclusiva para Sede / Altar) */}
       {activeTab === 'altar' && (
-        <div className="lux-codex-card rounded-2xl p-6 sm:p-12 md:p-14 max-w-4xl mx-auto animate-in fade-in duration-200">
-          <div className="missal-reading-column missal-prose space-y-8">
-            <ArabesqueDivider label="Oraciones Propias del Altar" color={day.color} vigilia={isVigiliaMode} />
+        <IlluminatedMissalFrame
+          color={day.color}
+          showArch={true}
+          archTitle="Oraciones Propias del Altar"
+          archSubtitle={`${day.titulo_celebracion || day.celebracion} · ${day.tiempo_liturgico}`}
+          animKey={`altar-${day.fecha}`}
+          className="animate-in fade-in duration-200"
+        >
+          <div className="space-y-8">
 
             {day.antifona_entrada && (
               <div className="missal-surface p-5 rounded-sm border-l-2 border-l-[#9E1B1B] space-y-1.5">
@@ -765,13 +772,18 @@ ${day.oracion_comunion || ''}`;
               </>
             )}
           </div>
-        </div>
+        </IlluminatedMissalFrame>
       )}
 
-      {/* PESTAÑAS 1 Y 2: MISA COMPLETA / SOLO PALABRA — Proporciones de Misal Impreso (max-width: 720px) */}
+      {/* PESTAÑAS 1 Y 2: MISA COMPLETA / SOLO PALABRA — Códice Iluminado con Cenefas Vivas */}
       {(activeTab === 'completa' || activeTab === 'palabra') && (
-      <div className="lux-codex-card rounded-2xl p-6 sm:p-12 md:p-14 max-w-4xl mx-auto">
-        <div className="missal-reading-column missal-prose space-y-12">
+      <IlluminatedMissalFrame
+        color={day.color}
+        showArch={true}
+        archTitle={activeTab === 'palabra' ? 'Liturgia de la Palabra' : (day.titulo_celebracion || day.celebracion || 'Santa Misa')}
+        archSubtitle={`${day.dia_semana} ${dayNum} de ${monthName} · ${day.tiempo_liturgico}`}
+        animKey={`${activeTab}-${day.fecha}`}
+      >
         
         {/* I. RITOS INICIALES (oculto en pestaña Solo Palabra) */}
         <section id="ritos-iniciales" className={`space-y-6 ${activeTab === 'palabra' ? 'hidden' : ''}`}>
@@ -1550,8 +1562,7 @@ ${day.oracion_comunion || ''}`;
           )}
         </section>
 
-        </div>
-      </div>
+      </IlluminatedMissalFrame>
       )}
 
       {/* MODAL: VER ACORDES Y LETRA DEL CANTO */}

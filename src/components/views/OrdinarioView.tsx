@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { ORDINARIO_DB } from '../../data/liturgyData';
 import { ArabesqueDivider } from '../sacred/SacredOrnaments';
+import { IlluminatedMissalFrame } from '../sacred/IlluminatedMissalFrame';
 
 interface OrdinarioViewProps {
   onOpenImpresor: () => void;
@@ -99,8 +100,13 @@ export const OrdinarioView: React.FC<OrdinarioViewProps> = ({ onOpenImpresor }) 
         ))}
       </div>
 
-      {/* Missal Canvas Sheet */}
-      <div className="lux-codex-card rounded-2xl p-6 sm:p-10 md:p-12 space-y-12 max-w-4xl mx-auto missal-prose">
+      {/* Missal Canvas Sheet con Cenefas Iluminadas */}
+      <IlluminatedMissalFrame
+        showArch={true}
+        archTitle="Ordo Missæ · Ordinario"
+        archSubtitle={canonNames[selectedCanon]}
+        animKey={`ordinario-${selectedCanon}-${displayLanguage}`}
+      >
         
         {/* I. RITUS INITIALES */}
         <section className="space-y-6">
@@ -212,7 +218,7 @@ export const OrdinarioView: React.FC<OrdinarioViewProps> = ({ onOpenImpresor }) 
           </div>
         </section>
 
-      </div>
+      </IlluminatedMissalFrame>
     </div>
   );
 };
