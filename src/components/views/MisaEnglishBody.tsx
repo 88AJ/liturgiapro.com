@@ -48,6 +48,15 @@ export const MisaEnglishBody: React.FC<MisaEnglishBodyProps> = ({
   if (activeTab === 'altar') {
     return (
       <div className="space-y-8">
+        {day.antifona_entrada && (
+          <div className="space-y-1.5">
+            <span className="missal-small-caps text-xs font-semibold text-[#9E1B1B] block">
+              Entrance Antiphon
+            </span>
+            <p className="font-serif italic text-[18.5px] leading-relaxed">{day.antifona_entrada}</p>
+          </div>
+        )}
+
         <div className="space-y-2.5">
           <MissalDivider symbol="❖" label="Greeting" vigilia={isVigiliaMode} />
           <p className="priest-voice">
@@ -63,6 +72,23 @@ export const MisaEnglishBody: React.FC<MisaEnglishBodyProps> = ({
           </p>
           <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>And with your spirit.</p>
         </div>
+
+        {day.oracion_colecta && (
+          <div className="space-y-2.5 pt-2">
+            <MissalDivider symbol="❖" label="Collect" vigilia={isVigiliaMode} />
+            <p className="priest-voice">Let us pray.</p>
+            <MissalParagraph text={day.oracion_colecta} className="priest-voice missal-prose" />
+            <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Amen.</p>
+          </div>
+        )}
+
+        {day.oracion_ofrendas && (
+          <div className="space-y-2.5 pt-2">
+            <MissalDivider symbol="❖" label="Prayer over the Offerings" vigilia={isVigiliaMode} />
+            <MissalParagraph text={day.oracion_ofrendas} className="priest-voice missal-prose" />
+            <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Amen.</p>
+          </div>
+        )}
 
         <div className="space-y-3">
           <MissalDivider symbol="✠" label={properEn.prefacioTitulo} vigilia={isVigiliaMode} />
@@ -90,6 +116,24 @@ export const MisaEnglishBody: React.FC<MisaEnglishBodyProps> = ({
               {properEn.communicantes.titulo}
             </span>
             <p className="priest-voice text-[18px] leading-[1.7]">{properEn.communicantes.texto}</p>
+          </div>
+        )}
+
+        {day.antifona_comunion && (
+          <div className="space-y-1.5 pt-2">
+            <span className="missal-small-caps text-xs font-semibold text-[#9E1B1B] block">
+              Communion Antiphon
+            </span>
+            <p className="font-serif italic text-[18.5px] leading-relaxed">{day.antifona_comunion}</p>
+          </div>
+        )}
+
+        {day.oracion_comunion && (
+          <div className="space-y-2.5 pt-2">
+            <MissalDivider symbol="❖" label="Prayer after Communion" vigilia={isVigiliaMode} />
+            <p className="priest-voice">Let us pray.</p>
+            <MissalParagraph text={day.oracion_comunion} className="priest-voice missal-prose" />
+            <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Amen.</p>
           </div>
         )}
 
@@ -121,6 +165,15 @@ export const MisaEnglishBody: React.FC<MisaEnglishBodyProps> = ({
             <span className="rubric text-sm">Stand</span>
           </div>
         </div>
+
+        {day.antifona_entrada && (
+          <div className="space-y-1.5">
+            <span className="missal-small-caps text-xs font-semibold text-[#9E1B1B] block">
+              Entrance Antiphon
+            </span>
+            <p className="font-serif italic text-[18.5px] leading-relaxed">{day.antifona_entrada}</p>
+          </div>
+        )}
 
         <div className="space-y-2">
           <div className="rubric">The Priest and the faithful sign themselves with the Sign of the Cross:</div>
@@ -246,6 +299,16 @@ export const MisaEnglishBody: React.FC<MisaEnglishBodyProps> = ({
                 in the glory of God the Father. Amen.
               </p>
             </div>
+          </div>
+        )}
+
+        {/* Collect */}
+        {day.oracion_colecta && (
+          <div className="space-y-2.5 pt-2">
+            <MissalDivider symbol="❖" label="Collect" vigilia={isVigiliaMode} />
+            <p className="priest-voice">Let us pray.</p>
+            <MissalParagraph text={day.oracion_colecta} className="priest-voice missal-prose" />
+            <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Amen.</p>
           </div>
         )}
       </section>
@@ -504,6 +567,14 @@ export const MisaEnglishBody: React.FC<MisaEnglishBodyProps> = ({
           </p>
         </div>
 
+        {day.oracion_ofrendas && (
+          <div className="space-y-2.5 pt-2">
+            <MissalDivider symbol="❖" label="Prayer over the Offerings" vigilia={isVigiliaMode} />
+            <MissalParagraph text={day.oracion_ofrendas} className="priest-voice missal-prose" />
+            <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Amen.</p>
+          </div>
+        )}
+
         <MissalDivider symbol="✠" label="Preface & Eucharistic Prayer" vigilia={isVigiliaMode} />
 
         <div className="pl-3.5 border-l-2 border-[#B89758] space-y-1">
@@ -701,6 +772,24 @@ export const MisaEnglishBody: React.FC<MisaEnglishBodyProps> = ({
             and my soul shall be healed.
           </p>
         </div>
+
+        {day.antifona_comunion && (
+          <div className="space-y-1.5 pt-2">
+            <span className="missal-small-caps text-xs font-semibold text-[#9E1B1B] block">
+              Communion Antiphon
+            </span>
+            <p className="font-serif italic text-[18.5px] leading-relaxed">{day.antifona_comunion}</p>
+          </div>
+        )}
+
+        {day.oracion_comunion && (
+          <div className="space-y-2.5 pt-2">
+            <MissalDivider symbol="❖" label="Prayer after Communion" vigilia={isVigiliaMode} />
+            <p className="priest-voice">Let us pray.</p>
+            <MissalParagraph text={day.oracion_comunion} className="priest-voice missal-prose" />
+            <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Amen.</p>
+          </div>
+        )}
       </section>
 
       {/* V. THE CONCLUDING RITES */}
@@ -718,7 +807,25 @@ export const MisaEnglishBody: React.FC<MisaEnglishBodyProps> = ({
             <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>And with your spirit.</p>
           </div>
 
-          {properEn.bendicionSolemne && (
+          {day.antifona_comunion && (
+          <div className="space-y-1.5 pt-2">
+            <span className="missal-small-caps text-xs font-semibold text-[#9E1B1B] block">
+              Communion Antiphon
+            </span>
+            <p className="font-serif italic text-[18.5px] leading-relaxed">{day.antifona_comunion}</p>
+          </div>
+        )}
+
+        {day.oracion_comunion && (
+          <div className="space-y-2.5 pt-2">
+            <MissalDivider symbol="❖" label="Prayer after Communion" vigilia={isVigiliaMode} />
+            <p className="priest-voice">Let us pray.</p>
+            <MissalParagraph text={day.oracion_comunion} className="priest-voice missal-prose" />
+            <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Amen.</p>
+          </div>
+        )}
+
+        {properEn.bendicionSolemne && (
             <div className="pl-3.5 border-l-2 border-[#B89758] space-y-3 py-1">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <span className="missal-small-caps text-xs font-semibold text-[#9E1B1B]">

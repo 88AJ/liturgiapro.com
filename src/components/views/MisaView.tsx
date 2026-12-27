@@ -50,6 +50,12 @@ import { SubsidioSolemneView } from './SubsidioSolemneView';
 import { CanonKey, PLEGARIA_EUCARISTICA_DATA } from '../../data/plegariasEucaristicas';
 import { getProperEucharisticGuidance } from '../../data/prefaciosMisal';
 import { isSolemnityAllowedForDay } from '../../data/subsidioSolemneData';
+import {
+  translateColorEn,
+  translateGradeEn,
+  translateSeasonEn,
+  translateWeekdayEn,
+} from '../../data/englishMissalPropers';
 
 const CREDO_NICENO = `Creo en un solo Dios,
 Padre todopoderoso,
@@ -337,8 +343,11 @@ ${day.oracion_comunion || ''}`;
   // Format date day and month
   const dateParts = day.fecha.split('-');
   const dayNum = dateParts[2] || '01';
-  const monthNames = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
-  const monthName = monthNames[parseInt(dateParts[1] || '1', 10) - 1] || 'Enero';
+  const monthNames =
+    lang === 'en'
+      ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+      : ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+  const monthName = monthNames[parseInt(dateParts[1] || '1', 10) - 1] || monthNames[0];
 
   const musicMomentsList: { key: keyof SchemaCantosMisa; label: string; badge: string }[] = [
     { key: 'entrada', label: 'Canto de Entrada', badge: 'Ritos Iniciales' },
@@ -434,10 +443,12 @@ ${day.oracion_comunion || ''}`;
                   className="w-2 h-2 rounded-full ring-1 ring-white/50"
                   style={{ backgroundColor: colorStyle.accent }}
                 />
-                {day.tiempo_liturgico}
+                {lang === 'en' ? translateSeasonEn(day.tiempo_liturgico) : day.tiempo_liturgico}
               </span>
               <span className="px-2.5 py-1 rounded-full bg-black/35 border border-white/15 text-[#EAD8B1] font-semibold">
-                Ciclo {day.ciclo || 'B'} · Año {day.ano_ferial || 'I'}
+                {lang === 'en'
+                  ? `Cycle ${day.ciclo || 'B'} · Year ${day.ano_ferial || 'I'}`
+                  : `Ciclo ${day.ciclo || 'B'} · Año ${day.ano_ferial || 'I'}`}
               </span>
               {!isGeneric && (
                 <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-950/70 border border-emerald-400/35 text-emerald-200 font-semibold">
@@ -453,7 +464,7 @@ ${day.oracion_comunion || ''}`;
                 className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/40 hover:bg-black/60 border border-[#E8C36A]/40 text-[#F5DFAA] font-sans font-bold uppercase tracking-wider text-[10px] transition cursor-pointer"
               >
                 <ShieldCheck size={12} />
-                <span>Ceremoniero IGMR</span>
+                <span>{lang === 'en' ? 'GIRM Rubrics' : 'Ceremoniero IGMR'}</span>
               </button>
             )}
           </div>
@@ -471,11 +482,12 @@ ${day.oracion_comunion || ''}`;
                       border: `1px solid ${luxTheme.gold}70`,
                     }}
                   >
-                    {day.grado}
+                    {lang === 'en' ? translateGradeEn(day.grado) : day.grado}
                   </span>
                 )}
                 <span className="text-xs font-sans font-semibold text-[#E8D5AE]">
-                  Color Litúrgico: <strong className="text-white">{day.color}</strong>
+                  {lang === 'en' ? 'Liturgical Color: ' : 'Color Litúrgico: '}
+                  <strong className="text-white">{lang === 'en' ? translateColorEn(day.color) : day.color}</strong>
                 </span>
               </div>
 
@@ -510,7 +522,7 @@ ${day.oracion_comunion || ''}`;
                 {monthName}
               </p>
               <p className="text-[10px] font-sans text-[#D7C49E] mt-0.5 capitalize">
-                {day.dia_semana}
+                {lang === 'en' ? translateWeekdayEn(day.dia_semana, day.fecha) : day.dia_semana}
               </p>
             </div>
           </div>
@@ -781,7 +793,7 @@ ${day.oracion_comunion || ''}`;
           color={day.color}
           showArch={true}
           archTitle={lang === 'en' ? 'Altar Prayers' : 'Oraciones Propias del Altar'}
-          archSubtitle={`${day.titulo_celebracion || day.celebracion} · ${day.tiempo_liturgico}`}
+          archSubtitle={`${day.titulo_celebracion || day.celebracion} · ${lang === 'en' ? translateSeasonEn(day.tiempo_liturgico) : day.tiempo_liturgico}`}
           animKey={`altar-${lang}-${day.fecha}`}
           className="animate-in fade-in duration-200"
         >

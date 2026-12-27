@@ -4,6 +4,7 @@ import { LiturgicalDay } from '../../types/liturgia';
 import { CanonKey, PLEGARIA_EUCARISTICA_DATA } from '../../data/plegariasEucaristicas';
 import { getProperEucharisticGuidance } from '../../data/prefaciosMisal';
 import { getSolemnSubsidyContent, SolemnEligibility } from '../../data/subsidioSolemneData';
+import { translateColorEn } from '../../data/englishMissalPropers';
 import { EucharisticPrayerRenderer } from '../sacred/EucharisticPrayerRenderer';
 import { MissalDivider, MissalParagraph, RubricatedText } from '../sacred/SacredOrnaments';
 import {
@@ -28,13 +29,19 @@ interface SubsidioSolemneViewProps {
 const PARISH_PRESETS_ES = [
   'Parroquia San Pedro Apóstol',
   'Capilla Nuestra Señora de Fátima',
+  'Capilla El Señor de la Misericordia',
+  'Capilla Sagrado Corazón',
   'Capilla San Judas Tadeo',
+  'Capilla Nuestra Señora del Rosario',
 ];
 
 const PARISH_PRESETS_EN = [
   'St. Peter the Apostle Parish',
   'Our Lady of Fatima Chapel',
+  'Divine Mercy Chapel',
+  'Sacred Heart Chapel',
   'St. Jude Thaddeus Chapel',
+  'Our Lady of the Rosary Chapel',
 ];
 
 function getEnglishEvangelist(cita: string = ''): string {
@@ -374,7 +381,7 @@ export const SubsidioSolemneView: React.FC<SubsidioSolemneViewProps> = ({
         </h2>
         <p className="text-xs font-sans font-semibold uppercase tracking-[0.16em] text-[#9E1B1B]">
           {lang === 'en' ? solemnInfo.badgeEn : solemnInfo.badgeEs} ·{' '}
-          {lang === 'en' ? `Vestments: ${day.color}` : `Ornamentos: ${day.color}`} ·{' '}
+          {lang === 'en' ? `Vestments: ${translateColorEn(day.color)}` : `Ornamentos: ${day.color}`} ·{' '}
           {lang === 'en' ? `Cycle ${day.ciclo || 'B'}` : `Ciclo ${day.ciclo || 'B'}`}
         </p>
         <p className="rubric text-[14.5px] leading-relaxed max-w-xl mx-auto pt-2 text-left sm:text-center">
@@ -806,7 +813,7 @@ export const SubsidioSolemneView: React.FC<SubsidioSolemneViewProps> = ({
           )}
         </div>
 
-        {/* Profesión de Fe (Credo) */}
+        {/* Profesión de Fe (Credo) — el celebrante inicia directamente sin monición */}
         {includeCredo && (
           <div className="space-y-3 pt-2">
             <MissalDivider
@@ -814,11 +821,6 @@ export const SubsidioSolemneView: React.FC<SubsidioSolemneViewProps> = ({
               label={lang === 'en' ? 'Profession of Faith (Creed)' : 'Profesión de Fe (Credo)'}
               vigilia={isVigiliaMode}
             />
-            {showMoniciones && (
-              <p className="font-serif italic text-[17px] text-[#2D2926] pl-3.5 border-l-2 border-[#B89758]/70">
-                {subsidy.monicionCredo}
-              </p>
-            )}
             <p className="rubric text-[14px]">
               {isKneelSolemnity
                 ? lang === 'en'

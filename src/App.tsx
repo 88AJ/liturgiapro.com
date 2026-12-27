@@ -16,6 +16,7 @@ import { getSuggestedChantsForDay } from './utils/musicSelector';
 import { LiturgicalDay, LiturgicalColor, SacramentoType } from './types/liturgia';
 import { getCachedLiturgicalDay, saveLiturgicalDayToCache, isDayGeneric } from './utils/liturgicalCache';
 import { autoCorrectLiturgicalDay } from './utils/ceremonieroEngine';
+import { getEnglishMissalPropers } from './data/englishMissalPropers';
 import { getLiturgicalLuxTheme } from './components/sacred/SacredOrnaments';
 
 function detectParishionerRoute(): boolean {
@@ -219,17 +220,41 @@ export function App() {
 
     const { day: perfectedDay, audit } = autoCorrectLiturgicalDay(rawDay, { region: 'mx' });
 
-    if (lang === 'en' && usccbDay && usccbDay.liturgia_palabra?.evangelio?.texto) {
+    if (lang === 'en') {
+      const enPropers = getEnglishMissalPropers(perfectedDay);
+      const mergedWord =
+        usccbDay && usccbDay.liturgia_palabra?.evangelio?.texto
+          ? {
+              ...perfectedDay.liturgia_palabra,
+              ...usccbDay.liturgia_palabra,
+              evangelio: {
+                ...perfectedDay.liturgia_palabra.evangelio,
+                ...usccbDay.liturgia_palabra.evangelio,
+                aclamacion:
+                  usccbDay.liturgia_palabra.evangelio?.aclamacion ||
+                  enPropers.aclamacion_evangelio,
+              },
+            }
+          : {
+              ...perfectedDay.liturgia_palabra,
+              evangelio: {
+                ...perfectedDay.liturgia_palabra.evangelio,
+                aclamacion: enPropers.aclamacion_evangelio,
+              },
+            };
+
       return {
         currentDay: {
           ...perfectedDay,
-          titulo_celebracion: usccbDay.titulo_celebracion || perfectedDay.titulo_celebracion,
-          celebracion: usccbDay.titulo_celebracion || perfectedDay.celebracion,
-          fuente_oficial: 'Lectionary for Mass · USCCB (NABRE)',
-          liturgia_palabra: {
-            ...perfectedDay.liturgia_palabra,
-            ...usccbDay.liturgia_palabra,
-          },
+          titulo_celebracion: usccbDay?.titulo_celebracion || perfectedDay.titulo_celebracion,
+          celebracion: usccbDay?.titulo_celebracion || perfectedDay.celebracion,
+          fuente_oficial: 'Roman Missal & Lectionary · USCCB (NABRE)',
+          antifona_entrada: enPropers.antifona_entrada,
+          oracion_colecta: enPropers.oracion_colecta,
+          oracion_ofrendas: enPropers.oracion_ofrendas,
+          antifona_comunion: enPropers.antifona_comunion,
+          oracion_comunion: enPropers.oracion_comunion,
+          liturgia_palabra: mergedWord,
         },
         ceremonieroAudit: audit,
       };

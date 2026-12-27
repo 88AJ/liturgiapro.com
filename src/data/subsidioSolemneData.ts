@@ -31,7 +31,6 @@ export interface SolemnSubsidyContent {
   monicionPrimeraLectura: string;
   monicionSegundaLectura: string;
   monicionEvangelio: string;
-  monicionCredo: string;
   oracionFieles: {
     introduccion: string;
     respuesta: string;
@@ -454,8 +453,6 @@ export function getSolemnSubsidyContent(
         'In the Second Reading, the Word of the Apostles illuminates our faith and shows how God’s promises reach their fullness in Christ Jesus.',
       monicionEvangelio:
         'Let us rise with reverence to welcome Christ himself speaking to us in the Holy Gospel, acclaiming him with joy.',
-      monicionCredo:
-        'United with the whole Catholic Church throughout the world, let us stand and profess our faith in God the Father, the Son, and the Holy Spirit.',
       oracionFieles: {
         introduccion: `United in faith on this solemn celebration of ${titulo}, let us lift our prayers to God our Father for the Church, the world, and our community, saying together: Lord, hear our prayer.`,
         respuesta: 'Lord, hear our prayer.',
@@ -653,8 +650,6 @@ export function getSolemnSubsidyContent(
     monicionEvangelio:
       day.liturgia_palabra?.evangelio?.monicion ||
       'Cristo mismo nos habla hoy en su santo Evangelio. Pongámonos de pie para recibir su Palabra entonando la aclamación.',
-    monicionCredo:
-      'Unidos a la Iglesia entera extendida por todo el mundo, profesemos con fe viva nuestra creencia en Dios Padre, Hijo y Espíritu Santo.',
     oracionFieles: {
       introduccion: `En esta celebración solemne de ${titulo}, unidos a la acción de gracias de toda la Iglesia, elevemos nuestras súplicas al Padre por la humanidad entera diciendo: Oh Señor, escucha y ten piedad.`,
       respuesta: 'Oh Señor, escucha y ten piedad.',
