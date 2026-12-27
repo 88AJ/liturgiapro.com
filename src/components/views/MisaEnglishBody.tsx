@@ -1,6 +1,9 @@
 import React from 'react';
 import { LiturgicalDay } from '../../types/liturgia';
 import { ArabesqueDivider, MissalDivider, MissalParagraph } from '../sacred/SacredOrnaments';
+import { EucharisticPrayerRenderer } from '../sacred/EucharisticPrayerRenderer';
+import { CanonKey, PLEGARIA_EUCARISTICA_DATA } from '../../data/plegariasEucaristicas';
+import { getProperEucharisticGuidance } from '../../data/prefaciosMisal';
 import { cleanReadingText } from '../../utils/lectionaryFormatter';
 
 interface MisaEnglishBodyProps {
@@ -8,6 +11,8 @@ interface MisaEnglishBodyProps {
   activeTab: 'completa' | 'palabra' | 'altar';
   includeGloria: boolean;
   includeCredo: boolean;
+  selectedCanon: CanonKey;
+  onSelectCanon: (canon: CanonKey) => void;
   isVigiliaMode: boolean;
 }
 
@@ -21,17 +26,21 @@ function getEnglishEvangelist(cita: string = ''): string {
 }
 
 /**
- * Authentic Roman Missal (3rd Typical Edition · USCCB) & Lectionary (NABRE)
- * English Mass rendering in clean, unboxed liturgical colometry.
+ * Complete Roman Missal (3rd Typical Edition · USCCB) & Lectionary (NABRE)
+ * English Mass with the EXACT SAME liturgical organization, proper Prefaces,
+ * full Eucharistic Prayers with rubrics, Embolism, and Solemn Blessing as Spanish.
  */
 export const MisaEnglishBody: React.FC<MisaEnglishBodyProps> = ({
   day,
   activeTab,
   includeGloria,
   includeCredo,
+  selectedCanon,
+  onSelectCanon,
   isVigiliaMode,
 }) => {
   const p = day.liturgia_palabra;
+  const properEn = getProperEucharisticGuidance(day, 'en');
   const isLent = day.tiempo_liturgico === 'Cuaresma' || day.tiempo_liturgico === 'Semana Santa';
   const isBaptismalSeason = isLent || day.tiempo_liturgico === 'Pascua';
   const isKneelSolemnity = (day.fecha || '').endsWith('-12-25') || (day.fecha || '').endsWith('-03-25');
@@ -39,11 +48,8 @@ export const MisaEnglishBody: React.FC<MisaEnglishBodyProps> = ({
   if (activeTab === 'altar') {
     return (
       <div className="space-y-8">
-        <p className="rubric text-center text-[15px]">
-          Roman Missal (3rd Typical Edition · USCCB) · Proper Celebratory Texts
-        </p>
         <div className="space-y-2.5">
-          <MissalDivider symbol="❖" label="Sign of the Cross & Greeting" vigilia={isVigiliaMode} />
+          <MissalDivider symbol="❖" label="Greeting" vigilia={isVigiliaMode} />
           <p className="priest-voice">
             <strong className="text-[#9E1B1B]">✠</strong> In the name of the Father, and of the Son, and of the Holy Spirit.
           </p>
@@ -58,33 +64,49 @@ export const MisaEnglishBody: React.FC<MisaEnglishBodyProps> = ({
           <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>And with your spirit.</p>
         </div>
 
-        <div className="space-y-2.5">
-          <MissalDivider symbol="✠" label="Preface Dialogue" vigilia={isVigiliaMode} />
-          <div className="space-y-0.5">
-            <p className="priest-voice"><span className="rubric mr-1.5">℣.</span>The Lord be with you.</p>
-            <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>And with your spirit.</p>
+        <div className="space-y-3">
+          <MissalDivider symbol="✠" label={properEn.prefacioTitulo} vigilia={isVigiliaMode} />
+          <p className="rubric text-center text-[14.5px]">{properEn.prefacioSubtitulo}</p>
+          <div className="space-y-2">
+            <div className="space-y-0.5">
+              <p className="priest-voice"><span className="rubric mr-1.5">℣.</span>The Lord be with you.</p>
+              <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>And with your spirit.</p>
+            </div>
+            <div className="space-y-0.5">
+              <p className="priest-voice"><span className="rubric mr-1.5">℣.</span>Lift up your hearts.</p>
+              <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>We lift them up to the Lord.</p>
+            </div>
+            <div className="space-y-0.5">
+              <p className="priest-voice"><span className="rubric mr-1.5">℣.</span>Let us give thanks to the Lord our God.</p>
+              <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>It is right and just.</p>
+            </div>
           </div>
-          <div className="space-y-0.5">
-            <p className="priest-voice"><span className="rubric mr-1.5">℣.</span>Lift up your hearts.</p>
-            <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>We lift them up to the Lord.</p>
-          </div>
-          <div className="space-y-0.5">
-            <p className="priest-voice"><span className="rubric mr-1.5">℣.</span>Let us give thanks to the Lord our God.</p>
-            <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>It is right and just.</p>
-          </div>
+          <MissalParagraph text={properEn.prefacioTexto} className="priest-voice missal-prose whitespace-pre-line pt-1" />
         </div>
 
-        <div className="space-y-2.5">
-          <MissalDivider symbol="❖" label="Final Blessing & Dismissal" vigilia={isVigiliaMode} />
-          <p className="priest-voice">
-            May almighty God bless you,
-            <br />
-            the Father, and the Son, <strong className="text-[#9E1B1B]">✠</strong> and the Holy Spirit.
-          </p>
-          <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Amen.</p>
-          <p className="priest-voice pt-1">Go in peace.</p>
-          <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Thanks be to God.</p>
-        </div>
+        {properEn.communicantes && (
+          <div className="pl-3.5 border-l-2 border-[#9E1B1B]/70 space-y-1.5">
+            <span className="missal-small-caps text-xs font-semibold text-[#9E1B1B] block">
+              {properEn.communicantes.titulo}
+            </span>
+            <p className="priest-voice text-[18px] leading-[1.7]">{properEn.communicantes.texto}</p>
+          </div>
+        )}
+
+        {properEn.bendicionSolemne && (
+          <div className="space-y-3">
+            <MissalDivider symbol="❖" label={properEn.bendicionSolemne.titulo} vigilia={isVigiliaMode} />
+            <p className="rubric text-[15px]">Bow down for the blessing.</p>
+            <div className="space-y-3">
+              {properEn.bendicionSolemne.invocaciones.map((inv, idx) => (
+                <div key={idx} className="space-y-0.5">
+                  <p className="priest-voice">{inv}</p>
+                  <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Amen.</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     );
   }
@@ -119,6 +141,7 @@ export const MisaEnglishBody: React.FC<MisaEnglishBodyProps> = ({
         {/* Penitential Act */}
         <div className="space-y-3.5 pt-2">
           <MissalDivider symbol="❖" label="Penitential Act" vigilia={isVigiliaMode} />
+          <div className="rubric">The Priest invites the faithful to the Penitential Act:</div>
           <p className="priest-voice">
             Brethren (brothers and sisters), let us acknowledge our sins,
             <br />
@@ -149,6 +172,7 @@ export const MisaEnglishBody: React.FC<MisaEnglishBodyProps> = ({
               to pray for me to the Lord our God.
             </p>
           </div>
+          <div className="rubric">The absolution by the Priest follows:</div>
           <p className="priest-voice">
             May almighty God have mercy on us,
             <br />
@@ -178,6 +202,10 @@ export const MisaEnglishBody: React.FC<MisaEnglishBodyProps> = ({
         {includeGloria && (
           <div className="space-y-3.5 pt-2">
             <MissalDivider symbol="❖" label="Gloria" vigilia={isVigiliaMode} />
+            <div className="flex items-center justify-between">
+              <span className="rubric text-sm">Sung or recited</span>
+              <span className="rubric text-sm">Stand</span>
+            </div>
             <div className="missal-prose space-y-3">
               <p>
                 Glory to God in the highest,
@@ -231,7 +259,6 @@ export const MisaEnglishBody: React.FC<MisaEnglishBodyProps> = ({
           </div>
         </div>
 
-        {/* First Reading */}
         {p.primera_lectura && (
           <div className="space-y-3">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -256,7 +283,6 @@ export const MisaEnglishBody: React.FC<MisaEnglishBodyProps> = ({
           </div>
         )}
 
-        {/* Responsorial Psalm */}
         {p.salmo_responsorial && (
           <div className="space-y-4 pt-3">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -287,7 +313,6 @@ export const MisaEnglishBody: React.FC<MisaEnglishBodyProps> = ({
           </div>
         )}
 
-        {/* Second Reading */}
         {p.segunda_lectura && (
           <div className="space-y-3 pt-2">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -312,7 +337,6 @@ export const MisaEnglishBody: React.FC<MisaEnglishBodyProps> = ({
           </div>
         )}
 
-        {/* Gospel Acclamation */}
         <div className="space-y-2 pt-2">
           <div className="flex items-baseline justify-between gap-2">
             <span className="missal-small-caps text-sm font-semibold text-[#9E1B1B]">
@@ -326,7 +350,6 @@ export const MisaEnglishBody: React.FC<MisaEnglishBodyProps> = ({
           </p>
         </div>
 
-        {/* Gospel */}
         {p.evangelio && (
           <div className="space-y-4 pt-2">
             <MissalDivider symbol="✠" label="Gospel" vigilia={isVigiliaMode} />
@@ -340,6 +363,9 @@ export const MisaEnglishBody: React.FC<MisaEnglishBodyProps> = ({
                 <strong className="text-[#9E1B1B] mr-1">✠</strong>
                 A reading from the holy Gospel according to {getEnglishEvangelist(p.evangelio.cita)}.
               </p>
+              <div className="rubric text-[14.5px]">
+                Meanwhile he makes the Sign of the Cross on the book and on his forehead, lips, and breast; the people do the same.
+              </div>
               <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Glory to you, O Lord.</p>
             </div>
             <MissalParagraph
@@ -356,7 +382,6 @@ export const MisaEnglishBody: React.FC<MisaEnglishBodyProps> = ({
           </div>
         )}
 
-        {/* Profession of Faith (Creed) */}
         {includeCredo && (
           <div className="space-y-4 pt-2">
             <MissalDivider
@@ -450,9 +475,14 @@ export const MisaEnglishBody: React.FC<MisaEnglishBodyProps> = ({
         )}
       </section>
 
-      {/* III. LITURGY OF THE EUCHARIST */}
+      {/* III. LITURGY OF THE EUCHARIST — Complete proper Preface + full Eucharistic Prayer with rubrics */}
       <section className={`space-y-6 pt-4 ${activeTab === 'palabra' ? 'hidden' : ''}`}>
-        <ArabesqueDivider label="III. Liturgy of the Eucharist" color={day.color} vigilia={isVigiliaMode} />
+        <div className="space-y-1">
+          <ArabesqueDivider label="III. Liturgy of the Eucharist" color={day.color} vigilia={isVigiliaMode} />
+          <div className="text-right">
+            <span className="rubric text-sm">Sit</span>
+          </div>
+        </div>
 
         <div className="space-y-3">
           <p className="priest-voice">
@@ -465,7 +495,27 @@ export const MisaEnglishBody: React.FC<MisaEnglishBodyProps> = ({
           <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Blessed be God for ever.</p>
         </div>
 
-        <MissalDivider symbol="✠" label="Preface & Sanctus" vigilia={isVigiliaMode} />
+        <div className="space-y-2 pt-1">
+          <p className="priest-voice">
+            Pray, brethren (brothers and sisters), that my sacrifice and yours may be acceptable to God, the almighty Father.
+          </p>
+          <p className="assembly-response pl-4">
+            <span className="rubric mr-1.5">℟.</span>May the Lord accept the sacrifice at your hands for the praise and glory of his name, for our good and the good of all his holy Church.
+          </p>
+        </div>
+
+        <MissalDivider symbol="✠" label="Preface & Eucharistic Prayer" vigilia={isVigiliaMode} />
+
+        <div className="pl-3.5 border-l-2 border-[#B89758] space-y-1">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <span className="missal-small-caps text-xs font-semibold text-[#9E1B1B]">
+              {properEn.plegariaSugerida}
+            </span>
+            <span className="rubric text-sm">Stand</span>
+          </div>
+          <p className="rubric text-[14.5px] leading-snug">{properEn.notaPlegaria}</p>
+        </div>
+
         <div className="space-y-2.5 text-[18px]">
           <div className="space-y-0.5">
             <p className="priest-voice"><span className="rubric mr-1.5">℣.</span>The Lord be with you.</p>
@@ -481,140 +531,223 @@ export const MisaEnglishBody: React.FC<MisaEnglishBodyProps> = ({
           </div>
         </div>
 
-        <p className="pl-3.5 border-l-2 border-[#B89758]/70 font-serif text-[18.5px] leading-[1.7] text-[#1A1A1A]">
-          Holy, Holy, Holy Lord God of hosts.
-          <br />
-          Heaven and earth are full of your glory.
-          <br />
-          Hosanna in the highest.
-          <br />
-          Blessed is he who comes in the name of the Lord.
-          <br />
-          Hosanna in the highest.
-        </p>
-
-        <div className="py-5 px-3 sm:px-6 border-y-2 border-[#9E1B1B]/55 space-y-5">
-          <div className="space-y-2">
-            <p className="rubric text-[15px]">He takes the bread and, holding it slightly raised above the altar, continues:</p>
-            <p className="text-[19px] sm:text-[21px] font-cinzel font-bold text-[#9E1B1B] leading-[1.55] tracking-wide">
-              TAKE THIS, ALL OF YOU, AND EAT OF IT,
-              <br />
-              FOR THIS IS MY BODY,
-              <br />
-              WHICH WILL BE GIVEN UP FOR YOU.
-            </p>
+        {/* Proper Preface in English (USCCB) */}
+        <div className="space-y-2.5 pt-1">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <span className="missal-small-caps text-sm font-semibold text-[#9E1B1B]">
+              {properEn.prefacioTitulo}
+            </span>
+            <span className="rubric text-sm">{properEn.prefacioSubtitulo}</span>
           </div>
-          <MissalDivider symbol="✠" vigilia={isVigiliaMode} />
-          <div className="space-y-2">
-            <p className="rubric text-[15px]">He takes the chalice and, holding it slightly raised above the altar, continues:</p>
-            <p className="text-[19px] sm:text-[21px] font-cinzel font-bold text-[#9E1B1B] leading-[1.55] tracking-wide">
-              TAKE THIS, ALL OF YOU, AND DRINK FROM IT,
-              <br />
-              FOR THIS IS THE CHALICE OF MY BLOOD,
-              <br />
-              THE BLOOD OF THE NEW AND ETERNAL COVENANT,
-              <br />
-              WHICH WILL BE POURED OUT FOR YOU AND FOR MANY
-              <br />
-              FOR THE FORGIVENESS OF SINS.
-              <br />
-              DO THIS IN MEMORY OF ME.
-            </p>
-          </div>
+          <MissalParagraph
+            text={properEn.prefacioTexto}
+            className="priest-voice missal-prose whitespace-pre-line"
+          />
         </div>
 
-        <div className="space-y-1.5">
-          <p className="priest-voice">The mystery of faith.</p>
-          <p className="assembly-response pl-4">
-            <span className="rubric mr-1.5">℟.</span>We proclaim your Death, O Lord,
+        {/* Sanctus */}
+        <div className="space-y-2 pt-2">
+          <div className="flex items-center justify-between">
+            <span className="missal-small-caps text-sm font-semibold text-[#9E1B1B]">Sanctus</span>
+            <span className="rubric text-sm">Sung or recited</span>
+          </div>
+          <p className="pl-3.5 border-l-2 border-[#B89758]/70 font-serif text-[18.5px] leading-[1.7] text-[#1A1A1A]">
+            Holy, Holy, Holy Lord God of hosts.
             <br />
-            and profess your Resurrection
+            Heaven and earth are full of your glory.
             <br />
-            until you come again.
+            Hosanna in the highest.
+            <br />
+            Blessed is he who comes in the name of the Lord.
+            <br />
+            Hosanna in the highest.
           </p>
         </div>
 
-        <div className="space-y-1.5">
-          <p className="priest-voice">
-            Through him, and with him, and in him,
-            <br />
-            O God, almighty Father,
-            <br />
-            in the unity of the Holy Spirit,
-            <br />
-            all glory and honor is yours, for ever and ever.
-          </p>
-          <p className="assembly-response pl-4 text-lg font-cinzel font-bold">
-            <span className="rubric font-normal text-base mr-1.5">℟.</span>Amen.
-          </p>
+        {/* Complete Eucharistic Prayer (canonical order: Post-Sanctus -> Communicantes -> Epiclesis -> Institution/Consecration -> Anamnesis -> Doxology) */}
+        <div className="space-y-4 pt-3">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#E0D8CC] pb-2">
+            <span className="missal-small-caps text-sm font-semibold text-[#9E1B1B]">
+              {PLEGARIA_EUCARISTICA_DATA[selectedCanon].title.en}
+            </span>
+            <span className="rubric text-xs flex items-center gap-2 no-print">
+              {(['canon1', 'canon2', 'canon3', 'canon4'] as const).map((ck, i) => (
+                <button
+                  key={ck}
+                  type="button"
+                  onClick={() => onSelectCanon(ck)}
+                  className={`cursor-pointer ${
+                    selectedCanon === ck
+                      ? 'font-bold underline decoration-[#9E1B1B]'
+                      : 'opacity-70 hover:opacity-100'
+                  }`}
+                >
+                  {['I', 'II', 'III', 'IV'][i]}
+                </button>
+              ))}
+            </span>
+          </div>
+
+          <EucharisticPrayerRenderer
+            canon={selectedCanon}
+            lang="en"
+            communicantesOverride={selectedCanon === 'canon1' ? properEn.communicantes : undefined}
+            vigilia={isVigiliaMode}
+          />
         </div>
       </section>
 
-      {/* IV. COMMUNION RITE & V. CONCLUDING RITES */}
+      {/* IV. THE COMMUNION RITE */}
       <section className={`space-y-6 pt-4 ${activeTab === 'palabra' ? 'hidden' : ''}`}>
-        <ArabesqueDivider label="IV. The Communion Rite" color={day.color} vigilia={isVigiliaMode} />
-
-        <p className="pl-3.5 border-l-2 border-[#B89758]/70 font-serif text-[18.5px] leading-[1.72]">
-          Our Father, who art in heaven,
-          <br />
-          hallowed be thy name;
-          <br />
-          thy kingdom come, thy will be done on earth as it is in heaven.
-          <br />
-          Give us this day our daily bread,
-          <br />
-          and forgive us our trespasses, as we forgive those who trespass against us;
-          <br />
-          and lead us not into temptation, but deliver us from evil.
-        </p>
-
-        <div className="space-y-0.5">
-          <p className="priest-voice"><span className="rubric mr-1.5">℣.</span>The peace of the Lord be with you always.</p>
-          <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>And with your spirit.</p>
-        </div>
-
-        <MissalDivider symbol="❖" label="Lamb of God" vigilia={isVigiliaMode} />
-        <div className="space-y-3 pl-1">
-          <div className="space-y-0.5">
-            <p className="priest-voice"><span className="rubric mr-1.5">℣.</span>Lamb of God, you take away the sins of the world,</p>
-            <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>have mercy on us.</p>
-          </div>
-          <div className="space-y-0.5">
-            <p className="priest-voice"><span className="rubric mr-1.5">℣.</span>Lamb of God, you take away the sins of the world,</p>
-            <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>have mercy on us.</p>
-          </div>
-          <div className="space-y-0.5">
-            <p className="priest-voice"><span className="rubric mr-1.5">℣.</span>Lamb of God, you take away the sins of the world,</p>
-            <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>grant us peace.</p>
+        <div className="space-y-1">
+          <ArabesqueDivider label="IV. The Communion Rite" color={day.color} vigilia={isVigiliaMode} />
+          <div className="text-right">
+            <span className="rubric text-sm">Stand</span>
           </div>
         </div>
 
-        <div className="space-y-2 pt-2">
+        <div className="space-y-3">
           <p className="priest-voice">
-            Behold the Lamb of God, behold him who takes away the sins of the world.
+            At the Savior’s command and formed by divine teaching, we dare to say:
+          </p>
+          <p className="pl-3.5 border-l-2 border-[#B89758]/70 font-serif text-[18.5px] leading-[1.72]">
+            Our Father, who art in heaven,
+            <br />
+            hallowed be thy name;
+            <br />
+            thy kingdom come,
+            <br />
+            thy will be done on earth as it is in heaven.
+            <br />
+            Give us this day our daily bread,
+            <br />
+            and forgive us our trespasses,
+            <br />
+            as we forgive those who trespass against us;
+            <br />
+            and lead us not into temptation,
+            <br />
+            but deliver us from evil.
+          </p>
+          <div className="rubric pt-1">With hands extended, the Priest alone continues:</div>
+          <p className="priest-voice">
+            Deliver us, Lord, we pray, from every evil,
+            <br />
+            graciously grant peace in our days,
+            <br />
+            that, by the help of your mercy,
+            <br />
+            we may be always free from sin
+            <br />
+            and safe from all distress,
+            <br />
+            as we await the blessed hope
+            <br />
+            and the coming of our Savior, Jesus Christ.
+          </p>
+          <p className="assembly-response pl-4">
+            <span className="rubric mr-1.5">℟.</span>For the kingdom,
+            <br />
+            the power and the glory are yours
+            <br />
+            now and for ever.
+          </p>
+        </div>
+
+        <div className="space-y-2.5 pt-2">
+          <MissalDivider symbol="❖" label="Sign of Peace" vigilia={isVigiliaMode} />
+          <div className="space-y-0.5">
+            <p className="priest-voice"><span className="rubric mr-1.5">℣.</span>The peace of the Lord be with you always.</p>
+            <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>And with your spirit.</p>
+          </div>
+          <div className="rubric">Then, if appropriate, the Deacon, or the Priest, adds:</div>
+          <p className="priest-voice">Let us offer each other the sign of peace.</p>
+        </div>
+
+        <div className="space-y-3 pt-2">
+          <MissalDivider symbol="❖" label="Lamb of God" vigilia={isVigiliaMode} />
+          <div className="space-y-3 pl-1">
+            <div className="space-y-0.5">
+              <p className="priest-voice"><span className="rubric mr-1.5">℣.</span>Lamb of God, you take away the sins of the world,</p>
+              <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>have mercy on us.</p>
+            </div>
+            <div className="space-y-0.5">
+              <p className="priest-voice"><span className="rubric mr-1.5">℣.</span>Lamb of God, you take away the sins of the world,</p>
+              <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>have mercy on us.</p>
+            </div>
+            <div className="space-y-0.5">
+              <p className="priest-voice"><span className="rubric mr-1.5">℣.</span>Lamb of God, you take away the sins of the world,</p>
+              <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>grant us peace.</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="space-y-2.5 pt-2">
+          <div className="rubric">The Priest shows the consecrated Host to the people, saying:</div>
+          <p className="priest-voice">
+            Behold the Lamb of God,
+            <br />
+            behold him who takes away the sins of the world.
             <br />
             Blessed are those called to the supper of the Lamb.
           </p>
           <p className="assembly-response pl-4">
-            <span className="rubric mr-1.5">℟.</span>Lord, I am not worthy that you should enter under my roof,
+            <span className="rubric mr-1.5">℟.</span>Lord, I am not worthy
             <br />
-            but only say the word and my soul shall be healed.
+            that you should enter under my roof,
+            <br />
+            but only say the word
+            <br />
+            and my soul shall be healed.
           </p>
         </div>
+      </section>
 
-        <ArabesqueDivider label="V. The Concluding Rites" color={day.color} vigilia={isVigiliaMode} />
-        <div className="space-y-3">
+      {/* V. THE CONCLUDING RITES */}
+      <section className={`space-y-5 pt-4 ${activeTab === 'palabra' ? 'hidden' : ''}`}>
+        <div className="space-y-1">
+          <ArabesqueDivider label="V. The Concluding Rites" color={day.color} vigilia={isVigiliaMode} />
+          <div className="text-right">
+            <span className="rubric text-sm">Stand</span>
+          </div>
+        </div>
+
+        <div className="space-y-4">
           <div className="space-y-0.5">
             <p className="priest-voice"><span className="rubric mr-1.5">℣.</span>The Lord be with you.</p>
             <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>And with your spirit.</p>
           </div>
-          <p className="priest-voice">
-            May almighty God bless you,
-            <br />
-            the Father, and the Son, <strong className="text-[#9E1B1B]">✠</strong> and the Holy Spirit.
-          </p>
-          <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Amen.</p>
-          <div className="space-y-0.5 pt-1">
+
+          {properEn.bendicionSolemne && (
+            <div className="pl-3.5 border-l-2 border-[#B89758] space-y-3 py-1">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <span className="missal-small-caps text-xs font-semibold text-[#9E1B1B]">
+                  {properEn.bendicionSolemne.titulo}
+                </span>
+                <span className="rubric text-xs">Optional · Roman Missal</span>
+              </div>
+              <p className="rubric text-[15px]">Bow down for the blessing.</p>
+              <div className="space-y-3 text-[17.5px]">
+                {properEn.bendicionSolemne.invocaciones.map((inv, idx) => (
+                  <div key={idx} className="space-y-0.5">
+                    <p className="priest-voice">{inv}</p>
+                    <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Amen.</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <div className="space-y-1">
+            <p className="priest-voice">
+              May almighty God bless you,
+              <br />
+              the Father, and the Son, <strong className="text-[#9E1B1B]">✠</strong> and the Holy Spirit.
+            </p>
+            <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Amen.</p>
+          </div>
+
+          <div className="space-y-0.5 pt-2">
             <p className="priest-voice">Go in peace.</p>
             <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Thanks be to God.</p>
           </div>

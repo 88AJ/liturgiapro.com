@@ -44,7 +44,9 @@ import {
   getLiturgicalLuxTheme,
 } from '../sacred/SacredOrnaments';
 import { IlluminatedMissalFrame } from '../sacred/IlluminatedMissalFrame';
+import { EucharisticPrayerRenderer } from '../sacred/EucharisticPrayerRenderer';
 import { MisaEnglishBody } from './MisaEnglishBody';
+import { CanonKey, PLEGARIA_EUCARISTICA_DATA } from '../../data/plegariasEucaristicas';
 import { getProperEucharisticGuidance } from '../../data/prefaciosMisal';
 
 const CREDO_NICENO = `Creo en un solo Dios,
@@ -155,16 +157,18 @@ export const MisaView: React.FC<MisaViewProps> = ({
   const [includeHomilia, setIncludeHomilia] = useState(true);
   const [includeOracionFieles, setIncludeOracionFieles] = useState(true);
 
-  const properEucharist = getProperEucharisticGuidance(day);
+  const properEucharist = getProperEucharisticGuidance(day, lang === 'en' ? 'en' : 'es');
+  const [selectedCanon, setSelectedCanon] = useState<CanonKey>(properEucharist.recommendedCanon);
 
   // Sync switches whenever the selected date or liturgical day changes
   useEffect(() => {
     setIncludeGloria(isGloriaCanonical);
     setIncludeCredo(isCredoCanonical);
+    setSelectedCanon(properEucharist.recommendedCanon);
     // En Cuaresma y Pascua se recomienda el Símbolo de los Apóstoles (IGMR 68 / Misal Romano)
     const t = (day.tiempo_liturgico || '').toLowerCase();
     setCredoFormula(t.includes('cuaresma') || t.includes('pascua') ? 'apostoles' : 'niceno');
-  }, [day.fecha, day.tiempo_liturgico, isGloriaCanonical, isCredoCanonical]);
+  }, [day.fecha, day.tiempo_liturgico, isGloriaCanonical, isCredoCanonical, properEucharist.recommendedCanon]);
 
   // Music state & modals
   const [selectedCantoModal, setSelectedCantoModal] = useState<Cantico | null>(null);
@@ -728,6 +732,8 @@ ${day.oracion_comunion || ''}`;
               activeTab="altar"
               includeGloria={includeGloria}
               includeCredo={includeCredo}
+              selectedCanon={selectedCanon}
+              onSelectCanon={setSelectedCanon}
               isVigiliaMode={isVigiliaMode}
             />
           ) : (
@@ -866,6 +872,8 @@ ${day.oracion_comunion || ''}`;
             activeTab={activeTab}
             includeGloria={includeGloria}
             includeCredo={includeCredo}
+            selectedCanon={selectedCanon}
+            onSelectCanon={setSelectedCanon}
             isVigiliaMode={isVigiliaMode}
           />
         ) : (
@@ -1619,85 +1627,36 @@ ${day.oracion_comunion || ''}`;
               </p>
             </div>
 
-            {/* Embolismo propio (ej. «Reunidos en comunión» de la Octava de Navidad / Pascua) */}
-            {properEucharist.communicantes && (
-              <div className="pl-3.5 border-l-2 border-[#9E1B1B]/70 space-y-1.5 pt-1">
-                <span className="missal-small-caps text-xs font-semibold text-[#9E1B1B] block">
-                  {properEucharist.communicantes.titulo}
+            {/* Plegaria Eucarística completa en su orden litúrgico exacto (con «Reunidos en comunión» propio en su sitio canónico y todas las rúbricas del Misal Romano) */}
+            <div className="space-y-4 pt-3">
+              <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#E0D8CC] pb-2">
+                <span className="missal-small-caps text-sm font-semibold text-[#9E1B1B]">
+                  {PLEGARIA_EUCARISTICA_DATA[selectedCanon].title.es}
                 </span>
-                <p className="priest-voice text-[18px] leading-[1.7]">
-                  {properEucharist.communicantes.texto}
-                </p>
-              </div>
-            )}
-
-            {/* Palabras de la Consagración — Colometría solemne y rúbricas oficiales del Misal Mexicano */}
-            <div className="py-5 px-3 sm:px-6 border-y-2 border-[#9E1B1B]/55 space-y-5">
-              <div className="space-y-2">
-                <p className="rubric text-[15px]">
-                  Toma el pan y, sosteniéndolo un poco elevado sobre el altar, prosigue:
-                </p>
-                <p className="text-[19px] sm:text-[21px] font-cinzel font-bold text-[#9E1B1B] leading-[1.55] tracking-wide">
-                  TOMEN Y COMAN TODOS DE ÉL,
-                  <br />
-                  PORQUE ESTO ES MI CUERPO,
-                  <br />
-                  QUE SERÁ ENTREGADO POR USTEDES.
-                </p>
+                <span className="rubric text-xs flex items-center gap-2 no-print">
+                  {(['canon1', 'canon2', 'canon3', 'canon4'] as const).map((ck, i) => (
+                    <button
+                      key={ck}
+                      type="button"
+                      onClick={() => setSelectedCanon(ck)}
+                      className={`cursor-pointer ${
+                        selectedCanon === ck
+                          ? 'font-bold underline decoration-[#9E1B1B]'
+                          : 'opacity-70 hover:opacity-100'
+                      }`}
+                    >
+                      {['I', 'II', 'III', 'IV'][i]}
+                    </button>
+                  ))}
+                </span>
               </div>
 
-              <MissalDivider symbol="✠" vigilia={isVigiliaMode} />
-
-              <div className="space-y-2">
-                <p className="rubric text-[15px]">
-                  Toma el cáliz y, sosteniéndolo un poco elevado sobre el altar, prosigue:
-                </p>
-                <p className="text-[19px] sm:text-[21px] font-cinzel font-bold text-[#9E1B1B] leading-[1.55] tracking-wide">
-                  TOMEN Y BEBAN TODOS DE ÉL,
-                  <br />
-                  PORQUE ÉSTE ES EL CÁLIZ DE MI SANGRE,
-                  <br />
-                  SANGRE DE LA ALIANZA NUEVA Y ETERNA,
-                  <br />
-                  QUE SERÁ DERRAMADA POR USTEDES
-                  <br />
-                  Y POR MUCHOS
-                  <br />
-                  PARA EL PERDÓN DE LOS PECADOS.
-                  <br />
-                  HAGAN ESTO EN CONMEMORACIÓN MÍA.
-                </p>
-              </div>
-            </div>
-
-            {/* Aclamación Memorial */}
-            <div className="space-y-1.5">
-              <p className="priest-voice">Éste es el Sacramento de nuestra fe.</p>
-              <p className="assembly-response pl-4">
-                <span className="rubric mr-1.5">℟.</span>Anunciamos tu muerte,
-                <br />
-                proclamamos tu resurrección.
-                <br />
-                ¡Ven, Señor Jesús!
-              </p>
-            </div>
-
-            {/* Doxología Final */}
-            <div className="space-y-2 pt-2">
-              <p className="priest-voice">
-                Por Cristo, con él y en él,
-                <br />
-                a ti, Dios Padre omnipotente,
-                <br />
-                en la unidad del Espíritu Santo,
-                <br />
-                todo honor y toda gloria
-                <br />
-                por los siglos de los siglos.
-              </p>
-              <p className="assembly-response pl-4 text-lg font-cinzel font-bold text-[#1A1A1A]">
-                <span className="rubric font-normal text-base mr-1.5">℟.</span>Amén.
-              </p>
+              <EucharisticPrayerRenderer
+                canon={selectedCanon}
+                lang="es"
+                communicantesOverride={selectedCanon === 'canon1' ? properEucharist.communicantes : undefined}
+                vigilia={isVigiliaMode}
+              />
             </div>
           </div>
         </section>
