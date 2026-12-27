@@ -511,7 +511,16 @@ def parse_gdl_html(raw_html: str) -> dict | None:
             prefacio_obj = {"titulo": "Prefacio propio", "texto": "\n\n".join(prefacio_lines)}
         else:
             prefacio_obj["texto"] = "\n\n".join(prefacio_lines)
-    oracion_ofrendas = expand_missal_conclusion(" ".join(ofrendas_clean).strip())
+    ofrendas_raw = " ".join(ofrendas_clean).strip()
+    m_pref = re.search(r"\s*(En\s+verdad\s+es\s+justo\s+y\s+necesario[\s\S]+)$", ofrendas_raw, re.I)
+    if m_pref:
+        ofrendas_raw = ofrendas_raw[: m_pref.start()].strip()
+        pref_inline = m_pref.group(1).strip()
+        if not prefacio_obj:
+            prefacio_obj = {"titulo": "Prefacio propio", "texto": pref_inline}
+        else:
+            prefacio_obj["texto"] = pref_inline
+    oracion_ofrendas = expand_missal_conclusion(ofrendas_raw)
 
     # Antífona de comunión
     ant_com_lines = sanitize_paragraphs(sections.get("antifona_comunion", []))

@@ -1285,38 +1285,137 @@ ${day.oracion_comunion || ''}`;
             </div>
           )}
 
-          {/* Profesión de Fe (Credo) — Se muestra automáticamente solo cuando la liturgia del día lo manda (IGMR 68) */}
-          {includeCredo && (
-            <div className="space-y-4 pt-2">
-              <MissalDivider symbol="❖" label="Profesión de Fe (Credo)" vigilia={isVigiliaMode} />
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setCredoFormula('niceno')}
-                    className={`btn-missal px-3 py-1 rounded-sm text-xs ${
-                      credoFormula === 'niceno' ? 'btn-missal-active' : ''
-                    }`}
-                  >
-                    Niceno-Constantinopolitano
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setCredoFormula('apostoles')}
-                    className={`btn-missal px-3 py-1 rounded-sm text-xs ${
-                      credoFormula === 'apostoles' ? 'btn-missal-active' : ''
-                    }`}
-                  >
-                    De los Apóstoles
-                  </button>
+          {/* Profesión de Fe (Credo) — Solo aparece los días que la liturgia lo manda; fórmula automática según el tiempo */}
+          {includeCredo && (() => {
+            const isBaptismalSeason =
+              day.tiempo_liturgico === 'Cuaresma' ||
+              day.tiempo_liturgico === 'Semana Santa' ||
+              day.tiempo_liturgico === 'Pascua';
+            const isKneelSolemnity =
+              (day.fecha || '').endsWith('-12-25') || (day.fecha || '').endsWith('-03-25');
+            const showApostles = isBaptismalSeason && credoFormula === 'apostoles';
+
+            return (
+              <div className="space-y-4 pt-2">
+                <MissalDivider
+                  symbol="❖"
+                  label={showApostles ? 'Símbolo de los Apóstoles' : 'Profesión de Fe (Credo)'}
+                  vigilia={isVigiliaMode}
+                />
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <span className="rubric text-sm">
+                    {showApostles ? 'Símbolo bautismal · Cuaresma y Pascua' : 'Símbolo Niceno-Constantinopolitano'}
+                    {isBaptismalSeason && (
+                      <>
+                        {' · '}
+                        <button
+                          type="button"
+                          onClick={() => setCredoFormula(showApostles ? 'niceno' : 'apostoles')}
+                          className="underline decoration-[#9E1B1B]/45 hover:decoration-[#9E1B1B] cursor-pointer"
+                        >
+                          {showApostles ? 'usar Niceno' : 'usar de los Apóstoles'}
+                        </button>
+                      </>
+                    )}
+                  </span>
+                  <span className="rubric text-sm">De pie</span>
                 </div>
-                <span className="rubric text-sm">De pie</span>
+
+                {showApostles ? (
+                  <p className="missal-prose whitespace-pre-line">{CREDO_APOSTOLES}</p>
+                ) : (
+                  <div className="missal-prose space-y-4">
+                    <p>
+                      Creo en un solo Dios,
+                      <br />
+                      Padre todopoderoso,
+                      <br />
+                      Creador del cielo y de la tierra,
+                      <br />
+                      de todo lo visible y lo invisible.
+                    </p>
+                    <div className="space-y-2">
+                      <p>
+                        Creo en un solo Señor, Jesucristo,
+                        <br />
+                        Hijo único de Dios,
+                        <br />
+                        nacido del Padre antes de todos los siglos:
+                        <br />
+                        Dios de Dios, Luz de Luz,
+                        <br />
+                        Dios verdadero de Dios verdadero,
+                        <br />
+                        engendrado, no creado,
+                        <br />
+                        de la misma naturaleza del Padre,
+                        <br />
+                        por quien todo fue hecho;
+                        <br />
+                        que por nosotros, los hombres,
+                        <br />
+                        y por nuestra salvación bajó del cielo,
+                      </p>
+                      <p className="rubric text-[14.5px]">
+                        {isKneelSolemnity
+                          ? 'A las palabras que siguen, hasta «se hizo hombre», todos se arrodillan.'
+                          : 'A las palabras que siguen, hasta «se hizo hombre», todos se inclinan.'}
+                      </p>
+                      <p>
+                        y por obra del Espíritu Santo
+                        <br />
+                        se encarnó de María, la Virgen, y se hizo hombre;
+                        <br />
+                        y por nuestra causa fue crucificado
+                        <br />
+                        en tiempos de Poncio Pilato;
+                        <br />
+                        padeció y fue sepultado,
+                        <br />
+                        y resucitó al tercer día, según las Escrituras,
+                        <br />
+                        y subió al cielo,
+                        <br />
+                        y está sentado a la derecha del Padre;
+                        <br />
+                        y de nuevo vendrá con gloria
+                        <br />
+                        para juzgar a vivos y muertos,
+                        <br />
+                        y su reino no tendrá fin.
+                      </p>
+                    </div>
+                    <p>
+                      Creo en el Espíritu Santo,
+                      <br />
+                      Señor y dador de vida,
+                      <br />
+                      que procede del Padre y del Hijo,
+                      <br />
+                      que con el Padre y el Hijo
+                      <br />
+                      recibe una misma adoración y gloria,
+                      <br />
+                      y que habló por los profetas.
+                    </p>
+                    <p>
+                      Creo en la Iglesia,
+                      <br />
+                      que es una, santa, católica y apostólica.
+                      <br />
+                      Confieso que hay un solo bautismo
+                      <br />
+                      para el perdón de los pecados.
+                      <br />
+                      Espero la resurrección de los muertos
+                      <br />
+                      y la vida del mundo futuro. Amén.
+                    </p>
+                  </div>
+                )}
               </div>
-              <p className="missal-prose whitespace-pre-line">
-                {credoFormula === 'niceno' ? CREDO_NICENO : CREDO_APOSTOLES}
-              </p>
-            </div>
-          )}
+            );
+          })()}
 
           {/* Oración Universal de los Fieles — Abierta con colometría litúrgica */}
           {includeOracionFieles && day.oracion_fieles && day.oracion_fieles.length > 0 && (
