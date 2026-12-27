@@ -184,6 +184,8 @@ export function cleanReadingText(text: string = ''): string {
     .split(/\n+\s*(?:Se\s+dice\s*\n*\s*Credo|ORACI[OÓ]N\s+DE\s+LOS\s+FIELES)\b/i)[0]
     .replace(/\s*Palabra de Dios\.?\s*$/i, '')
     .replace(/\s*Palabra del Señor\.?\s*$/i, '')
+    // Evitar huecos dobles artificiales a mitad de una misma frase (ej. coma seguida de minúscula)
+    .replace(/,\n\n(?=[a-záéíóúñ])/g, ',\n')
     .trim();
 }
 

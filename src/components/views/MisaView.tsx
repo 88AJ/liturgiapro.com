@@ -41,9 +41,9 @@ import {
   ArabesqueDivider,
   MissalDivider,
   MissalParagraph,
-  IlluminatedParagraph,
   getLiturgicalLuxTheme,
 } from '../sacred/SacredOrnaments';
+import { getProperEucharisticGuidance } from '../../data/prefaciosMisal';
 
 const CREDO_NICENO = `Creo en un solo Dios, Padre todopoderoso, Creador del cielo y de la tierra, de todo lo visible y lo invisible.
 
@@ -96,18 +96,23 @@ export const MisaView: React.FC<MisaViewProps> = ({
     day.credo ?? (day.grado === 'Solemnidad' || day.grado === 'Domingo')
   );
 
-  // Display switches
-  const [includeMoniciones, setIncludeMoniciones] = useState(true);
+  // Display switches (Moniciones apagadas por defecto para mantener el Misal limpio; activables en Opciones para el Monitor)
+  const [includeMoniciones, setIncludeMoniciones] = useState(false);
   const [includeGloria, setIncludeGloria] = useState(isGloriaCanonical);
   const [includeCredo, setIncludeCredo] = useState(isCredoCanonical);
   const [includeHomilia, setIncludeHomilia] = useState(true);
   const [includeOracionFieles, setIncludeOracionFieles] = useState(true);
 
+  const properEucharist = getProperEucharisticGuidance(day);
+
   // Sync switches whenever the selected date or liturgical day changes
   useEffect(() => {
     setIncludeGloria(isGloriaCanonical);
     setIncludeCredo(isCredoCanonical);
-  }, [day.fecha, isGloriaCanonical, isCredoCanonical]);
+    // En Cuaresma y Pascua se recomienda el Símbolo de los Apóstoles (IGMR 68 / Misal Romano)
+    const t = (day.tiempo_liturgico || '').toLowerCase();
+    setCredoFormula(t.includes('cuaresma') || t.includes('pascua') ? 'apostoles' : 'niceno');
+  }, [day.fecha, day.tiempo_liturgico, isGloriaCanonical, isCredoCanonical]);
 
   // Music state & modals
   const [selectedCantoModal, setSelectedCantoModal] = useState<Cantico | null>(null);
@@ -713,19 +718,26 @@ ${day.oracion_comunion || ''}`;
               </>
             )}
 
-            {day.prefacio?.titulo && (
-              <div className="missal-surface rounded-sm p-5 border-l-2 border-l-[#B89758] space-y-2">
-                <span className="missal-small-caps text-xs font-semibold text-[#9E1B1B] block">
-                  Prefacio Indicado
+            {/* Prefacio Propio del Día en Oraciones del Altar */}
+            <div className="missal-surface rounded-sm p-5 border-l-2 border-l-[#B89758] space-y-2.5">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <span className="missal-small-caps text-sm font-semibold text-[#9E1B1B]">
+                  {properEucharist.prefacioTitulo}
                 </span>
-                <p className="font-serif font-semibold text-[18px]">{day.prefacio.titulo}</p>
-                {day.prefacio.texto && day.prefacio.texto.length > 90 && (
-                  <p className="font-serif text-[17px] leading-relaxed text-[#1A1A1A] whitespace-pre-line pt-1">
-                    {day.prefacio.texto}
-                  </p>
-                )}
+                <span className="rubric text-xs">{properEucharist.prefacioSubtitulo}</span>
               </div>
-            )}
+              <p className="font-serif text-[17.5px] leading-relaxed text-[#1A1A1A] whitespace-pre-line">
+                {properEucharist.prefacioTexto}
+              </p>
+              {properEucharist.communicantes && (
+                <div className="pt-2 border-t border-[#E0D8CC] space-y-1">
+                  <span className="rubric text-xs block">{properEucharist.communicantes.titulo}</span>
+                  <p className="font-serif text-[16.5px] leading-relaxed text-[#1A1A1A]">
+                    {properEucharist.communicantes.texto}
+                  </p>
+                </div>
+              )}
+            </div>
 
             {day.antifona_comunion && (
               <div className="missal-surface p-5 rounded-sm border-l-2 border-l-[#9E1B1B] space-y-1.5">
@@ -770,6 +782,21 @@ ${day.oracion_comunion || ''}`;
             </div>
           </div>
 
+          {/* Monición Ambiental del Monitor — SOLO si se activa en Opciones, y SIEMPRE ANTES de la señal de la cruz (IGMR 105b) */}
+          {includeMoniciones && (
+            <div className="missal-surface p-4 rounded-sm border-l-2 border-l-[#B89758] space-y-1">
+              <div className="flex items-center justify-between gap-2">
+                <span className="missal-small-caps text-xs font-semibold text-[#9E1B1B]">
+                  Guía para el Monitor · Monición de Entrada
+                </span>
+                <span className="rubric text-xs">Antes de la procesión de entrada</span>
+              </div>
+              <p className="text-[#1A1A1A] text-[17px] font-serif italic leading-relaxed">
+                {`Hermanos: Con alegría nos reunimos hoy para celebrar ${day.titulo_celebracion || day.celebracion}. Dispuestos a escuchar la Palabra de Dios y participar en la mesa eucarística, recibamos de pie al sacerdote celebrante.`}
+              </p>
+            </div>
+          )}
+
           {/* Canto de Entrada (solo si el usuario activa "Cantos en Misa") */}
           {showInlineChants && currentCantos.entrada && (
             <InlineCantoCard
@@ -811,32 +838,15 @@ ${day.oracion_comunion || ''}`;
             </p>
           </div>
 
-          {/* Monición de Entrada */}
-          {includeMoniciones && day.monicion_entrada && (
-            <div className="bg-[#F0EDE6] p-4 rounded-sm border-l-2 border-[#2D2926] space-y-1">
-              <span className="font-sans text-[10px] font-bold text-[#555] uppercase tracking-[0.2em] block">
-                Monición de Entrada (Guía)
-              </span>
-              <p className="text-[#333] text-base font-serif italic leading-relaxed">
-                {day.monicion_entrada}
-              </p>
-            </div>
-          )}
-
           {/* Acto Penitencial */}
-          <div className="space-y-3">
-            <div className="flex items-center gap-2">
-              <span className="h-[1px] w-4 bg-[#D9D1C3]"></span>
-              <span className="font-sans text-[11px] font-bold text-[#2D2926] uppercase tracking-[0.2em]">
-                Acto Penitencial
-              </span>
-            </div>
+          <div className="space-y-3 pt-2">
+            <MissalDivider symbol="❖" label="Acto Penitencial" vigilia={isVigiliaMode} />
             <div className="rubric">El sacerdote invita a los fieles al arrepentimiento:</div>
             <p className="priest-voice">
               Hermanos: Para celebrar dignamente estos sagrados misterios, reconozcamos nuestros pecados.
             </p>
             <div className="rubric pl-4">Se hace una breve pausa en silencio.</div>
-            <p className="assembly-response pl-4 text-base leading-relaxed bg-[#F5F2EB] p-4 rounded-sm border border-[#D9D1C3]">
+            <p className="assembly-response missal-surface text-[18px] leading-relaxed p-4 rounded-sm">
               Yo confieso ante Dios todopoderoso y ante ustedes, hermanos, que he pecado mucho de pensamiento, palabra, obra y omisión. Por mi culpa, por mi culpa, por mi gran culpa. Por eso ruego a santa María, siempre Virgen, a los ángeles, a los santos y a ustedes, hermanos, que intercedan por mí ante Dios, nuestro Señor.
             </p>
             <p className="priest-voice">
@@ -858,93 +868,47 @@ ${day.oracion_comunion || ''}`;
               />
             )}
 
-            <div className="pt-2 text-[17.5px] space-y-1">
-              <p className="priest-voice">Señor, ten piedad. <span className="assembly-response"><span className="rubric mx-1.5">℟.</span>Señor, ten piedad.</span></p>
-              <p className="priest-voice">Cristo, ten piedad. <span className="assembly-response"><span className="rubric mx-1.5">℟.</span>Cristo, ten piedad.</span></p>
-              <p className="priest-voice">Señor, ten piedad. <span className="assembly-response"><span className="rubric mx-1.5">℟.</span>Señor, ten piedad.</span></p>
+            <div className="pt-2 text-[18px] space-y-1.5">
+              <p className="priest-voice">
+                <span className="rubric mr-1.5">℣.</span>Señor, ten piedad.{' '}
+                <span className="assembly-response"><span className="rubric mx-1.5">℟.</span>Señor, ten piedad.</span>
+              </p>
+              <p className="priest-voice">
+                <span className="rubric mr-1.5">℣.</span>Cristo, ten piedad.{' '}
+                <span className="assembly-response"><span className="rubric mx-1.5">℟.</span>Cristo, ten piedad.</span>
+              </p>
+              <p className="priest-voice">
+                <span className="rubric mr-1.5">℣.</span>Señor, ten piedad.{' '}
+                <span className="assembly-response"><span className="rubric mx-1.5">℟.</span>Señor, ten piedad.</span>
+              </p>
             </div>
           </div>
 
-          {/* Rúbrica Pedagógica y Conmutador del Himno de Gloria (IGMR 53) */}
-          <div className="bg-[#FAF8F5] p-5 sm:p-6 rounded-md border-2 border-[#D9D1C3] space-y-4 shadow-2xs">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#D9D1C3] pb-3">
-              <div className="space-y-1">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <span className="font-sans text-[11px] font-bold text-[#800020] uppercase tracking-[0.2em]">
-                    Himno de Gloria
-                  </span>
-                  {isGloriaCanonical ? (
-                    <span className="text-[10px] font-sans font-bold bg-amber-100 text-amber-900 border border-amber-300 px-2 py-0.5 rounded-full flex items-center gap-1 shadow-2xs">
-                      <span>✨ Rúbrica Oficial (IGMR 53):</span> <strong>Hoy SÍ se canta</strong> (Domingo / Solemnidad / Fiesta)
-                    </span>
-                  ) : (
-                    <span className="text-[10px] font-sans font-medium bg-stone-200 text-stone-700 border border-stone-300 px-2 py-0.5 rounded-full flex items-center gap-1">
-                      <span>ℹ️ Rúbrica Oficial (IGMR 53):</span> <strong>Hoy se omite</strong> (Feria / Tiempo penitencial)
-                    </span>
-                  )}
-                </div>
-                <p className="text-xs text-[#666] font-sans">
-                  {isGloriaCanonical 
-                    ? 'El Gloria es un antiquísimo himno con el que la Iglesia glorifica a Dios Padre y al Cordero.' 
-                    : 'Se omite en las ferias del Tiempo Ordinario y en los tiempos penitenciales de Adviento y Cuaresma.'}
-                </p>
+          {/* Himno de Gloria — Se muestra automáticamente solo los días en que la liturgia lo manda (IGMR 53) */}
+          {includeGloria && (
+            <div className="space-y-3 pt-2">
+              <MissalDivider symbol="❖" label="Gloria" vigilia={isVigiliaMode} />
+              <div className="flex items-center justify-between">
+                <span className="rubric text-sm">Se canta o se recita</span>
+                <span className="rubric text-sm">De pie</span>
               </div>
 
-              {/* Botón sobrio estilo Misal Romano */}
-              <button
-                type="button"
-                onClick={() => setIncludeGloria(!includeGloria)}
-                className={`btn-missal px-3.5 py-1.5 rounded-sm text-xs self-start sm:self-auto shrink-0 ${
-                  includeGloria ? 'btn-missal-active' : ''
-                }`}
-              >
-                {includeGloria ? '✓ Gloria Incluido' : '+ Incluir Gloria'}
-              </button>
+              {showInlineChants && currentCantos.gloria && (
+                <InlineCantoCard
+                  momentoLabel="Gloria Musical"
+                  cantoTitle={currentCantos.gloria}
+                  momentoKey="gloria"
+                  onOpenModal={setSelectedCantoModal}
+                  onChangeCanto={setChangingMomento}
+                  defaultExpanded={true}
+                />
+              )}
+
+              <p className="missal-prose">
+                Gloria a Dios en el cielo, y en la tierra paz a los hombres que ama el Señor. Por tu inmensa gloria te alabamos, te bendecimos, te adoramos, te glorificamos, te damos gracias, Señor Dios, Rey celestial, Dios Padre todopoderoso. Señor, Hijo único, Jesucristo; Señor Dios, Cordero de Dios, Hijo del Padre; tú que quitas el pecado del mundo, ten piedad de nosotros; tú que quitas el pecado del mundo, atiende nuestra súplica; tú que estás sentado a la derecha del Padre, ten piedad de nosotros; porque sólo tú eres Santo, sólo tú Señor, sólo tú Altísimo, Jesucristo, con el Espíritu Santo en la gloria de Dios Padre. Amén.
+              </p>
             </div>
-
-            {includeGloria ? (
-              <div className="space-y-4 animate-in fade-in duration-200">
-                {/* Versión Musical con Acordes */}
-                {showInlineChants && currentCantos.gloria && (
-                  <InlineCantoCard
-                    momentoLabel="Gloria Musical"
-                    cantoTitle={currentCantos.gloria}
-                    momentoKey="gloria"
-                    onOpenModal={setSelectedCantoModal}
-                    onChangeCanto={setChangingMomento}
-                    defaultExpanded={true}
-                  />
-                )}
-
-                {/* Texto Litúrgico Oficial */}
-                <div className="bg-white p-5 rounded-md border border-[#D9D1C3] shadow-xs space-y-2">
-                  <div className="flex items-center justify-between text-xs font-sans border-b border-[#EAE5DC] pb-2">
-                    <span className="font-bold text-[#800020] uppercase tracking-wider text-[10px]">
-                      Texto Oficial del Misal Romano
-                    </span>
-                    <span className="rubric font-medium">De pie • Se canta o se recita</span>
-                  </div>
-                  <p className="text-[#2D2926] text-base sm:text-[17px] leading-relaxed whitespace-pre-line font-serif">
-                    {`Gloria a Dios en el cielo, y en la tierra paz a los hombres que ama el Señor. Por tu inmensa gloria te alabamos, te bendecimos, te adoramos, te glorificamos, te damos gracias, Señor Dios, Rey celestial, Dios Padre todopoderoso. Señor, Hijo único, Jesucristo; Señor Dios, Cordero de Dios, Hijo del Padre; tú que quitas el pecado del mundo, ten piedad de nosotros; tú que quitas el pecado del mundo, atiende nuestra súplica; tú que estás sentado a la derecha del Padre, ten piedad de nosotros; porque sólo tú eres Santo, sólo tú Señor, sólo tú Altísimo, Jesucristo, con el Espíritu Santo en la gloria de Dios Padre. Amén.`}
-                  </p>
-                </div>
-              </div>
-            ) : (
-              <div className="p-3 bg-[#EAE5DC]/60 rounded text-xs font-sans text-[#555] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <span>
-                  {isGloriaCanonical 
-                    ? '⚠ El Gloria ha sido omitido manualmente por decisión pastoral para esta celebración.' 
-                    : 'El Gloria no forma parte del formulario de hoy. Si celebra una misa festiva o votiva especial, puede agregarlo.'}
-                </span>
-                <button 
-                  onClick={() => setIncludeGloria(true)}
-                  className="text-[#800020] font-bold hover:underline self-start sm:self-auto shrink-0"
-                >
-                  Activar Gloria →
-                </button>
-              </div>
-            )}
-          </div>
+          )}
 
           {/* Oración Colecta — Capitular roja de 3 líneas estilo Misal Romano Mexicano */}
           {day.oracion_colecta && (
@@ -1037,8 +1001,20 @@ ${day.oracion_comunion || ''}`;
                 {p.salmo_responsorial.respuesta}
               </div>
 
-              <div className="text-[#1A1A1A] text-[18px] whitespace-pre-line leading-[1.72] pl-2 font-serif">
-                {p.salmo_responsorial.texto}
+              <div className="text-[#1A1A1A] text-[18px] leading-[1.72] pl-2 font-serif space-y-5">
+                {(p.salmo_responsorial.texto || '')
+                  .split(/\n{2,}/)
+                  .map((s) => s.trim())
+                  .filter(Boolean)
+                  .map((estrofa, idx) => (
+                    <div key={idx} className="space-y-1.5">
+                      <p className="whitespace-pre-line">{estrofa}</p>
+                      <p className="text-[17px] assembly-response">
+                        <span className="rubric font-normal mr-1.5">℟.</span>
+                        {p.salmo_responsorial.respuesta}
+                      </p>
+                    </div>
+                  ))}
               </div>
             </div>
           )}
@@ -1129,32 +1105,28 @@ ${day.oracion_comunion || ''}`;
             );
           })()}
 
-          {/* Santo Evangelio — Fórmula única del Misal Romano Mexicano (sin triple repetición) */}
+          {/* Santo Evangelio — Limpio, aireado y con capitular roja de 3 líneas igual que las demás lecturas */}
           {p.evangelio && (
-            <div className="lux-gospel-frame space-y-4 p-5 sm:p-8 rounded-xl">
+            <div className="space-y-4 pt-3">
+              <MissalDivider symbol="✠" label="Santo Evangelio" vigilia={isVigiliaMode} />
+
               {includeMoniciones && p.evangelio.monicion && (
-                <div className="bg-[#FAF8F5] p-3 rounded-sm border border-[#E0D8CC] text-xs font-sans text-[#555]">
+                <div className="missal-surface p-3 rounded-sm border-l-2 border-l-[#B89758] text-xs font-sans text-[#555]">
                   <span className="font-bold text-[#9E1B1B] uppercase tracking-wider block text-[10px] mb-0.5">Monición al Evangelio:</span>
                   {p.evangelio.monicion}
                 </div>
               )}
 
-              <div className="flex flex-wrap items-baseline justify-between gap-2 pb-1">
-                <div className="flex items-center gap-2.5">
-                  <span className="text-[#9E1B1B] text-base leading-none">✠</span>
-                  <h3 className="missal-small-caps text-lg sm:text-xl font-semibold text-[#9E1B1B]">
-                    Santo Evangelio
-                  </h3>
-                </div>
+              <div className="flex justify-end">
                 <span className="rubric text-[15px]">
                   {extractCleanCitation(p.evangelio.cita)}
                 </span>
               </div>
 
-              <div className="missal-surface space-y-1.5 text-[17.5px] p-4 rounded-sm">
+              <div className="missal-surface space-y-1.5 text-[17.5px] p-4 rounded-sm border-l-2 border-l-[#B89758]">
                 <p className="priest-voice"><span className="rubric mr-1.5">℣.</span>El Señor esté con ustedes.</p>
                 <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Y con tu espíritu.</p>
-                <p className="priest-voice font-semibold pt-1">
+                <p className="priest-voice pt-1">
                   <strong className="text-[#9E1B1B] mr-1">✠</strong>
                   Del santo Evangelio según {getGospelEvangelistName(p.evangelio.cita)}.
                 </p>
@@ -1164,11 +1136,9 @@ ${day.oracion_comunion || ''}`;
                 <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Gloria a ti, Señor.</p>
               </div>
 
-              <IlluminatedParagraph
+              <MissalParagraph
                 text={cleanReadingText(p.evangelio.texto)}
-                color={day.color}
-                accentOverride="crimson"
-                className="missal-prose whitespace-pre-line font-normal pt-2"
+                className="missal-prose whitespace-pre-line pt-1"
               />
 
               <div className="pt-2">
@@ -1201,99 +1171,38 @@ ${day.oracion_comunion || ''}`;
             </div>
           )}
 
-          {/* Rúbrica Pedagógica y Conmutador de la Profesión de Fe / Credo (IGMR 68) */}
-          <div className="bg-[#FAF8F5] p-5 sm:p-6 rounded-md border-2 border-[#D9D1C3] space-y-4 shadow-2xs">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#D9D1C3] pb-3">
-              <div className="space-y-1">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <span className="font-sans text-[11px] font-bold text-[#800020] uppercase tracking-[0.2em]">
-                    Profesión de Fe (Credo)
-                  </span>
-                  {isCredoCanonical ? (
-                    <span className="text-[10px] font-sans font-bold bg-amber-100 text-amber-900 border border-amber-300 px-2 py-0.5 rounded-full flex items-center gap-1 shadow-2xs">
-                      <span>✨ Rúbrica Oficial (IGMR 68):</span> <strong>Hoy SÍ se proclama</strong> (Precepto dominical / Solemnidad)
-                    </span>
-                  ) : (
-                    <span className="text-[10px] font-sans font-medium bg-stone-200 text-stone-700 border border-stone-300 px-2 py-0.5 rounded-full flex items-center gap-1">
-                      <span>ℹ️ Rúbrica Oficial (IGMR 68):</span> <strong>Hoy se omite</strong> (Feria / Memoria ordinaria)
-                    </span>
-                  )}
-                </div>
-                <p className="text-xs text-[#666] font-sans">
-                  {isCredoCanonical
-                    ? 'El Símbolo de la fe responde a la Palabra de Dios proclamada y es obligatorio en domingos y solemnidades.'
-                    : 'En las ferias, memorias y fiestas de entre semana, la liturgia omite la recitación del Credo.'}
-                </p>
-              </div>
-
-              {/* Botón sobrio estilo Misal Romano */}
-              <button
-                type="button"
-                onClick={() => setIncludeCredo(!includeCredo)}
-                className={`btn-missal px-3.5 py-1.5 rounded-sm text-xs self-start sm:self-auto shrink-0 ${
-                  includeCredo ? 'btn-missal-active' : ''
-                }`}
-              >
-                {includeCredo ? '✓ Credo Incluido' : '+ Incluir Credo'}
-              </button>
-            </div>
-
-            {includeCredo ? (
-              <div className="space-y-4 animate-in fade-in duration-200">
-                {/* Selector de Fórmula de Credo */}
-                <div className="flex flex-wrap items-center gap-2 text-xs font-sans bg-[#F0EDE6] p-2.5 rounded-md border border-[#D9D1C3]">
-                  <span className="font-bold text-[#800020] text-[11px] uppercase tracking-wider">Fórmula Oficial:</span>
+          {/* Profesión de Fe (Credo) — Se muestra automáticamente solo cuando la liturgia del día lo manda (IGMR 68) */}
+          {includeCredo && (
+            <div className="space-y-4 pt-2">
+              <MissalDivider symbol="❖" label="Profesión de Fe (Credo)" vigilia={isVigiliaMode} />
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
                   <button
+                    type="button"
                     onClick={() => setCredoFormula('niceno')}
-                    className={`px-2.5 py-1 rounded text-xs font-medium transition-colors ${
-                      credoFormula === 'niceno'
-                        ? 'bg-[#800020] text-white font-bold shadow-2xs'
-                        : 'bg-white text-[#444] hover:text-[#800020] border border-[#D9D1C3]'
+                    className={`btn-missal px-3 py-1 rounded-sm text-xs ${
+                      credoFormula === 'niceno' ? 'btn-missal-active' : ''
                     }`}
                   >
-                    Símbolo Niceno-Constantinopolitano (Largo)
+                    Niceno-Constantinopolitano
                   </button>
                   <button
+                    type="button"
                     onClick={() => setCredoFormula('apostoles')}
-                    className={`px-2.5 py-1 rounded text-xs font-medium transition-colors ${
-                      credoFormula === 'apostoles'
-                        ? 'bg-[#800020] text-white font-bold shadow-2xs'
-                        : 'bg-white text-[#444] hover:text-[#800020] border border-[#D9D1C3]'
+                    className={`btn-missal px-3 py-1 rounded-sm text-xs ${
+                      credoFormula === 'apostoles' ? 'btn-missal-active' : ''
                     }`}
                   >
-                    Símbolo de los Apóstoles (Breve)
+                    De los Apóstoles
                   </button>
                 </div>
-
-                {/* Texto del Credo */}
-                <div className="bg-white p-5 sm:p-6 rounded-md border border-[#D9D1C3] shadow-xs space-y-2">
-                  <div className="flex items-center justify-between text-xs font-sans border-b border-[#EAE5DC] pb-2">
-                    <span className="font-bold text-[#800020] uppercase tracking-wider text-[10px]">
-                      {credoFormula === 'niceno' ? 'Símbolo Niceno-Constantinopolitano' : 'Símbolo de los Apóstoles'}
-                    </span>
-                    <span className="rubric font-medium">De pie</span>
-                  </div>
-                  <p className="text-[#2D2926] text-base sm:text-[17px] leading-relaxed whitespace-pre-line font-serif">
-                    {credoFormula === 'niceno' ? CREDO_NICENO : CREDO_APOSTOLES}
-                  </p>
-                </div>
+                <span className="rubric text-sm">De pie</span>
               </div>
-            ) : (
-              <div className="p-3 bg-[#EAE5DC]/60 rounded text-xs font-sans text-[#555] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <span>
-                  {isCredoCanonical 
-                    ? '⚠ El Credo ha sido omitido manualmente por decisión pastoral para esta celebración.' 
-                    : 'El Credo no forma parte del formulario de hoy. Puede agregarlo si la asamblea lo requiere.'}
-                </span>
-                <button 
-                  onClick={() => setIncludeCredo(true)}
-                  className="text-[#800020] font-bold hover:underline self-start sm:self-auto shrink-0"
-                >
-                  Activar Credo →
-                </button>
-              </div>
-            )}
-          </div>
+              <p className="missal-prose whitespace-pre-line">
+                {credoFormula === 'niceno' ? CREDO_NICENO : CREDO_APOSTOLES}
+              </p>
+            </div>
+          )}
 
           {/* Oración Universal de los Fieles */}
           {includeOracionFieles && day.oracion_fieles && day.oracion_fieles.length > 0 && (
@@ -1385,26 +1294,49 @@ ${day.oracion_comunion || ''}`;
             </div>
           )}
 
-          {/* Plegaria Eucarística */}
-          <div className="space-y-4 pt-2">
-            <div className="flex items-center justify-between border-b border-[#D9D1C3] pb-2">
-              <span className="font-sans text-[11px] font-bold text-[#800020] uppercase tracking-[0.2em]">
-                Prefacio y Plegaria Eucarística
-              </span>
-              <span className="rubric text-xs font-sans">De pie</span>
+          {/* Prefacio Propio y Plegaria Eucarística sugerida según la liturgia del día */}
+          <div className="space-y-5 pt-2">
+            <MissalDivider symbol="✠" label="Prefacio y Plegaria Eucarística" vigilia={isVigiliaMode} />
+
+            {/* Indicación litúrgica propia del día */}
+            <div className="missal-surface p-4 rounded-sm border-l-2 border-l-[#B89758] space-y-1">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <span className="missal-small-caps text-xs font-semibold text-[#9E1B1B]">
+                  Sugerencia Litúrgica del Día
+                </span>
+                <span className="rubric text-sm">De pie</span>
+              </div>
+              <p className="text-[17px] font-serif font-semibold text-[#1A1A1A]">
+                {properEucharist.plegariaSugerida}
+              </p>
+              <p className="rubric text-[14.5px] leading-snug">{properEucharist.notaPlegaria}</p>
             </div>
 
-            <div className="space-y-1.5 text-[17.5px]">
+            <div className="space-y-1.5 text-[18px]">
               <p className="priest-voice"><span className="rubric mr-1.5">℣.</span>El Señor esté con ustedes. <span className="assembly-response"><span className="rubric mx-1.5">℟.</span>Y con tu espíritu.</span></p>
               <p className="priest-voice"><span className="rubric mr-1.5">℣.</span>Levantemos el corazón. <span className="assembly-response"><span className="rubric mx-1.5">℟.</span>Lo tenemos levantado hacia el Señor.</span></p>
               <p className="priest-voice"><span className="rubric mr-1.5">℣.</span>Demos gracias al Señor, nuestro Dios. <span className="assembly-response"><span className="rubric mx-1.5">℟.</span>Es justo y necesario.</span></p>
             </div>
 
+            {/* Prefacio propio íntegro del Misal Romano Mexicano */}
+            <div className="space-y-2.5 pt-1">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <span className="missal-small-caps text-sm font-semibold text-[#9E1B1B]">
+                  {properEucharist.prefacioTitulo}
+                </span>
+                <span className="rubric text-sm">{properEucharist.prefacioSubtitulo}</span>
+              </div>
+              <MissalParagraph
+                text={properEucharist.prefacioTexto}
+                className="priest-voice missal-prose whitespace-pre-line"
+              />
+            </div>
+
             {/* Santo */}
-            <div className="bg-[#F0EDE6] p-4 sm:p-5 rounded-md border border-[#D9D1C3] text-[#2D2926] text-base leading-relaxed space-y-3">
-              <div className="flex items-center justify-between border-b border-[#D9D1C3] pb-2">
-                <span className="font-sans text-[10px] font-bold text-[#800020] uppercase tracking-[0.2em] block">Santo</span>
-                <span className="rubric text-xs font-sans">De pie • Se canta o se recita</span>
+            <div className="missal-surface p-5 rounded-sm space-y-2.5">
+              <div className="flex items-center justify-between border-b border-[#E0D8CC] pb-2">
+                <span className="missal-small-caps text-sm font-semibold text-[#9E1B1B]">Santo</span>
+                <span className="rubric text-sm">De pie · Se canta o se recita</span>
               </div>
 
               {showInlineChants && currentCantos.santo && (
@@ -1418,10 +1350,22 @@ ${day.oracion_comunion || ''}`;
                 />
               )}
 
-              <p className="font-serif">
+              <p className="font-serif text-[18px] leading-relaxed text-[#1A1A1A]">
                 Santo, Santo, Santo es el Señor, Dios del Universo. Llenos están el cielo y la tierra de tu gloria. Hosanna en el cielo. Bendito el que viene en el nombre del Señor. Hosanna en el cielo.
               </p>
             </div>
+
+            {/* Embolismo propio (ej. «Reunidos en comunión» de la Octava de Navidad / Pascua) */}
+            {properEucharist.communicantes && (
+              <div className="missal-surface p-5 rounded-sm border-l-2 border-l-[#9E1B1B] space-y-1.5">
+                <span className="missal-small-caps text-xs font-semibold text-[#9E1B1B] block">
+                  {properEucharist.communicantes.titulo}
+                </span>
+                <p className="priest-voice text-[17.5px] leading-relaxed">
+                  {properEucharist.communicantes.texto}
+                </p>
+              </div>
+            )}
 
             {/* Palabras de la Consagración */}
             <div className="bg-[#F5F2EB] p-8 rounded-sm border-2 border-[#800020] space-y-4 text-center">
@@ -1560,10 +1504,32 @@ ${day.oracion_comunion || ''}`;
             </div>
           </div>
 
-          <div className="space-y-2 text-[18px]">
+          <div className="space-y-3 text-[18px]">
             <p className="priest-voice"><span className="rubric mr-1.5">℣.</span>El Señor esté con ustedes. <span className="assembly-response"><span className="rubric mx-1.5">℟.</span>Y con tu espíritu.</span></p>
+
+            {/* Bendición Solemne propia del tiempo litúrgico (si aplica) */}
+            {properEucharist.bendicionSolemne && (
+              <div className="missal-surface p-5 rounded-sm border-l-2 border-l-[#B89758] space-y-3">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <span className="missal-small-caps text-xs font-semibold text-[#9E1B1B]">
+                    {properEucharist.bendicionSolemne.titulo}
+                  </span>
+                  <span className="rubric text-xs">Opcional · Misal Romano</span>
+                </div>
+                <p className="rubric text-[14.5px]">Inclínense para recibir la bendición.</p>
+                <div className="space-y-2.5 text-[17px]">
+                  {properEucharist.bendicionSolemne.invocaciones.map((inv, idx) => (
+                    <div key={idx} className="space-y-0.5">
+                      <p className="priest-voice">{inv}</p>
+                      <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Amén.</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
             <p className="priest-voice">
-              La bendición de Dios todopoderoso, <strong className="text-[#9E1B1B]">✠</strong> Padre, Hijo y Espíritu Santo, descienda sobre ustedes y permanezca para siempre.
+              Y la bendición de Dios todopoderoso, <strong className="text-[#9E1B1B]">✠</strong> Padre, Hijo y Espíritu Santo, descienda sobre ustedes y permanezca para siempre.
             </p>
             <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Amén.</p>
             
