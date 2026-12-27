@@ -208,17 +208,41 @@ def gather_official_sources() -> dict:
 
 
 def load_sunday_liturgy(sunday_key: str, db: dict | None = None) -> dict:
-    """Obtiene los datos litúrgicos del domingo vigente desde los archivos locales ya compilados."""
+    """Obtiene los datos litúrgicos del domingo priorizando siempre public/data/misal_oficial.json (CEM)."""
+    merged: dict = {"fecha": sunday_key}
+
     dia_path = os.path.join("public", "data", "dias", f"{sunday_key}.json")
     if os.path.exists(dia_path):
         try:
             with open(dia_path, "r", encoding="utf-8") as f:
-                return json.load(f)
+                merged.update(json.load(f))
         except Exception:
             pass
+
     if db and sunday_key in db:
-        return db[sunday_key]
-    return {"fecha": sunday_key}
+        merged.update(db[sunday_key])
+
+    # Fuente única de verdad para lecturas proclamadas: misal_oficial.json
+    oficial_path = os.path.join("public", "data", "misal_oficial.json")
+    if os.path.exists(oficial_path):
+        try:
+            with open(oficial_path, "r", encoding="utf-8") as f:
+                oficial_all = json.load(f)
+            if sunday_key in oficial_all:
+                of_day = oficial_all[sunday_key]
+                merged.update(of_day)
+                lp = of_day.get("liturgia_palabra") or {}
+                citas_parts = []
+                for key in ("primera_lectura", "salmo_responsorial", "segunda_lectura", "evangelio"):
+                    blk = lp.get(key) or {}
+                    if blk.get("cita"):
+                        citas_parts.append(blk["cita"].strip())
+                if citas_parts:
+                    merged["citas_lecturas"] = " · ".join(citas_parts)
+        except Exception as exc:
+            print(f"Aviso leyendo {oficial_path} en sembrando_generator: {exc}")
+
+    return merged
 
 
 def get_pope_intention_for_date(dt: datetime) -> dict:
@@ -284,14 +308,31 @@ def compile_sembrando(client, ref_date: datetime, db: dict | None = None, force:
     color_liturgico = liturgia.get("color") or "Blanco"
     ciclo = liturgia.get("ciclo") or "Ciclo B"
 
+    lp = liturgia.get("liturgia_palabra") or {}
+    p1_txt = ((lp.get("primera_lectura") or {}).get("texto") or "")[:900]
+    p1_cita = (lp.get("primera_lectura") or {}).get("cita") or ""
+    sal_resp = (lp.get("salmo_responsorial") or {}).get("respuesta") or ""
+    sal_cita = (lp.get("salmo_responsorial") or {}).get("cita") or ""
+    p2_txt = ((lp.get("segunda_lectura") or {}).get("texto") or "")[:900]
+    p2_cita = (lp.get("segunda_lectura") or {}).get("cita") or ""
+    ev_txt = ((lp.get("evangelio") or {}).get("texto") or "")[:1200]
+    ev_cita = (lp.get("evangelio") or {}).get("cita") or ""
+
     prompt = f"""
 Eres el editor del boletín parroquial semanal «Sembrando» de la Parroquia San Pedro Apóstol en Allende, Nuevo León (Arquidiócesis de Monterrey, Año Jubilar 250 Años 1777–2027).
 
 DATOS DE ESTA EDICIÓN:
 - Domingo de la edición: {sunday_key} ({format_spanish_date(sunday_dt)})
 - Celebración litúrgica: {titulo_liturgico} ({ciclo} · Color {color_liturgico})
-- Lecturas del domingo: {citas_lecturas}
+- Lecturas exactas proclamadas este domingo: {citas_lecturas}
+  * Primera Lectura ({p1_cita}): {p1_txt}
+  * Salmo ({sal_cita}): R. {sal_resp}
+  * Segunda Lectura ({p2_cita}): {p2_txt}
+  * Evangelio ({ev_cita}): {ev_txt}
 - Intención oficial del mes: {json.dumps(pope_intention, ensure_ascii=False)}
+
+REGLA CANÓNICA INQUEBRANTABLE:
+- En la Carta a la Comunidad comenta EXCLUSIVAMENTE las lecturas exactas entregadas arriba. NUNCA menciones ni sustituyas por lecturas de otro ciclo litúrgico (por ejemplo, no menciones Sirácide ni Colosenses si las lecturas entregadas son Génesis y Hebreos).
 
 ARTÍCULOS RECIENTES RECOLECTADOS DE FUENTES OFICIALES (usa SOLO datos reales de estos resúmenes; si alguna lista viene vacía, redacta una reflexión fiel a la Iglesia en México / Arquidiócesis de Monterrey y al tiempo litúrgico actual sin inventar enlaces ni fechas falsas):
 - CEM (Conferencia del Episcopado Mexicano): {json.dumps(sources["cem"], ensure_ascii=False)[:3200]}

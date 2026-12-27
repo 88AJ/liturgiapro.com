@@ -93,6 +93,25 @@ def prompt_gemini_for_day(client, db, target_date, generate_image=True):
     if target_date not in db:
         db[target_date] = {"fecha": target_date, "liturgia_palabra": {}, "liturgia_eucaristica": {}}
 
+    # Fuente canónica obligatoria: public/data/misal_oficial.json (CEM México)
+    oficial_path = os.path.join("public", "data", "misal_oficial.json")
+    if os.path.exists(oficial_path):
+        try:
+            with open(oficial_path, "r", encoding="utf-8") as mf:
+                oficial_all = json.load(mf)
+            if target_date in oficial_all:
+                of_day = oficial_all[target_date]
+                db[target_date].update(
+                    {
+                        k: v
+                        for k, v in of_day.items()
+                        if k in ("titulo_celebracion", "celebracion", "tiempo_liturgico", "grado", "color", "liturgia_palabra")
+                        and v
+                    }
+                )
+        except Exception as exc:
+            print(f"Aviso leyendo {oficial_path}: {exc}")
+
     dia_data = db[target_date]
     palabra = dia_data.get("liturgia_palabra", {})
 
@@ -121,7 +140,10 @@ DATOS LITÚRGICOS DEL DÍA:
 - Segunda Lectura ({p2.get('cita', 'No aplica en feria')}): {p2.get('texto', '')[:1400]}
 - Evangelio ({ev.get('cita', 'Según calendario CEM')}): {ev.get('texto', '')[:2200]}
 
-Nota: Si algún texto bíblico viene vacío en el arreglo local, identifica las lecturas oficiales exactas del Leccionario Romano en México (CEM) para la fecha {target_date} y trabaja sobre todo el bloque completo del día (nunca sobre el Evangelio aislado).
+REGLA CANÓNICA INQUEBRANTABLE SOBRE LAS LECTURAS:
+- Comenta, cita y construye toda la homilía y el bisturí exegético EXCLUSIVAMENTE sobre las lecturas exactas entregadas arriba (Primera Lectura, Salmo, Segunda Lectura si existe, y Evangelio).
+- QUEDA ESTRICTAMENTE PROHIBIDO sustituir o mencionar lecturas opcionales o de otro ciclo litúrgico (por ejemplo, si la Primera Lectura entregada es Génesis y la Segunda es Hebreos, NUNCA menciones Sirácide ni Colosenses).
+- El campo "citas_lecturas" debe reflejar exactamente las citas entregadas arriba. Solo si algún texto bíblico viene completamente vacío podrás consultar las lecturas del Leccionario Romano de México (CEM) para {target_date}.
 
 LEYES GLOBALES OBLIGATORIAS:
 1. 100% en español llano, sobrio y encarnado (cero latín, cero emojis, cero saludos clericales como "Queridos hermanos" o "La liturgia hoy nos invita", cero jerga psicológica como "ego", "resiliencia", "sanar", "espacio seguro", "zona de confort", cero muletillas recicladas como "sostener máscaras" o "manos vacías", cero tono de pedestal).
@@ -227,6 +249,15 @@ Responde ÚNICAMENTE con un objeto JSON válido con esta estructura exacta:
         "oracion_colecta_guia": data_ia.get("oracion_colecta_guia", ""),
     }
 
+    # Construir citas oficiales determinísticas desde el Misal/Leccionario CEM si están presentes
+    citas_partes = [
+        p1.get("cita", "").strip(),
+        sal.get("cita", "").strip(),
+        p2.get("cita", "").strip(),
+        ev.get("cita", "").strip(),
+    ]
+    citas_oficiales = " · ".join([c for c in citas_partes if c])
+
     # Exportar JSON ligero diario para React (public/data/dias/YYYY-MM-DD.json)
     os.makedirs("public/data/dias", exist_ok=True)
     day_payload = {
@@ -236,7 +267,7 @@ Responde ÚNICAMENTE con un objeto JSON válido con esta estructura exacta:
         "tiempo_liturgico": tiempo,
         "color": color,
         "grado": grado,
-        "citas_lecturas": data_ia.get("citas_lecturas", ""),
+        "citas_lecturas": citas_oficiales or data_ia.get("citas_lecturas", ""),
         "monicion_entrada": dia_data["monicion_entrada"],
         "oracion_colecta": dia_data.get("oracion_colecta") or data_ia.get("oracion_colecta_guia", ""),
         "oracion_fieles": dia_data["oracion_fieles"],
