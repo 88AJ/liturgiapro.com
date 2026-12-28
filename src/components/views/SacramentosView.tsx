@@ -29,8 +29,8 @@ import { MatrimonioRitualView } from './MatrimonioRitualView';
 import { XVAñosRitualView } from './XVAñosRitualView';
 import { ConfirmacionRitualView } from './ConfirmacionRitualView';
 import { PrimeraComunionRitualView } from './PrimeraComunionRitualView';
+import { BautismoRitualView } from './BautismoRitualView';
 import {
-  BautismoRiteBody,
   ExequiasRiteBody,
   UncionRiteBody,
   ReconciliacionRiteBody,
@@ -91,8 +91,8 @@ const SACRAMENTOS_META: RiteMeta[] = [
     labelEn: 'Baptism',
     titleEs: 'Ritual del Bautismo de Niños',
     titleEn: 'Order of Baptism of Children',
-    subtitleEs: 'Rituale Romanum · Puerta de los Sacramentos',
-    subtitleEn: 'Roman Ritual · Gateway to the Sacraments',
+    subtitleEs: 'Ordo Baptismi Parvulorum · Caps. I–IV (nn. 1–183)',
+    subtitleEn: 'Roman Ritual · Chaps. I–IV & Pastoral Norms',
     color: 'Blanco',
     icon: Baby,
   },
@@ -947,7 +947,7 @@ export const SacramentosView: React.FC<SacramentosViewProps> = ({
       >
         <div className="subsidio-solemne-root ritual-missal-canvas">
           {activeSacramento === 'bautismo' && (
-            <BautismoRiteBody data={bautismoData} lang={lang} vigilia={isVigiliaMode} />
+            <BautismoRitualView data={bautismoData} lang={lang} vigilia={isVigiliaMode} />
           )}
 
           {activeSacramento === 'primeracomunion' && (
