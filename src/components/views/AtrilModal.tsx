@@ -81,10 +81,15 @@ export const AtrilModal: React.FC<AtrilModalProps> = ({
   const [vigilia, setVigilia] = useState<boolean>(initialVigilia);
   const [fontSize, setFontSize] = useState<number>(24);
   const [activeSection, setActiveSection] = useState<string>('colecta');
+  const [prefaceOffset, setPrefaceOffset] = useState<number>(0);
 
   useEffect(() => {
     setVigilia(initialVigilia);
   }, [initialVigilia, isOpen]);
+
+  useEffect(() => {
+    setPrefaceOffset(0);
+  }, [day.fecha]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -101,6 +106,10 @@ export const AtrilModal: React.FC<AtrilModalProps> = ({
   const p = day.liturgia_palabra;
   const luxTheme = getLiturgicalLuxTheme(day.color);
   const proper = getProperEucharisticGuidance(day, isEn ? 'en' : 'es');
+  const activePreface =
+    proper.prefaciosOpciones[
+      (proper.prefacioDefaultIndex + prefaceOffset) % proper.prefaciosOpciones.length
+    ];
   const psalmStanzas = p.salmo_responsorial?.texto
     ? splitPsalmStanzas(p.salmo_responsorial.texto)
     : [];
@@ -511,10 +520,22 @@ export const AtrilModal: React.FC<AtrilModalProps> = ({
 
             {/* Prefacio Propio del Día */}
             <section id="atril-prefacio" className="space-y-4 scroll-mt-6">
-              <MissalDivider symbol="✠" label={proper.prefacioTitulo} vigilia={vigilia} />
-              <p className="rubric text-center" style={{ fontSize: '0.78em' }}>
-                {proper.prefacioSubtitulo}
-              </p>
+              <MissalDivider symbol="✠" label={activePreface.titulo} vigilia={vigilia} />
+              <div className="flex flex-wrap items-baseline justify-center gap-2">
+                <p className="rubric" style={{ fontSize: '0.78em' }}>
+                  {activePreface.subtitulo}
+                </p>
+                {proper.prefaciosOpciones.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={() => setPrefaceOffset((o) => o + 1)}
+                    className="rubric underline decoration-[#9E1B1B]/40 hover:decoration-[#9E1B1B] cursor-pointer"
+                    style={{ fontSize: '0.72em' }}
+                  >
+                    · {isEn ? 'other preface' : 'otro prefacio'}
+                  </button>
+                )}
+              </div>
               <div className="space-y-2">
                 <div>
                   <p className="priest-voice">
@@ -548,7 +569,7 @@ export const AtrilModal: React.FC<AtrilModalProps> = ({
                 </div>
               </div>
               <MissalParagraph
-                text={proper.prefacioTexto}
+                text={activePreface.texto}
                 className="priest-voice whitespace-pre-line pt-1"
               />
               {proper.communicantes && (

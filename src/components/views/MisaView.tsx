@@ -156,10 +156,12 @@ export const MisaView: React.FC<MisaViewProps> = ({
   const penitentialInfo = useMemo(() => getPenitentialActForDay(day), [day]);
   const [greetingOffset, setGreetingOffset] = useState<number>(0);
   const [penitentialOffset, setPenitentialOffset] = useState<number>(0);
+  const [prefaceOffset, setPrefaceOffset] = useState<number>(0);
 
   useEffect(() => {
     setGreetingOffset(0);
     setPenitentialOffset(0);
+    setPrefaceOffset(0);
   }, [day.fecha]);
 
   const activeGreetingIndex =
@@ -192,7 +194,14 @@ export const MisaView: React.FC<MisaViewProps> = ({
   const [includeHomilia, setIncludeHomilia] = useState(true);
   const [includeOracionFieles, setIncludeOracionFieles] = useState(true);
 
-  const properEucharist = getProperEucharisticGuidance(day, lang === 'en' ? 'en' : 'es');
+  const properEucharist = useMemo(
+    () => getProperEucharisticGuidance(day, lang === 'en' ? 'en' : 'es'),
+    [day, lang]
+  );
+  const activePreface =
+    properEucharist.prefaciosOpciones[
+      (properEucharist.prefacioDefaultIndex + prefaceOffset) % properEucharist.prefaciosOpciones.length
+    ];
   const [selectedCanon, setSelectedCanon] = useState<CanonKey>(properEucharist.recommendedCanon);
 
   // Sync switches whenever the selected date or liturgical day changes
@@ -1616,16 +1625,28 @@ ${day.oracion_comunion || ''}`;
               </div>
             </div>
 
-            {/* Prefacio propio íntegro del Misal Romano Mexicano */}
+            {/* Prefacio propio íntegro del Misal Romano Mexicano — con selector discreto de opciones */}
             <div className="space-y-2.5 pt-1">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <span className="missal-small-caps text-sm font-semibold text-[#9E1B1B]">
-                  {properEucharist.prefacioTitulo}
+                  {activePreface.titulo}
                 </span>
-                <span className="rubric text-sm">{properEucharist.prefacioSubtitulo}</span>
+                <div className="flex flex-wrap items-baseline gap-2">
+                  <span className="rubric text-sm">{activePreface.subtitulo}</span>
+                  {properEucharist.prefaciosOpciones.length > 1 && (
+                    <button
+                      type="button"
+                      onClick={() => setPrefaceOffset((o) => o + 1)}
+                      className="rubric text-xs underline decoration-[#9E1B1B]/40 hover:decoration-[#9E1B1B] cursor-pointer no-print shrink-0"
+                      title="Alternar entre los prefacios oficiales de este tiempo"
+                    >
+                      · otro prefacio
+                    </button>
+                  )}
+                </div>
               </div>
               <MissalParagraph
-                text={properEucharist.prefacioTexto}
+                text={activePreface.texto}
                 className="priest-voice missal-prose whitespace-pre-line"
               />
             </div>

@@ -45,15 +45,21 @@ export const MisaEnglishBody: React.FC<MisaEnglishBodyProps> = ({
   isVigiliaMode,
 }) => {
   const p = day.liturgia_palabra;
-  const properEn = getProperEucharisticGuidance(day, 'en');
+  const properEn = useMemo(() => getProperEucharisticGuidance(day, 'en'), [day]);
   const greetingInfo = useMemo(() => getLiturgicalGreetingForDay(day), [day]);
   const penitentialInfo = useMemo(() => getPenitentialActForDay(day), [day]);
   const [greetingOffset, setGreetingOffset] = useState(0);
   const [penitentialOffset, setPenitentialOffset] = useState(0);
+  const [prefaceOffset, setPrefaceOffset] = useState(0);
   useEffect(() => {
     setGreetingOffset(0);
     setPenitentialOffset(0);
+    setPrefaceOffset(0);
   }, [day.fecha]);
+  const activePrefaceEn =
+    properEn.prefaciosOpciones[
+      (properEn.prefacioDefaultIndex + prefaceOffset) % properEn.prefaciosOpciones.length
+    ];
   const activeGreeting =
     greetingInfo.options[(greetingInfo.defaultIndex + greetingOffset) % greetingInfo.options.length];
   const defaultPenIdx = PENITENTIAL_FORMS_ORDER.indexOf(penitentialInfo.defaultForm);
@@ -713,16 +719,27 @@ export const MisaEnglishBody: React.FC<MisaEnglishBodyProps> = ({
           </div>
         </div>
 
-        {/* Proper Preface in English (USCCB) */}
+        {/* Proper Preface in English (USCCB) — with discreet option toggle */}
         <div className="space-y-2.5 pt-1">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <span className="missal-small-caps text-sm font-semibold text-[#9E1B1B]">
-              {properEn.prefacioTitulo}
+              {activePrefaceEn.titulo}
             </span>
-            <span className="rubric text-sm">{properEn.prefacioSubtitulo}</span>
+            <div className="flex flex-wrap items-baseline gap-2">
+              <span className="rubric text-sm">{activePrefaceEn.subtitulo}</span>
+              {properEn.prefaciosOpciones.length > 1 && (
+                <button
+                  type="button"
+                  onClick={() => setPrefaceOffset((o) => o + 1)}
+                  className="rubric text-xs underline decoration-[#9E1B1B]/40 hover:decoration-[#9E1B1B] cursor-pointer no-print shrink-0"
+                >
+                  · other preface
+                </button>
+              )}
+            </div>
           </div>
           <MissalParagraph
-            text={properEn.prefacioTexto}
+            text={activePrefaceEn.texto}
             className="priest-voice missal-prose whitespace-pre-line"
           />
         </div>
