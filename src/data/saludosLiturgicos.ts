@@ -489,3 +489,51 @@ export function getOurFatherIntroIndexForDay(day: LiturgicalDay): number {
   if (dow === 0) return 0;
   return (dow - 1) % OUR_FATHER_INTROS_ES.length;
 }
+
+export interface PrivateCommunionPrayerOption {
+  roman: string;
+  es: string;
+  en: string;
+}
+
+export const PRIVATE_COMMUNION_PRAYERS: PrivateCommunionPrayerOption[] = [
+  {
+    roman: 'I',
+    es: 'Señor Jesucristo, Hijo de Dios vivo, que por voluntad del Padre, cooperando el Espíritu Santo, diste con tu muerte la vida al mundo, líbrame, por la recepción de tu Cuerpo y de tu Sangre, de todas mis culpas y de todo mal. Concédeme cumplir siempre tus mandamientos y jamás permitas que me separe de ti.',
+    en: 'Lord Jesus Christ, Son of the living God, who, by the will of the Father and the work of the Holy Spirit, through your Death gave life to the world, free me by this, your most holy Body and Blood, from all my sins and from every evil; keep me always faithful to your commandments, and never let me be parted from you.',
+  },
+  {
+    roman: 'II',
+    es: 'Señor Jesucristo, la comunión de tu Cuerpo y de tu Sangre no sea para mí un motivo de juicio y condenación, sino que, por tu piedad, me aproveche para defensa de alma y cuerpo y como remedio saludable.',
+    en: 'May the receiving of your Body and Blood, Lord Jesus Christ, not bring me to judgment and condemnation, but through your loving mercy be for me protection in mind and body and a healing remedy.',
+  },
+];
+
+export interface DismissalOption {
+  roman: string;
+  es: string;
+  en: string;
+}
+
+export const DISMISSAL_FORMULAS: DismissalOption[] = [
+  {
+    roman: 'I',
+    es: 'Pueden ir en paz.',
+    en: 'Go forth, the Mass is ended.',
+  },
+  {
+    roman: 'II',
+    es: 'Anuncien el Evangelio del Señor. Pueden ir en paz.',
+    en: 'Go and announce the Gospel of the Lord.',
+  },
+  {
+    roman: 'III',
+    es: 'Glorifiquen al Señor con su vida. Pueden ir en paz.',
+    en: 'Go in peace, glorifying the Lord by your life.',
+  },
+  {
+    roman: 'IV',
+    es: 'En el nombre del Señor, pueden ir en paz.',
+    en: 'Go in peace.',
+  },
+];

@@ -53,6 +53,8 @@ import {
   PENITENTIAL_FORMS_ORDER,
   OUR_FATHER_INTROS_ES,
   getOurFatherIntroIndexForDay,
+  PRIVATE_COMMUNION_PRAYERS,
+  DISMISSAL_FORMULAS,
 } from '../../data/saludosLiturgicos';
 import { isSolemnityAllowedForDay } from '../../data/subsidioSolemneData';
 import {
@@ -161,12 +163,16 @@ export const MisaView: React.FC<MisaViewProps> = ({
   const [prefaceOffset, setPrefaceOffset] = useState<number>(0);
   const defaultOurFatherIdx = useMemo(() => getOurFatherIntroIndexForDay(day), [day]);
   const [ourFatherIdx, setOurFatherIdx] = useState<number>(defaultOurFatherIdx);
+  const [privateCommIdx, setPrivateCommIdx] = useState<number>(0);
+  const [dismissalIdx, setDismissalIdx] = useState<number>(0);
 
   useEffect(() => {
     setGreetingOffset(0);
     setPenitentialOffset(0);
     setPrefaceOffset(0);
     setOurFatherIdx(getOurFatherIntroIndexForDay(day));
+    setPrivateCommIdx(0);
+    setDismissalIdx(0);
   }, [day.fecha]);
 
   const activeGreetingIndex =
@@ -1337,6 +1343,16 @@ ${day.oracion_comunion || ''}`;
                 </span>
               </div>
 
+              {/* Oración privada del sacerdote antes de proclamar el Evangelio (Munda cor meum) */}
+              <div className="pl-3.5 border-l border-[#E0D8CC] space-y-1">
+                <p className="rubric text-[13.5px]">
+                  El sacerdote, inclinado profundamente ante el altar, dice en secreto:
+                </p>
+                <p className="priest-voice text-[16px] leading-relaxed opacity-90">
+                  Purifica mi corazón y mis labios, Dios todopoderoso, para que anuncie dignamente tu Evangelio.
+                </p>
+              </div>
+
               <div className="pl-3.5 border-l-2 border-[#B89758]/80 space-y-1.5 text-[18px]">
                 <p className="priest-voice"><span className="rubric mr-1.5">℣.</span>El Señor esté con ustedes.</p>
                 <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Y con tu espíritu.</p>
@@ -1355,11 +1371,19 @@ ${day.oracion_comunion || ''}`;
                 className="missal-prose whitespace-pre-line pt-1"
               />
 
-              <div className="pt-2">
-                <p className="priest-voice text-[17.5px]">Palabra del Señor.</p>
-                <p className="assembly-response pl-4 text-[17.5px]">
-                  <span className="rubric mr-1.5">℟.</span>Gloria a ti, Señor Jesús.
-                </p>
+              <div className="pt-2 space-y-2">
+                <div>
+                  <p className="priest-voice text-[17.5px]">Palabra del Señor.</p>
+                  <p className="assembly-response pl-4 text-[17.5px]">
+                    <span className="rubric mr-1.5">℟.</span>Gloria a ti, Señor Jesús.
+                  </p>
+                </div>
+                <div className="pl-3.5 border-l border-[#E0D8CC] space-y-0.5">
+                  <p className="rubric text-[13.5px]">El sacerdote besa el libro, diciendo en secreto:</p>
+                  <p className="priest-voice text-[16px] opacity-90">
+                    Las palabras del Evangelio borren nuestros pecados.
+                  </p>
+                </div>
               </div>
             </div>
           )}
@@ -1565,28 +1589,69 @@ ${day.oracion_comunion || ''}`;
             />
           )}
 
-          {/* Presentación de Dones */}
-          <div className="space-y-3">
+          {/* Presentación de Dones — con todas las rúbricas y oraciones privadas del sacerdote */}
+          <div className="space-y-3.5">
+            <p className="rubric text-[14px]">
+              El sacerdote, de pie ante el altar, toma la patena con el pan y, manteniéndola un poco elevada sobre el altar, dice en voz baja (o en voz alta si no hay canto):
+            </p>
             <p className="priest-voice">
               Bendito seas, Señor, Dios del universo, por este pan, fruto de la tierra y del trabajo del hombre, que recibimos de tu generosidad y ahora te presentamos; él será para nosotros pan de vida.
             </p>
             <p className="assembly-response pl-4">
               <span className="rubric mr-1.5">℟.</span>Bendito seas por siempre, Señor.
             </p>
-            <p className="priest-voice pt-2">
+
+            {/* Mezcla del agua y el vino en secreto */}
+            <div className="pl-3.5 border-l border-[#E0D8CC] space-y-1 pt-1">
+              <p className="rubric text-[13.5px]">
+                El diácono, o el sacerdote, echa vino y un poco de agua en el cáliz, diciendo en secreto:
+              </p>
+              <p className="priest-voice text-[16px] leading-relaxed opacity-90">
+                El agua unida al vino sea signo de nuestra participación en la vida divina de quien ha querido compartir nuestra condición humana.
+              </p>
+            </div>
+
+            <p className="rubric text-[14px] pt-1">
+              Después el sacerdote toma el cáliz y, manteniéndolo un poco elevado sobre el altar, dice en voz baja:
+            </p>
+            <p className="priest-voice">
               Bendito seas, Señor, Dios del universo, por este vino, fruto de la vid y del trabajo del hombre, que recibimos de tu generosidad y ahora te presentamos; él será para nosotros bebida de salvación.
             </p>
             <p className="assembly-response pl-4">
               <span className="rubric mr-1.5">℟.</span>Bendito seas por siempre, Señor.
             </p>
+
+            {/* Oración de humildad (In spiritu humilitatis) + Lavatorio (Lavabo) */}
+            <div className="pl-3.5 border-l border-[#E0D8CC] space-y-2.5 pt-1">
+              <div className="space-y-0.5">
+                <p className="rubric text-[13.5px]">
+                  A continuación, el sacerdote, inclinado profundamente, dice en secreto:
+                </p>
+                <p className="priest-voice text-[16px] leading-relaxed opacity-90">
+                  Acepta, Señor, nuestro corazón contrito y nuestro espíritu humilde; que éste sea hoy nuestro sacrificio y que sea agradable en tu presencia, Señor, Dios nuestro.
+                </p>
+              </div>
+              <div className="space-y-0.5">
+                <p className="rubric text-[13.5px]">
+                  Luego, de pie a un lado del altar, se lava las manos, diciendo en secreto:
+                </p>
+                <p className="priest-voice text-[16px] leading-relaxed opacity-90">
+                  Lava del todo mi delito, Señor, y limpia mi pecado.
+                </p>
+              </div>
+            </div>
           </div>
 
           <div className="space-y-2 pt-2">
+            <p className="rubric text-[14px]">
+              Después, de pie en el centro del altar, de cara al pueblo, extendiendo y juntando las manos, dice:
+            </p>
             <p className="priest-voice font-semibold">
               Oren, hermanos, para que este sacrificio, mío y de ustedes, sea agradable a Dios, Padre todopoderoso.
             </p>
+            <p className="rubric text-[13.5px]">El pueblo se pone de pie y responde:</p>
             <p className="assembly-response pl-4">
-              El Señor reciba de tus manos este sacrificio, para alabanza y gloria de su nombre, para nuestro bien y el de toda su santa Iglesia.
+              <span className="rubric mr-1.5">℟.</span>El Señor reciba de tus manos este sacrificio, para alabanza y gloria de su nombre, para nuestro bien y el de toda su santa Iglesia.
             </p>
           </div>
 
@@ -1803,24 +1868,54 @@ ${day.oracion_comunion || ''}`;
             </p>
           </div>
 
-          {/* Rito de la Paz */}
+          {/* Rito de la Paz — completo con la oración por la paz y rúbricas */}
           <div className="space-y-2.5 pt-2">
             <MissalDivider symbol="❖" label="Rito de la Paz" vigilia={isVigiliaMode} />
+            <div className="rubric">Después, el sacerdote, con las manos extendidas, dice en voz alta:</div>
+            <p className="priest-voice">
+              Señor Jesucristo, que dijiste a tus apóstoles:
+              <br />
+              «La paz les dejo, mi paz les doy»,
+              <br />
+              no tengas en cuenta nuestros pecados,
+              <br />
+              sino la fe de tu Iglesia,
+              <br />
+              y, conforme a tu palabra,
+              <br />
+              concédele la paz y la unidad.
+            </p>
+            <div className="rubric">Junta las manos:</div>
+            <p className="priest-voice">Tú que vives y reinas por los siglos de los siglos.</p>
+            <p className="assembly-response pl-4">
+              <span className="rubric mr-1.5">℟.</span>Amén.
+            </p>
+            <div className="rubric pt-1">El sacerdote, extendiendo y juntando las manos, añade:</div>
             <div className="space-y-0.5">
               <p className="priest-voice"><span className="rubric mr-1.5">℣.</span>La paz del Señor esté siempre con ustedes.</p>
               <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Y con tu espíritu.</p>
             </div>
-            <div className="rubric">El diácono, o el sacerdote, añade:</div>
+            <div className="rubric">Luego, si se juzga oportuno, el diácono, o el sacerdote, añade:</div>
             <p className="priest-voice">Dense fraternalmente la paz.</p>
           </div>
 
-          {/* Cordero de Dios (Agnus Dei) — Con sus ℣. y ℟. litúrgicas en renglón propio */}
+          {/* Fracción del Pan (Inmixtión) + Cordero de Dios */}
           <div className="space-y-3 pt-2">
-            <MissalDivider symbol="❖" label="Cordero de Dios" vigilia={isVigiliaMode} />
+            <MissalDivider symbol="❖" label="Fracción del Pan y Cordero de Dios" vigilia={isVigiliaMode} />
+
+            {/* Oración secreta de la Inmixtión */}
+            <div className="pl-3.5 border-l border-[#E0D8CC] space-y-1">
+              <p className="rubric text-[13.5px]">
+                El sacerdote toma el pan consagrado, lo parte sobre la patena y deja caer una parte del mismo en el cáliz, diciendo en secreto:
+              </p>
+              <p className="priest-voice text-[16px] leading-relaxed opacity-90">
+                El Cuerpo y la Sangre de nuestro Señor Jesucristo, unidos en este cáliz, sean para nosotros alimento de vida eterna.
+              </p>
+            </div>
 
             {showInlineChants && currentCantos.cordero && (
               <InlineCantoCard
-                momentoLabel="Cordero de Dios Musical"
+                momentoLabel="Canto del Cordero de Dios"
                 cantoTitle={currentCantos.cordero}
                 momentoKey="cordero"
                 onOpenModal={setSelectedCantoModal}
@@ -1829,6 +1924,7 @@ ${day.oracion_comunion || ''}`;
               />
             )}
 
+            <div className="rubric">Mientras tanto se canta o se dice:</div>
             <div className="space-y-3 pl-1">
               <div className="space-y-0.5">
                 <p className="priest-voice"><span className="rubric mr-1.5">℣.</span>Cordero de Dios, que quitas el pecado del mundo,</p>
@@ -1843,12 +1939,40 @@ ${day.oracion_comunion || ''}`;
                 <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>danos la paz.</p>
               </div>
             </div>
+
+            {/* Oración privada de preparación para la Comunión (2 fórmulas oficiales) */}
+            <div className="pl-3.5 border-l border-[#E0D8CC] space-y-1 pt-2">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <p className="rubric text-[13.5px]">
+                  A continuación, el sacerdote, con las manos juntas, dice en secreto:
+                </p>
+                <span className="rubric text-xs flex items-center gap-2 no-print">
+                  {PRIVATE_COMMUNION_PRAYERS.map((opt, idx) => (
+                    <button
+                      key={opt.roman}
+                      type="button"
+                      onClick={() => setPrivateCommIdx(idx)}
+                      className={`cursor-pointer ${
+                        privateCommIdx === idx
+                          ? 'font-bold underline decoration-[#9E1B1B]'
+                          : 'opacity-70 hover:opacity-100'
+                      }`}
+                    >
+                      {opt.roman}
+                    </button>
+                  ))}
+                </span>
+              </div>
+              <p className="priest-voice text-[16px] leading-relaxed opacity-90">
+                {PRIVATE_COMMUNION_PRAYERS[privateCommIdx].es}
+              </p>
+            </div>
           </div>
 
-          {/* Invitación a la Comunión */}
+          {/* Invitación a la Comunión + Comunión privada del sacerdote */}
           <div className="space-y-2.5 pt-2">
             <div className="rubric">
-              El sacerdote muestra el Pan consagrado al pueblo, diciendo:
+              El sacerdote hace genuflexión, toma el pan consagrado y, sosteniéndolo un poco elevado sobre la patena o sobre el cáliz, de cara al pueblo, dice en voz alta:
             </div>
             <p className="priest-voice">
               Éste es el Cordero de Dios,
@@ -1857,6 +1981,7 @@ ${day.oracion_comunion || ''}`;
               <br />
               Dichosos los invitados a la cena del Señor.
             </p>
+            <div className="rubric">Y, juntamente con el pueblo, añade:</div>
             <p className="assembly-response pl-4">
               <span className="rubric mr-1.5">℟.</span>Señor, no soy digno
               <br />
@@ -1866,6 +1991,35 @@ ${day.oracion_comunion || ''}`;
               <br />
               bastará para sanarme.
             </p>
+
+            {/* Comunión privada del Sacerdote + Purificación */}
+            <div className="pl-3.5 border-l border-[#E0D8CC] space-y-2 pt-2">
+              <div className="space-y-0.5">
+                <p className="rubric text-[13.5px]">
+                  El sacerdote, vuelto hacia el altar, dice en secreto:
+                </p>
+                <p className="priest-voice text-[16px] opacity-90">
+                  El Cuerpo de Cristo me guarde para la vida eterna.
+                </p>
+                <p className="rubric text-[13.5px]">
+                  Y comulga reverentemente el Cuerpo de Cristo. Después toma el cáliz y dice en secreto:
+                </p>
+                <p className="priest-voice text-[16px] opacity-90">
+                  La Sangre de Cristo me guarde para la vida eterna.
+                </p>
+                <p className="rubric text-[13.5px]">
+                  Y bebe reverentemente la Sangre de Cristo. Luego distribuye la Comunión a los fieles diciendo a cada uno: «El Cuerpo de Cristo.» ℟. «Amén.»
+                </p>
+              </div>
+              <div className="space-y-0.5 pt-1">
+                <p className="rubric text-[13.5px]">
+                  Mientras purifica la patena sobre el cáliz y el mismo cáliz, dice en secreto:
+                </p>
+                <p className="priest-voice text-[16px] leading-relaxed opacity-90">
+                  Haz, Señor, que recibamos con un corazón limpio el alimento que acabamos de tomar, y que el don que nos haces en esta vida nos aproveche para la eterna.
+                </p>
+              </div>
+            </div>
           </div>
 
           {/* Canto de Comunión Sugerido con Letra y Acordes */}
@@ -1938,19 +2092,42 @@ ${day.oracion_comunion || ''}`;
             )}
 
             <div className="space-y-1">
+              <p className="rubric text-[14px]">El sacerdote bendice al pueblo, diciendo:</p>
               <p className="priest-voice">
                 Y la bendición de Dios todopoderoso,
                 <br />
-                <strong className="text-[#9E1B1B]">✠</strong> Padre, Hijo y Espíritu Santo,
+                Padre, Hijo <strong className="text-[#9E1B1B]">✠</strong> y Espíritu Santo,
                 <br />
                 descienda sobre ustedes y permanezca para siempre.
               </p>
               <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Amén.</p>
             </div>
             
-            <div className="space-y-0.5 pt-2">
-              <p className="priest-voice">Pueden ir en paz.</p>
+            <div className="space-y-1 pt-2">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <span className="rubric text-[14px]">Después el diácono, o el mismo sacerdote, con las manos juntas, despide al pueblo:</span>
+                <span className="rubric text-xs flex items-center gap-2 no-print">
+                  {DISMISSAL_FORMULAS.map((opt, idx) => (
+                    <button
+                      key={opt.roman}
+                      type="button"
+                      onClick={() => setDismissalIdx(idx)}
+                      className={`cursor-pointer ${
+                        dismissalIdx === idx
+                          ? 'font-bold underline decoration-[#9E1B1B]'
+                          : 'opacity-70 hover:opacity-100'
+                      }`}
+                    >
+                      {opt.roman}
+                    </button>
+                  ))}
+                </span>
+              </div>
+              <p className="priest-voice">{DISMISSAL_FORMULAS[dismissalIdx].es}</p>
               <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Demos gracias a Dios.</p>
+              <p className="rubric text-[13.5px] pt-1">
+                Después el sacerdote besa con veneración el altar, como al principio; hecha la debida reverencia con los ministros, se retira a la sacristía.
+              </p>
             </div>
           </div>
 

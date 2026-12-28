@@ -8,6 +8,8 @@ import {
   getLiturgicalGreetingForDay,
   getPenitentialActForDay,
   PENITENTIAL_FORMS_ORDER,
+  PRIVATE_COMMUNION_PRAYERS,
+  DISMISSAL_FORMULAS,
 } from '../../data/saludosLiturgicos';
 import { cleanReadingText } from '../../utils/lectionaryFormatter';
 
@@ -51,10 +53,14 @@ export const MisaEnglishBody: React.FC<MisaEnglishBodyProps> = ({
   const [greetingOffset, setGreetingOffset] = useState(0);
   const [penitentialOffset, setPenitentialOffset] = useState(0);
   const [prefaceOffset, setPrefaceOffset] = useState(0);
+  const [privateCommIdx, setPrivateCommIdx] = useState(0);
+  const [dismissalIdx, setDismissalIdx] = useState(0);
   useEffect(() => {
     setGreetingOffset(0);
     setPenitentialOffset(0);
     setPrefaceOffset(0);
+    setPrivateCommIdx(0);
+    setDismissalIdx(0);
   }, [day.fecha]);
   const activePrefaceEn =
     properEn.prefaciosOpciones[
@@ -537,6 +543,14 @@ export const MisaEnglishBody: React.FC<MisaEnglishBodyProps> = ({
             <div className="flex justify-end">
               <span className="rubric text-[15px]">{p.evangelio.cita}</span>
             </div>
+            <div className="pl-3.5 border-l border-[#E0D8CC] space-y-1">
+              <p className="rubric text-[13.5px]">
+                Bowing profoundly before the altar, the Priest says quietly:
+              </p>
+              <p className="priest-voice text-[16px] leading-relaxed opacity-90">
+                Cleanse my heart and my lips, almighty God, that I may worthily proclaim your holy Gospel.
+              </p>
+            </div>
             <div className="pl-3.5 border-l-2 border-[#B89758]/80 space-y-1.5 text-[18px]">
               <p className="priest-voice"><span className="rubric mr-1.5">℣.</span>The Lord be with you.</p>
               <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>And with your spirit.</p>
@@ -553,11 +567,19 @@ export const MisaEnglishBody: React.FC<MisaEnglishBodyProps> = ({
               text={cleanReadingText(p.evangelio.texto)}
               className="missal-prose whitespace-pre-line pt-1"
             />
-            <div className="pt-2">
-              <p className="priest-voice text-[17.5px]">The Gospel of the Lord.</p>
-              <p className="assembly-response pl-4 text-[17.5px]">
-                <span className="rubric mr-1.5">℟.</span>Praise to you, Lord Jesus Christ.
-              </p>
+            <div className="pt-2 space-y-2">
+              <div>
+                <p className="priest-voice text-[17.5px]">The Gospel of the Lord.</p>
+                <p className="assembly-response pl-4 text-[17.5px]">
+                  <span className="rubric mr-1.5">℟.</span>Praise to you, Lord Jesus Christ.
+                </p>
+              </div>
+              <div className="pl-3.5 border-l border-[#E0D8CC] space-y-0.5">
+                <p className="rubric text-[13.5px]">Then he kisses the book, saying quietly:</p>
+                <p className="priest-voice text-[16px] opacity-90">
+                  Through the words of the Gospel may our sins be wiped away.
+                </p>
+              </div>
             </div>
           </div>
         )}
@@ -664,21 +686,56 @@ export const MisaEnglishBody: React.FC<MisaEnglishBodyProps> = ({
           </div>
         </div>
 
-        <div className="space-y-3">
+        <div className="space-y-3.5">
+          <p className="rubric text-[14px]">
+            The Priest, standing at the altar, takes the paten with the bread and holds it slightly raised above the altar with both hands, saying in a low voice:
+          </p>
           <p className="priest-voice">
             Blessed are you, Lord God of all creation, for through your goodness we have received the bread we offer you: fruit of the earth and work of human hands, it will become for us the bread of life.
           </p>
           <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Blessed be God for ever.</p>
-          <p className="priest-voice pt-1">
+
+          <div className="pl-3.5 border-l border-[#E0D8CC] space-y-1 pt-1">
+            <p className="rubric text-[13.5px]">
+              The Deacon, or the Priest, pours wine and a little water into the chalice, saying quietly:
+            </p>
+            <p className="priest-voice text-[16px] leading-relaxed opacity-90">
+              By the mystery of this water and wine may we come to share in the divinity of Christ who humbled himself to share in our humanity.
+            </p>
+          </div>
+
+          <p className="rubric text-[14px] pt-1">
+            The Priest then takes the chalice and holds it slightly raised above the altar with both hands, saying in a low voice:
+          </p>
+          <p className="priest-voice">
             Blessed are you, Lord God of all creation, for through your goodness we have received the wine we offer you: fruit of the vine and work of human hands, it will become our spiritual drink.
           </p>
           <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Blessed be God for ever.</p>
+
+          <div className="pl-3.5 border-l border-[#E0D8CC] space-y-2.5 pt-1">
+            <div className="space-y-0.5">
+              <p className="rubric text-[13.5px]">After this, the Priest, bowing profoundly, says quietly:</p>
+              <p className="priest-voice text-[16px] leading-relaxed opacity-90">
+                With humble spirit and contrite heart may we be accepted by you, O Lord, and may our sacrifice in your sight this day be pleasing to you, Lord God.
+              </p>
+            </div>
+            <div className="space-y-0.5">
+              <p className="rubric text-[13.5px]">Then the Priest, standing at the side of the altar, washes his hands, saying quietly:</p>
+              <p className="priest-voice text-[16px] leading-relaxed opacity-90">
+                Wash me, O Lord, from my iniquity and cleanse me from my sin.
+              </p>
+            </div>
+          </div>
         </div>
 
         <div className="space-y-2 pt-1">
+          <p className="rubric text-[14px]">
+            Standing at the center of the altar, facing the people, extending and then joining his hands, he says:
+          </p>
           <p className="priest-voice">
             Pray, brethren (brothers and sisters), that my sacrifice and yours may be acceptable to God, the almighty Father.
           </p>
+          <p className="rubric text-[13.5px]">The people rise and reply:</p>
           <p className="assembly-response pl-4">
             <span className="rubric mr-1.5">℟.</span>May the Lord accept the sacrifice at your hands for the praise and glory of his name, for our good and the good of all his holy Church.
           </p>
@@ -856,6 +913,24 @@ export const MisaEnglishBody: React.FC<MisaEnglishBodyProps> = ({
 
         <div className="space-y-2.5 pt-2">
           <MissalDivider symbol="❖" label="Sign of Peace" vigilia={isVigiliaMode} />
+          <div className="rubric">Then the Priest, with hands extended, says aloud:</div>
+          <p className="priest-voice">
+            Lord Jesus Christ, who said to your Apostles:
+            <br />
+            Peace I leave you, my peace I give you,
+            <br />
+            look not on our sins,
+            <br />
+            but on the faith of your Church,
+            <br />
+            and graciously grant her peace and unity
+            <br />
+            in accordance with your will.
+          </p>
+          <div className="rubric">He joins his hands:</div>
+          <p className="priest-voice">Who live and reign for ever and ever.</p>
+          <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Amen.</p>
+          <div className="rubric pt-1">The Priest, turned towards the people, extending and then joining his hands, adds:</div>
           <div className="space-y-0.5">
             <p className="priest-voice"><span className="rubric mr-1.5">℣.</span>The peace of the Lord be with you always.</p>
             <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>And with your spirit.</p>
@@ -865,7 +940,16 @@ export const MisaEnglishBody: React.FC<MisaEnglishBodyProps> = ({
         </div>
 
         <div className="space-y-3 pt-2">
-          <MissalDivider symbol="❖" label="Lamb of God" vigilia={isVigiliaMode} />
+          <MissalDivider symbol="❖" label="Fraction & Lamb of God" vigilia={isVigiliaMode} />
+          <div className="pl-3.5 border-l border-[#E0D8CC] space-y-1">
+            <p className="rubric text-[13.5px]">
+              Then he takes the host, breaks it over the paten, and places a small piece in the chalice, saying quietly:
+            </p>
+            <p className="priest-voice text-[16px] leading-relaxed opacity-90">
+              May this mingling of the Body and Blood of our Lord Jesus Christ bring eternal life to us who receive it.
+            </p>
+          </div>
+          <div className="rubric">Meanwhile the following is sung or said:</div>
           <div className="space-y-3 pl-1">
             <div className="space-y-0.5">
               <p className="priest-voice"><span className="rubric mr-1.5">℣.</span>Lamb of God, you take away the sins of the world,</p>
@@ -880,10 +964,37 @@ export const MisaEnglishBody: React.FC<MisaEnglishBodyProps> = ({
               <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>grant us peace.</p>
             </div>
           </div>
+
+          <div className="pl-3.5 border-l border-[#E0D8CC] space-y-1 pt-2">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <p className="rubric text-[13.5px]">Then the Priest, with hands joined, says quietly:</p>
+              <span className="rubric text-xs flex items-center gap-2 no-print">
+                {PRIVATE_COMMUNION_PRAYERS.map((opt, idx) => (
+                  <button
+                    key={opt.roman}
+                    type="button"
+                    onClick={() => setPrivateCommIdx(idx)}
+                    className={`cursor-pointer ${
+                      privateCommIdx === idx
+                        ? 'font-bold underline decoration-[#9E1B1B]'
+                        : 'opacity-70 hover:opacity-100'
+                    }`}
+                  >
+                    {opt.roman}
+                  </button>
+                ))}
+              </span>
+            </div>
+            <p className="priest-voice text-[16px] leading-relaxed opacity-90">
+              {PRIVATE_COMMUNION_PRAYERS[privateCommIdx].en}
+            </p>
+          </div>
         </div>
 
         <div className="space-y-2.5 pt-2">
-          <div className="rubric">The Priest shows the consecrated Host to the people, saying:</div>
+          <div className="rubric">
+            The Priest genuflects, takes the host and, holding it slightly raised above the paten or above the chalice, while facing the people, says aloud:
+          </div>
           <p className="priest-voice">
             Behold the Lamb of God,
             <br />
@@ -891,6 +1002,7 @@ export const MisaEnglishBody: React.FC<MisaEnglishBodyProps> = ({
             <br />
             Blessed are those called to the supper of the Lamb.
           </p>
+          <div className="rubric">And together with the people he adds once:</div>
           <p className="assembly-response pl-4">
             <span className="rubric mr-1.5">℟.</span>Lord, I am not worthy
             <br />
@@ -900,6 +1012,22 @@ export const MisaEnglishBody: React.FC<MisaEnglishBodyProps> = ({
             <br />
             and my soul shall be healed.
           </p>
+
+          <div className="pl-3.5 border-l border-[#E0D8CC] space-y-2 pt-2">
+            <div className="space-y-0.5">
+              <p className="rubric text-[13.5px]">The Priest, facing the altar, says quietly:</p>
+              <p className="priest-voice text-[16px] opacity-90">May the Body of Christ keep me safe for eternal life.</p>
+              <p className="rubric text-[13.5px]">And he reverently consumes the Body of Christ. Then he takes the chalice and says quietly:</p>
+              <p className="priest-voice text-[16px] opacity-90">May the Blood of Christ keep me safe for eternal life.</p>
+              <p className="rubric text-[13.5px]">And he reverently consumes the Blood of Christ.</p>
+            </div>
+            <div className="space-y-0.5 pt-1">
+              <p className="rubric text-[13.5px]">While purifying the paten and chalice, he says quietly:</p>
+              <p className="priest-voice text-[16px] leading-relaxed opacity-90">
+                What has passed our lips as food, O Lord, may we possess in purity of heart, that what has been given to us in time may be our healing for eternity.
+              </p>
+            </div>
+          </div>
         </div>
 
         {day.antifona_comunion && (
@@ -936,25 +1064,7 @@ export const MisaEnglishBody: React.FC<MisaEnglishBodyProps> = ({
             <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>And with your spirit.</p>
           </div>
 
-          {day.antifona_comunion && (
-          <div className="space-y-1.5 pt-2">
-            <span className="missal-small-caps text-xs font-semibold text-[#9E1B1B] block">
-              Communion Antiphon
-            </span>
-            <p className="font-serif italic text-[18.5px] leading-relaxed">{day.antifona_comunion}</p>
-          </div>
-        )}
-
-        {day.oracion_comunion && (
-          <div className="space-y-2.5 pt-2">
-            <MissalDivider symbol="❖" label="Prayer after Communion" vigilia={isVigiliaMode} />
-            <p className="priest-voice">Let us pray.</p>
-            <MissalParagraph text={day.oracion_comunion} className="priest-voice missal-prose" />
-            <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Amen.</p>
-          </div>
-        )}
-
-        {properEn.bendicionSolemne && (
+          {properEn.bendicionSolemne && (
             <div className="pl-3.5 border-l-2 border-[#B89758] space-y-3 py-1">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <span className="missal-small-caps text-xs font-semibold text-[#9E1B1B]">
@@ -975,6 +1085,7 @@ export const MisaEnglishBody: React.FC<MisaEnglishBodyProps> = ({
           )}
 
           <div className="space-y-1">
+            <p className="rubric text-[14px]">The Priest blesses the people, saying:</p>
             <p className="priest-voice">
               May almighty God bless you,
               <br />
@@ -983,9 +1094,31 @@ export const MisaEnglishBody: React.FC<MisaEnglishBodyProps> = ({
             <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Amen.</p>
           </div>
 
-          <div className="space-y-0.5 pt-2">
-            <p className="priest-voice">Go in peace.</p>
+          <div className="space-y-1 pt-2">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <span className="rubric text-[14px]">Then the Deacon, or the Priest himself, with hands joined, says:</span>
+              <span className="rubric text-xs flex items-center gap-2 no-print">
+                {DISMISSAL_FORMULAS.map((opt, idx) => (
+                  <button
+                    key={opt.roman}
+                    type="button"
+                    onClick={() => setDismissalIdx(idx)}
+                    className={`cursor-pointer ${
+                      dismissalIdx === idx
+                        ? 'font-bold underline decoration-[#9E1B1B]'
+                        : 'opacity-70 hover:opacity-100'
+                    }`}
+                  >
+                    {opt.roman}
+                  </button>
+                ))}
+              </span>
+            </div>
+            <p className="priest-voice">{DISMISSAL_FORMULAS[dismissalIdx].en}</p>
             <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Thanks be to God.</p>
+            <p className="rubric text-[13.5px] pt-1">
+              Then the Priest venerates the altar as usual with a kiss, and after making a profound bow with the ministers, he withdraws.
+            </p>
           </div>
         </div>
       </section>
