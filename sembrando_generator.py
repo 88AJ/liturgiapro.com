@@ -99,6 +99,17 @@ def get_target_sunday(ref_date: datetime) -> datetime:
     return ref_date + timedelta(days=days_ahead)
 
 
+def get_liturgical_cycle(dt: datetime) -> str:
+    """Calcula el ciclo dominical romano (A, B o C) a partir del 1.er Domingo de Adviento."""
+    christmas = datetime(dt.year, 12, 25)
+    # 4.° domingo de Adviento es el domingo anterior o igual al 24 de diciembre
+    days_since_sunday = (christmas.weekday() + 1) % 7
+    fourth_advent = christmas - timedelta(days=days_since_sunday if days_since_sunday != 0 else 7)
+    first_advent = fourth_advent - timedelta(days=21)
+    lit_year = dt.year + 1 if dt.date() >= first_advent.date() else dt.year
+    return {1: "Ciclo A", 2: "Ciclo B", 0: "Ciclo C"}[lit_year % 3]
+
+
 def format_spanish_date(dt: datetime) -> str:
     return f"{dt.day} de {MESES_ES[dt.month]} de {dt.year}"
 
@@ -297,7 +308,6 @@ def compile_sembrando(client, ref_date: datetime, db: dict | None = None, force:
     pope_intention = get_pope_intention_for_date(sunday_dt)
 
     week_end = sunday_dt + timedelta(days=6)
-    numero_semana = sunday_dt.isocalendar().week
     periodo_texto = (
         f"Semana del {sunday_dt.day} de {MESES_ES[sunday_dt.month]} al "
         f"{week_end.day} de {MESES_ES[week_end.month]} de {week_end.year}"
@@ -306,7 +316,7 @@ def compile_sembrando(client, ref_date: datetime, db: dict | None = None, force:
     titulo_liturgico = liturgia.get("titulo_celebracion") or f"Domingo {format_spanish_date(sunday_dt)}"
     citas_lecturas = liturgia.get("citas_lecturas") or "Según el Leccionario Romano de México (CEM)"
     color_liturgico = liturgia.get("color") or "Blanco"
-    ciclo = liturgia.get("ciclo") or "Ciclo B"
+    ciclo = liturgia.get("ciclo") or get_liturgical_cycle(sunday_dt)
 
     lp = liturgia.get("liturgia_palabra") or {}
     p1_txt = ((lp.get("primera_lectura") or {}).get("texto") or "")[:900]
@@ -443,7 +453,6 @@ Responde ÚNICAMENTE con un objeto JSON válido con esta estructura exacta:
         "compilado_en": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "edicion": {
             "anio": sunday_dt.year,
-            "numero": numero_semana,
             "mes_anio": f"{MESES_ES[sunday_dt.month].upper()} DE {sunday_dt.year}",
             "periodo_texto": periodo_texto,
             "domingo_fecha": sunday_key,
