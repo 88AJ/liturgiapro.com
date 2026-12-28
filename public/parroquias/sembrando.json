@@ -1,7 +1,7 @@
 {
   "nombre": "Sembrando",
   "subtitulo": "Boletín Parroquial Diario · Parroquia San Pedro Apóstol, Allende, N.L.",
-  "compilado_en": "2026-12-28T06:28:00Z",
+  "compilado_en": "2026-12-28T21:20:47Z",
   "edicion": {
     "frecuencia": "diaria",
     "anio": 2026,
@@ -11,10 +11,10 @@
     "periodo_texto": "Lunes 28 de diciembre de 2026",
     "domingo_fecha": "2026-12-28",
     "domingo_etiqueta": "Lunes 28 de diciembre de 2026",
-    "titulo_liturgico": "Fiesta de los Santos Inocentes, Mártires",
+    "titulo_liturgico": "Fiesta: LOS SANTOS INOCENTES",
     "color_liturgico": "Rojo",
     "ciclo": "Ciclo B",
-    "citas_lecturas": "1 Juan 1, 5–2, 2 · Salmo 123 · San Mateo 2, 13-18"
+    "citas_lecturas": "De la primera carta del apóstol san Juan · Salmo 123 · Del santo Evangelio según san Mateo 2, 13-18"
   },
   "pagina1": {
     "etiqueta": "Carta a la Comunidad",
@@ -42,13 +42,11 @@
     "reflexionemos": {
       "etiqueta": "Reflexionemos",
       "fuente": "Iglesia en México · CEM",
-      "titulo": "«Cuando un silencio apacible lo envolvía todo»",
+      "titulo": "Mensaje de Navidad",
       "parrafos": [
-        "En su Mensaje de Navidad 2026 (Prot. No. 597/2026), los obispos de la Conferencia del Episcopado Mexicano —encabezados por Mons. Ramón Castro Castro y Mons. Héctor M. Pérez Villarreal— nos invitaron a recuperar el silencio que escucha frente al exceso de ruido digital, la prisa diaria y las descalificaciones que lastiman la convivencia en nuestro país.",
-        "Retomando la enseñanza del Santo Padre sobre cómo Dios no irrumpe con estruendo sino que llama a la puerta respetando nuestra libertad, la CEM recordó que la verdadera paz que nace en Belén no se impone por la fuerza: es una paz «desarmada y desarmante», urgentemente necesaria en nuestras familias, calles y comunidades de México.",
-        "Los obispos también dedicaron una palabra especialmente cercana a las familias que cargan el dolor de la violencia o una silla vacía en casa, reafirmando el compromiso de la Iglesia de caminar con ellas y sostener la esperanza."
+        "Mensaje de Navidad"
       ],
-      "enlace_articulo": "https://cem.org.mx/",
+      "enlace_articulo": "https://cem.org.mx/mensaje-de-navidad/",
       "enlace_canal": "https://whatsapp.com/channel/0029Vb7Jt3MCBtxCuMqSKq3f",
       "texto_canal": "Seguir canal de WhatsApp de la CEM"
     },
