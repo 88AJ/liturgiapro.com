@@ -51,6 +51,8 @@ import {
   getLiturgicalGreetingForDay,
   getPenitentialActForDay,
   PENITENTIAL_FORMS_ORDER,
+  OUR_FATHER_INTROS_ES,
+  getOurFatherIntroIndexForDay,
 } from '../../data/saludosLiturgicos';
 import { isSolemnityAllowedForDay } from '../../data/subsidioSolemneData';
 import {
@@ -157,11 +159,14 @@ export const MisaView: React.FC<MisaViewProps> = ({
   const [greetingOffset, setGreetingOffset] = useState<number>(0);
   const [penitentialOffset, setPenitentialOffset] = useState<number>(0);
   const [prefaceOffset, setPrefaceOffset] = useState<number>(0);
+  const defaultOurFatherIdx = useMemo(() => getOurFatherIntroIndexForDay(day), [day]);
+  const [ourFatherIdx, setOurFatherIdx] = useState<number>(defaultOurFatherIdx);
 
   useEffect(() => {
     setGreetingOffset(0);
     setPenitentialOffset(0);
     setPrefaceOffset(0);
+    setOurFatherIdx(getOurFatherIntroIndexForDay(day));
   }, [day.fecha]);
 
   const activeGreetingIndex =
@@ -1728,10 +1733,33 @@ ${day.oracion_comunion || ''}`;
 
           {/* Padre Nuestro + Embolismo + Doxología del Pueblo en colometría litúrgica */}
           <div className="space-y-3">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <span className="rubric text-sm">El sacerdote invita a la oración del Señor:</span>
+              <span className="rubric text-xs flex items-center gap-2 no-print">
+                {OUR_FATHER_INTROS_ES.map((opt, idx) => (
+                  <button
+                    key={opt.roman}
+                    type="button"
+                    onClick={() => setOurFatherIdx(idx)}
+                    title={opt.labelEs}
+                    className={`cursor-pointer ${
+                      ourFatherIdx === idx
+                        ? 'font-bold underline decoration-[#9E1B1B]'
+                        : 'opacity-70 hover:opacity-100'
+                    }`}
+                  >
+                    {opt.roman}
+                  </button>
+                ))}
+              </span>
+            </div>
             <p className="priest-voice">
-              Llenos de alegría por ser hijos de Dios,
-              <br />
-              digamos confiadamente la oración que Cristo nos enseñó:
+              {OUR_FATHER_INTROS_ES[ourFatherIdx].linesEs.map((line, i) => (
+                <React.Fragment key={i}>
+                  {i > 0 && <br />}
+                  {line}
+                </React.Fragment>
+              ))}
             </p>
             <p className="pl-3.5 border-l-2 border-[#B89758]/70 font-serif text-[18.5px] leading-[1.72] text-[#1A1A1A]">
               Padre nuestro, que estás en el cielo,

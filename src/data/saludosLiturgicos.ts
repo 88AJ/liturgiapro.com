@@ -430,3 +430,62 @@ export function getPenitentialActForDay(day: LiturgicalDay): PenitentialSelectio
     seasonTropeLabelEs: seasonBucket.labelEs,
   };
 }
+
+export interface OurFatherIntroOption {
+  roman: string;
+  labelEs: string;
+  linesEs: string[];
+}
+
+export const OUR_FATHER_INTROS_ES: OurFatherIntroOption[] = [
+  {
+    roman: 'I',
+    labelEs: 'Fórmula I (Clásica)',
+    linesEs: [
+      'Fieles a la recomendación del Salvador',
+      'y siguiendo su divina enseñanza,',
+      'nos atrevemos a decir:',
+    ],
+  },
+  {
+    roman: 'II',
+    labelEs: 'Fórmula II (Hijos de Dios)',
+    linesEs: [
+      'Llenos de alegría por ser hijos de Dios,',
+      'digamos confiadamente la oración que Cristo nos enseñó:',
+    ],
+  },
+  {
+    roman: 'III',
+    labelEs: 'Fórmula III (Espíritu Santo)',
+    linesEs: [
+      'El amor de Dios ha sido derramado en nuestros corazones',
+      'con el Espíritu Santo que se nos ha dado;',
+      'digamos con fe y esperanza:',
+    ],
+  },
+  {
+    roman: 'IV',
+    labelEs: 'Fórmula IV (Banquete eucarístico)',
+    linesEs: [
+      'Antes de participar en el banquete de la Eucaristía,',
+      'signo de reconciliación y vínculo de unión fraterna,',
+      'oremos juntos como el Señor nos ha enseñado:',
+    ],
+  },
+];
+
+export function getOurFatherIntroIndexForDay(day: LiturgicalDay): number {
+  const grado = (day.grado || '').toLowerCase();
+  const isSolemnOrSunday =
+    grado.includes('solemnidad') ||
+    grado.includes('fiesta') ||
+    (day.dia_semana || '').toLowerCase().includes('domingo');
+
+  if (isSolemnOrSunday || !day.fecha) return 0;
+  const dt = new Date(`${day.fecha}T12:00:00Z`);
+  if (isNaN(dt.getTime())) return 0;
+  const dow = dt.getUTCDay(); // 0=Dom, 1=Lun .. 6=Sáb
+  if (dow === 0) return 0;
+  return (dow - 1) % OUR_FATHER_INTROS_ES.length;
+}
