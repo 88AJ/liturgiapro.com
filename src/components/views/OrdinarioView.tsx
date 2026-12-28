@@ -2,8 +2,13 @@ import React, { useState, useEffect } from 'react';
 import { ArabesqueDivider } from '../sacred/SacredOrnaments';
 import { IlluminatedMissalFrame } from '../sacred/IlluminatedMissalFrame';
 import { EucharisticPrayerRenderer } from '../sacred/EucharisticPrayerRenderer';
-import { PLEGARIA_EUCARISTICA_DATA, CANON_SELECTOR_LIST, CanonKey } from '../../data/plegariasEucaristicas';
-import { OrdinarioFormulasSecretasTab, OrdinarioPrefaciosTab } from './OrdinarioFormulasTab';
+import {
+  PLEGARIA_EUCARISTICA_DATA,
+  CANON_SELECTOR_LIST,
+  CanonKey,
+} from '../../data/plegariasEucaristicas';
+import { OrdinarioCompletoTab } from './OrdinarioCompletoTab';
+import { OrdinarioPrefaciosTab, OrdinarioBendicionesTab } from './OrdinarioFormulasTab';
 
 interface OrdinarioViewProps {
   onOpenImpresor: () => void;
@@ -11,13 +16,15 @@ interface OrdinarioViewProps {
   isVigiliaMode?: boolean;
 }
 
+type OrdinarioTabId = 'ordo' | 'plegarias' | 'prefacios' | 'bendiciones';
+
 export const OrdinarioView: React.FC<OrdinarioViewProps> = ({
   defaultLang = 'es',
   isVigiliaMode = false,
 }) => {
   const [useLatin, setUseLatin] = useState(false);
   const [selectedCanon, setSelectedCanon] = useState<CanonKey>('canon1');
-  const [sectionTab, setSectionTab] = useState<'plegarias' | 'formulas' | 'prefacios'>('plegarias');
+  const [sectionTab, setSectionTab] = useState<OrdinarioTabId>('ordo');
 
   useEffect(() => {
     setUseLatin(false);
@@ -26,6 +33,13 @@ export const OrdinarioView: React.FC<OrdinarioViewProps> = ({
   const isEn = defaultLang === 'en';
   const displayLanguage: 'es' | 'en' | 'la' = useLatin ? 'la' : isEn ? 'en' : 'es';
   const prayer = PLEGARIA_EUCARISTICA_DATA[selectedCanon];
+
+  const handleJumpToTab = (tab: 'plegarias' | 'prefacios' | 'bendiciones') => {
+    setSectionTab(tab);
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
 
   const tabClass = (active: boolean) =>
     `px-3 py-1.5 text-[15px] sm:text-base font-serif missal-small-caps transition cursor-pointer border-b-2 ${
@@ -37,6 +51,44 @@ export const OrdinarioView: React.FC<OrdinarioViewProps> = ({
           ? 'border-transparent text-[#C8B99B] hover:text-[#FFF7E2] hover:border-[#E8C36A]/50'
           : 'border-transparent text-[#4A4138] hover:text-[#9E1B1B] hover:border-[#B89758]/60'
     }`;
+
+  const archTitle =
+    sectionTab === 'ordo'
+      ? isEn
+        ? 'The Order of Mass'
+        : 'Ordinario de la Misa'
+      : sectionTab === 'prefacios'
+        ? isEn
+          ? 'Catalog of Official Prefaces'
+          : 'Catálogo de Prefacios del Misal Romano'
+        : sectionTab === 'bendiciones'
+          ? isEn
+            ? 'Solemn Blessings'
+            : 'Bendiciones Solemnes'
+          : displayLanguage === 'en'
+            ? prayer.title.en
+            : displayLanguage === 'la'
+              ? prayer.title.la
+              : prayer.title.es;
+
+  const archSubtitle =
+    sectionTab === 'ordo'
+      ? isEn
+        ? 'Roman Missal · 3rd Typical Edition (USCCB)'
+        : 'Misal Romano para México (3.ª Edición Típica · CEM)'
+      : sectionTab === 'prefacios'
+        ? isEn
+          ? 'Proper & Common Prefaces throughout the Liturgical Year'
+          : 'Prefacios propios y comunes del Año Litúrgico'
+        : sectionTab === 'bendiciones'
+          ? isEn
+            ? 'Official Solemn Blessings at the End of Mass'
+            : 'Bendiciones solemnes oficiales al concluir la Misa'
+          : displayLanguage === 'en'
+            ? prayer.usage.en
+            : displayLanguage === 'la'
+              ? prayer.usage.la
+              : prayer.usage.es;
 
   return (
     <div className="space-y-6 font-serif">
@@ -50,9 +102,10 @@ export const OrdinarioView: React.FC<OrdinarioViewProps> = ({
         >
           {(
             [
+              { id: 'ordo', es: 'Ordinario Completo', en: 'Order of Mass' },
               { id: 'plegarias', es: 'Plegarias Eucarísticas', en: 'Eucharistic Prayers' },
-              { id: 'formulas', es: 'Fórmulas y Aspersión', en: 'Formulas & Sprinkling' },
               { id: 'prefacios', es: 'Prefacios', en: 'Prefaces' },
+              { id: 'bendiciones', es: 'Bendiciones Solemnes', en: 'Solemn Blessings' },
             ] as const
           ).map((tab) => (
             <button
@@ -117,44 +170,24 @@ export const OrdinarioView: React.FC<OrdinarioViewProps> = ({
       {/* Hoja del Ordinario */}
       <IlluminatedMissalFrame
         showArch={true}
-        archTitle={
-          sectionTab === 'formulas'
-            ? isEn
-              ? 'Quiet Prayers, Alternatives & Sprinkling'
-              : 'Oraciones Secretas, Fórmulas «O bien» y Aspersión'
-            : sectionTab === 'prefacios'
-              ? isEn
-                ? 'Catalog of Official Prefaces'
-                : 'Catálogo de Prefacios del Misal Romano'
-              : displayLanguage === 'en'
-                ? prayer.title.en
-                : displayLanguage === 'la'
-                  ? prayer.title.la
-                  : prayer.title.es
-        }
-        archSubtitle={
-          sectionTab === 'formulas'
-            ? isEn
-              ? 'Roman Missal · 3rd Typical Edition (USCCB)'
-              : 'Misal Romano para México (3.ª Edición Típica · CEM)'
-            : sectionTab === 'prefacios'
-              ? isEn
-                ? 'Proper & Common Prefaces throughout the Liturgical Year'
-                : 'Prefacios propios y comunes del Año Litúrgico'
-              : displayLanguage === 'en'
-                ? prayer.usage.en
-                : displayLanguage === 'la'
-                  ? prayer.usage.la
-                  : prayer.usage.es
-        }
+        archTitle={archTitle}
+        archSubtitle={archSubtitle}
         animKey={`ordinario-${sectionTab}-${selectedCanon}-${displayLanguage}`}
       >
-        {sectionTab === 'formulas' && (
-          <OrdinarioFormulasSecretasTab lang={isEn ? 'en' : 'es'} />
+        {sectionTab === 'ordo' && (
+          <OrdinarioCompletoTab
+            lang={isEn ? 'en' : 'es'}
+            vigilia={isVigiliaMode}
+            onJumpToTab={handleJumpToTab}
+          />
         )}
 
         {sectionTab === 'prefacios' && (
-          <OrdinarioPrefaciosTab lang={isEn ? 'en' : 'es'} />
+          <OrdinarioPrefaciosTab lang={isEn ? 'en' : 'es'} vigilia={isVigiliaMode} />
+        )}
+
+        {sectionTab === 'bendiciones' && (
+          <OrdinarioBendicionesTab lang={isEn ? 'en' : 'es'} vigilia={isVigiliaMode} />
         )}
 
         {sectionTab === 'plegarias' && (
@@ -170,7 +203,11 @@ export const OrdinarioView: React.FC<OrdinarioViewProps> = ({
               color="Rojo"
               vigilia={isVigiliaMode}
             />
-            <EucharisticPrayerRenderer canon={selectedCanon} lang={displayLanguage} vigilia={isVigiliaMode} />
+            <EucharisticPrayerRenderer
+              canon={selectedCanon}
+              lang={displayLanguage}
+              vigilia={isVigiliaMode}
+            />
           </div>
         )}
       </IlluminatedMissalFrame>
