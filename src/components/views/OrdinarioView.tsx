@@ -142,10 +142,10 @@ export const OrdinarioView: React.FC<OrdinarioViewProps> = ({
                 ? 'Proper & Common Prefaces throughout the Liturgical Year'
                 : 'Prefacios propios y comunes del Año Litúrgico'
               : displayLanguage === 'en'
-                ? prayer.subtitle.en
+                ? prayer.usage.en
                 : displayLanguage === 'la'
-                  ? prayer.subtitle.la
-                  : prayer.subtitle.es
+                  ? prayer.usage.la
+                  : prayer.usage.es
         }
         animKey={`ordinario-${sectionTab}-${selectedCanon}-${displayLanguage}`}
       >
@@ -170,7 +170,7 @@ export const OrdinarioView: React.FC<OrdinarioViewProps> = ({
               color="Rojo"
               vigilia={isVigiliaMode}
             />
-            <EucharisticPrayerRenderer canon={selectedCanon} lang={displayLanguage} />
+            <EucharisticPrayerRenderer canon={selectedCanon} lang={displayLanguage} vigilia={isVigiliaMode} />
           </div>
         )}
       </IlluminatedMissalFrame>
