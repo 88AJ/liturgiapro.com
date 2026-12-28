@@ -1,8 +1,14 @@
-import React, { useState, useEffect } from 'react';
-import { Printer, Copy, Check, Church, Clock, MapPin, Sparkles, Flame } from 'lucide-react';
+import React, { useState, useEffect, useMemo } from 'react';
+import { Printer, Copy, Check, Flame } from 'lucide-react';
 import { LiturgicalDay } from '../../types/liturgia';
 import { CanonKey, CANON_SELECTOR_LIST, PLEGARIA_EUCARISTICA_DATA } from '../../data/plegariasEucaristicas';
 import { getProperEucharisticGuidance } from '../../data/prefaciosMisal';
+import {
+  getLiturgicalGreetingForDay,
+  OUR_FATHER_INTROS_ES,
+  PRIVATE_COMMUNION_PRAYERS,
+  DISMISSAL_FORMULAS,
+} from '../../data/saludosLiturgicos';
 import { getSolemnSubsidyContent, SolemnEligibility } from '../../data/subsidioSolemneData';
 import { translateColorEn } from '../../data/englishMissalPropers';
 import { EucharisticPrayerRenderer } from '../sacred/EucharisticPrayerRenderer';
@@ -78,9 +84,10 @@ function splitPsalmStanzas(rawText: string): string[] {
 }
 
 /**
- * Vista editorial del «Subsidio Litúrgico Solemne» (inspirado en el subsidio de Navidad),
- * disponible en Español (CEM México) e Inglés (USCCB) con personalización de Parroquia o Capilla,
- * ritos solemnes, incensación opcional (IGMR 276) e impresión directa en PDF.
+ * Vista editorial del «Subsidio Litúrgico Solemne» (estética Misal Iluminado abierta),
+ * sincronizada con todas las rúbricas, oraciones secretas del sacerdote, saludos propios,
+ * 3 formas penitenciales, catálogo de prefacios, 10 Plegarias Eucarísticas, Padre Nuestro I–IV,
+ * Bendición Solemne y 4 Fórmulas de Despedida en Español (CEM México) e Inglés (USCCB).
  */
 export const SubsidioSolemneView: React.FC<SubsidioSolemneViewProps> = ({
   day,
@@ -92,6 +99,8 @@ export const SubsidioSolemneView: React.FC<SubsidioSolemneViewProps> = ({
   onSelectCanon,
   isVigiliaMode,
 }) => {
+  const isEn = lang === 'en';
+
   const [parishName, setParishName] = useState<string>(() => {
     try {
       return localStorage.getItem(`liturgiapro_subsidio_parish_${lang}`) || '';
@@ -119,7 +128,14 @@ export const SubsidioSolemneView: React.FC<SubsidioSolemneViewProps> = ({
   const [showHomilyDraft, setShowHomilyDraft] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  // Sync saved parish/place defaults when switching ES <-> EN
+  // Selectores litúrgicos discretos sincronizados con MisaView / MisaEnglishBody
+  const [greetingIdx, setGreetingIdx] = useState(0);
+  const [penitentialMode, setPenitentialMode] = useState<'forma3' | 'forma1' | 'forma2'>('forma3');
+  const [prefaceOffset, setPrefaceOffset] = useState(0);
+  const [ourFatherIdx, setOurFatherIdx] = useState(0); // 0 = Solemne propia, 1..4 = I..IV
+  const [privateCommIdx, setPrivateCommIdx] = useState(0);
+  const [dismissalIdx, setDismissalIdx] = useState(0); // 0 = Propia solemne, 1..4 = I..IV
+
   useEffect(() => {
     try {
       setParishName(localStorage.getItem(`liturgiapro_subsidio_parish_${lang}`) || '');
@@ -128,6 +144,15 @@ export const SubsidioSolemneView: React.FC<SubsidioSolemneViewProps> = ({
       // ignore storage errors
     }
   }, [lang]);
+
+  useEffect(() => {
+    setGreetingIdx(0);
+    setPenitentialMode('forma3');
+    setPrefaceOffset(0);
+    setOurFatherIdx(0);
+    setPrivateCommIdx(0);
+    setDismissalIdx(0);
+  }, [day.fecha]);
 
   const handleParishChange = (val: string) => {
     setParishName(val);
@@ -158,13 +183,53 @@ export const SubsidioSolemneView: React.FC<SubsidioSolemneViewProps> = ({
 
   const effectiveParish =
     parishName.trim() ||
-    (lang === 'en' ? 'St. Peter the Apostle Parish' : 'Parroquia San Pedro Apóstol');
+    (isEn ? 'St. Peter the Apostle Parish' : 'Parroquia San Pedro Apóstol');
   const effectivePlace =
     cityOrDiocese.trim() ||
-    (lang === 'en' ? 'Archdiocese of Monterrey' : 'Allende, N.L. · Arquidiócesis de Monterrey');
+    (isEn ? 'Archdiocese of Monterrey' : 'Allende, N.L. · Arquidiócesis de Monterrey');
 
-  const subsidy = getSolemnSubsidyContent(day, lang, effectiveParish, effectivePlace);
-  const proper = getProperEucharisticGuidance(day, lang);
+  const subsidy = useMemo(
+    () => getSolemnSubsidyContent(day, lang, effectiveParish, effectivePlace),
+    [day, lang, effectiveParish, effectivePlace]
+  );
+  const proper = useMemo(() => getProperEucharisticGuidance(day, lang), [day, lang]);
+  const greetingInfo = useMemo(() => getLiturgicalGreetingForDay(day), [day]);
+
+  const greetingOptions = useMemo(() => {
+    const solemnFirst = {
+      label: isEn ? 'Solemn Proper' : 'Fórmula Solemne',
+      text: subsidy.saludoSolemne,
+    };
+    const rest = greetingInfo.options
+      .map((opt) => ({
+        label: isEn ? opt.labelEn : opt.labelEs,
+        text: (isEn ? opt.linesEn : opt.linesEs).join(' '),
+      }))
+      .filter((o) => o.text.trim() !== solemnFirst.text.trim());
+    return [solemnFirst, ...rest];
+  }, [subsidy.saludoSolemne, greetingInfo.options, isEn]);
+
+  const activeGreeting = greetingOptions[greetingIdx % greetingOptions.length];
+  const activePreface =
+    proper.prefaciosOpciones[
+      (proper.prefacioDefaultIndex + prefaceOffset) % proper.prefaciosOpciones.length
+    ];
+
+  const activeOurFatherIntro =
+    isEn || ourFatherIdx === 0
+      ? subsidy.introPadreNuestro
+      : OUR_FATHER_INTROS_ES[(ourFatherIdx - 1) % OUR_FATHER_INTROS_ES.length].linesEs.join(' ');
+
+  const activeDismissal =
+    dismissalIdx === 0
+      ? { priest: subsidy.despedida.priest, assembly: subsidy.despedida.assembly }
+      : {
+          priest: isEn
+            ? DISMISSAL_FORMULAS[(dismissalIdx - 1) % DISMISSAL_FORMULAS.length].en
+            : DISMISSAL_FORMULAS[(dismissalIdx - 1) % DISMISSAL_FORMULAS.length].es,
+          assembly: isEn ? 'Thanks be to God.' : 'Demos gracias a Dios.',
+        };
+
   const p = day.liturgia_palabra;
   const readableDate = formatReadableDate(day.fecha, lang);
 
@@ -182,32 +247,37 @@ export const SubsidioSolemneView: React.FC<SubsidioSolemneViewProps> = ({
       `✠ ${effectiveParish} · ${effectivePlace}`,
       `${readableDate.toUpperCase()} · ${massTime}`,
       `${day.titulo_celebracion || day.celebracion}`,
-      `${solemnInfo[lang === 'en' ? 'badgeEn' : 'badgeEs']} · ${day.color} · ${lang === 'en' ? 'Cycle' : 'Ciclo'} ${day.ciclo || 'B'}`,
+      `${solemnInfo[isEn ? 'badgeEn' : 'badgeEs']} · ${isEn ? translateColorEn(day.color) : day.color} · ${isEn ? 'Cycle' : 'Ciclo'} ${day.ciclo || 'B'}`,
       '',
       subsidy.notaLiturgica,
       '',
-      `--- ${lang === 'en' ? 'INTRODUCTORY RITES' : 'RITOS INICIALES'} ---`,
+      `--- ${isEn ? 'INTRODUCTORY RITES' : 'RITOS INICIALES'} ---`,
       showMoniciones ? subsidy.monicionEntrada : '',
-      day.antifona_entrada ? `${lang === 'en' ? 'Entrance Antiphon' : 'Antífona de Entrada'}: ${day.antifona_entrada}` : '',
-      subsidy.saludoSolemne,
+      day.antifona_entrada ? `${isEn ? 'Entrance Antiphon' : 'Antífona de Entrada'}: ${day.antifona_entrada}` : '',
+      activeGreeting.text,
       subsidy.introduccionPenitencial,
       ...subsidy.troposPenitenciales.map((t) => `℣. ${t.invocacion}  ℟. ${t.respuesta}`),
-      day.oracion_colecta ? `\n${lang === 'en' ? 'Collect' : 'Oración Colecta'}:\n${day.oracion_colecta}` : '',
+      day.oracion_colecta ? `\n${isEn ? 'Collect' : 'Oración Colecta'}:\n${day.oracion_colecta}` : '',
       '',
-      `--- ${lang === 'en' ? 'LITURGY OF THE WORD' : 'LITURGIA DE LA PALABRA'} ---`,
+      `--- ${isEn ? 'LITURGY OF THE WORD' : 'LITURGIA DE LA PALABRA'} ---`,
       p?.primera_lectura?.texto ? `${p.primera_lectura.cita}\n${cleanReadingText(p.primera_lectura.texto)}` : '',
       p?.salmo_responsorial?.texto ? `\n${p.salmo_responsorial.cita}\n℟. ${p.salmo_responsorial.respuesta}\n${cleanReadingText(p.salmo_responsorial.texto)}` : '',
       p?.segunda_lectura?.texto ? `\n${p.segunda_lectura.cita}\n${cleanReadingText(p.segunda_lectura.texto)}` : '',
       p?.evangelio?.texto ? `\n✠ ${p.evangelio.cita}\n${cleanReadingText(p.evangelio.texto)}` : '',
       '',
-      `--- ${lang === 'en' ? 'UNIVERSAL PRAYER' : 'ORACIÓN DE LOS FIELES'} ---`,
+      `--- ${isEn ? 'UNIVERSAL PRAYER' : 'ORACIÓN DE LOS FIELES'} ---`,
       subsidy.oracionFieles.introduccion,
       ...subsidy.oracionFieles.peticiones.map((pet, i) => `${i + 1}. ${pet}`),
       subsidy.oracionFieles.conclusion,
       '',
-      `--- ${lang === 'en' ? 'SOLEMN BLESSING' : 'BENDICIÓN SOLEMNE'} ---`,
+      `--- ${isEn ? 'PREFACE' : 'PREFACIO'} ---`,
+      `${activePreface.titulo} · ${activePreface.subtitulo}`,
+      activePreface.texto,
+      '',
+      `--- ${isEn ? 'SOLEMN BLESSING' : 'BENDICIÓN SOLEMNE'} ---`,
       subsidy.bendicionSolemne.titulo,
-      ...subsidy.bendicionSolemne.invocaciones.map((inv) => `• ${inv} ℟. ${lang === 'en' ? 'Amen.' : 'Amén.'}`),
+      ...subsidy.bendicionSolemne.invocaciones.map((inv) => `• ${inv} ℟. ${isEn ? 'Amen.' : 'Amén.'}`),
+      `℣. ${activeDismissal.priest}  ℟. ${activeDismissal.assembly}`,
     ]
       .filter(Boolean)
       .join('\n');
@@ -217,118 +287,132 @@ export const SubsidioSolemneView: React.FC<SubsidioSolemneViewProps> = ({
     setTimeout(() => setCopied(false), 2500);
   };
 
-  const presets = lang === 'en' ? PARISH_PRESETS_EN : PARISH_PRESETS_ES;
+  const presets = isEn ? PARISH_PRESETS_EN : PARISH_PRESETS_ES;
+  const inputClass = `w-full px-1 py-1.5 bg-transparent border-b text-sm font-serif focus:outline-none transition ${
+    isVigiliaMode
+      ? 'border-[#E8C36A]/35 text-[#F6EBD4] placeholder:text-[#C8B99B]/60 focus:border-[#E8C36A]'
+      : 'border-[#B89758]/50 text-[#1A1A1A] placeholder:text-[#786D62]/65 focus:border-[#9E1B1B]'
+  }`;
 
   return (
     <div className="space-y-8 subsidio-solemne-root">
       {/* ===================================================================== */}
-      {/* PANEL DE PERSONALIZACIÓN DEL SUBSIDIO (OCULTO AL IMPRIMIR PDF)        */}
+      {/* BARRA EDITORIAL ABIERTA DE PERSONALIZACIÓN (SIN CAJA PESADA)          */}
       {/* ===================================================================== */}
-      <div className="print:hidden rounded-xl border border-[#D4AF37]/45 bg-[#F5F0E4]/95 dark:bg-[#1A171C] p-4 sm:p-5 space-y-4 font-sans shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D4AF37]/30 pb-3">
-          <div className="flex items-center gap-2">
-            <Sparkles size={16} className="text-[#9E1B1B]" />
-            <div>
-              <h3 className="text-[11px] font-cinzel font-bold uppercase tracking-[0.18em] text-[#9E1B1B]">
-                {lang === 'en' ? 'Solemn Liturgical Subsidy Studio' : 'Personalizar Subsidio Litúrgico Solemne'}
-              </h3>
-              <p className="text-[11px] text-[#5C544B]">
-                {lang === 'en'
-                  ? 'Customize your parish or chapel name, time, incense rubrics, and print/export to PDF.'
-                  : 'Escribe el nombre de tu parroquia o capilla, ajusta hora e incienso e imprime o guarda en PDF.'}
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2">
+      <div
+        className={`print:hidden pb-5 border-b space-y-4 ${
+          isVigiliaMode ? 'border-[#E8C36A]/25' : 'border-[#B89758]/40'
+        }`}
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="rubric text-[13.5px]">
+            {isEn
+              ? 'Personalize parish or chapel name, time, and ceremonial rubrics for print / PDF:'
+              : 'Personaliza el nombre de tu parroquia o capilla, hora y rúbricas ceremoniales para imprimir o exportar en PDF:'}
+          </p>
+          <div className="flex items-center gap-2 font-serif">
             <button
               type="button"
               onClick={handleCopySubsidy}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-[#9E1B1B]/35 text-[#9E1B1B] bg-white hover:bg-[#9E1B1B] hover:text-[#FAF8F5] transition cursor-pointer"
+              className={`inline-flex items-center gap-1.5 px-3 py-1 text-xs missal-small-caps border transition cursor-pointer ${
+                isVigiliaMode
+                  ? 'border-[#E8C36A]/55 text-[#F5DFAA] hover:bg-[#E8C36A] hover:text-[#16131A]'
+                  : 'border-[#9E1B1B] text-[#9E1B1B] hover:bg-[#9E1B1B] hover:text-[#FAF8F5]'
+              }`}
             >
-              {copied ? <Check size={13} /> : <Copy size={13} />}
-              <span>{copied ? (lang === 'en' ? 'Copied' : 'Copiado') : lang === 'en' ? 'Copy' : 'Copiar'}</span>
+              {copied ? <Check size={12} /> : <Copy size={12} />}
+              <span>{copied ? (isEn ? 'Copied' : 'Copiado') : isEn ? 'Copy' : 'Copiar'}</span>
             </button>
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#9E1B1B] hover:bg-[#7E1414] text-[#FAF8F5] shadow-sm transition cursor-pointer"
+              className={`inline-flex items-center gap-1.5 px-3 py-1 text-xs missal-small-caps border transition cursor-pointer ${
+                isVigiliaMode
+                  ? 'border-[#E8C36A] bg-[#E8C36A]/15 text-[#F5DFAA] hover:bg-[#E8C36A] hover:text-[#16131A]'
+                  : 'border-[#9E1B1B] bg-[#9E1B1B] text-[#FAF8F5] hover:bg-[#7E1414]'
+              }`}
             >
-              <Printer size={13} />
-              <span>{lang === 'en' ? 'Print / PDF' : 'Imprimir / PDF'}</span>
+              <Printer size={12} />
+              <span>{isEn ? 'Print / PDF' : 'Imprimir / PDF'}</span>
             </button>
           </div>
         </div>
 
         {/* Inputs Parroquia / Capilla · Ciudad · Hora */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
-          <div className="md:col-span-5 space-y-1">
-            <label className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#6E563B]">
-              <Church size={12} className="text-[#9E1B1B]" />
-              {lang === 'en' ? 'Parish or Chapel Name' : 'Nombre de la Parroquia o Capilla'}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
+          <div className="md:col-span-5 space-y-0.5">
+            <label className="rubric text-[12px] block">
+              {isEn ? 'Parish or Chapel' : 'Parroquia o Capilla'}
             </label>
             <input
               type="text"
               value={parishName}
               onChange={(e) => handleParishChange(e.target.value)}
-              placeholder={lang === 'en' ? 'e.g. St. Peter the Apostle Parish' : 'Ej. Parroquia San Pedro Apóstol'}
-              className="w-full px-3 py-2 rounded-lg text-sm bg-white border border-[#D9D1C3] text-[#1A1A1A] focus:outline-none focus:border-[#9E1B1B]"
+              placeholder={isEn ? 'St. Peter the Apostle Parish' : 'Parroquia San Pedro Apóstol'}
+              className={inputClass}
             />
           </div>
 
-          <div className="md:col-span-5 space-y-1">
-            <label className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#6E563B]">
-              <MapPin size={12} className="text-[#9E1B1B]" />
-              {lang === 'en' ? 'City / Archdiocese' : 'Ciudad / Arquidiócesis'}
+          <div className="md:col-span-5 space-y-0.5">
+            <label className="rubric text-[12px] block">
+              {isEn ? 'City / Archdiocese' : 'Ciudad / Arquidiócesis'}
             </label>
             <input
               type="text"
               value={cityOrDiocese}
               onChange={(e) => handlePlaceChange(e.target.value)}
-              placeholder={lang === 'en' ? 'e.g. Archdiocese of Monterrey' : 'Ej. Allende, N.L. · Arquidiócesis de Monterrey'}
-              className="w-full px-3 py-2 rounded-lg text-sm bg-white border border-[#D9D1C3] text-[#1A1A1A] focus:outline-none focus:border-[#9E1B1B]"
+              placeholder={isEn ? 'Archdiocese of Monterrey' : 'Allende, N.L. · Arquidiócesis de Monterrey'}
+              className={inputClass}
             />
           </div>
 
-          <div className="md:col-span-2 space-y-1">
-            <label className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#6E563B]">
-              <Clock size={12} className="text-[#9E1B1B]" />
-              {lang === 'en' ? 'Mass Time' : 'Hora'}
-            </label>
+          <div className="md:col-span-2 space-y-0.5">
+            <label className="rubric text-[12px] block">{isEn ? 'Mass Time' : 'Hora'}</label>
             <input
               type="text"
               value={massTime}
               onChange={(e) => handleTimeChange(e.target.value)}
               placeholder="12:00 p.m."
-              className="w-full px-3 py-2 rounded-lg text-sm bg-white border border-[#D9D1C3] text-[#1A1A1A] focus:outline-none focus:border-[#9E1B1B]"
+              className={inputClass}
             />
           </div>
         </div>
 
-        {/* Presets rápidos de capillas / parroquias */}
-        <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-          <span className="text-[#786D62] font-semibold mr-1">
-            {lang === 'en' ? 'Quick fill:' : 'Acceso rápido:'}
+        {/* Acceso rápido de capillas en tipografía editorial limpia */}
+        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13px] font-serif">
+          <span className="rubric text-[12.5px]">
+            {isEn ? 'Quick select:' : 'Acceso rápido:'}
           </span>
-          {presets.map((preset) => (
-            <button
-              key={preset}
-              type="button"
-              onClick={() => handleParishChange(preset)}
-              className={`px-2.5 py-1 rounded-full border transition cursor-pointer ${
-                effectiveParish === preset
-                  ? 'bg-[#9E1B1B] text-white border-[#9E1B1B] font-semibold'
-                  : 'bg-white/80 text-[#5C544B] border-[#D9D1C3] hover:border-[#9E1B1B]/60'
-              }`}
-            >
-              {preset}
-            </button>
-          ))}
+          {presets.map((preset, idx) => {
+            const active = effectiveParish === preset;
+            return (
+              <React.Fragment key={preset}>
+                <button
+                  type="button"
+                  onClick={() => handleParishChange(preset)}
+                  className={`italic transition cursor-pointer ${
+                    active
+                      ? isVigiliaMode
+                        ? 'text-[#F5DFAA] font-bold underline decoration-[#E8C36A] underline-offset-4'
+                        : 'text-[#9E1B1B] font-bold underline decoration-[#9E1B1B] underline-offset-4'
+                      : isVigiliaMode
+                        ? 'text-[#C8B99B] hover:text-[#FFF7E2]'
+                        : 'text-[#6E6357] hover:text-[#9E1B1B]'
+                  }`}
+                >
+                  {preset}
+                </button>
+                {idx < presets.length - 1 && (
+                  <span className="text-[#B89758]/60" aria-hidden="true">·</span>
+                )}
+              </React.Fragment>
+            );
+          })}
         </div>
 
-        {/* Switches ceremoniales */}
-        <div className="flex flex-wrap items-center gap-4 pt-1 border-t border-[#D4AF37]/25 text-xs text-[#3A332C]">
-          <label className="inline-flex items-center gap-2 cursor-pointer">
+        {/* Opciones ceremoniales discretas */}
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 pt-1 text-[13.5px] font-serif">
+          <label className="inline-flex items-center gap-1.5 cursor-pointer">
             <input
               type="checkbox"
               checked={useIncense}
@@ -336,28 +420,32 @@ export const SubsidioSolemneView: React.FC<SubsidioSolemneViewProps> = ({
               className="accent-[#9E1B1B]"
             />
             <Flame size={13} className="text-[#B89758]" />
-            <span>{lang === 'en' ? 'Incense Rubrics (GIRM 276)' : 'Rúbricas de Incienso (IGMR 276)'}</span>
+            <span className="priest-voice text-[13.5px]">
+              {isEn ? 'Incense Rubrics (GIRM 276)' : 'Rúbricas de Incienso (IGMR 276)'}
+            </span>
           </label>
 
-          <label className="inline-flex items-center gap-2 cursor-pointer">
+          <label className="inline-flex items-center gap-1.5 cursor-pointer">
             <input
               type="checkbox"
               checked={showMoniciones}
               onChange={(e) => setShowMoniciones(e.target.checked)}
               className="accent-[#9E1B1B]"
             />
-            <span>{lang === 'en' ? 'Commentator Introductions' : 'Moniciones del Monitor'}</span>
+            <span className="priest-voice text-[13.5px]">
+              {isEn ? 'Commentator Introductions' : 'Moniciones del Monitor'}
+            </span>
           </label>
 
-          {day.reflexion_homiletica && day.reflexion_homiletica.length > 0 && lang === 'es' && (
-            <label className="inline-flex items-center gap-2 cursor-pointer">
+          {day.reflexion_homiletica && day.reflexion_homiletica.length > 0 && !isEn && (
+            <label className="inline-flex items-center gap-1.5 cursor-pointer">
               <input
                 type="checkbox"
                 checked={showHomilyDraft}
                 onChange={(e) => setShowHomilyDraft(e.target.checked)}
                 className="accent-[#9E1B1B]"
               />
-              <span>Incluir Reflexión Homilética</span>
+              <span className="priest-voice text-[13.5px]">Incluir Reflexión Homilética</span>
             </label>
           )}
         </div>
@@ -366,7 +454,11 @@ export const SubsidioSolemneView: React.FC<SubsidioSolemneViewProps> = ({
       {/* ===================================================================== */}
       {/* PORTADA / CABECERA EDITORIAL DEL SUBSIDIO SOLEMNE                     */}
       {/* ===================================================================== */}
-      <header className="text-center space-y-3 pb-6 border-b border-[#B89758]/40">
+      <header
+        className={`text-center space-y-2.5 pb-6 border-b ${
+          isVigiliaMode ? 'border-[#E8C36A]/25' : 'border-[#B89758]/40'
+        }`}
+      >
         <img
           src="/logos/liturgiapro-isotipo.webp"
           alt="Liturgia PRO"
@@ -375,21 +467,25 @@ export const SubsidioSolemneView: React.FC<SubsidioSolemneViewProps> = ({
         <p className="font-cinzel text-[11px] sm:text-xs font-bold uppercase tracking-[0.22em] text-[#9E1B1B]">
           ✠ {effectiveParish}
         </p>
-        <p className="text-xs font-sans uppercase tracking-[0.18em] text-[#6E6357]">
+        <p className="text-xs font-serif italic text-[#786D62]">
           {effectivePlace}
         </p>
-        <p className="text-xs font-cinzel uppercase tracking-[0.2em] text-[#8A6D3B] pt-1">
+        <p className="text-xs font-cinzel uppercase tracking-[0.18em] text-[#8A6D3B] pt-0.5">
           {readableDate} {massTime ? `· ${massTime}` : ''}
         </p>
-        <h2 className="font-cinzel-decorative text-2xl sm:text-3xl font-bold text-[#1A1A1A] leading-tight pt-1">
+        <h2
+          className={`font-cinzel-decorative text-2xl sm:text-3xl font-bold leading-tight pt-1 ${
+            isVigiliaMode ? 'text-[#F6EBD4]' : 'text-[#1A1A1A]'
+          }`}
+        >
           {day.titulo_celebracion || day.celebracion}
         </h2>
-        <p className="text-xs font-sans font-semibold uppercase tracking-[0.16em] text-[#9E1B1B]">
-          {lang === 'en' ? solemnInfo.badgeEn : solemnInfo.badgeEs} ·{' '}
-          {lang === 'en' ? `Vestments: ${translateColorEn(day.color)}` : `Ornamentos: ${day.color}`} ·{' '}
-          {lang === 'en' ? `Cycle ${day.ciclo || 'B'}` : `Ciclo ${day.ciclo || 'B'}`}
+        <p className="text-xs font-cinzel font-semibold uppercase tracking-[0.15em] text-[#9E1B1B]">
+          {isEn ? solemnInfo.badgeEn : solemnInfo.badgeEs} ·{' '}
+          {isEn ? `Vestments: ${translateColorEn(day.color)}` : `Ornamentos: ${day.color}`} ·{' '}
+          {isEn ? `Cycle ${day.ciclo || 'B'}` : `Ciclo ${day.ciclo || 'B'}`}
         </p>
-        <p className="rubric text-[14.5px] leading-relaxed max-w-xl mx-auto pt-2 text-left sm:text-center">
+        <p className="rubric text-[14.5px] leading-relaxed max-w-xl mx-auto pt-1.5 text-left sm:text-center">
           {subsidy.notaLiturgica}
         </p>
       </header>
@@ -400,18 +496,18 @@ export const SubsidioSolemneView: React.FC<SubsidioSolemneViewProps> = ({
       <section className="space-y-5">
         <MissalDivider
           symbol="✠"
-          label={lang === 'en' ? 'I. Introductory Rites' : 'I. Ritos Iniciales'}
+          label={isEn ? 'I. Introductory Rites' : 'I. Ritos Iniciales'}
           vigilia={isVigiliaMode}
         />
 
         {showMoniciones && (
           <div className="space-y-1.5 pl-3.5 border-l-2 border-[#B89758]/70">
             <p className="rubric text-[13.5px]">
-              {lang === 'en'
+              {isEn
                 ? 'Entrance Commentary (Commentator, before the entrance procession):'
                 : 'Monición de entrada (El monitor, antes de iniciar la procesión):'}
             </p>
-            <p className="font-serif italic text-[17.5px] leading-relaxed text-[#2D2926]">
+            <p className="priest-voice italic text-[17.5px] leading-relaxed">
               {subsidy.monicionEntrada}
             </p>
           </div>
@@ -419,8 +515,8 @@ export const SubsidioSolemneView: React.FC<SubsidioSolemneViewProps> = ({
 
         {useIncense && (
           <p className="rubric text-[14.5px]">
-            {lang === 'en'
-              ? 'Standing. Preceded by the thurifer with smoking thurible and the cross-bearer with acolytes carrying lighted candles, the celebrant proceeds to the altar, reverences it with a kiss, and incenses the cross and the altar.'
+            {isEn
+              ? 'Standing. Preceded by the thurifer with smoking thurible and the cross-bearer with acolytes carrying lighted candles, the celebrant proceeds to the altar, reverences it with a kiss, and incenses the cross and the altar (GIRM 123).'
               : 'De pie. Precedido por el turiferario con el incienso humeante, la cruz procesional y los ciriales, el sacerdote llega al altar, lo venera con un beso e inciensa la cruz y el altar (IGMR 123).'}
           </p>
         )}
@@ -428,16 +524,16 @@ export const SubsidioSolemneView: React.FC<SubsidioSolemneViewProps> = ({
         {day.antifona_entrada && (
           <div className="space-y-1.5">
             <p className="missal-small-caps text-xs font-semibold text-[#9E1B1B]">
-              {lang === 'en' ? 'Entrance Antiphon' : 'Antífona de Entrada'}
+              {isEn ? 'Entrance Antiphon' : 'Antífona de Entrada'}
             </p>
-            <MissalParagraph text={day.antifona_entrada} className="font-serif italic text-[18.5px] leading-relaxed" />
+            <MissalParagraph text={day.antifona_entrada} className="priest-voice italic text-[18.5px] leading-relaxed" />
           </div>
         )}
 
-        {/* Señal de la Cruz y Saludo Solemne */}
+        {/* Señal de la Cruz y Saludo Solemne con selector discreto */}
         <div className="space-y-2.5 pt-2">
           <p className="rubric text-[14.5px]">
-            {lang === 'en'
+            {isEn
               ? 'Standing. When the Entrance Chant is concluded, the Priest and the faithful sign themselves with the Sign of the Cross:'
               : 'De pie. Terminado el canto de entrada, el sacerdote y los fieles se santiguan:'}
           </p>
@@ -445,69 +541,190 @@ export const SubsidioSolemneView: React.FC<SubsidioSolemneViewProps> = ({
             <span className="rubric mr-1.5 not-italic">℣.</span>
             <RubricatedText
               text={
-                lang === 'en'
-                  ? '✠ In the name of the Father, and of the Son, and of the Holy Spirit.'
-                  : '✠ En el nombre del Padre, y del Hijo, y del Espíritu Santo.'
+                isEn
+                  ? 'In the name of the Father, and of the Son, ✠ and of the Holy Spirit.'
+                  : 'En el nombre del Padre, y del Hijo, ✠ y del Espíritu Santo.'
               }
             />
           </p>
           <p className="assembly-response pl-4">
             <span className="rubric mr-1.5 not-italic">℟.</span>
-            {lang === 'en' ? 'Amen.' : 'Amén.'}
+            {isEn ? 'Amen.' : 'Amén.'}
           </p>
-          <p className="rubric text-[14.5px] pt-1">
-            {lang === 'en'
-              ? 'Then the Priest, extending his hands, greets the people:'
-              : 'Enseguida el celebrante extiende las manos y saluda solemnemente a la asamblea:'}
-          </p>
+
+          <div className="flex flex-wrap items-baseline justify-between gap-2 pt-1">
+            <p className="rubric text-[14.5px]">
+              {isEn
+                ? `Extending his hands, the Priest greets the people (${activeGreeting.label}):`
+                : `Extendiendo las manos, el sacerdote saluda a la asamblea (${activeGreeting.label}):`}
+            </p>
+            {greetingOptions.length > 1 && (
+              <button
+                type="button"
+                onClick={() => setGreetingIdx((v) => (v + 1) % greetingOptions.length)}
+                className="print:hidden rubric text-xs underline decoration-[#9E1B1B]/45 underline-offset-4 hover:opacity-75 cursor-pointer"
+              >
+                {isEn ? '· other formula' : '· otra fórmula'}
+              </button>
+            )}
+          </div>
           <p className="priest-voice">
             <span className="rubric mr-1.5 not-italic">℣.</span>
-            {subsidy.saludoSolemne}
+            {activeGreeting.text}
           </p>
           <p className="assembly-response pl-4">
             <span className="rubric mr-1.5 not-italic">℟.</span>
-            {lang === 'en' ? 'And with your spirit.' : 'Y con tu espíritu.'}
+            {isEn ? 'And with your spirit.' : 'Y con tu espíritu.'}
           </p>
         </div>
 
-        {/* Acto Penitencial Solemne con Tropos Propios (3ª Forma) */}
+        {/* Acto Penitencial (3ª Forma Solemne por defecto, alternable I · II · III) */}
         <div className="space-y-3 pt-2">
-          <p className="missal-small-caps text-sm font-semibold text-[#9E1B1B]">
-            {lang === 'en' ? 'Penitential Act (Solemn Tropes · Form C)' : 'Acto Penitencial Solemne (3ª Forma con Tropos)'}
-          </p>
-          <MissalParagraph text={subsidy.introduccionPenitencial} className="priest-voice missal-prose" />
-          <p className="rubric text-[14px]">
-            {lang === 'en'
-              ? 'A brief pause for silence follows. Then the Priest, or a Deacon or another minister, makes the following invocations:'
-              : 'Se guarda un breve silencio. Luego el sacerdote, o un ministro, proclama las invocaciones propias:'}
-          </p>
-          <div className="space-y-2.5 pl-1">
-            {subsidy.troposPenitenciales.map((trope, idx) => (
-              <div key={idx} className="space-y-0.5">
-                <p className="priest-voice">
-                  <span className="rubric mr-1.5 not-italic">℣.</span>
-                  {trope.invocacion}
-                </p>
-                <p className="assembly-response pl-4">
-                  <span className="rubric mr-1.5 not-italic">℟.</span>
-                  {trope.respuesta}
-                </p>
-              </div>
-            ))}
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <p className="missal-small-caps text-sm font-semibold text-[#9E1B1B]">
+              {penitentialMode === 'forma3'
+                ? isEn
+                  ? 'Penitential Act · Form C (Solemn Tropes)'
+                  : 'Acto Penitencial Solemne · 3.ª Forma (Tropos)'
+                : penitentialMode === 'forma1'
+                  ? isEn
+                    ? 'Penitential Act · Form A (Confiteor)'
+                    : 'Acto Penitencial · 1.ª Forma (Yo confieso)'
+                  : isEn
+                    ? 'Penitential Act · Form B (Dialogue)'
+                    : 'Acto Penitencial · 2.ª Forma (Diálogo)'}
+            </p>
+            <button
+              type="button"
+              onClick={() =>
+                setPenitentialMode((m) =>
+                  m === 'forma3' ? 'forma1' : m === 'forma1' ? 'forma2' : 'forma3'
+                )
+              }
+              className="print:hidden rubric text-xs underline decoration-[#9E1B1B]/45 underline-offset-4 hover:opacity-75 cursor-pointer"
+            >
+              {isEn ? '· other form' : '· otra forma'}
+            </button>
           </div>
+
+          <MissalParagraph text={subsidy.introduccionPenitencial} className="priest-voice missal-prose" />
+
+          {penitentialMode === 'forma3' && (
+            <>
+              <p className="rubric text-[14px]">
+                {isEn
+                  ? 'A brief pause for silence follows. Then the Priest, or a Deacon or another minister, makes the invocations (integrates the Kyrie):'
+                  : 'Se guarda un breve silencio. Luego el sacerdote, o un ministro, proclama las invocaciones propias (integra el Señor, ten piedad):'}
+              </p>
+              <div className="space-y-2.5 pl-1">
+                {subsidy.troposPenitenciales.map((trope, idx) => (
+                  <div key={idx} className="space-y-0.5">
+                    <p className="priest-voice">
+                      <span className="rubric mr-1.5 not-italic">℣.</span>
+                      {trope.invocacion}
+                    </p>
+                    <p className="assembly-response pl-4">
+                      <span className="rubric mr-1.5 not-italic">℟.</span>
+                      {trope.respuesta}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
+
+          {penitentialMode === 'forma1' && (
+            <div className="space-y-2 pl-1">
+              <p className="rubric text-[14px]">
+                {isEn
+                  ? 'A brief pause for silence follows. Then all recite together:'
+                  : 'Se hace una breve pausa en silencio. Después, todos dicen a una voz:'}
+              </p>
+              <p className="assembly-response leading-[1.7]">
+                {isEn
+                  ? 'I confess to almighty God and to you, my brothers and sisters, that I have greatly sinned, in my thoughts and in my words, in what I have done and in what I have failed to do,'
+                  : 'Yo confieso ante Dios todopoderoso y ante ustedes, hermanos, que he pecado mucho de pensamiento, palabra, obra y omisión.'}
+              </p>
+              <p className="rubric text-[14px]">
+                {isEn ? 'And, striking their breast, they say:' : 'Golpeándose el pecho, dicen:'}
+              </p>
+              <p className="assembly-response leading-[1.7]">
+                {isEn
+                  ? 'through my fault, through my fault, through my most grievous fault;'
+                  : 'Por mi culpa, por mi culpa, por mi gran culpa.'}
+              </p>
+              <p className="assembly-response leading-[1.7]">
+                {isEn
+                  ? 'therefore I ask blessed Mary ever-Virgin, all the Angels and Saints, and you, my brothers and sisters, to pray for me to the Lord our God.'
+                  : 'Por eso ruego a santa María, siempre Virgen, a los ángeles, a los santos y a ustedes, hermanos, que intercedan por mí ante Dios, nuestro Señor.'}
+              </p>
+            </div>
+          )}
+
+          {penitentialMode === 'forma2' && (
+            <div className="space-y-2 pl-1">
+              <p className="rubric text-[14px]">
+                {isEn ? 'A brief pause for silence follows. Then:' : 'Se hace una breve pausa en silencio. Después:'}
+              </p>
+              <p className="priest-voice">
+                <span className="rubric mr-1.5 not-italic">℣.</span>
+                {isEn ? 'Have mercy on us, O Lord.' : 'Señor, ten misericordia de nosotros.'}
+              </p>
+              <p className="assembly-response pl-4">
+                <span className="rubric mr-1.5 not-italic">℟.</span>
+                {isEn ? 'For we have sinned against you.' : 'Porque hemos pecado contra ti.'}
+              </p>
+              <p className="priest-voice">
+                <span className="rubric mr-1.5 not-italic">℣.</span>
+                {isEn ? 'Show us, O Lord, your mercy.' : 'Muéstranos, Señor, tu misericordia.'}
+              </p>
+              <p className="assembly-response pl-4">
+                <span className="rubric mr-1.5 not-italic">℟.</span>
+                {isEn ? 'And grant us your salvation.' : 'Y danos tu salvación.'}
+              </p>
+            </div>
+          )}
+
           <p className="rubric text-[14px] pt-1">
-            {lang === 'en' ? 'The absolution by the Priest follows:' : 'El sacerdote concluye con la absolución:'}
+            {isEn ? 'The absolution by the Priest follows:' : 'El sacerdote concluye con la absolución:'}
           </p>
           <p className="priest-voice">
             <span className="rubric mr-1.5 not-italic">℣.</span>
-            {lang === 'en'
+            {isEn
               ? 'May almighty God have mercy on us, forgive us our sins, and bring us to everlasting life.'
               : 'Dios todopoderoso tenga misericordia de nosotros, perdone nuestros pecados y nos lleve a la vida eterna.'}
           </p>
           <p className="assembly-response pl-4">
             <span className="rubric mr-1.5 not-italic">℟.</span>
-            {lang === 'en' ? 'Amen.' : 'Amén.'}
+            {isEn ? 'Amen.' : 'Amén.'}
           </p>
+
+          {/* Kyrie (solo en Forma I y Forma II; en Forma III ya está integrado — IGMR 52) */}
+          {penitentialMode !== 'forma3' && (
+            <div className="space-y-1.5 pt-2 pl-1">
+              <p className="missal-small-caps text-xs font-semibold text-[#9E1B1B]">
+                {isEn ? 'Kyrie, Eleison' : 'Señor, ten piedad (Kyrie)'}
+              </p>
+              <p className="priest-voice">
+                <span className="rubric mr-1.5 not-italic">℣.</span>
+                {isEn ? 'Lord, have mercy.' : 'Señor, ten piedad.'}{' '}
+                <span className="rubric mx-1 not-italic">℟.</span>
+                <span className="font-semibold">{isEn ? 'Lord, have mercy.' : 'Señor, ten piedad.'}</span>
+              </p>
+              <p className="priest-voice">
+                <span className="rubric mr-1.5 not-italic">℣.</span>
+                {isEn ? 'Christ, have mercy.' : 'Cristo, ten piedad.'}{' '}
+                <span className="rubric mx-1 not-italic">℟.</span>
+                <span className="font-semibold">{isEn ? 'Christ, have mercy.' : 'Cristo, ten piedad.'}</span>
+              </p>
+              <p className="priest-voice">
+                <span className="rubric mr-1.5 not-italic">℣.</span>
+                {isEn ? 'Lord, have mercy.' : 'Señor, ten piedad.'}{' '}
+                <span className="rubric mx-1 not-italic">℟.</span>
+                <span className="font-semibold">{isEn ? 'Lord, have mercy.' : 'Señor, ten piedad.'}</span>
+              </p>
+            </div>
+          )}
         </div>
 
         {/* Calenda de Navidad (solo 24 y 25 de diciembre) */}
@@ -520,12 +737,19 @@ export const SubsidioSolemneView: React.FC<SubsidioSolemneViewProps> = ({
               {subsidy.calendaNavidad.subtitulo}
             </p>
             <p className="rubric text-[14px]">{subsidy.calendaNavidad.rubrica}</p>
-            <div className="space-y-2.5 font-serif text-[18px] leading-[1.72] text-[#1A1A1A]">
+            <div className="space-y-2.5 font-serif text-[18px] leading-[1.72]">
               {subsidy.calendaNavidad.parrafos.map((par, i) =>
                 i === 0 ? (
                   <MissalParagraph key={i} text={par} className="priest-voice missal-prose" />
                 ) : (
-                  <p key={i} className={i === subsidy.calendaNavidad!.parrafos.length - 1 ? 'font-semibold text-[#9E1B1B]' : ''}>
+                  <p
+                    key={i}
+                    className={
+                      i === subsidy.calendaNavidad!.parrafos.length - 1
+                        ? 'font-semibold text-[#9E1B1B]'
+                        : 'priest-voice'
+                    }
+                  >
                     {par}
                   </p>
                 )
@@ -540,16 +764,16 @@ export const SubsidioSolemneView: React.FC<SubsidioSolemneViewProps> = ({
           <div className="space-y-2.5 pt-2">
             <MissalDivider
               symbol="❖"
-              label={lang === 'en' ? 'Gloria in Excelsis' : 'Himno del Gloria'}
+              label={isEn ? 'Gloria in Excelsis' : 'Himno del Gloria'}
               vigilia={isVigiliaMode}
             />
             <p className="rubric text-[14px]">
-              {lang === 'en'
+              {isEn
                 ? 'Standing. Intoned solemnly by the Priest or choir:'
                 : 'De pie. Se canta o se recita solemnemente el himno del Gloria:'}
             </p>
-            <p className="priest-voice whitespace-pre-line leading-[1.72]">
-              {lang === 'en'
+            <p className="assembly-response whitespace-pre-line leading-[1.72]">
+              {isEn
                 ? `Glory to God in the highest,\nand on earth peace to people of good will.\nWe praise you, we bless you,\nwe adore you, we glorify you,\nwe give you thanks for your great glory,\nLord God, heavenly King, O God, almighty Father.\n\nLord Jesus Christ, Only Begotten Son,\nLord God, Lamb of God, Son of the Father,\nyou take away the sins of the world, have mercy on us;\nyou take away the sins of the world, receive our prayer;\nyou are seated at the right hand of the Father, have mercy on us.\n\nFor you alone are the Holy One,\nyou alone are the Lord,\nyou alone are the Most High, Jesus Christ,\nwith the Holy Spirit, in the glory of God the Father. Amen.`
                 : `Gloria a Dios en el cielo,\ny en la tierra paz a los hombres que ama el Señor.\nPor tu inmensa gloria te alabamos, te bendecimos,\nte adoramos, te glorificamos, te damos gracias,\nSeñor Dios, Rey celestial, Dios Padre todopoderoso.\n\nSeñor, Hijo único, Jesucristo;\nSeñor Dios, Cordero de Dios, Hijo del Padre;\ntú que quitas el pecado del mundo, ten piedad de nosotros;\ntú que quitas el pecado del mundo, atiende nuestra súplica;\ntú que estás sentado a la derecha del Padre, ten piedad de nosotros;\n\nporque sólo tú eres Santo, sólo tú Señor,\nsólo tú Altísimo, Jesucristo,\ncon el Espíritu Santo en la gloria de Dios Padre. Amén.`}
             </p>
@@ -560,17 +784,17 @@ export const SubsidioSolemneView: React.FC<SubsidioSolemneViewProps> = ({
         {day.oracion_colecta && (
           <div className="space-y-2.5 pt-2">
             <p className="missal-small-caps text-sm font-semibold text-[#9E1B1B]">
-              {lang === 'en' ? 'Collect' : 'Oración Colecta'}
+              {isEn ? 'Collect' : 'Oración Colecta'}
             </p>
             <p className="rubric text-[14px]">
-              {lang === 'en'
+              {isEn
                 ? 'With hands joined, the Priest says: Let us pray. All pray in silence with the Priest for a while. Then the Priest, with hands extended, says the Collect:'
                 : 'El sacerdote, con las manos juntas, dice: Oremos. Todos oran en silencio unos momentos. Después, con las manos extendidas, dice:'}
             </p>
             <MissalParagraph text={day.oracion_colecta} className="priest-voice missal-prose" />
             <p className="assembly-response pl-4">
               <span className="rubric mr-1.5 not-italic">℟.</span>
-              {lang === 'en' ? 'Amen.' : 'Amén.'}
+              {isEn ? 'Amen.' : 'Amén.'}
             </p>
           </div>
         )}
@@ -582,7 +806,7 @@ export const SubsidioSolemneView: React.FC<SubsidioSolemneViewProps> = ({
       <section className="space-y-6">
         <MissalDivider
           symbol="❖"
-          label={lang === 'en' ? 'II. Liturgy of the Word' : 'II. Liturgia de la Palabra'}
+          label={isEn ? 'II. Liturgy of the Word' : 'II. Liturgia de la Palabra'}
           vigilia={isVigiliaMode}
         />
 
@@ -592,19 +816,19 @@ export const SubsidioSolemneView: React.FC<SubsidioSolemneViewProps> = ({
             {showMoniciones && (
               <div className="space-y-1 pl-3.5 border-l-2 border-[#B89758]/70">
                 <p className="rubric text-[13.5px]">
-                  {lang === 'en' ? 'Introduction to the First Reading (Seated):' : 'Monición a la Primera Lectura (Sentados):'}
+                  {isEn ? 'Introduction to the First Reading (Seated):' : 'Monición a la Primera Lectura (Sentados):'}
                 </p>
-                <p className="font-serif italic text-[17px] leading-relaxed text-[#2D2926]">
+                <p className="priest-voice italic text-[17px] leading-relaxed">
                   {subsidy.monicionPrimeraLectura}
                 </p>
               </div>
             )}
             <div className="space-y-0.5">
               <p className="missal-small-caps text-sm font-semibold text-[#9E1B1B]">
-                {lang === 'en' ? 'First Reading' : 'Primera Lectura'}
+                {isEn ? 'First Reading' : 'Primera Lectura'}
               </p>
               <p className="rubric text-[15px]">
-                {lang === 'en'
+                {isEn
                   ? `A reading from ${p.primera_lectura.cita}`
                   : `${getLectionaryIntroduction(p.primera_lectura.cita, 'primera')} · ${extractCleanCitation(p.primera_lectura.cita)}`}
               </p>
@@ -616,11 +840,11 @@ export const SubsidioSolemneView: React.FC<SubsidioSolemneViewProps> = ({
             <div className="flex flex-wrap gap-x-4 text-[17.5px]">
               <p className="priest-voice">
                 <span className="rubric mr-1.5 not-italic">℣.</span>
-                {lang === 'en' ? 'The word of the Lord.' : 'Palabra de Dios.'}
+                {isEn ? 'The word of the Lord.' : 'Palabra de Dios.'}
               </p>
               <p className="assembly-response">
                 <span className="rubric mr-1.5 not-italic">℟.</span>
-                {lang === 'en' ? 'Thanks be to God.' : 'Te alabamos, Señor.'}
+                {isEn ? 'Thanks be to God.' : 'Te alabamos, Señor.'}
               </p>
             </div>
           </div>
@@ -631,7 +855,7 @@ export const SubsidioSolemneView: React.FC<SubsidioSolemneViewProps> = ({
           <div className="space-y-3 pt-2">
             <div className="space-y-0.5">
               <p className="missal-small-caps text-sm font-semibold text-[#9E1B1B]">
-                {lang === 'en' ? 'Responsorial Psalm' : 'Salmo Responsorial'}
+                {isEn ? 'Responsorial Psalm' : 'Salmo Responsorial'}
               </p>
               <p className="rubric text-[14.5px]">{p.salmo_responsorial.cita}</p>
             </div>
@@ -658,19 +882,19 @@ export const SubsidioSolemneView: React.FC<SubsidioSolemneViewProps> = ({
             {showMoniciones && (
               <div className="space-y-1 pl-3.5 border-l-2 border-[#B89758]/70">
                 <p className="rubric text-[13.5px]">
-                  {lang === 'en' ? 'Introduction to the Second Reading (Seated):' : 'Monición a la Segunda Lectura (Sentados):'}
+                  {isEn ? 'Introduction to the Second Reading (Seated):' : 'Monición a la Segunda Lectura (Sentados):'}
                 </p>
-                <p className="font-serif italic text-[17px] leading-relaxed text-[#2D2926]">
+                <p className="priest-voice italic text-[17px] leading-relaxed">
                   {subsidy.monicionSegundaLectura}
                 </p>
               </div>
             )}
             <div className="space-y-0.5">
               <p className="missal-small-caps text-sm font-semibold text-[#9E1B1B]">
-                {lang === 'en' ? 'Second Reading' : 'Segunda Lectura'}
+                {isEn ? 'Second Reading' : 'Segunda Lectura'}
               </p>
               <p className="rubric text-[15px]">
-                {lang === 'en'
+                {isEn
                   ? `A reading from ${p.segunda_lectura.cita}`
                   : `${getLectionaryIntroduction(p.segunda_lectura.cita, 'segunda')} · ${extractCleanCitation(p.segunda_lectura.cita)}`}
               </p>
@@ -682,11 +906,11 @@ export const SubsidioSolemneView: React.FC<SubsidioSolemneViewProps> = ({
             <div className="flex flex-wrap gap-x-4 text-[17.5px]">
               <p className="priest-voice">
                 <span className="rubric mr-1.5 not-italic">℣.</span>
-                {lang === 'en' ? 'The word of the Lord.' : 'Palabra de Dios.'}
+                {isEn ? 'The word of the Lord.' : 'Palabra de Dios.'}
               </p>
               <p className="assembly-response">
                 <span className="rubric mr-1.5 not-italic">℟.</span>
-                {lang === 'en' ? 'Thanks be to God.' : 'Te alabamos, Señor.'}
+                {isEn ? 'Thanks be to God.' : 'Te alabamos, Señor.'}
               </p>
             </div>
           </div>
@@ -698,9 +922,9 @@ export const SubsidioSolemneView: React.FC<SubsidioSolemneViewProps> = ({
             {showMoniciones && (
               <div className="space-y-1 pl-3.5 border-l-2 border-[#B89758]/70">
                 <p className="rubric text-[13.5px]">
-                  {lang === 'en' ? 'Introduction to the Gospel:' : 'Monición al Santo Evangelio:'}
+                  {isEn ? 'Introduction to the Gospel:' : 'Monición al Santo Evangelio:'}
                 </p>
-                <p className="font-serif italic text-[17px] leading-relaxed text-[#2D2926]">
+                <p className="priest-voice italic text-[17px] leading-relaxed">
                   {subsidy.monicionEvangelio}
                 </p>
               </div>
@@ -708,7 +932,7 @@ export const SubsidioSolemneView: React.FC<SubsidioSolemneViewProps> = ({
 
             {useIncense && (
               <p className="rubric text-[14px]">
-                {lang === 'en'
+                {isEn
                   ? 'Standing. While the Alleluia is sung, the Priest puts incense into the thurible and blesses it. The Book of the Gospels is carried in procession to the ambo accompanied by lighted candles and incense (GIRM 131–133).'
                   : 'De pie. Mientras se canta la aclamación, el sacerdote impone y bendice el incienso; el Evangeliario es llevado en procesión al ambón acompañado de ciriales e incienso (IGMR 131–133).'}
               </p>
@@ -717,14 +941,14 @@ export const SubsidioSolemneView: React.FC<SubsidioSolemneViewProps> = ({
             {gospelAcclamation && (
               <div className="space-y-1">
                 <p className="missal-small-caps text-xs font-semibold text-[#9E1B1B]">
-                  {lang === 'en' ? 'Gospel Acclamation' : 'Aclamación antes del Evangelio'}
+                  {isEn ? 'Gospel Acclamation' : 'Aclamación antes del Evangelio'}
                 </p>
                 <p className="rubric text-[16px]">
                   <span className="not-italic font-semibold mr-1">℟.</span>
                   {gospelAcclamation.refrainOpen}
                 </p>
                 {gospelAcclamation.verse && (
-                  <p className="font-serif italic text-[17px] text-[#2D2926] pl-4">{gospelAcclamation.verse}</p>
+                  <p className="priest-voice italic text-[17px] pl-4">{gospelAcclamation.verse}</p>
                 )}
                 <p className="rubric text-[16px]">
                   <span className="not-italic font-semibold mr-1">℟.</span>
@@ -733,14 +957,28 @@ export const SubsidioSolemneView: React.FC<SubsidioSolemneViewProps> = ({
               </div>
             )}
 
+            {/* Oración privada antes del Evangelio */}
+            <div className="space-y-1 pl-3 border-l border-[#9E1B1B]/40">
+              <p className="rubric text-[13.5px]">
+                {isEn
+                  ? 'Bowing profoundly before the altar, the Priest says quietly:'
+                  : 'Inclinado profundamente ante el altar, el sacerdote dice en secreto:'}
+              </p>
+              <p className="priest-voice italic text-[16.5px]">
+                {isEn
+                  ? 'Cleanse my heart and my lips, almighty God, that I may worthily proclaim your holy Gospel.'
+                  : 'Purifica mi corazón y mis labios, Dios todopoderoso, para que anuncie dignamente tu Evangelio.'}
+              </p>
+            </div>
+
             <MissalDivider
               symbol="✠"
-              label={lang === 'en' ? 'Holy Gospel' : 'Santo Evangelio'}
+              label={isEn ? 'Holy Gospel' : 'Santo Evangelio'}
               vigilia={isVigiliaMode}
             />
 
             <p className="rubric text-[15px] text-center">
-              {lang === 'en'
+              {isEn
                 ? p.evangelio.cita
                 : `${getLectionaryIntroduction(p.evangelio.cita, 'evangelio')} · ${extractCleanCitation(p.evangelio.cita)}`}
             </p>
@@ -749,15 +987,15 @@ export const SubsidioSolemneView: React.FC<SubsidioSolemneViewProps> = ({
               <div className="flex flex-wrap gap-x-4">
                 <p className="priest-voice">
                   <span className="rubric mr-1.5 not-italic">℣.</span>
-                  {lang === 'en' ? 'The Lord be with you.' : 'El Señor esté con ustedes.'}
+                  {isEn ? 'The Lord be with you.' : 'El Señor esté con ustedes.'}
                 </p>
                 <p className="assembly-response">
                   <span className="rubric mr-1.5 not-italic">℟.</span>
-                  {lang === 'en' ? 'And with your spirit.' : 'Y con tu espíritu.'}
+                  {isEn ? 'And with your spirit.' : 'Y con tu espíritu.'}
                 </p>
               </div>
               <p className="rubric text-[13.5px]">
-                {lang === 'en'
+                {isEn
                   ? 'He signs the book and himself on the forehead, lips, and breast:'
                   : 'Signa el libro y se signa a sí mismo en la frente, en los labios y en el pecho:'}
               </p>
@@ -765,7 +1003,7 @@ export const SubsidioSolemneView: React.FC<SubsidioSolemneViewProps> = ({
                 <span className="rubric mr-1.5 not-italic">℣.</span>
                 <RubricatedText
                   text={
-                    lang === 'en'
+                    isEn
                       ? `✠ A reading from the holy Gospel according to ${getEnglishEvangelist(p.evangelio.cita)}.`
                       : `✠ Lectura del santo Evangelio según ${getGospelEvangelistName(p.evangelio.cita)}.`
                   }
@@ -773,11 +1011,11 @@ export const SubsidioSolemneView: React.FC<SubsidioSolemneViewProps> = ({
               </p>
               <p className="assembly-response pl-4">
                 <span className="rubric mr-1.5 not-italic">℟.</span>
-                {lang === 'en' ? 'Glory to you, O Lord.' : 'Gloria a ti, Señor.'}
+                {isEn ? 'Glory to you, O Lord.' : 'Gloria a ti, Señor.'}
               </p>
               {useIncense && (
                 <p className="rubric text-[13.5px]">
-                  {lang === 'en'
+                  {isEn
                     ? 'The Priest or Deacon incenses the Book of the Gospels and proclaims the Gospel:'
                     : 'El sacerdote o diácono inciensa el Evangeliario y enseguida proclama el Evangelio:'}
                 </p>
@@ -792,11 +1030,22 @@ export const SubsidioSolemneView: React.FC<SubsidioSolemneViewProps> = ({
             <div className="flex flex-wrap gap-x-4 text-[17.5px]">
               <p className="priest-voice">
                 <span className="rubric mr-1.5 not-italic">℣.</span>
-                {lang === 'en' ? 'The Gospel of the Lord.' : 'Palabra del Señor.'}
+                {isEn ? 'The Gospel of the Lord.' : 'Palabra del Señor.'}
               </p>
               <p className="assembly-response">
                 <span className="rubric mr-1.5 not-italic">℟.</span>
-                {lang === 'en' ? 'Praise to you, Lord Jesus Christ.' : 'Gloria a ti, Señor Jesús.'}
+                {isEn ? 'Praise to you, Lord Jesus Christ.' : 'Gloria a ti, Señor Jesús.'}
+              </p>
+            </div>
+
+            <div className="space-y-1 pl-3 border-l border-[#9E1B1B]/40">
+              <p className="rubric text-[13.5px]">
+                {isEn ? 'He kisses the book, saying quietly:' : 'Besa el libro diciendo en secreto:'}
+              </p>
+              <p className="priest-voice italic text-[16.5px]">
+                {isEn
+                  ? 'Through the words of the Gospel may our sins be wiped away.'
+                  : 'Las palabras del Evangelio borren nuestros pecados.'}
               </p>
             </div>
           </div>
@@ -805,12 +1054,12 @@ export const SubsidioSolemneView: React.FC<SubsidioSolemneViewProps> = ({
         {/* Homilía */}
         <div className="pt-2 space-y-2.5">
           <p className="rubric text-[14.5px]">
-            {lang === 'en'
+            {isEn
               ? 'Seated. Homily by the celebrant, followed by a brief sacred silence.'
               : 'Sentados. Homilía del sacerdote celebrante y breve silencio sagrado de meditación.'}
           </p>
-          {showHomilyDraft && lang === 'es' && day.reflexion_homiletica && day.reflexion_homiletica.length > 0 && (
-            <div className="pl-3.5 border-l-2 border-[#B89758] space-y-2.5 font-serif italic text-[17.5px] leading-relaxed text-[#2D2926]">
+          {showHomilyDraft && !isEn && day.reflexion_homiletica && day.reflexion_homiletica.length > 0 && (
+            <div className="pl-3.5 border-l-2 border-[#B89758] space-y-2.5 priest-voice italic text-[17.5px] leading-relaxed">
               {day.reflexion_homiletica.map((par, i) => (
                 <p key={i}>{par}</p>
               ))}
@@ -823,20 +1072,20 @@ export const SubsidioSolemneView: React.FC<SubsidioSolemneViewProps> = ({
           <div className="space-y-3 pt-2">
             <MissalDivider
               symbol="❖"
-              label={lang === 'en' ? 'Profession of Faith (Creed)' : 'Profesión de Fe (Credo)'}
+              label={isEn ? 'Profession of Faith (Creed)' : 'Profesión de Fe (Credo)'}
               vigilia={isVigiliaMode}
             />
             <p className="rubric text-[14px]">
               {isKneelSolemnity
-                ? lang === 'en'
+                ? isEn
                   ? 'Standing. On this Solemnity, all kneel reverently at the words of the Incarnation.'
                   : 'De pie. En esta solemnidad todos se arrodillan reverentemente al proclamar las palabras de la Encarnación.'
-                : lang === 'en'
+                : isEn
                   ? 'Standing. All bow profoundly at the words of the Incarnation.'
                   : 'De pie. Todos se inclinan profundamente al pronunciar las palabras de la Encarnación.'}
             </p>
-            <p className="priest-voice whitespace-pre-line leading-[1.7]">
-              {lang === 'en'
+            <p className="assembly-response whitespace-pre-line leading-[1.7]">
+              {isEn
                 ? isBaptismalSeason
                   ? `I believe in God, the Father almighty,\nCreator of heaven and earth,\nand in Jesus Christ, his only Son, our Lord,\nwho was conceived by the Holy Spirit, born of the Virgin Mary,\nsuffered under Pontius Pilate, was crucified, died and was buried;\nhe descended into hell; on the third day he rose again from the dead;\nhe ascended into heaven, and is seated at the right hand of God the Father almighty;\nfrom there he will come to judge the living and the dead.\nI believe in the Holy Spirit, the holy catholic Church,\nthe communion of saints, the forgiveness of sins,\nthe resurrection of the body, and life everlasting. Amen.`
                   : `I believe in one God, the Father almighty,\nmaker of heaven and earth, of all things visible and invisible.\nI believe in one Lord Jesus Christ, the Only Begotten Son of God,\nborn of the Father before all ages. God from God, Light from Light,\ntrue God from true God, begotten, not made, consubstantial with the Father;\nthrough him all things were made. For us men and for our salvation\nhe came down from heaven, and by the Holy Spirit was incarnate of the Virgin Mary,\nand became man. For our sake he was crucified under Pontius Pilate,\nhe suffered death and was buried, and rose again on the third day\nin accordance with the Scriptures. He ascended into heaven\nand is seated at the right hand of the Father.\nHe will come again in glory to judge the living and the dead\nand his kingdom will have no end.\nI believe in the Holy Spirit, the Lord, the giver of life,\nwho proceeds from the Father and the Son, who with the Father and the Son\nis adored and glorified, who has spoken through the prophets.\nI believe in one, holy, catholic and apostolic Church.\nI confess one Baptism for the forgiveness of sins\nand I look forward to the resurrection of the dead\nand the life of the world to come. Amen.`
@@ -847,15 +1096,15 @@ export const SubsidioSolemneView: React.FC<SubsidioSolemneViewProps> = ({
           </div>
         )}
 
-        {/* Oración de los Fieles (Completa con Introducción, Peticiones con Parroquia/Capilla y Conclusión) */}
+        {/* Oración de los Fieles */}
         <div className="space-y-3.5 pt-2">
           <MissalDivider
             symbol="❖"
-            label={lang === 'en' ? 'Universal Prayer (Prayer of the Faithful)' : 'Oración de los Fieles'}
+            label={isEn ? 'Universal Prayer (Prayer of the Faithful)' : 'Oración de los Fieles'}
             vigilia={isVigiliaMode}
           />
           <p className="rubric text-[14px]">
-            {lang === 'en'
+            {isEn
               ? 'Standing. Introduction by the celebrant from the chair:'
               : 'De pie. Introducción del celebrante desde la sede:'}
           </p>
@@ -865,7 +1114,7 @@ export const SubsidioSolemneView: React.FC<SubsidioSolemneViewProps> = ({
             {subsidy.oracionFieles.respuesta}
           </p>
 
-          <ol className="list-decimal pl-6 space-y-2.5 text-[18px] leading-[1.68] font-serif text-[#1A1A1A]">
+          <ol className="list-decimal pl-6 space-y-2.5 text-[18px] leading-[1.68] priest-voice">
             {subsidy.oracionFieles.peticiones.map((pet, idx) => (
               <li key={idx}>
                 <RubricatedText text={pet} />{' '}
@@ -875,14 +1124,14 @@ export const SubsidioSolemneView: React.FC<SubsidioSolemneViewProps> = ({
           </ol>
 
           <p className="rubric text-[14px] pt-1">
-            {lang === 'en'
+            {isEn
               ? 'Concluding prayer by the celebrant with hands extended:'
               : 'Oración conclusiva del celebrante con las manos extendidas:'}
           </p>
           <MissalParagraph text={subsidy.oracionFieles.conclusion} className="priest-voice missal-prose" />
           <p className="assembly-response pl-4">
             <span className="rubric mr-1.5 not-italic">℟.</span>
-            {lang === 'en' ? 'Amen.' : 'Amén.'}
+            {isEn ? 'Amen.' : 'Amén.'}
           </p>
         </div>
       </section>
@@ -893,42 +1142,111 @@ export const SubsidioSolemneView: React.FC<SubsidioSolemneViewProps> = ({
       <section className="space-y-6">
         <MissalDivider
           symbol="✠"
-          label={lang === 'en' ? 'III. Liturgy of the Eucharist' : 'III. Liturgia Eucarística'}
+          label={isEn ? 'III. Liturgy of the Eucharist' : 'III. Liturgia Eucarística'}
           vigilia={isVigiliaMode}
         />
 
         {showMoniciones && (
           <div className="space-y-1 pl-3.5 border-l-2 border-[#B89758]/70">
             <p className="rubric text-[13.5px]">
-              {lang === 'en' ? 'Offertory Commentary (Seated):' : 'Monición de Ofertorio (Sentados):'}
+              {isEn ? 'Offertory Commentary (Seated):' : 'Monición de Ofertorio (Sentados):'}
             </p>
-            <p className="font-serif italic text-[17px] leading-relaxed text-[#2D2926]">
+            <p className="priest-voice italic text-[17px] leading-relaxed">
               {subsidy.monicionOfertorio}
             </p>
           </div>
         )}
 
-        <p className="rubric text-[14px]">
-          {useIncense
-            ? lang === 'en'
-              ? 'While the gifts of bread and wine are brought to the altar, the Offertory chant is sung. The celebrant incenses the offerings, the cross, and the altar; afterwards the deacon or another minister incenses the celebrant and the people (GIRM 75, 144). All stand:'
-              : 'Mientras se presentan el pan y el vino en el altar, se entona el canto de ofertorio. Dispuestas las ofrendas, el celebrante inciensa los dones, la cruz y el altar; después el diácono o ministro inciensa al celebrante y al pueblo (IGMR 75, 144). Todos se ponen de pie:'
-            : lang === 'en'
-              ? 'The gifts of bread and wine are placed upon the altar. Standing, the Priest invites the faithful to pray:'
-              : 'Dispuestas las ofrendas sobre el altar, todos se ponen de pie y el sacerdote invita a orar:'}
-        </p>
+        {/* Preparación de los dones y oraciones secretas completas */}
+        <div className="space-y-3">
+          <p className="rubric text-[14px]">
+            {isEn
+              ? 'Taking the paten with the bread, the Priest says in a low voice (or aloud if there is no chant):'
+              : 'El sacerdote toma la patena con el pan y, manteniéndola un poco elevada sobre el altar, dice en voz baja (o en voz alta si no hay canto):'}
+          </p>
+          <p className="priest-voice">
+            {isEn
+              ? 'Blessed are you, Lord God of all creation, for through your goodness we have received the bread we offer you: fruit of the earth and work of human hands, it will become for us the bread of life.'
+              : 'Bendito seas, Señor, Dios del universo, por este pan, fruto de la tierra y del trabajo del hombre, que recibimos de tu generosidad y ahora te presentamos; él será para nosotros pan de vida.'}
+          </p>
+          <p className="assembly-response pl-4">
+            <span className="rubric mr-1.5 not-italic">℟.</span>
+            {isEn ? 'Blessed be God for ever.' : 'Bendito seas por siempre, Señor.'}
+          </p>
+
+          <div className="space-y-1 pl-3 border-l border-[#9E1B1B]/40">
+            <p className="rubric text-[13.5px]">
+              {isEn
+                ? 'Pouring wine and a little water into the chalice (quietly):'
+                : 'Al echar vino y un poco de agua en el cáliz (en secreto):'}
+            </p>
+            <p className="priest-voice italic text-[16.5px]">
+              {isEn
+                ? 'By the mystery of this water and wine may we come to share in the divinity of Christ who humbled himself to share in our humanity.'
+                : 'Por el misterio de esta agua y este vino, haz que compartamos la divinidad de quien se ha dignado participar de nuestra humanidad.'}
+            </p>
+          </div>
+
+          <p className="rubric text-[14px]">
+            {isEn ? 'Taking the chalice, he says:' : 'Toma el cáliz y dice:'}
+          </p>
+          <p className="priest-voice">
+            {isEn
+              ? 'Blessed are you, Lord God of all creation, for through your goodness we have received the wine we offer you: fruit of the vine and work of human hands, it will become our spiritual drink.'
+              : 'Bendito seas, Señor, Dios del universo, por este vino, fruto de la vid y del trabajo del hombre, que recibimos de tu generosidad y ahora te presentamos; él será para nosotros bebida de salvación.'}
+          </p>
+          <p className="assembly-response pl-4">
+            <span className="rubric mr-1.5 not-italic">℟.</span>
+            {isEn ? 'Blessed be God for ever.' : 'Bendito seas por siempre, Señor.'}
+          </p>
+
+          <div className="space-y-1 pl-3 border-l border-[#9E1B1B]/40">
+            <p className="rubric text-[13.5px]">
+              {isEn ? 'Bowing profoundly, he says quietly:' : 'Inclinado profundamente, dice en secreto:'}
+            </p>
+            <p className="priest-voice italic text-[16.5px]">
+              {isEn
+                ? 'With humble spirit and contrite heart may we be accepted by you, O Lord, and may our sacrifice in your sight this day be pleasing to you, Lord God.'
+                : 'Acepta, Señor, nuestro corazón contrito y nuestro espíritu humilde; que éste sea hoy nuestro sacrificio y que sea agradable en tu presencia, Señor, Dios nuestro.'}
+            </p>
+          </div>
+
+          {useIncense && (
+            <p className="rubric text-[14px]">
+              {isEn
+                ? 'The celebrant incenses the offerings, the cross, and the altar; afterwards the deacon or another minister incenses the celebrant and the people (GIRM 75, 144).'
+                : 'El celebrante inciensa las ofrendas, la cruz y el altar; después el diácono o ministro inciensa al celebrante y al pueblo (IGMR 75, 144).'}
+            </p>
+          )}
+
+          <div className="space-y-1 pl-3 border-l border-[#9E1B1B]/40">
+            <p className="rubric text-[13.5px]">
+              {isEn ? 'Washing his hands at the side of the altar (Lavabo, quietly):' : 'Al lavarse las manos a un lado del altar (Lavabo, en secreto):'}
+            </p>
+            <p className="priest-voice italic text-[16.5px]">
+              {isEn
+                ? 'Wash me, O Lord, from my iniquity and cleanse me from my sin.'
+                : 'Lava del todo mi delito, Señor, y limpia mi pecado.'}
+            </p>
+          </div>
+        </div>
 
         {/* Orate fratres */}
         <div className="space-y-2">
+          <p className="rubric text-[14px]">
+            {isEn
+              ? 'Standing at the middle of the altar, facing the people, he invites them to pray:'
+              : 'En el centro del altar, de cara al pueblo, todos se ponen de pie y el sacerdote dice:'}
+          </p>
           <p className="priest-voice">
             <span className="rubric mr-1.5 not-italic">℣.</span>
-            {lang === 'en'
+            {isEn
               ? 'Pray, brethren (brothers and sisters), that my sacrifice and yours may be acceptable to God, the almighty Father.'
               : 'Oren, hermanos, para que este sacrificio, mío y de ustedes, sea agradable a Dios, Padre todopoderoso.'}
           </p>
           <p className="assembly-response pl-4">
             <span className="rubric mr-1.5 not-italic">℟.</span>
-            {lang === 'en'
+            {isEn
               ? 'May the Lord accept the sacrifice at your hands for the praise and glory of his name, for our good and the good of all his holy Church.'
               : 'El Señor reciba de tus manos este sacrificio, para alabanza y gloria de su nombre, para nuestro bien y el de toda su santa Iglesia.'}
           </p>
@@ -938,73 +1256,84 @@ export const SubsidioSolemneView: React.FC<SubsidioSolemneViewProps> = ({
         {day.oracion_ofrendas && (
           <div className="space-y-2.5 pt-1">
             <p className="missal-small-caps text-sm font-semibold text-[#9E1B1B]">
-              {lang === 'en' ? 'Prayer over the Offerings' : 'Oración sobre las Ofrendas'}
+              {isEn ? 'Prayer over the Offerings' : 'Oración sobre las Ofrendas'}
             </p>
             <MissalParagraph text={day.oracion_ofrendas} className="priest-voice missal-prose" />
             <p className="assembly-response pl-4">
               <span className="rubric mr-1.5 not-italic">℟.</span>
-              {lang === 'en' ? 'Amen.' : 'Amén.'}
+              {isEn ? 'Amen.' : 'Amén.'}
             </p>
           </div>
         )}
 
-        {/* Prefacio Propio */}
+        {/* Prefacio Propio con selector discreto */}
         <div className="space-y-3 pt-2">
-          <MissalDivider symbol="✠" label={proper.prefacioTitulo} vigilia={isVigiliaMode} />
-          <p className="rubric text-center text-[14.5px]">{proper.prefacioSubtitulo}</p>
+          <MissalDivider symbol="✠" label={activePreface.titulo} vigilia={isVigiliaMode} />
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+            <p className="rubric text-center text-[14.5px]">{activePreface.subtitulo}</p>
+            {proper.prefaciosOpciones.length > 1 && (
+              <button
+                type="button"
+                onClick={() => setPrefaceOffset((v) => (v + 1) % proper.prefaciosOpciones.length)}
+                className="print:hidden rubric text-xs underline decoration-[#9E1B1B]/45 underline-offset-4 hover:opacity-75 cursor-pointer"
+              >
+                {isEn ? '· other preface' : '· otro prefacio'}
+              </button>
+            )}
+          </div>
           <div className="space-y-2">
             <div className="flex flex-wrap gap-x-4">
               <p className="priest-voice">
                 <span className="rubric mr-1.5 not-italic">℣.</span>
-                {lang === 'en' ? 'The Lord be with you.' : 'El Señor esté con ustedes.'}
+                {isEn ? 'The Lord be with you.' : 'El Señor esté con ustedes.'}
               </p>
               <p className="assembly-response">
                 <span className="rubric mr-1.5 not-italic">℟.</span>
-                {lang === 'en' ? 'And with your spirit.' : 'Y con tu espíritu.'}
+                {isEn ? 'And with your spirit.' : 'Y con tu espíritu.'}
               </p>
             </div>
             <div className="flex flex-wrap gap-x-4">
               <p className="priest-voice">
                 <span className="rubric mr-1.5 not-italic">℣.</span>
-                {lang === 'en' ? 'Lift up your hearts.' : 'Levantemos el corazón.'}
+                {isEn ? 'Lift up your hearts.' : 'Levantemos el corazón.'}
               </p>
               <p className="assembly-response">
                 <span className="rubric mr-1.5 not-italic">℟.</span>
-                {lang === 'en' ? 'We lift them up to the Lord.' : 'Lo tenemos levantado hacia el Señor.'}
+                {isEn ? 'We lift them up to the Lord.' : 'Lo tenemos levantado hacia el Señor.'}
               </p>
             </div>
             <div className="flex flex-wrap gap-x-4">
               <p className="priest-voice">
                 <span className="rubric mr-1.5 not-italic">℣.</span>
-                {lang === 'en' ? 'Let us give thanks to the Lord our God.' : 'Demos gracias al Señor, nuestro Dios.'}
+                {isEn ? 'Let us give thanks to the Lord our God.' : 'Demos gracias al Señor, nuestro Dios.'}
               </p>
               <p className="assembly-response">
                 <span className="rubric mr-1.5 not-italic">℟.</span>
-                {lang === 'en' ? 'It is right and just.' : 'Es justo y necesario.'}
+                {isEn ? 'It is right and just.' : 'Es justo y necesario.'}
               </p>
             </div>
           </div>
 
-          <MissalParagraph text={proper.prefacioTexto} className="priest-voice missal-prose whitespace-pre-line pt-1" />
+          <MissalParagraph text={activePreface.texto} className="priest-voice missal-prose whitespace-pre-line pt-1" />
 
           {/* Sanctus */}
           <div className="space-y-1.5 pt-2">
             <p className="missal-small-caps text-xs font-semibold text-[#9E1B1B]">
-              {lang === 'en' ? 'Sanctus (Holy, Holy, Holy)' : 'Canto del Santo · Sanctus'}
+              {isEn ? 'Sanctus (Holy, Holy, Holy)' : 'Canto del Santo · Sanctus'}
             </p>
             <p className="assembly-response whitespace-pre-line leading-[1.68]">
-              {lang === 'en'
+              {isEn
                 ? 'Holy, Holy, Holy Lord God of hosts.\nHeaven and earth are full of your glory.\nHosanna in the highest.\nBlessed is he who comes in the name of the Lord.\nHosanna in the highest.'
                 : 'Santo, Santo, Santo es el Señor, Dios del universo.\nLlenos están el cielo y la tierra de tu gloria.\n¡Hosanna en el cielo!\nBendito el que viene en nombre del Señor.\n¡Hosanna en el cielo!'}
             </p>
           </div>
         </div>
 
-        {/* Selector discreto de Plegaria Eucarística (oculto al imprimir) + Plegaria completa */}
+        {/* Selector discreto de las 10 Plegarias Eucarísticas + Plegaria completa */}
         <div className="space-y-4 pt-2">
           <div className="print:hidden flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#E0D8CC]">
             <span className="missal-small-caps text-xs font-semibold text-[#9E1B1B]">
-              {lang === 'en' ? 'Eucharistic Prayer' : 'Plegaria Eucarística'}
+              {PLEGARIA_EUCARISTICA_DATA[selectedCanon].title[lang]}
             </span>
             <span className="rubric text-xs flex flex-wrap items-center gap-x-2.5 gap-y-1">
               {CANON_SELECTOR_LIST.map((item) => (
@@ -1012,7 +1341,7 @@ export const SubsidioSolemneView: React.FC<SubsidioSolemneViewProps> = ({
                   key={item.key}
                   type="button"
                   onClick={() => onSelectCanon(item.key)}
-                  title={lang === 'en' ? item.tooltipEn : item.tooltipEs}
+                  title={isEn ? item.tooltipEn : item.tooltipEs}
                   className={`cursor-pointer ${
                     selectedCanon === item.key
                       ? 'font-bold underline decoration-[#9E1B1B]'
@@ -1044,103 +1373,194 @@ export const SubsidioSolemneView: React.FC<SubsidioSolemneViewProps> = ({
       <section className="space-y-5">
         <MissalDivider
           symbol="❖"
-          label={lang === 'en' ? 'IV. Communion Rite' : 'IV. Rito de la Comunión'}
+          label={isEn ? 'IV. Communion Rite' : 'IV. Rito de la Comunión'}
           vigilia={isVigiliaMode}
         />
 
+        {/* Padre Nuestro con selector discreto Propia / I–IV */}
         <div className="space-y-2.5">
-          <p className="rubric text-[14px]">
-            {lang === 'en'
-              ? 'Standing. Seasonal introduction to the Lord’s Prayer:'
-              : 'De pie. Introducción propia del tiempo litúrgico a la Oración Dominical:'}
-          </p>
-          <p className="priest-voice">{subsidy.introPadreNuestro}</p>
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <p className="rubric text-[14px]">
+              {isEn
+                ? 'Standing. With hands joined, the Priest invites the faithful to the Lord’s Prayer:'
+                : 'De pie. Con las manos juntas, el sacerdote invita a la Oración Dominical:'}
+            </p>
+            {!isEn && (
+              <span className="print:hidden rubric text-xs flex items-center gap-2">
+                {['Propia', 'I', 'II', 'III', 'IV'].map((lbl, idx) => (
+                  <button
+                    key={lbl}
+                    type="button"
+                    onClick={() => setOurFatherIdx(idx)}
+                    className={`cursor-pointer ${
+                      ourFatherIdx === idx
+                        ? 'font-bold underline decoration-[#9E1B1B]'
+                        : 'opacity-65 hover:opacity-100'
+                    }`}
+                  >
+                    {lbl}
+                  </button>
+                ))}
+              </span>
+            )}
+          </div>
+          <p className="priest-voice">{activeOurFatherIntro}</p>
           <p className="assembly-response whitespace-pre-line leading-[1.7] pl-2">
-            {lang === 'en'
+            {isEn
               ? `Our Father, who art in heaven, hallowed be thy name;\nthy kingdom come, thy will be done on earth as it is in heaven.\nGive us this day our daily bread,\nand forgive us our trespasses,\nas we forgive those who trespass against us;\nand lead us not into temptation, but deliver us from evil.`
               : `Padre nuestro, que estás en el cielo,\nsantificado sea tu Nombre; venga a nosotros tu reino;\nhágase tu voluntad en la tierra como en el cielo.\nDanos hoy nuestro pan de cada día;\nperdona nuestras ofensas, como también nosotros perdonamos a los que nos ofenden;\nno nos dejes caer en la tentación, y líbranos del mal.`}
           </p>
-          <p className="priest-voice pt-1">
+          <p className="rubric text-[13.5px]">
+            {isEn ? 'With hands extended, the Priest alone continues:' : 'Con las manos extendidas, el sacerdote solo prosigue:'}
+          </p>
+          <p className="priest-voice pt-0.5">
             <span className="rubric mr-1.5 not-italic">℣.</span>
-            {lang === 'en'
+            {isEn
               ? 'Deliver us, Lord, we pray, from every evil, graciously grant peace in our days, that, by the help of your mercy, we may be always free from sin and safe from all distress, as we await the blessed hope and the coming of our Savior, Jesus Christ.'
               : 'Líbranos de todos los males, Señor, y concédenos la paz en nuestros días, para que, ayudados por tu misericordia, vivamos siempre libres de pecado y protegidos de toda perturbación, mientras esperamos la gloriosa venida de nuestro Salvador Jesucristo.'}
           </p>
           <p className="assembly-response pl-4">
             <span className="rubric mr-1.5 not-italic">℟.</span>
-            {lang === 'en'
+            {isEn
               ? 'For the kingdom, the power and the glory are yours now and for ever.'
               : 'Tuyo es el reino, tuyo el poder y la gloria, por siempre, Señor.'}
           </p>
         </div>
 
-        {/* Rito de la Paz y Cordero de Dios */}
-        <div className="space-y-2 pt-2">
+        {/* Rito de la Paz, Inmixtión, Cordero de Dios y Comunión */}
+        <div className="space-y-3 pt-2">
           <p className="priest-voice">
             <span className="rubric mr-1.5 not-italic">℣.</span>
-            {lang === 'en'
+            {isEn
               ? 'Lord Jesus Christ, who said to your Apostles: Peace I leave you, my peace I give you; look not on our sins, but on the faith of your Church, and graciously grant her peace and unity in accordance with your will. Who live and reign for ever and ever.'
               : 'Señor Jesucristo, que dijiste a tus apóstoles: «La paz les dejo, mi paz les doy», no tengas en cuenta nuestros pecados, sino la fe de tu Iglesia y, conforme a tu palabra, concédele la paz y la unidad. Tú que vives y reinas por los siglos de los siglos.'}
           </p>
           <p className="assembly-response pl-4">
             <span className="rubric mr-1.5 not-italic">℟.</span>
-            {lang === 'en' ? 'Amen.' : 'Amén.'}
+            {isEn ? 'Amen.' : 'Amén.'}
           </p>
           <div className="flex flex-wrap gap-x-4 pt-1">
             <p className="priest-voice">
               <span className="rubric mr-1.5 not-italic">℣.</span>
-              {lang === 'en' ? 'The peace of the Lord be with you always.' : 'La paz del Señor esté siempre con ustedes.'}
+              {isEn ? 'The peace of the Lord be with you always.' : 'La paz del Señor esté siempre con ustedes.'}
             </p>
             <p className="assembly-response">
               <span className="rubric mr-1.5 not-italic">℟.</span>
-              {lang === 'en' ? 'And with your spirit.' : 'Y con tu espíritu.'}
+              {isEn ? 'And with your spirit.' : 'Y con tu espíritu.'}
             </p>
           </div>
           <p className="priest-voice">
             <span className="rubric mr-1.5 not-italic">℣.</span>
-            {lang === 'en' ? 'Let us offer each other the sign of peace.' : 'Dense fraternalmente la paz.'}
+            {isEn ? 'Let us offer each other the sign of peace.' : 'Dense fraternalmente la paz.'}
           </p>
 
-          <p className="rubric text-[14px] pt-2">
-            {lang === 'en'
-              ? 'Fraction of the Bread. Meanwhile, the Lamb of God is sung or said:'
-              : 'Fracción del Pan. Mientras tanto se canta o se dice:'}
+          {/* Inmixtión (en secreto) */}
+          <div className="space-y-1 pl-3 border-l border-[#9E1B1B]/40 pt-1">
+            <p className="rubric text-[13.5px]">
+              {isEn
+                ? 'He breaks the host over the paten and places a piece in the chalice, saying quietly:'
+                : 'Parte el pan consagrado y deja caer una partícula en el cáliz, diciendo en secreto:'}
+            </p>
+            <p className="priest-voice italic text-[16.5px]">
+              {isEn
+                ? 'May this mingling of the Body and Blood of our Lord Jesus Christ bring eternal life to us who receive it.'
+                : 'El Cuerpo y la Sangre de nuestro Señor Jesucristo, unidos en este cáliz, sean para nosotros alimento de vida eterna.'}
+            </p>
+          </div>
+
+          <p className="rubric text-[14px]">
+            {isEn ? 'Meanwhile, the Lamb of God is sung or said:' : 'Mientras tanto se canta o se dice:'}
           </p>
           <div className="space-y-1 pl-2">
             <p className="priest-voice">
               <span className="rubric mr-1.5 not-italic">℣.</span>
-              {lang === 'en' ? 'Lamb of God, you take away the sins of the world,' : 'Cordero de Dios, que quitas el pecado del mundo,'}{' '}
+              {isEn ? 'Lamb of God, you take away the sins of the world,' : 'Cordero de Dios, que quitas el pecado del mundo,'}{' '}
               <span className="rubric mx-1 not-italic">℟.</span>
-              <span className="font-semibold">{lang === 'en' ? 'have mercy on us. (×2)' : 'ten piedad de nosotros. (×2)'}</span>
+              <span className="font-semibold">{isEn ? 'have mercy on us.' : 'ten piedad de nosotros.'}</span>
             </p>
             <p className="priest-voice">
               <span className="rubric mr-1.5 not-italic">℣.</span>
-              {lang === 'en' ? 'Lamb of God, you take away the sins of the world,' : 'Cordero de Dios, que quitas el pecado del mundo,'}{' '}
+              {isEn ? 'Lamb of God, you take away the sins of the world,' : 'Cordero de Dios, que quitas el pecado del mundo,'}{' '}
               <span className="rubric mx-1 not-italic">℟.</span>
-              <span className="font-semibold">{lang === 'en' ? 'grant us peace.' : 'danos la paz.'}</span>
+              <span className="font-semibold">{isEn ? 'have mercy on us.' : 'ten piedad de nosotros.'}</span>
+            </p>
+            <p className="priest-voice">
+              <span className="rubric mr-1.5 not-italic">℣.</span>
+              {isEn ? 'Lamb of God, you take away the sins of the world,' : 'Cordero de Dios, que quitas el pecado del mundo,'}{' '}
+              <span className="rubric mx-1 not-italic">℟.</span>
+              <span className="font-semibold">{isEn ? 'grant us peace.' : 'danos la paz.'}</span>
             </p>
           </div>
 
-          <p className="priest-voice pt-2">
+          {/* Oración privada del Sacerdote antes de comulgar (I / II) */}
+          <div className="space-y-1 pl-3 border-l border-[#9E1B1B]/40 pt-1">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <p className="rubric text-[13.5px]">
+                {isEn
+                  ? 'With hands joined, the Priest says quietly before Communion:'
+                  : 'Con las manos juntas, el sacerdote dice en secreto antes de comulgar:'}
+              </p>
+              <span className="print:hidden rubric text-xs flex items-center gap-2">
+                {PRIVATE_COMMUNION_PRAYERS.map((opt, idx) => (
+                  <button
+                    key={opt.roman}
+                    type="button"
+                    onClick={() => setPrivateCommIdx(idx)}
+                    className={`cursor-pointer ${
+                      privateCommIdx === idx
+                        ? 'font-bold underline decoration-[#9E1B1B]'
+                        : 'opacity-65 hover:opacity-100'
+                    }`}
+                  >
+                    {opt.roman}
+                  </button>
+                ))}
+              </span>
+            </div>
+            <p className="priest-voice italic text-[16.5px] leading-[1.68]">
+              {isEn
+                ? PRIVATE_COMMUNION_PRAYERS[privateCommIdx].en
+                : PRIVATE_COMMUNION_PRAYERS[privateCommIdx].es}
+            </p>
+          </div>
+
+          <p className="rubric text-[14px] pt-1">
+            {isEn
+              ? 'The Priest genuflects, takes the host and, holding it slightly raised above the paten or chalice, says aloud:'
+              : 'Hace genuflexión, toma el pan consagrado y, sosteniéndolo un poco elevado sobre la patena o el cáliz, dice en voz alta:'}
+          </p>
+          <p className="priest-voice">
             <span className="rubric mr-1.5 not-italic">℣.</span>
-            {lang === 'en'
+            {isEn
               ? 'Behold the Lamb of God, behold him who takes away the sins of the world. Blessed are those called to the supper of the Lamb.'
               : 'Éste es el Cordero de Dios, que quita el pecado del mundo. Dichosos los invitados a la cena del Señor.'}
           </p>
           <p className="assembly-response pl-4">
             <span className="rubric mr-1.5 not-italic">℟.</span>
-            {lang === 'en'
+            {isEn
               ? 'Lord, I am not worthy that you should enter under my roof, but only say the word and my soul shall be healed.'
               : 'Señor, no soy digno de que entres en mi casa, pero una palabra tuya bastará para sanarme.'}
           </p>
+
+          {/* Comunión del Sacerdote en secreto */}
+          <div className="space-y-1 pl-3 border-l border-[#9E1B1B]/40">
+            <p className="rubric text-[13.5px]">
+              {isEn ? 'Facing the altar, the Priest says quietly:' : 'Vuelto hacia el altar, el sacerdote dice en secreto:'}
+            </p>
+            <p className="priest-voice italic text-[16.5px]">
+              {isEn
+                ? 'May the Body of Christ keep me safe for eternal life. Amen. — May the Blood of Christ keep me safe for eternal life. Amen.'
+                : 'El Cuerpo de Cristo me guarde para la vida eterna. Amén. — La Sangre de Cristo me guarde para la vida eterna. Amén.'}
+            </p>
+          </div>
         </div>
 
         {showMoniciones && (
           <div className="space-y-1 pl-3.5 border-l-2 border-[#B89758]/70">
             <p className="rubric text-[13.5px]">
-              {lang === 'en' ? 'Communion Commentary:' : 'Monición de Comunión:'}
+              {isEn ? 'Communion Commentary:' : 'Monición de Comunión:'}
             </p>
-            <p className="font-serif italic text-[17px] leading-relaxed text-[#2D2926]">
+            <p className="priest-voice italic text-[17px] leading-relaxed">
               {subsidy.monicionComunion}
             </p>
           </div>
@@ -1149,24 +1569,36 @@ export const SubsidioSolemneView: React.FC<SubsidioSolemneViewProps> = ({
         {day.antifona_comunion && (
           <div className="space-y-1.5">
             <p className="missal-small-caps text-xs font-semibold text-[#9E1B1B]">
-              {lang === 'en' ? 'Communion Antiphon' : 'Antífona de la Comunión'}
+              {isEn ? 'Communion Antiphon' : 'Antífona de la Comunión'}
             </p>
-            <MissalParagraph text={day.antifona_comunion} className="font-serif italic text-[18.5px] leading-relaxed" />
+            <MissalParagraph text={day.antifona_comunion} className="priest-voice italic text-[18.5px] leading-relaxed" />
           </div>
         )}
+
+        {/* Purificación de los vasos sagrados */}
+        <div className="space-y-1 pl-3 border-l border-[#9E1B1B]/40">
+          <p className="rubric text-[13.5px]">
+            {isEn ? 'While purifying the paten and chalice, quietly:' : 'Al purificar la patena y el cáliz, en secreto:'}
+          </p>
+          <p className="priest-voice italic text-[16.5px]">
+            {isEn
+              ? 'What has passed our lips as food, O Lord, may we possess in purity of heart, that what has been given to us in time may be our healing for eternity.'
+              : 'Haz, Señor, que recibamos con un corazón limpio el alimento que acabamos de tomar, y que el don que nos haces en esta vida nos aproveche para la eterna.'}
+          </p>
+        </div>
 
         {day.oracion_comunion && (
           <div className="space-y-2.5 pt-2">
             <p className="missal-small-caps text-sm font-semibold text-[#9E1B1B]">
-              {lang === 'en' ? 'Prayer after Communion' : 'Oración después de la Comunión'}
+              {isEn ? 'Prayer after Communion' : 'Oración después de la Comunión'}
             </p>
             <p className="rubric text-[14px]">
-              {lang === 'en' ? 'Standing. The Priest says: Let us pray.' : 'De pie. El sacerdote dice: Oremos.'}
+              {isEn ? 'Standing. The Priest says: Let us pray.' : 'De pie. El sacerdote dice: Oremos.'}
             </p>
             <MissalParagraph text={day.oracion_comunion} className="priest-voice missal-prose" />
             <p className="assembly-response pl-4">
               <span className="rubric mr-1.5 not-italic">℟.</span>
-              {lang === 'en' ? 'Amen.' : 'Amén.'}
+              {isEn ? 'Amen.' : 'Amén.'}
             </p>
           </div>
         )}
@@ -1189,7 +1621,7 @@ export const SubsidioSolemneView: React.FC<SubsidioSolemneViewProps> = ({
             />
             <p className="assembly-response pl-4">
               <span className="rubric mr-1.5 not-italic">℟.</span>
-              {lang === 'en' ? 'Amen.' : 'Amén.'}
+              {isEn ? 'Amen.' : 'Amén.'}
             </p>
             <p className="rubric text-[14px]">{subsidy.ritoPropioPostComunion.rubricaFinal}</p>
           </div>
@@ -1202,18 +1634,18 @@ export const SubsidioSolemneView: React.FC<SubsidioSolemneViewProps> = ({
       <section className="space-y-5">
         <MissalDivider
           symbol="✠"
-          label={lang === 'en' ? 'V. Concluding Rites & Solemn Blessing' : 'V. Rito de Conclusión y Bendición Solemne'}
+          label={isEn ? 'V. Concluding Rites & Solemn Blessing' : 'V. Rito de Conclusión y Bendición Solemne'}
           vigilia={isVigiliaMode}
         />
 
         {showMoniciones && (
           <div className="space-y-1 pl-3.5 border-l-2 border-[#B89758]/70">
             <p className="rubric text-[13.5px]">
-              {lang === 'en'
+              {isEn
                 ? 'Dismissal Commentary & Missionary Sending:'
                 : 'Monición de despedida y envío misionero:'}
             </p>
-            <p className="font-serif italic text-[17px] leading-relaxed text-[#2D2926]">
+            <p className="priest-voice italic text-[17px] leading-relaxed">
               {subsidy.monicionDespedida}
             </p>
           </div>
@@ -1224,22 +1656,22 @@ export const SubsidioSolemneView: React.FC<SubsidioSolemneViewProps> = ({
             {subsidy.bendicionSolemne.titulo}
           </p>
           <p className="rubric text-[14px]">
-            {lang === 'en'
+            {isEn
               ? 'Standing. The Priest greets the people and extends his hands over them:'
               : 'De pie. El sacerdote saluda a la asamblea y extiende las manos sobre el pueblo para impartir la bendición solemne:'}
           </p>
           <div className="flex flex-wrap gap-x-4">
             <p className="priest-voice">
               <span className="rubric mr-1.5 not-italic">℣.</span>
-              {lang === 'en' ? 'The Lord be with you.' : 'El Señor esté con ustedes.'}
+              {isEn ? 'The Lord be with you.' : 'El Señor esté con ustedes.'}
             </p>
             <p className="assembly-response">
               <span className="rubric mr-1.5 not-italic">℟.</span>
-              {lang === 'en' ? 'And with your spirit.' : 'Y con tu espíritu.'}
+              {isEn ? 'And with your spirit.' : 'Y con tu espíritu.'}
             </p>
           </div>
           <p className="rubric text-[14.5px]">
-            {lang === 'en'
+            {isEn
               ? 'The Deacon or Priest says: Bow down for the blessing.'
               : 'El diácono o el mismo sacerdote dice: Inclinen la cabeza para recibir la bendición.'}
           </p>
@@ -1247,46 +1679,77 @@ export const SubsidioSolemneView: React.FC<SubsidioSolemneViewProps> = ({
           <div className="space-y-3 pl-1">
             {subsidy.bendicionSolemne.invocaciones.map((inv, idx) => (
               <p key={idx} className="priest-voice leading-[1.7]">
-                <span className="rubric mr-1.5 not-italic">❖</span>
+                <span className="rubric mr-1.5 not-italic">℣.</span>
                 {inv}{' '}
                 <span className="rubric mx-1 not-italic font-semibold">℟.</span>
-                <strong>{lang === 'en' ? 'Amen.' : 'Amén.'}</strong>
+                <strong>{isEn ? 'Amen.' : 'Amén.'}</strong>
               </p>
             ))}
 
             <p className="priest-voice leading-[1.7] pt-1">
-              <span className="rubric mr-1.5 not-italic">❖</span>
+              <span className="rubric mr-1.5 not-italic">℣.</span>
               <RubricatedText
                 text={
-                  lang === 'en'
+                  isEn
                     ? 'And may the blessing of almighty God, the Father, and the Son, ✠ and the Holy Spirit, come down on you and remain with you for ever.'
-                    : 'Y la bendición de Dios todopoderoso, ✠ Padre, Hijo y Espíritu Santo, descienda sobre ustedes y permanezca para siempre.'
+                    : 'Y la bendición de Dios todopoderoso, Padre, Hijo ✠ y Espíritu Santo, descienda sobre ustedes y permanezca para siempre.'
                 }
               />{' '}
               <span className="rubric mx-1 not-italic font-semibold">℟.</span>
-              <strong>{lang === 'en' ? 'Amen.' : 'Amén.'}</strong>
+              <strong>{isEn ? 'Amen.' : 'Amén.'}</strong>
             </p>
           </div>
 
-          <div className="pt-3 space-y-1">
+          {/* Despedida con selector discreto Propia / I–IV */}
+          <div className="pt-3 space-y-1.5">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <p className="rubric text-[13.5px]">
+                {isEn ? 'Dismissal:' : 'Despedida:'}
+              </p>
+              <span className="print:hidden rubric text-xs flex items-center gap-2">
+                {[(isEn ? 'Proper' : 'Propia'), 'I', 'II', 'III', 'IV'].map((lbl, idx) => (
+                  <button
+                    key={lbl}
+                    type="button"
+                    onClick={() => setDismissalIdx(idx)}
+                    className={`cursor-pointer ${
+                      dismissalIdx === idx
+                        ? 'font-bold underline decoration-[#9E1B1B]'
+                        : 'opacity-65 hover:opacity-100'
+                    }`}
+                  >
+                    {lbl}
+                  </button>
+                ))}
+              </span>
+            </div>
             <p className="priest-voice">
               <span className="rubric mr-1.5 not-italic">℣.</span>
-              {subsidy.despedida.priest}
+              {activeDismissal.priest}
             </p>
             <p className="assembly-response pl-4">
               <span className="rubric mr-1.5 not-italic">℟.</span>
-              {subsidy.despedida.assembly}
+              {activeDismissal.assembly}
+            </p>
+            <p className="rubric text-[13.5px] pt-1">
+              {isEn
+                ? 'Then the Priest venerates the altar with a kiss, makes a profound bow with the ministers, and withdraws.'
+                : 'El sacerdote besa el altar como al comienzo y, hecha la debida reverencia con los ministros, se retira a la sacristía.'}
             </p>
           </div>
         </div>
 
-        {/* Colofón del Subsidio (como el pie de página del PDF de Navidad) */}
-        <footer className="pt-6 mt-6 border-t border-[#B89758]/40 text-center space-y-1">
+        {/* Colofón del Subsidio */}
+        <footer
+          className={`pt-6 mt-6 border-t text-center space-y-1 ${
+            isVigiliaMode ? 'border-[#E8C36A]/25' : 'border-[#B89758]/40'
+          }`}
+        >
           <p className="font-cinzel text-[11px] font-bold uppercase tracking-[0.22em] text-[#9E1B1B]">
             ✠ {effectiveParish} · {effectivePlace} ✠
           </p>
           <p className="text-[11px] font-serif italic text-[#786D62]">
-            {lang === 'en'
+            {isEn
               ? 'Liturgia PRO · Solemn Liturgical Subsidy (Roman Missal · USCCB)'
               : 'Liturgia PRO · Subsidio Litúrgico Solemne (Misal Romano · CEM)'}
           </p>
