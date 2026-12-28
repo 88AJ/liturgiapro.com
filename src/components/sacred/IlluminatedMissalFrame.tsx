@@ -170,7 +170,13 @@ export const IlluminatedMissalFrame: React.FC<IlluminatedMissalFrameProps> = ({
             </div>
 
             {(archTitle || archSubtitle) && (
-              <div className="-mt-[17%] sm:-mt-[19%] relative z-10 text-center px-6 sm:px-14 pb-1">
+              <div className="-mt-[21%] sm:-mt-[23%] relative z-10 text-center px-6 sm:px-14 pb-1">
+                <img
+                  src="/logos/liturgiapro-isotipo.webp"
+                  alt="Liturgia PRO"
+                  className="lux-arch-emblem w-11 h-11 sm:w-14 sm:h-14 mx-auto mb-1.5 object-contain"
+                  loading="eager"
+                />
                 {archTitle && (
                   <h2 className="missal-small-caps text-lg sm:text-2xl font-semibold text-[#9E1B1B] leading-snug">
                     {archTitle}

@@ -185,6 +185,14 @@
   filter: drop-shadow(0 2px 6px rgba(120, 86, 32, 0.12));
 }
 
+.lux-arch-emblem {
+  filter: drop-shadow(0 2px 5px rgba(120, 86, 32, 0.18));
+}
+
+.lux-vigilia .lux-arch-emblem {
+  filter: drop-shadow(0 0 10px rgba(232, 195, 106, 0.45));
+}
+
 /* Luz cálida de vitral que recorre las cenefas al abrir la página */
 .lux-margin-open-sweep {
   background: linear-gradient(
