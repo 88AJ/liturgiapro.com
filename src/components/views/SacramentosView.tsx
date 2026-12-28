@@ -31,10 +31,10 @@ import { ConfirmacionRitualView } from './ConfirmacionRitualView';
 import { PrimeraComunionRitualView } from './PrimeraComunionRitualView';
 import { BautismoRitualView } from './BautismoRitualView';
 import { OrdenRitualView } from './OrdenRitualView';
+import { ReconciliacionRitualView } from './ReconciliacionRitualView';
 import {
   ExequiasRiteBody,
   UncionRiteBody,
-  ReconciliacionRiteBody,
   UncionParams,
   ReconciliacionParams,
   OrdenParams,
@@ -133,10 +133,10 @@ const SACRAMENTOS_META: RiteMeta[] = [
     id: 'reconciliacion',
     labelEs: 'Reconciliación',
     labelEn: 'Reconciliation',
-    titleEs: 'Sacramento de la Reconciliación',
-    titleEn: 'Sacrament of Penance',
-    subtitleEs: 'Ordo Paenitentiae · Confesión Individual',
-    subtitleEn: 'Order of Penance · Individual Confession',
+    titleEs: 'Ritual de la Penitencia',
+    titleEn: 'Order of Penance',
+    subtitleEs: 'Ordo Paenitentiae · Caps. I–IV y Apéndices (nn. 1–384)',
+    subtitleEn: 'Order of Penance · Chaps. I–IV & Appendices (nn. 1–384)',
     color: 'Morado',
     icon: ShieldCheck,
   },
@@ -659,6 +659,16 @@ export const SacramentosView: React.FC<SacramentosViewProps> = ({
           {activeSacramento === 'reconciliacion' && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
+                <label className={labelClass}>{isEn ? 'Confessor / Presider' : 'Confesor / Celebrante'}</label>
+                <input
+                  type="text"
+                  value={reconciliacionData.nombreConfesor}
+                  onChange={(e) => setReconciliacionData({ ...reconciliacionData, nombreConfesor: e.target.value })}
+                  placeholder={isEn ? 'Optional (e.g. Fr. Alan Lorenzo Sánchez)' : 'Opcional (ej. Pbro. Alan Lorenzo Sánchez)'}
+                  className={inputClass}
+                />
+              </div>
+              <div>
                 <label className={labelClass}>{isEn ? 'Parish or Chapel' : 'Parroquia o Capilla'}</label>
                 <input
                   type="text"
@@ -976,7 +986,7 @@ export const SacramentosView: React.FC<SacramentosViewProps> = ({
           )}
 
           {activeSacramento === 'reconciliacion' && (
-            <ReconciliacionRiteBody data={reconciliacionData} lang={lang} vigilia={isVigiliaMode} />
+            <ReconciliacionRitualView data={reconciliacionData} lang={lang} vigilia={isVigiliaMode} />
           )}
 
           {activeSacramento === 'orden' && (
