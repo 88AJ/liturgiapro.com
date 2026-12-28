@@ -1,27 +1,30 @@
 {
   "nombre": "Sembrando",
-  "subtitulo": "Boletín Parroquial · Parroquia San Pedro Apóstol, Allende, N.L.",
-  "compilado_en": "2026-12-26T18:25:00Z",
+  "subtitulo": "Boletín Parroquial Diario · Parroquia San Pedro Apóstol, Allende, N.L.",
+  "compilado_en": "2026-12-28T06:28:00Z",
   "edicion": {
+    "frecuencia": "diaria",
     "anio": 2026,
     "mes_anio": "DICIEMBRE DE 2026",
-    "periodo_texto": "Semana del 27 de diciembre de 2026 al 2 de enero de 2027",
-    "domingo_fecha": "2026-12-27",
-    "domingo_etiqueta": "Domingo 27 de diciembre de 2026",
-    "titulo_liturgico": "Fiesta de la Sagrada Familia de Jesús, María y José",
-    "color_liturgico": "Blanco",
-    "citas_lecturas": "Génesis 15, 1-6; 21, 1-3 · Salmo 104 · Hebreos 11, 8. 11-12. 17-19 · San Lucas 2, 22-40"
+    "fecha": "2026-12-28",
+    "fecha_etiqueta": "Lunes 28 de diciembre de 2026",
+    "periodo_texto": "Lunes 28 de diciembre de 2026",
+    "domingo_fecha": "2026-12-28",
+    "domingo_etiqueta": "Lunes 28 de diciembre de 2026",
+    "titulo_liturgico": "Fiesta de los Santos Inocentes, Mártires",
+    "color_liturgico": "Rojo",
+    "ciclo": "Ciclo B",
+    "citas_lecturas": "1 Juan 1, 5–2, 2 · Salmo 123 · San Mateo 2, 13-18"
   },
   "pagina1": {
     "etiqueta": "Carta a la Comunidad",
-    "titulo_carta": "El Señor nunca olvida sus promesas sobre tu hogar",
-    "subtitulo_liturgico": "Fiesta de la Sagrada Familia de Jesús, María y José",
-    "citas_lecturas": "Génesis 15, 1-6; 21, 1-3 · Salmo 104 · Hebreos 11, 8. 11-12. 17-19 · San Lucas 2, 22-40",
+    "titulo_carta": "Caminar en la luz y custodiar la vida de los más pequeños",
+    "subtitulo_liturgico": "Fiesta de los Santos Inocentes, Mártires",
+    "citas_lecturas": "1 Juan 1, 5–2, 2 · Salmo 123 · San Mateo 2, 13-18",
     "carta_parrafos": [
-      "Al acercarnos al cierre de este año y celebrar la Fiesta de la Sagrada Familia, queremos llegar hasta tu hogar con una palabra cercana y agradecida. La primera lectura del libro del Génesis nos muestra a un matrimonio real, Abraham y Sara, cargando una espera larga que parecía imposible; sin embargo, Dios saca a Abraham bajo las estrellas para renovarle su promesa, y el Salmo 104 nos recuerda la certeza que sostiene a todo hogar creyente: «El Señor nunca olvida sus promesas».",
-      "La Carta a los Hebreos retoma ese mismo testimonio de fe: Abraham obedeció el llamado de Dios y caminó sin tener todas las respuestas resueltas de antemano, fiándose de aquel que es fiel. Así también se construye la vida en familia: no desde la ilusión de un hogar sin problemas, sino desde la confianza diaria de quienes caminan juntos sostenidos por la gracia de Dios.",
-      "En el Evangelio de san Lucas contemplamos a María y a José subir al Templo de Jerusalén con la ofrenda de los pobres: apenas un par de tórtolas. Allí los esperan dos ancianos fieles, Simeón y Ana, que reconocen la salvación en el Niño que llevan en brazos. Incluso al anunciar la luz para las naciones, Simeón recuerda que la vida familiar conocerá también pruebas y silencios; pero precisamente ahí, en Nazaret, Jesús crecía y se fortalecía lleno de sabiduría y de gracia.",
-      "Al iniciar el nuevo año 2027 y caminar juntos en el Año Jubilar por los 250 años de nuestra Arquidiócesis de Monterrey, encomendamos cada familia de nuestra parroquia y de nuestras capillas al amparo de Jesús, María y José. Que la fe de Abraham y la paz del hogar de Nazaret renueven la esperanza en sus mesas."
+      "En medio del gozo de la Octava de Navidad, la Iglesia nos invita hoy a mirar con hondura la Fiesta de los Santos Inocentes, Mártires. El Evangelio de san Mateo nos muestra el contraste más fuerte de Belén: mientras san José obedece en la noche para tomar al Niño y a su Madre y ponerlos a salvo en Egipto, el miedo egoísta de Herodes desata la violencia contra los niños inocentes.",
+      "La primera carta de san Juan nos da la clave para vivir este día con esperanza firme: «Dios es luz y en él no hay nada de oscuridad». Aunque el mundo conozca heridas y tinieblas, la vida que Dios custodia tiene la última palabra. Como cantamos en el Salmo 123, nuestro auxilio está en el nombre del Señor, que no abandona a los indefensos ni olvida el llanto de las madres.",
+      "Como comunidad parroquial de San Pedro Apóstol, encomendamos hoy de manera especial a todos los niños de Allende, a los bebés por nacer y a las familias que sufren cualquier forma de violencia o tristeza. Que sepamos ser, como san José, custodios valientes de la vida, la ternura y la paz en nuestros hogares."
     ],
     "firma": "Con afecto y bendición, tus sacerdotes · Parroquia San Pedro Apóstol",
     "oracion_mes": {
@@ -30,8 +33,8 @@
       "titulo": "Por las familias monoparentales",
       "intencion": "Oremos por las familias que experimentan la ausencia de una madre o un padre, para que encuentren apoyo y acompañamiento en la Iglesia, y ayuda y fortaleza en la fe durante los tiempos difíciles.",
       "parrafos": [
-        "Señor Jesús, que creciste bajo el cuidado fiel de María y de José, mira con ternura a las madres y padres que sacan adelante solos a sus hijos, y a todos los hogares que hoy sienten una ausencia en su mesa. Concede a cada familia fortaleza en la prueba, pan en su hogar y una comunidad parroquial que sepa acompañar con cercanía y sin juicios.",
-        "Al iniciar un nuevo año bajo el manto de Santa María, Madre de Dios, bendice a nuestra comunidad de Allende y haz de nuestras casas escuelas de perdón, fe y esperanza. Amén."
+        "Señor Jesús, tú que conociste desde pequeño la fragilidad del camino hacia Egipto bajo el cuidado de María y José, mira con ternura a los niños inocentes de hoy y a las madres y padres que sacan adelante solos a sus hijos.",
+        "Concede a cada hogar de nuestra parroquia fortaleza en la prueba, protección en el peligro y una comunidad cercana que sepa abrazar y defender siempre la vida. Amén."
       ]
     }
   },
@@ -82,7 +85,7 @@
       "parrafos": [
         "En sintonía con este aniversario, la Arquidiócesis de Monterrey impulsa la Campaña del Diezmo 2026–2027 con el lema «Con tu Diezmo seguimos avanzando, 250 aniversario de la Arquidiócesis de Monterrey», signo concreto de gratitud y corresponsabilidad con la misión evangelizadora.",
         "El aporte anual del diezmo —equivalente a un día de salario al año— sostiene la formación de los seminaristas, el acompañamiento a sacerdotes mayores, la caridad con los más necesitados y las tareas pastorales en comunidades con menores recursos.",
-        "Además, el próximo viernes 1 de enero celebramos la Solemnidad de Santa María, Madre de Dios y la Jornada Mundial de la Paz: una invitación hermosa a comenzar el año participando en la Santa Misa de precepto y pidiendo a nuestra Madre del Roble que guíe el camino de nuestra parroquia."
+        "Además, este próximo viernes 1 de enero celebramos la Solemnidad de Santa María, Madre de Dios y la Jornada Mundial de la Paz: una invitación hermosa a comenzar el año participando en la Santa Misa de precepto y pidiendo a nuestra Madre del Roble que guíe el camino de nuestra parroquia."
       ],
       "enlace_articulo": "https://www.arquidiocesismty.org/"
     }
@@ -91,8 +94,8 @@
     "sonrie": {
       "etiqueta": "¡Sonríe!",
       "chistes": [
-        "—Oye, ¿cuál es tu propósito para este Año Nuevo? —Aprender a escuchar con más paciencia. —¿Y cuál es el segundo? —¿Eh? Perdón, ¿qué me dijiste?",
-        "Llega un niño con su abuelito después de la Misa de 10 y le pregunta: —Abuelito, ¿por qué en la Iglesia siempre dicen «en el nombre del Padre»? —Porque si empezáramos en el nombre del abuelo, ¡no terminaríamos de contar historias hasta el lunes!"
+        "—Abuelito, ¿por qué en la Misa siempre rezan por las vocaciones? —Porque sin padres, ¿quién nos va a recordar los domingos que no nos peleemos en el estacionamiento al salir de Misa?",
+        "En catecismo pregunta la catequista: —A ver, niños, ¿quién sabe qué hizo Moisés al cruzar el Mar Rojo? Y responde Carlitos muy seguro: —¡Secarse los tenis, maestra!"
       ]
     }
   }
