@@ -367,6 +367,11 @@ export const SubsidioSolemneView: React.FC<SubsidioSolemneViewProps> = ({
       {/* PORTADA / CABECERA EDITORIAL DEL SUBSIDIO SOLEMNE                     */}
       {/* ===================================================================== */}
       <header className="text-center space-y-3 pb-6 border-b border-[#B89758]/40">
+        <img
+          src="/logos/liturgiapro-isotipo.webp"
+          alt="Liturgia PRO"
+          className="w-12 h-12 sm:w-14 sm:h-14 mx-auto object-contain"
+        />
         <p className="font-cinzel text-[11px] sm:text-xs font-bold uppercase tracking-[0.22em] text-[#9E1B1B]">
           ✠ {effectiveParish}
         </p>

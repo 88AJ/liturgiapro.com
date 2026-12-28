@@ -83,15 +83,16 @@ export const Navbar: React.FC<NavbarProps> = ({
           title={lang === 'en' ? 'Go to Today’s Mass' : 'Ir a la Misa de Hoy'}
         >
           <span
-            className="w-8 h-8 sm:w-9 sm:h-9 rounded-md flex items-center justify-center font-serif text-lg sm:text-xl leading-none shrink-0"
+            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center bg-[#FAF8F5] p-0.5 shadow-sm shrink-0 overflow-hidden"
             style={{
-              backgroundColor: 'rgba(158, 27, 27, 0.88)',
-              border: `1px solid ${luxTheme.gold}`,
-              color: '#FFF6E0',
+              border: `1.5px solid ${luxTheme.gold}`,
             }}
-            aria-hidden="true"
           >
-            ✠
+            <img
+              src="/logos/liturgiapro-isotipo.webp"
+              alt="Liturgia PRO"
+              className="w-full h-full object-contain"
+            />
           </span>
           <div className="hidden sm:block min-w-0">
             <div className="flex items-baseline gap-1.5">
