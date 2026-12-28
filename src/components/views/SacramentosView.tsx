@@ -1,59 +1,206 @@
 import React, { useEffect, useState } from 'react';
-import { 
-  Baby, 
-  Flame, 
-  Heart, 
-  ShieldCheck, 
-  Cross, 
-  Award, 
-  Sparkles, 
-  Users, 
-  Printer, 
-  Sliders, 
-  Check, 
-  Download,
-  BookOpen,
-  Wine
+import {
+  Baby,
+  Flame,
+  Heart,
+  ShieldCheck,
+  Cross,
+  Award,
+  Sparkles,
+  Users,
+  Printer,
+  Sliders,
+  Wine,
+  Church,
 } from 'lucide-react';
-import { 
-  SacramentoType, 
-  BautismoParams, 
+import {
+  SacramentoType,
+  BautismoParams,
   PrimeraComunionParams,
-  MatrimonioParams, 
-  ExequiasParams, 
-  XVAñosParams, 
-  ConfirmacionParams 
+  MatrimonioParams,
+  ExequiasParams,
+  XVAñosParams,
+  ConfirmacionParams,
+  LiturgicalColor,
 } from '../../types/liturgia';
 import { MatrimonioRitualView } from './MatrimonioRitualView';
 import { XVAñosRitualView } from './XVAñosRitualView';
 import { ConfirmacionRitualView } from './ConfirmacionRitualView';
 import { PrimeraComunionRitualView } from './PrimeraComunionRitualView';
+import {
+  BautismoRiteBody,
+  ExequiasRiteBody,
+  UncionRiteBody,
+  ReconciliacionRiteBody,
+  OrdenRiteBody,
+  UncionParams,
+  ReconciliacionParams,
+  OrdenParams,
+} from './SacramentosInlineRites';
+import { IlluminatedMissalFrame } from '../sacred/IlluminatedMissalFrame';
+import { GothicArabicRosette, getLiturgicalLuxTheme } from '../sacred/SacredOrnaments';
 
 interface SacramentosViewProps {
   initialType?: SacramentoType;
   onOpenImpresor: () => void;
+  lang?: 'es' | 'en';
+  isVigiliaMode?: boolean;
 }
+
+const CHAPEL_PRESETS_ES = [
+  'Parroquia San Pedro Apóstol',
+  'Capilla Nuestra Señora de Fátima',
+  'Capilla El Señor de la Misericordia',
+  'Capilla Sagrado Corazón',
+  'Capilla San Judas Tadeo',
+  'Capilla Nuestra Señora del Rosario',
+];
+
+const CHAPEL_PRESETS_EN = [
+  'St. Peter the Apostle Parish',
+  'Our Lady of Fatima Chapel',
+  'Divine Mercy Chapel',
+  'Sacred Heart Chapel',
+  'St. Jude Thaddeus Chapel',
+  'Our Lady of the Rosary Chapel',
+];
+
+interface RiteMeta {
+  id: SacramentoType;
+  labelEs: string;
+  labelEn: string;
+  titleEs: string;
+  titleEn: string;
+  subtitleEs: string;
+  subtitleEn: string;
+  color: LiturgicalColor;
+  icon: React.FC<{ size?: number; className?: string }>;
+}
+
+const SACRAMENTOS_META: RiteMeta[] = [
+  {
+    id: 'bautismo',
+    labelEs: 'Bautismo',
+    labelEn: 'Baptism',
+    titleEs: 'Ritual del Bautismo de Niños',
+    titleEn: 'Order of Baptism of Children',
+    subtitleEs: 'Rituale Romanum · Puerta de los Sacramentos',
+    subtitleEn: 'Roman Ritual · Gateway to the Sacraments',
+    color: 'Blanco',
+    icon: Baby,
+  },
+  {
+    id: 'primeracomunion',
+    labelEs: '1ª Comunión',
+    labelEn: '1st Communion',
+    titleEs: 'Misa de Primera Comunión',
+    titleEn: 'First Holy Communion Mass',
+    subtitleEs: 'Esquema Canónico Bilingüe · Pan de Vida',
+    subtitleEn: 'Bilingual Canonical Order · Bread of Life',
+    color: 'Blanco',
+    icon: Wine,
+  },
+  {
+    id: 'confirmacion',
+    labelEs: 'Confirmación',
+    labelEn: 'Confirmation',
+    titleEs: 'Ritual de la Confirmación',
+    titleEn: 'Order of Confirmation',
+    subtitleEs: 'Pontificale Romanum · Don del Espíritu Santo',
+    subtitleEn: 'Roman Pontifical · Gift of the Holy Spirit',
+    color: 'Rojo',
+    icon: Flame,
+  },
+  {
+    id: 'matrimonio',
+    labelEs: 'Matrimonio',
+    labelEn: 'Matrimony',
+    titleEs: 'Ritual del Matrimonio',
+    titleEn: 'Order of Celebrating Matrimony',
+    subtitleEs: 'Ordo Celebrandi Matrimonium · Alianza Nupcial',
+    subtitleEn: 'Order of Celebrating Matrimony · Nuptial Covenant',
+    color: 'Blanco',
+    icon: Heart,
+  },
+  {
+    id: 'reconciliacion',
+    labelEs: 'Reconciliación',
+    labelEn: 'Reconciliation',
+    titleEs: 'Sacramento de la Reconciliación',
+    titleEn: 'Sacrament of Penance',
+    subtitleEs: 'Ordo Paenitentiae · Confesión Individual',
+    subtitleEn: 'Order of Penance · Individual Confession',
+    color: 'Morado',
+    icon: ShieldCheck,
+  },
+  {
+    id: 'uncion',
+    labelEs: 'Unción Enfermos',
+    labelEn: 'Anointing of Sick',
+    titleEs: 'Unción de los Enfermos y Viático',
+    titleEn: 'Anointing of the Sick & Viaticum',
+    subtitleEs: 'Ordo Unctionis Infirmorum · Consuelo de Cristo',
+    subtitleEn: 'Pastoral Care of the Sick · Comfort of Christ',
+    color: 'Morado',
+    icon: Cross,
+  },
+  {
+    id: 'xvanos',
+    labelEs: 'XV Años',
+    labelEn: 'Quinceañera',
+    titleEs: 'Acción de Gracias · XV Años',
+    titleEn: 'Quinceañera Thanksgiving Mass',
+    subtitleEs: 'Bendicional · Acción de Gracias y Consagración',
+    subtitleEn: 'Book of Blessings · Thanksgiving & Consecration',
+    color: 'Blanco',
+    icon: Sparkles,
+  },
+  {
+    id: 'exequias',
+    labelEs: 'Exequias',
+    labelEn: 'Funerals',
+    titleEs: 'Ritual de Exequias Cristianas',
+    titleEn: 'Order of Christian Funerals',
+    subtitleEs: 'Ordo Exsequiarum · Esperanza de la Resurrección',
+    subtitleEn: 'Order of Christian Funerals · Hope of Resurrection',
+    color: 'Morado',
+    icon: Users,
+  },
+  {
+    id: 'orden',
+    labelEs: 'Orden / Ministros',
+    labelEn: 'Orders / Ministers',
+    titleEs: 'Orden Sagrado y Envío de Ministros',
+    titleEn: 'Holy Orders & Commissioning',
+    subtitleEs: 'Pontificale Romanum · Servicio del Altar',
+    subtitleEn: 'Roman Pontifical · Ministry of the Altar',
+    color: 'Blanco',
+    icon: Award,
+  },
+];
 
 export const SacramentosView: React.FC<SacramentosViewProps> = ({
   initialType = 'bautismo',
-  onOpenImpresor
+  lang = 'es',
+  isVigiliaMode = false,
 }) => {
   const [activeSacramento, setActiveSacramento] = useState<SacramentoType>(initialType);
-  const [showForm, setShowForm] = useState<boolean>(true);
+  const [showForm, setShowForm] = useState<boolean>(false);
+  const isEn = lang === 'en';
 
   useEffect(() => {
     setActiveSacramento(initialType);
   }, [initialType]);
 
-  // Form State - Inicializados limpios para personalización
+  // Estados personalizables para todos los sacramentos y rituales
   const [bautismoData, setBautismoData] = useState<BautismoParams>({
     nombreBebe: '',
     nombrePadres: '',
     nombrePadrinos: '',
     nombreCelebrante: '',
-    nombreParroquia: '',
+    nombreParroquia: 'Parroquia San Pedro Apóstol',
     fecha: new Date().toISOString().split('T')[0],
-    enMisa: false
+    enMisa: false,
   });
 
   const [matrimonioData, setMatrimonioData] = useState<MatrimonioParams>({
@@ -68,10 +215,10 @@ export const SacramentosView: React.FC<SacramentosViewProps> = ({
     nombreAmigosNovio: '',
     nombreAmigasNovia: '',
     nombreCelebrante: '',
-    nombreParroquia: '',
-    ciudadLugar: '',
+    nombreParroquia: 'Parroquia San Pedro Apóstol',
+    ciudadLugar: 'Allende, N.L.',
     nombreMusicos: '',
-    fecha: ''
+    fecha: '',
   });
 
   const [exequiasData, setExequiasData] = useState<ExequiasParams>({
@@ -79,9 +226,9 @@ export const SacramentosView: React.FC<SacramentosViewProps> = ({
     esAdulto: true,
     nombreFamiliares: '',
     nombreCelebrante: '',
-    nombreParroquia: '',
+    nombreParroquia: 'Parroquia San Pedro Apóstol',
     fecha: new Date().toISOString().split('T')[0],
-    incluyeSepulcro: true
+    incluyeSepulcro: true,
   });
 
   const [xvAnosData, setXvAnosData] = useState<XVAñosParams>({
@@ -90,10 +237,10 @@ export const SacramentosView: React.FC<SacramentosViewProps> = ({
     nombrePadrinosBibliaRosario: '',
     nombrePadrinosFlores: '',
     nombreCelebrante: '',
-    nombreParroquia: '',
-    ciudadLugar: '',
+    nombreParroquia: 'Parroquia San Pedro Apóstol',
+    ciudadLugar: 'Allende, N.L.',
     nombreMusicos: '',
-    fecha: ''
+    fecha: '',
   });
 
   const [confirmacionData, setConfirmacionData] = useState<ConfirmacionParams>({
@@ -107,18 +254,18 @@ export const SacramentosView: React.FC<SacramentosViewProps> = ({
     nombreLectores: '',
     nombreMonaguillos: '',
     cantidadConfirmandos: '',
-    nombreParroquia: '',
+    nombreParroquia: 'Parroquia San Pedro Apóstol',
     parroquiaDireccion: '',
-    ciudadLugar: '',
+    ciudadLugar: 'Allende, N.L.',
     parroquiaTelefono: '',
     fecha: '',
-    idiomaModo: 'bilingue'
+    idiomaModo: 'bilingue',
   });
 
   const [primeraComunionData, setPrimeraComunionData] = useState<PrimeraComunionParams>({
-    nombreParroquia: '',
+    nombreParroquia: 'Parroquia San Pedro Apóstol',
     parroquiaDireccion: '',
-    ciudadLugar: '',
+    ciudadLugar: 'Allende, N.L.',
     parroquiaTelefono: '',
     nombreCelebrante: '',
     nombreDiaconos: '',
@@ -131,402 +278,275 @@ export const SacramentosView: React.FC<SacramentosViewProps> = ({
     cantidadNinos: '',
     generacion: '',
     fecha: '',
-    idiomaModo: 'bilingue'
+    idiomaModo: 'bilingue',
   });
 
-  const sacramentosList = [
-    { id: 'bautismo' as SacramentoType, label: 'Bautismo', icon: Baby },
-    { id: 'primeracomunion' as SacramentoType, label: '1ª Comunión', icon: Wine },
-    { id: 'confirmacion' as SacramentoType, label: 'Confirmación', icon: Flame },
-    { id: 'matrimonio' as SacramentoType, label: 'Matrimonio', icon: Heart },
-    { id: 'reconciliacion' as SacramentoType, label: 'Reconciliación', icon: ShieldCheck },
-    { id: 'uncion' as SacramentoType, label: 'Unción Enfermos', icon: Cross },
-    { id: 'orden' as SacramentoType, label: 'Orden Sagrado', icon: Award },
-    { id: 'xvanos' as SacramentoType, label: 'XV Años', icon: Sparkles },
-    { id: 'exequias' as SacramentoType, label: 'Exequias', icon: Users },
-  ];
+  const [uncionData, setUncionData] = useState<UncionParams>({
+    nombreEnfermo: '',
+    nombreCelebrante: '',
+    nombreParroquia: 'Parroquia San Pedro Apóstol',
+    incluyeViatico: true,
+  });
+
+  const [reconciliacionData, setReconciliacionData] = useState<ReconciliacionParams>({
+    nombreConfesor: '',
+    nombreParroquia: 'Parroquia San Pedro Apóstol',
+  });
+
+  const [ordenData, setOrdenData] = useState<OrdenParams>({
+    nombreCandidato: '',
+    tipoMinisterio: 'presbiterado',
+    nombreObispo: '',
+    nombreParroquia: 'Parroquia San Pedro Apóstol',
+  });
+
+  const currentMeta =
+    SACRAMENTOS_META.find((m) => m.id === activeSacramento) || SACRAMENTOS_META[0];
+  const luxTheme = getLiturgicalLuxTheme(currentMeta.color);
+  const presets = isEn ? CHAPEL_PRESETS_EN : CHAPEL_PRESETS_ES;
+
+  const applyParishPreset = (parish: string) => {
+    switch (activeSacramento) {
+      case 'bautismo':
+        setBautismoData((prev) => ({ ...prev, nombreParroquia: parish }));
+        break;
+      case 'primeracomunion':
+        setPrimeraComunionData((prev) => ({ ...prev, nombreParroquia: parish }));
+        break;
+      case 'confirmacion':
+        setConfirmacionData((prev) => ({ ...prev, nombreParroquia: parish }));
+        break;
+      case 'matrimonio':
+        setMatrimonioData((prev) => ({ ...prev, nombreParroquia: parish }));
+        break;
+      case 'xvanos':
+        setXvAnosData((prev) => ({ ...prev, nombreParroquia: parish }));
+        break;
+      case 'exequias':
+        setExequiasData((prev) => ({ ...prev, nombreParroquia: parish }));
+        break;
+      case 'uncion':
+        setUncionData((prev) => ({ ...prev, nombreParroquia: parish }));
+        break;
+      case 'reconciliacion':
+        setReconciliacionData((prev) => ({ ...prev, nombreParroquia: parish }));
+        break;
+      case 'orden':
+        setOrdenData((prev) => ({ ...prev, nombreParroquia: parish }));
+        break;
+    }
+  };
+
+  const currentParishValue = (() => {
+    switch (activeSacramento) {
+      case 'bautismo':
+        return bautismoData.nombreParroquia;
+      case 'primeracomunion':
+        return primeraComunionData.nombreParroquia;
+      case 'confirmacion':
+        return confirmacionData.nombreParroquia;
+      case 'matrimonio':
+        return matrimonioData.nombreParroquia;
+      case 'xvanos':
+        return xvAnosData.nombreParroquia;
+      case 'exequias':
+        return exequiasData.nombreParroquia;
+      case 'uncion':
+        return uncionData.nombreParroquia;
+      case 'reconciliacion':
+        return reconciliacionData.nombreParroquia;
+      case 'orden':
+        return ordenData.nombreParroquia;
+    }
+  })();
+
+  const inputClass =
+    'w-full bg-white border border-[#D9D1C3] rounded-lg px-3 py-2 text-xs text-[#1A1A1A] focus:outline-none focus:border-[#9E1B1B]';
 
   return (
-    <div className="space-y-8 font-serif">
-      {/* Header Banner — Lux Nova */}
+    <div className="space-y-6 font-serif">
+      {/* ===================================================================== */}
+      {/* PORTADA MONUMENTAL LUX NOVA (COHERENTE CON MISA Y ORDINARIO)          */}
+      {/* ===================================================================== */}
       <div
-        className="lux-pointed-arch lux-cathedral-pattern rounded-2xl p-6 sm:p-8 text-[#FFF8E6] flex flex-col md:flex-row md:items-end justify-between gap-5 no-print"
-        style={{ background: 'linear-gradient(155deg, #1E0E24 0%, #3E1832 50%, #14121C 100%)' }}
+        className="lux-pointed-arch lux-cathedral-pattern rounded-2xl text-[#FFF9EA] relative no-print"
+        style={{ background: luxTheme.heroBg }}
       >
-        <div>
-          <span className="uppercase font-cinzel text-[10px] tracking-[0.28em] text-[#E8C36A] font-bold block mb-1.5">
-            Rituale Romanum · Sacramentos y Bendiciones
-          </span>
-          <h1 className="font-cinzel-decorative text-2xl sm:text-4xl font-bold leading-tight text-[#FFF9EA]">
-            Rituales y Sacramentos
-          </h1>
-          <p className="text-xs sm:text-sm font-sans text-[#E7D7B7] mt-1">
-            Guiones completos con personalización de nombres e impresión limpia.
-          </p>
+        <div className="pointer-events-none absolute -right-24 -top-24 sm:-right-16 sm:-top-16 w-[280px] h-[280px] opacity-40">
+          <GothicArabicRosette color={currentMeta.color} className="w-full h-full lux-rosette-spin" />
         </div>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-2.5 sm:inset-3.5 rounded-xl border border-[#E8C36A]/30"
+        />
 
-        <div className="flex flex-wrap items-center gap-2 font-sans">
-          <button
-            onClick={() => setShowForm(!showForm)}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold bg-white/10 hover:bg-white/20 text-[#FFF8E6] border border-[#E8C36A]/40 transition cursor-pointer"
-          >
-            <Sliders size={13} className="text-[#E8C36A]" />
-            <span>{showForm ? 'Ocultar Datos' : 'Personalizar Nombres'}</span>
-          </button>
-          <button
-            onClick={onOpenImpresor}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-sm text-xs font-bold bg-[#800020] hover:bg-[#660019] text-[#F9F7F2] transition shadow-xs"
-          >
-            <Printer size={13} />
-            <span>Imprimir Ritual</span>
-          </button>
+        <div className="relative z-10 p-5 sm:p-8 space-y-5">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="space-y-2">
+              <span className="uppercase font-cinzel text-[10px] tracking-[0.26em] text-[#E8C36A] font-bold block">
+                {isEn ? currentMeta.subtitleEn : currentMeta.subtitleEs}
+              </span>
+              <h1 className="font-cinzel-decorative text-2xl sm:text-4xl font-bold leading-tight text-[#FFF9EA]">
+                {isEn ? currentMeta.titleEn : currentMeta.titleEs}
+              </h1>
+              <p className="text-xs sm:text-sm font-sans text-[#E8D5AE]">
+                {isEn
+                  ? 'Complete Roman Ritual scripts with parish/chapel personalization and clean PDF printing.'
+                  : 'Guiones completos del Ritual Romano con personalización de parroquia, capillas y nombres.'}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 font-sans">
+              <button
+                type="button"
+                onClick={() => setShowForm((v) => !v)}
+                className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/20 text-[#FFF6E0] border border-[#E8C36A]/40 transition cursor-pointer"
+              >
+                <Sliders size={13} className="text-[#E8C36A]" />
+                <span>
+                  {showForm
+                    ? isEn
+                      ? 'Hide Names'
+                      : 'Ocultar Datos'
+                    : isEn
+                      ? 'Personalize'
+                      : 'Personalizar'}
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={() => window.print()}
+                className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-extrabold uppercase tracking-wider bg-[#9E1B1B] hover:bg-[#7E1414] text-[#FFF6E0] border border-[#E8C36A]/60 transition shadow-sm cursor-pointer"
+              >
+                <Printer size={13} className="text-[#F5DFAA]" />
+                <span>{isEn ? 'Print / PDF' : 'Imprimir / PDF'}</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Selector de Rituales (Listones integrados en el Hero) */}
+          <div className="pt-4 border-t border-[#E8C36A]/25 flex flex-wrap items-center gap-1.5 font-sans">
+            {SACRAMENTOS_META.map((s) => {
+              const Icon = s.icon;
+              const isSelected = activeSacramento === s.id;
+              return (
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={() => setActiveSacramento(s.id)}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer border"
+                  style={{
+                    backgroundColor: isSelected ? luxTheme.gold : 'rgba(9, 12, 20, 0.45)',
+                    color: isSelected ? '#1A130D' : '#F6E3B6',
+                    borderColor: isSelected ? luxTheme.goldSoft : 'rgba(232, 195, 106, 0.32)',
+                  }}
+                >
+                  <Icon size={13} />
+                  <span>{isEn ? s.labelEn : s.labelEs}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
 
-      {/* Sacrament Selector Tabs - Editorial Style */}
-      <div className="flex items-center gap-1.5 overflow-x-auto pb-1 font-sans">
-        {sacramentosList.map((s) => {
-          const Icon = s.icon;
-          const isActive = activeSacramento === s.id;
-          return (
-            <button
-              key={s.id}
-              onClick={() => setActiveSacramento(s.id)}
-              className={`flex items-center gap-2 px-3.5 py-2 rounded-sm text-xs whitespace-nowrap transition border ${
-                isActive
-                  ? 'bg-[#800020] text-[#F9F7F2] border-[#800020] font-bold shadow-xs'
-                  : 'bg-[#F0EDE6] text-[#444] border-[#D9D1C3] hover:bg-[#EAE5DC] hover:text-[#2D2926]'
-              }`}
-            >
-              <Icon size={14} className={isActive ? 'text-[#F9F7F2]' : 'text-[#777]'} />
-              <span>{s.label}</span>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Dynamic Data Customizer Form */}
+      {/* ===================================================================== */}
+      {/* PANEL DE PERSONALIZACIÓN (CON ACCESO RÁPIDO A TODAS LAS CAPILLAS)     */}
+      {/* ===================================================================== */}
       {showForm && (
-        <div className="bg-[#F0EDE6] p-6 rounded-md border border-[#D9D1C3] shadow-xs space-y-4 font-sans text-xs animate-in fade-in duration-150">
-          <div className="flex items-center justify-between border-b border-[#D9D1C3] pb-2">
-            <h3 className="font-bold text-[#800020] uppercase tracking-[0.2em] text-[10px]">
-              Datos Parroquiales para el Guión
+        <div className="no-print max-w-4xl mx-auto rounded-xl border border-[#D4AF37]/45 bg-[#F5F0E4]/95 p-4 sm:p-5 space-y-4 font-sans text-xs shadow-sm animate-in fade-in duration-150">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D4AF37]/30 pb-2.5">
+            <h3 className="font-cinzel font-bold text-[#9E1B1B] uppercase tracking-[0.18em] text-[10px]">
+              {isEn ? 'Parish, Chapel & Names' : 'Parroquia, Capilla y Nombres para el Ritual'}
             </h3>
-            <span className="text-[#666] text-[11px]">Se insertan automáticamente en las oraciones y rúbricas</span>
+            <span className="text-[#6E6357] text-[11px]">
+              {isEn
+                ? 'Inserted automatically into all prayers and rubrics'
+                : 'Se insertan automáticamente en las oraciones y rúbricas'}
+            </span>
+          </div>
+
+          {/* Acceso rápido para todas las capillas */}
+          <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+            <span className="inline-flex items-center gap-1 text-[#6E563B] font-semibold mr-1">
+              <Church size={12} className="text-[#9E1B1B]" />
+              {isEn ? 'Quick fill:' : 'Acceso rápido:'}
+            </span>
+            {presets.map((preset) => (
+              <button
+                key={preset}
+                type="button"
+                onClick={() => applyParishPreset(preset)}
+                className={`px-2.5 py-1 rounded-full border transition cursor-pointer ${
+                  currentParishValue === preset
+                    ? 'bg-[#9E1B1B] text-white border-[#9E1B1B] font-semibold'
+                    : 'bg-white/85 text-[#5C544B] border-[#D9D1C3] hover:border-[#9E1B1B]/60'
+                }`}
+              >
+                {preset}
+              </button>
+            ))}
           </div>
 
           {activeSacramento === 'bautismo' && (
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
               <div>
-                <label className="font-semibold text-[#444] block mb-1">Nombre del Bautizando:</label>
+                <label className="font-semibold text-[#444] block mb-1">
+                  {isEn ? 'Child’s Name:' : 'Nombre del Bautizando:'}
+                </label>
                 <input
                   type="text"
                   value={bautismoData.nombreBebe}
                   onChange={(e) => setBautismoData({ ...bautismoData, nombreBebe: e.target.value })}
-                  placeholder="Ej. Mateo Alejandro"
-                  className="w-full bg-[#F9F7F2] border border-[#D9D1C3] rounded-sm px-3 py-1.5 text-xs text-[#2D2926] focus:outline-none focus:border-[#800020]"
+                  placeholder={isEn ? 'e.g. Mateo Alejandro' : 'Ej. Mateo Alejandro'}
+                  className={inputClass}
                 />
               </div>
               <div>
-                <label className="font-semibold text-[#444] block mb-1">Padres:</label>
+                <label className="font-semibold text-[#444] block mb-1">
+                  {isEn ? 'Parents:' : 'Padres:'}
+                </label>
                 <input
                   type="text"
                   value={bautismoData.nombrePadres}
                   onChange={(e) => setBautismoData({ ...bautismoData, nombrePadres: e.target.value })}
-                  placeholder="Ej. Carlos Daniel Sánchez y María Elena Rivera"
-                  className="w-full bg-[#F9F7F2] border border-[#D9D1C3] rounded-sm px-3 py-1.5 text-xs text-[#2D2926] focus:outline-none focus:border-[#800020]"
+                  placeholder={isEn ? 'Parents’ names' : 'Nombre de los padres'}
+                  className={inputClass}
                 />
               </div>
               <div>
-                <label className="font-semibold text-[#444] block mb-1">Padrinos:</label>
+                <label className="font-semibold text-[#444] block mb-1">
+                  {isEn ? 'Godparents:' : 'Padrinos:'}
+                </label>
                 <input
                   type="text"
                   value={bautismoData.nombrePadrinos}
                   onChange={(e) => setBautismoData({ ...bautismoData, nombrePadrinos: e.target.value })}
-                  placeholder="Ej. Roberto Mendoza y Patricia Gómez"
-                  className="w-full bg-[#F9F7F2] border border-[#D9D1C3] rounded-sm px-3 py-1.5 text-xs text-[#2D2926] focus:outline-none focus:border-[#800020]"
+                  placeholder={isEn ? 'Godparents’ names' : 'Nombre de los padrinos'}
+                  className={inputClass}
                 />
               </div>
               <div>
-                <label className="font-semibold text-[#444] block mb-1">Celebrante:</label>
+                <label className="font-semibold text-[#444] block mb-1">
+                  {isEn ? 'Celebrant:' : 'Celebrante:'}
+                </label>
                 <input
                   type="text"
                   value={bautismoData.nombreCelebrante}
                   onChange={(e) => setBautismoData({ ...bautismoData, nombreCelebrante: e.target.value })}
-                  placeholder="Ej. Pbro. Francisco Javier Morales"
-                  className="w-full bg-[#F9F7F2] border border-[#D9D1C3] rounded-sm px-3 py-1.5 text-xs text-[#2D2926] focus:outline-none focus:border-[#800020]"
+                  placeholder="Pbro. Alan Lorenzo Sánchez"
+                  className={inputClass}
                 />
               </div>
-              <div>
-                <label className="font-semibold text-[#444] block mb-1">Parroquia:</label>
+              <div className="sm:col-span-2">
+                <label className="font-semibold text-[#444] block mb-1">
+                  {isEn ? 'Parish or Chapel:' : 'Parroquia o Capilla:'}
+                </label>
                 <input
                   type="text"
                   value={bautismoData.nombreParroquia}
                   onChange={(e) => setBautismoData({ ...bautismoData, nombreParroquia: e.target.value })}
-                  placeholder="Ej. Parroquia San Juan Bautista"
-                  className="w-full bg-[#F9F7F2] border border-[#D9D1C3] rounded-sm px-3 py-1.5 text-xs text-[#2D2926] focus:outline-none focus:border-[#800020]"
-                />
-              </div>
-            </div>
-          )}
-
-          {activeSacramento === 'primeracomunion' && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
-              <div>
-                <label className="font-semibold text-[#444] block mb-1">Sacerdote Celebrante:</label>
-                <input
-                  type="text"
-                  value={primeraComunionData.nombreCelebrante}
-                  onChange={(e) => setPrimeraComunionData({ ...primeraComunionData, nombreCelebrante: e.target.value })}
-                  placeholder="Ej. Rev. Alan Sánchez"
-                  className="w-full bg-[#F9F7F2] border border-[#D9D1C3] rounded-sm px-3 py-1.5 text-xs text-[#2D2926] focus:outline-none focus:border-[#800020]"
-                />
-              </div>
-              <div>
-                <label className="font-semibold text-[#444] block mb-1">Diáconos:</label>
-                <input
-                  type="text"
-                  value={primeraComunionData.nombreDiaconos || ''}
-                  onChange={(e) => setPrimeraComunionData({ ...primeraComunionData, nombreDiaconos: e.target.value })}
-                  placeholder="Ej. Rev. Mr. Gene Corrigan, Rev. Mr. Juan Gallegos"
-                  className="w-full bg-[#F9F7F2] border border-[#D9D1C3] rounded-sm px-3 py-1.5 text-xs text-[#2D2926] focus:outline-none focus:border-[#800020]"
-                />
-              </div>
-              <div>
-                <label className="font-semibold text-[#444] block mb-1">CRE (Coordinador Catequesis):</label>
-                <input
-                  type="text"
-                  value={primeraComunionData.nombreCRE || ''}
-                  onChange={(e) => setPrimeraComunionData({ ...primeraComunionData, nombreCRE: e.target.value })}
-                  placeholder="Ej. Yolanda García (CRE)"
-                  className="w-full bg-[#F9F7F2] border border-[#D9D1C3] rounded-sm px-3 py-1.5 text-xs text-[#2D2926] focus:outline-none focus:border-[#800020]"
-                />
-              </div>
-              <div>
-                <label className="font-semibold text-[#444] block mb-1">Parroquia / Iglesia:</label>
-                <input
-                  type="text"
-                  value={primeraComunionData.nombreParroquia}
-                  onChange={(e) => setPrimeraComunionData({ ...primeraComunionData, nombreParroquia: e.target.value })}
-                  placeholder="Ej. St. Joseph Catholic Church"
-                  className="w-full bg-[#F9F7F2] border border-[#D9D1C3] rounded-sm px-3 py-1.5 text-xs text-[#2D2926] focus:outline-none focus:border-[#800020]"
-                />
-              </div>
-              <div>
-                <label className="font-semibold text-[#444] block mb-1">Dirección:</label>
-                <input
-                  type="text"
-                  value={primeraComunionData.parroquiaDireccion || ''}
-                  onChange={(e) => setPrimeraComunionData({ ...primeraComunionData, parroquiaDireccion: e.target.value })}
-                  placeholder="Ej. 620 W. Benson St."
-                  className="w-full bg-[#F9F7F2] border border-[#D9D1C3] rounded-sm px-3 py-1.5 text-xs text-[#2D2926] focus:outline-none focus:border-[#800020]"
-                />
-              </div>
-              <div>
-                <label className="font-semibold text-[#444] block mb-1">Ciudad / Lugar:</label>
-                <input
-                  type="text"
-                  value={primeraComunionData.ciudadLugar || ''}
-                  onChange={(e) => setPrimeraComunionData({ ...primeraComunionData, ciudadLugar: e.target.value })}
-                  placeholder="Ej. La Pryor, TX"
-                  className="w-full bg-[#F9F7F2] border border-[#D9D1C3] rounded-sm px-3 py-1.5 text-xs text-[#2D2926] focus:outline-none focus:border-[#800020]"
-                />
-              </div>
-              <div>
-                <label className="font-semibold text-[#444] block mb-1">Teléfono:</label>
-                <input
-                  type="text"
-                  value={primeraComunionData.parroquiaTelefono || ''}
-                  onChange={(e) => setPrimeraComunionData({ ...primeraComunionData, parroquiaTelefono: e.target.value })}
-                  placeholder="Ej. (830) 365-4107"
-                  className="w-full bg-[#F9F7F2] border border-[#D9D1C3] rounded-sm px-3 py-1.5 text-xs text-[#2D2926] focus:outline-none focus:border-[#800020]"
-                />
-              </div>
-              <div>
-                <label className="font-semibold text-[#444] block mb-1">Generación (Class):</label>
-                <input
-                  type="text"
-                  value={primeraComunionData.generacion || ''}
-                  onChange={(e) => setPrimeraComunionData({ ...primeraComunionData, generacion: e.target.value })}
-                  placeholder="Ej. 2024-2025"
-                  className="w-full bg-[#F9F7F2] border border-[#D9D1C3] rounded-sm px-3 py-1.5 text-xs text-[#2D2926] focus:outline-none focus:border-[#800020]"
-                />
-              </div>
-              <div>
-                <label className="font-semibold text-[#444] block mb-1">Fecha / Año:</label>
-                <input
-                  type="text"
-                  value={primeraComunionData.fecha}
-                  onChange={(e) => setPrimeraComunionData({ ...primeraComunionData, fecha: e.target.value })}
-                  placeholder="Ej. 2025"
-                  className="w-full bg-[#F9F7F2] border border-[#D9D1C3] rounded-sm px-3 py-1.5 text-xs text-[#2D2926] focus:outline-none focus:border-[#800020]"
-                />
-              </div>
-              <div>
-                <label className="font-semibold text-[#444] block mb-1">Modo de Idioma:</label>
-                <select
-                  value={primeraComunionData.idiomaModo || 'bilingue'}
-                  onChange={(e) => setPrimeraComunionData({ ...primeraComunionData, idiomaModo: e.target.value as any })}
-                  className="w-full bg-[#F9F7F2] border border-[#D9D1C3] rounded-sm px-3 py-1.5 text-xs text-[#2D2926] focus:outline-none focus:border-[#800020]"
-                >
-                  <option value="bilingue">Bilingüe (Parallel 2 Col)</option>
-                  <option value="espanol">Solo Español</option>
-                  <option value="ingles">English Only</option>
-                </select>
-              </div>
-            </div>
-          )}
-
-          {activeSacramento === 'matrimonio' && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
-              <div>
-                <label className="font-semibold text-[#444] block mb-1">Novio / Esposo:</label>
-                <input
-                  type="text"
-                  value={matrimonioData.nombreEsposo}
-                  onChange={(e) => setMatrimonioData({ ...matrimonioData, nombreEsposo: e.target.value })}
-                  placeholder="Ej. Eduardo De La Miyar Jr."
-                  className="w-full bg-[#F9F7F2] border border-[#D9D1C3] rounded-sm px-3 py-1.5 text-xs text-[#2D2926] focus:outline-none focus:border-[#800020]"
-                />
-              </div>
-              <div>
-                <label className="font-semibold text-[#444] block mb-1">Novia / Esposa:</label>
-                <input
-                  type="text"
-                  value={matrimonioData.nombreEsposa}
-                  onChange={(e) => setMatrimonioData({ ...matrimonioData, nombreEsposa: e.target.value })}
-                  placeholder="Ej. Samantha Sinaí Sánchez"
-                  className="w-full bg-[#F9F7F2] border border-[#D9D1C3] rounded-sm px-3 py-1.5 text-xs text-[#2D2926] focus:outline-none focus:border-[#800020]"
-                />
-              </div>
-              <div>
-                <label className="font-semibold text-[#444] block mb-1">Padres del Novio:</label>
-                <input
-                  type="text"
-                  value={matrimonioData.nombrePadresNovio || ''}
-                  onChange={(e) => setMatrimonioData({ ...matrimonioData, nombrePadresNovio: e.target.value })}
-                  placeholder="Ej. Eduardo De La Miyar y Sra."
-                  className="w-full bg-[#F9F7F2] border border-[#D9D1C3] rounded-sm px-3 py-1.5 text-xs text-[#2D2926] focus:outline-none focus:border-[#800020]"
-                />
-              </div>
-              <div>
-                <label className="font-semibold text-[#444] block mb-1">Padres de la Novia:</label>
-                <input
-                  type="text"
-                  value={matrimonioData.nombrePadresNovia || ''}
-                  onChange={(e) => setMatrimonioData({ ...matrimonioData, nombrePadresNovia: e.target.value })}
-                  placeholder="Ej. Padres de la Novia"
-                  className="w-full bg-[#F9F7F2] border border-[#D9D1C3] rounded-sm px-3 py-1.5 text-xs text-[#2D2926] focus:outline-none focus:border-[#800020]"
-                />
-              </div>
-              <div>
-                <label className="font-semibold text-[#444] block mb-1">Padrinos de Anillos:</label>
-                <input
-                  type="text"
-                  value={matrimonioData.nombrePadrinosAnillos || ''}
-                  onChange={(e) => setMatrimonioData({ ...matrimonioData, nombrePadrinosAnillos: e.target.value })}
-                  placeholder="Ej. Padrinos de Anillos"
-                  className="w-full bg-[#F9F7F2] border border-[#D9D1C3] rounded-sm px-3 py-1.5 text-xs text-[#2D2926] focus:outline-none focus:border-[#800020]"
-                />
-              </div>
-              <div>
-                <label className="font-semibold text-[#444] block mb-1">Padrinos de Arras:</label>
-                <input
-                  type="text"
-                  value={matrimonioData.nombrePadrinosArras || ''}
-                  onChange={(e) => setMatrimonioData({ ...matrimonioData, nombrePadrinosArras: e.target.value })}
-                  placeholder="Ej. Padrinos de Arras"
-                  className="w-full bg-[#F9F7F2] border border-[#D9D1C3] rounded-sm px-3 py-1.5 text-xs text-[#2D2926] focus:outline-none focus:border-[#800020]"
-                />
-              </div>
-              <div>
-                <label className="font-semibold text-[#444] block mb-1">Padrinos de Lazo:</label>
-                <input
-                  type="text"
-                  value={matrimonioData.nombrePadrinosLazo || ''}
-                  onChange={(e) => setMatrimonioData({ ...matrimonioData, nombrePadrinosLazo: e.target.value })}
-                  placeholder="Ej. Padrinos de Lazo"
-                  className="w-full bg-[#F9F7F2] border border-[#D9D1C3] rounded-sm px-3 py-1.5 text-xs text-[#2D2926] focus:outline-none focus:border-[#800020]"
-                />
-              </div>
-              <div>
-                <label className="font-semibold text-[#444] block mb-1">Flores para la Virgen:</label>
-                <input
-                  type="text"
-                  value={matrimonioData.nombrePadrinosFlores || ''}
-                  onChange={(e) => setMatrimonioData({ ...matrimonioData, nombrePadrinosFlores: e.target.value })}
-                  placeholder="Ej. Padrinos de Flores para la Virgen"
-                  className="w-full bg-[#F9F7F2] border border-[#D9D1C3] rounded-sm px-3 py-1.5 text-xs text-[#2D2926] focus:outline-none focus:border-[#800020]"
-                />
-              </div>
-              <div>
-                <label className="font-semibold text-[#444] block mb-1">Amigos del Novio (Groomsmen):</label>
-                <input
-                  type="text"
-                  value={matrimonioData.nombreAmigosNovio || ''}
-                  onChange={(e) => setMatrimonioData({ ...matrimonioData, nombreAmigosNovio: e.target.value })}
-                  placeholder="Ej. Amigos del Novio (Groomsmen)"
-                  className="w-full bg-[#F9F7F2] border border-[#D9D1C3] rounded-sm px-3 py-1.5 text-xs text-[#2D2926] focus:outline-none focus:border-[#800020]"
-                />
-              </div>
-              <div>
-                <label className="font-semibold text-[#444] block mb-1">Amigas de la Novia (Bridesmaids):</label>
-                <input
-                  type="text"
-                  value={matrimonioData.nombreAmigasNovia || ''}
-                  onChange={(e) => setMatrimonioData({ ...matrimonioData, nombreAmigasNovia: e.target.value })}
-                  placeholder="Ej. Amigas de la Novia (Bridesmaids)"
-                  className="w-full bg-[#F9F7F2] border border-[#D9D1C3] rounded-sm px-3 py-1.5 text-xs text-[#2D2926] focus:outline-none focus:border-[#800020]"
-                />
-              </div>
-              <div>
-                <label className="font-semibold text-[#444] block mb-1">Sacerdote Celebrante:</label>
-                <input
-                  type="text"
-                  value={matrimonioData.nombreCelebrante}
-                  onChange={(e) => setMatrimonioData({ ...matrimonioData, nombreCelebrante: e.target.value })}
-                  placeholder="Ej. Fr. Alan Sánchez"
-                  className="w-full bg-[#F9F7F2] border border-[#D9D1C3] rounded-sm px-3 py-1.5 text-xs text-[#2D2926] focus:outline-none focus:border-[#800020]"
-                />
-              </div>
-              <div>
-                <label className="font-semibold text-[#444] block mb-1">Parroquia / Iglesia:</label>
-                <input
-                  type="text"
-                  value={matrimonioData.nombreParroquia}
-                  onChange={(e) => setMatrimonioData({ ...matrimonioData, nombreParroquia: e.target.value })}
-                  placeholder="Ej. Our Lady of Guadalupe"
-                  className="w-full bg-[#F9F7F2] border border-[#D9D1C3] rounded-sm px-3 py-1.5 text-xs text-[#2D2926] focus:outline-none focus:border-[#800020]"
-                />
-              </div>
-              <div>
-                <label className="font-semibold text-[#444] block mb-1">Ciudad / Lugar:</label>
-                <input
-                  type="text"
-                  value={matrimonioData.ciudadLugar || ''}
-                  onChange={(e) => setMatrimonioData({ ...matrimonioData, ciudadLugar: e.target.value })}
-                  placeholder="Ej. Laredo, TX"
-                  className="w-full bg-[#F9F7F2] border border-[#D9D1C3] rounded-sm px-3 py-1.5 text-xs text-[#2D2926] focus:outline-none focus:border-[#800020]"
-                />
-              </div>
-              <div>
-                <label className="font-semibold text-[#444] block mb-1">Músicos / Coro:</label>
-                <input
-                  type="text"
-                  value={matrimonioData.nombreMusicos || ''}
-                  onChange={(e) => setMatrimonioData({ ...matrimonioData, nombreMusicos: e.target.value })}
-                  placeholder="Ej. Coro Parroquial"
-                  className="w-full bg-[#F9F7F2] border border-[#D9D1C3] rounded-sm px-3 py-1.5 text-xs text-[#2D2926] focus:outline-none focus:border-[#800020]"
-                />
-              </div>
-              <div>
-                <label className="font-semibold text-[#444] block mb-1">Fecha de Celebración:</label>
-                <input
-                  type="text"
-                  value={matrimonioData.fecha}
-                  onChange={(e) => setMatrimonioData({ ...matrimonioData, fecha: e.target.value })}
-                  placeholder="Ej. 5 de Octubre de 2025"
-                  className="w-full bg-[#F9F7F2] border border-[#D9D1C3] rounded-sm px-3 py-1.5 text-xs text-[#2D2926] focus:outline-none focus:border-[#800020]"
+                  className={inputClass}
                 />
               </div>
             </div>
@@ -535,48 +555,298 @@ export const SacramentosView: React.FC<SacramentosViewProps> = ({
           {activeSacramento === 'exequias' && (
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
               <div>
-                <label className="font-semibold text-[#444] block mb-1">Nombre del Difunto(a):</label>
+                <label className="font-semibold text-[#444] block mb-1">
+                  {isEn ? 'Deceased Name:' : 'Nombre del Difunto(a):'}
+                </label>
                 <input
                   type="text"
                   value={exequiasData.nombreDifunto}
                   onChange={(e) => setExequiasData({ ...exequiasData, nombreDifunto: e.target.value })}
-                  placeholder="Ej. Don Fernando Alberto Martínez"
-                  className="w-full bg-[#F9F7F2] border border-[#D9D1C3] rounded-sm px-3 py-1.5 text-xs text-[#2D2926] focus:outline-none focus:border-[#800020]"
+                  placeholder={isEn ? 'Full name of the deceased' : 'Nombre completo'}
+                  className={inputClass}
                 />
               </div>
               <div>
-                <label className="font-semibold text-[#444] block mb-1">Familiares:</label>
+                <label className="font-semibold text-[#444] block mb-1">
+                  {isEn ? 'Bereaved Family:' : 'Familiares:'}
+                </label>
                 <input
                   type="text"
                   value={exequiasData.nombreFamiliares}
                   onChange={(e) => setExequiasData({ ...exequiasData, nombreFamiliares: e.target.value })}
-                  placeholder="Ej. Familia Martínez López"
-                  className="w-full bg-[#F9F7F2] border border-[#D9D1C3] rounded-sm px-3 py-1.5 text-xs text-[#2D2926] focus:outline-none focus:border-[#800020]"
+                  placeholder={isEn ? 'e.g. The Martínez Family' : 'Ej. Familia Martínez López'}
+                  className={inputClass}
                 />
               </div>
               <div>
-                <label className="font-semibold text-[#444] block mb-1">Parroquia:</label>
+                <label className="font-semibold text-[#444] block mb-1">
+                  {isEn ? 'Parish or Chapel:' : 'Parroquia o Capilla:'}
+                </label>
                 <input
                   type="text"
                   value={exequiasData.nombreParroquia}
                   onChange={(e) => setExequiasData({ ...exequiasData, nombreParroquia: e.target.value })}
-                  placeholder="Ej. Parroquia Nuestra Señora de Guadalupe"
-                  className="w-full bg-[#F9F7F2] border border-[#D9D1C3] rounded-sm px-3 py-1.5 text-xs text-[#2D2926] focus:outline-none focus:border-[#800020]"
+                  className={inputClass}
+                />
+              </div>
+              <label className="inline-flex items-center gap-2 text-[#333] cursor-pointer sm:col-span-2">
+                <input
+                  type="checkbox"
+                  checked={exequiasData.incluyeSepulcro}
+                  onChange={(e) => setExequiasData({ ...exequiasData, incluyeSepulcro: e.target.checked })}
+                  className="accent-[#9E1B1B]"
+                />
+                <span>{isEn ? 'Include Rite of Committal (Cemetery / Urn)' : 'Incluir Rito de Sepultura / Urna'}</span>
+              </label>
+            </div>
+          )}
+
+          {activeSacramento === 'uncion' && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+              <div>
+                <label className="font-semibold text-[#444] block mb-1">
+                  {isEn ? 'Sick Person’s Name:' : 'Nombre del Enfermo(a):'}
+                </label>
+                <input
+                  type="text"
+                  value={uncionData.nombreEnfermo}
+                  onChange={(e) => setUncionData({ ...uncionData, nombreEnfermo: e.target.value })}
+                  placeholder={isEn ? 'Name of the sick person' : 'Nombre del enfermo(a)'}
+                  className={inputClass}
+                />
+              </div>
+              <div>
+                <label className="font-semibold text-[#444] block mb-1">
+                  {isEn ? 'Parish or Chapel:' : 'Parroquia o Capilla:'}
+                </label>
+                <input
+                  type="text"
+                  value={uncionData.nombreParroquia}
+                  onChange={(e) => setUncionData({ ...uncionData, nombreParroquia: e.target.value })}
+                  className={inputClass}
+                />
+              </div>
+              <div className="flex items-end pb-1">
+                <label className="inline-flex items-center gap-2 text-[#333] cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={uncionData.incluyeViatico}
+                    onChange={(e) => setUncionData({ ...uncionData, incluyeViatico: e.target.checked })}
+                    className="accent-[#9E1B1B]"
+                  />
+                  <span>{isEn ? 'Include Viaticum' : 'Incluir Viático'}</span>
+                </label>
+              </div>
+            </div>
+          )}
+
+          {activeSacramento === 'reconciliacion' && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label className="font-semibold text-[#444] block mb-1">
+                  {isEn ? 'Parish or Chapel:' : 'Parroquia o Capilla:'}
+                </label>
+                <input
+                  type="text"
+                  value={reconciliacionData.nombreParroquia}
+                  onChange={(e) => setReconciliacionData({ ...reconciliacionData, nombreParroquia: e.target.value })}
+                  className={inputClass}
+                />
+              </div>
+            </div>
+          )}
+
+          {activeSacramento === 'orden' && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
+              <div>
+                <label className="font-semibold text-[#444] block mb-1">
+                  {isEn ? 'Candidate Name:' : 'Nombre del Candidato:'}
+                </label>
+                <input
+                  type="text"
+                  value={ordenData.nombreCandidato}
+                  onChange={(e) => setOrdenData({ ...ordenData, nombreCandidato: e.target.value })}
+                  placeholder="N."
+                  className={inputClass}
+                />
+              </div>
+              <div>
+                <label className="font-semibold text-[#444] block mb-1">
+                  {isEn ? 'Ministry Type:' : 'Tipo de Rito:'}
+                </label>
+                <select
+                  value={ordenData.tipoMinisterio}
+                  onChange={(e) => setOrdenData({ ...ordenData, tipoMinisterio: e.target.value as any })}
+                  className={inputClass}
+                >
+                  <option value="presbiterado">{isEn ? 'Presbyterate' : 'Presbiterado'}</option>
+                  <option value="diaconado">{isEn ? 'Diaconate' : 'Diaconado'}</option>
+                  <option value="ministros">{isEn ? 'Extraordinary Ministers' : 'Envío de Ministros'}</option>
+                </select>
+              </div>
+              <div>
+                <label className="font-semibold text-[#444] block mb-1">
+                  {isEn ? 'Bishop / Celebrant:' : 'Obispo / Celebrante:'}
+                </label>
+                <input
+                  type="text"
+                  value={ordenData.nombreObispo}
+                  onChange={(e) => setOrdenData({ ...ordenData, nombreObispo: e.target.value })}
+                  className={inputClass}
+                />
+              </div>
+              <div>
+                <label className="font-semibold text-[#444] block mb-1">
+                  {isEn ? 'Parish or Chapel:' : 'Parroquia o Capilla:'}
+                </label>
+                <input
+                  type="text"
+                  value={ordenData.nombreParroquia}
+                  onChange={(e) => setOrdenData({ ...ordenData, nombreParroquia: e.target.value })}
+                  className={inputClass}
+                />
+              </div>
+            </div>
+          )}
+
+          {activeSacramento === 'primeracomunion' && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
+              <div>
+                <label className="font-semibold text-[#444] block mb-1">Celebrante:</label>
+                <input
+                  type="text"
+                  value={primeraComunionData.nombreCelebrante}
+                  onChange={(e) => setPrimeraComunionData({ ...primeraComunionData, nombreCelebrante: e.target.value })}
+                  className={inputClass}
+                />
+              </div>
+              <div>
+                <label className="font-semibold text-[#444] block mb-1">Parroquia / Capilla:</label>
+                <input
+                  type="text"
+                  value={primeraComunionData.nombreParroquia}
+                  onChange={(e) => setPrimeraComunionData({ ...primeraComunionData, nombreParroquia: e.target.value })}
+                  className={inputClass}
+                />
+              </div>
+              <div>
+                <label className="font-semibold text-[#444] block mb-1">Ciudad / Lugar:</label>
+                <input
+                  type="text"
+                  value={primeraComunionData.ciudadLugar || ''}
+                  onChange={(e) => setPrimeraComunionData({ ...primeraComunionData, ciudadLugar: e.target.value })}
+                  className={inputClass}
+                />
+              </div>
+              <div>
+                <label className="font-semibold text-[#444] block mb-1">Idioma del Guión:</label>
+                <select
+                  value={primeraComunionData.idiomaModo || 'bilingue'}
+                  onChange={(e) => setPrimeraComunionData({ ...primeraComunionData, idiomaModo: e.target.value as any })}
+                  className={inputClass}
+                >
+                  <option value="bilingue">Bilingüe (ES / EN)</option>
+                  <option value="espanol">Solo Español</option>
+                  <option value="ingles">English Only</option>
+                </select>
+              </div>
+            </div>
+          )}
+
+          {activeSacramento === 'confirmacion' && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
+              <div>
+                <label className="font-semibold text-[#444] block mb-1">Obispo Celebrante:</label>
+                <input
+                  type="text"
+                  value={confirmacionData.nombreObispo}
+                  onChange={(e) => setConfirmacionData({ ...confirmacionData, nombreObispo: e.target.value })}
+                  className={inputClass}
+                />
+              </div>
+              <div>
+                <label className="font-semibold text-[#444] block mb-1">Párroco:</label>
+                <input
+                  type="text"
+                  value={confirmacionData.nombrePastor}
+                  onChange={(e) => setConfirmacionData({ ...confirmacionData, nombrePastor: e.target.value })}
+                  className={inputClass}
+                />
+              </div>
+              <div>
+                <label className="font-semibold text-[#444] block mb-1">Parroquia / Capilla:</label>
+                <input
+                  type="text"
+                  value={confirmacionData.nombreParroquia}
+                  onChange={(e) => setConfirmacionData({ ...confirmacionData, nombreParroquia: e.target.value })}
+                  className={inputClass}
+                />
+              </div>
+              <div>
+                <label className="font-semibold text-[#444] block mb-1">Idioma del Guión:</label>
+                <select
+                  value={confirmacionData.idiomaModo || 'bilingue'}
+                  onChange={(e) => setConfirmacionData({ ...confirmacionData, idiomaModo: e.target.value as any })}
+                  className={inputClass}
+                >
+                  <option value="bilingue">Bilingüe (ES / EN)</option>
+                  <option value="espanol">Solo Español</option>
+                  <option value="ingles">English Only</option>
+                </select>
+              </div>
+            </div>
+          )}
+
+          {activeSacramento === 'matrimonio' && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
+              <div>
+                <label className="font-semibold text-[#444] block mb-1">Novio / Esposo:</label>
+                <input
+                  type="text"
+                  value={matrimonioData.nombreEsposo}
+                  onChange={(e) => setMatrimonioData({ ...matrimonioData, nombreEsposo: e.target.value })}
+                  className={inputClass}
+                />
+              </div>
+              <div>
+                <label className="font-semibold text-[#444] block mb-1">Novia / Esposa:</label>
+                <input
+                  type="text"
+                  value={matrimonioData.nombreEsposa}
+                  onChange={(e) => setMatrimonioData({ ...matrimonioData, nombreEsposa: e.target.value })}
+                  className={inputClass}
+                />
+              </div>
+              <div>
+                <label className="font-semibold text-[#444] block mb-1">Celebrante:</label>
+                <input
+                  type="text"
+                  value={matrimonioData.nombreCelebrante}
+                  onChange={(e) => setMatrimonioData({ ...matrimonioData, nombreCelebrante: e.target.value })}
+                  className={inputClass}
+                />
+              </div>
+              <div>
+                <label className="font-semibold text-[#444] block mb-1">Parroquia / Capilla:</label>
+                <input
+                  type="text"
+                  value={matrimonioData.nombreParroquia}
+                  onChange={(e) => setMatrimonioData({ ...matrimonioData, nombreParroquia: e.target.value })}
+                  className={inputClass}
                 />
               </div>
             </div>
           )}
 
           {activeSacramento === 'xvanos' && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
               <div>
-                <label className="font-semibold text-[#444] block mb-1">Nombre de la Quinceañera:</label>
+                <label className="font-semibold text-[#444] block mb-1">Quinceañera:</label>
                 <input
                   type="text"
                   value={xvAnosData.nombreQuinceanera}
                   onChange={(e) => setXvAnosData({ ...xvAnosData, nombreQuinceanera: e.target.value })}
-                  placeholder="Ej. Mariana Guadalupe Ramírez"
-                  className="w-full bg-[#F9F7F2] border border-[#D9D1C3] rounded-sm px-3 py-1.5 text-xs text-[#2D2926] focus:outline-none focus:border-[#800020]"
+                  className={inputClass}
                 />
               </div>
               <div>
@@ -585,527 +855,77 @@ export const SacramentosView: React.FC<SacramentosViewProps> = ({
                   type="text"
                   value={xvAnosData.nombrePadres}
                   onChange={(e) => setXvAnosData({ ...xvAnosData, nombrePadres: e.target.value })}
-                  placeholder="Ej. Héctor Ramírez y Guadalupe Hernández"
-                  className="w-full bg-[#F9F7F2] border border-[#D9D1C3] rounded-sm px-3 py-1.5 text-xs text-[#2D2926] focus:outline-none focus:border-[#800020]"
+                  className={inputClass}
                 />
               </div>
               <div>
-                <label className="font-semibold text-[#444] block mb-1">Padrinos de Biblia y Rosario:</label>
-                <input
-                  type="text"
-                  value={xvAnosData.nombrePadrinosBibliaRosario || ''}
-                  onChange={(e) => setXvAnosData({ ...xvAnosData, nombrePadrinosBibliaRosario: e.target.value })}
-                  placeholder="Ej. Ernesto Torres y Mónica Del Valle"
-                  className="w-full bg-[#F9F7F2] border border-[#D9D1C3] rounded-sm px-3 py-1.5 text-xs text-[#2D2926] focus:outline-none focus:border-[#800020]"
-                />
-              </div>
-              <div>
-                <label className="font-semibold text-[#444] block mb-1">Padrinos de Flores (Virgen):</label>
-                <input
-                  type="text"
-                  value={xvAnosData.nombrePadrinosFlores || ''}
-                  onChange={(e) => setXvAnosData({ ...xvAnosData, nombrePadrinosFlores: e.target.value })}
-                  placeholder="Ej. Padrinos de Flores para la Virgen"
-                  className="w-full bg-[#F9F7F2] border border-[#D9D1C3] rounded-sm px-3 py-1.5 text-xs text-[#2D2926] focus:outline-none focus:border-[#800020]"
-                />
-              </div>
-              <div>
-                <label className="font-semibold text-[#444] block mb-1">Sacerdote Celebrante:</label>
+                <label className="font-semibold text-[#444] block mb-1">Celebrante:</label>
                 <input
                   type="text"
                   value={xvAnosData.nombreCelebrante}
                   onChange={(e) => setXvAnosData({ ...xvAnosData, nombreCelebrante: e.target.value })}
-                  placeholder="Ej. Fr. Alan Sánchez"
-                  className="w-full bg-[#F9F7F2] border border-[#D9D1C3] rounded-sm px-3 py-1.5 text-xs text-[#2D2926] focus:outline-none focus:border-[#800020]"
+                  className={inputClass}
                 />
               </div>
               <div>
-                <label className="font-semibold text-[#444] block mb-1">Parroquia / Iglesia:</label>
+                <label className="font-semibold text-[#444] block mb-1">Parroquia / Capilla:</label>
                 <input
                   type="text"
                   value={xvAnosData.nombreParroquia}
                   onChange={(e) => setXvAnosData({ ...xvAnosData, nombreParroquia: e.target.value })}
-                  placeholder="Ej. Our Lady of Guadalupe"
-                  className="w-full bg-[#F9F7F2] border border-[#D9D1C3] rounded-sm px-3 py-1.5 text-xs text-[#2D2926] focus:outline-none focus:border-[#800020]"
+                  className={inputClass}
                 />
-              </div>
-              <div>
-                <label className="font-semibold text-[#444] block mb-1">Ciudad / Lugar:</label>
-                <input
-                  type="text"
-                  value={xvAnosData.ciudadLugar || ''}
-                  onChange={(e) => setXvAnosData({ ...xvAnosData, ciudadLugar: e.target.value })}
-                  placeholder="Ej. Laredo, TX"
-                  className="w-full bg-[#F9F7F2] border border-[#D9D1C3] rounded-sm px-3 py-1.5 text-xs text-[#2D2926] focus:outline-none focus:border-[#800020]"
-                />
-              </div>
-              <div>
-                <label className="font-semibold text-[#444] block mb-1">Músicos / Coro:</label>
-                <input
-                  type="text"
-                  value={xvAnosData.nombreMusicos || ''}
-                  onChange={(e) => setXvAnosData({ ...xvAnosData, nombreMusicos: e.target.value })}
-                  placeholder="Ej. Coro Parroquial"
-                  className="w-full bg-[#F9F7F2] border border-[#D9D1C3] rounded-sm px-3 py-1.5 text-xs text-[#2D2926] focus:outline-none focus:border-[#800020]"
-                />
-              </div>
-              <div>
-                <label className="font-semibold text-[#444] block mb-1">Fecha:</label>
-                <input
-                  type="text"
-                  value={xvAnosData.fecha}
-                  onChange={(e) => setXvAnosData({ ...xvAnosData, fecha: e.target.value })}
-                  placeholder="Ej. 15 de Octubre de 2025"
-                  className="w-full bg-[#F9F7F2] border border-[#D9D1C3] rounded-sm px-3 py-1.5 text-xs text-[#2D2926] focus:outline-none focus:border-[#800020]"
-                />
-              </div>
-            </div>
-          )}
-
-          {activeSacramento === 'confirmacion' && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
-              <div>
-                <label className="font-semibold text-[#444] block mb-1">Obispo Celebrante:</label>
-                <input
-                  type="text"
-                  value={confirmacionData.nombreObispo}
-                  onChange={(e) => setConfirmacionData({ ...confirmacionData, nombreObispo: e.target.value })}
-                  placeholder="Ej. Most. Rev. James A. Tamayo, D. D."
-                  className="w-full bg-[#F9F7F2] border border-[#D9D1C3] rounded-sm px-3 py-1.5 text-xs text-[#2D2926] focus:outline-none focus:border-[#800020]"
-                />
-              </div>
-              <div>
-                <label className="font-semibold text-[#444] block mb-1">Párroco (Pastor):</label>
-                <input
-                  type="text"
-                  value={confirmacionData.nombrePastor}
-                  onChange={(e) => setConfirmacionData({ ...confirmacionData, nombrePastor: e.target.value })}
-                  placeholder="Ej. Rev. Leszek Waclawik"
-                  className="w-full bg-[#F9F7F2] border border-[#D9D1C3] rounded-sm px-3 py-1.5 text-xs text-[#2D2926] focus:outline-none focus:border-[#800020]"
-                />
-              </div>
-              <div>
-                <label className="font-semibold text-[#444] block mb-1">Vicario Parroquial:</label>
-                <input
-                  type="text"
-                  value={confirmacionData.nombreVicario}
-                  onChange={(e) => setConfirmacionData({ ...confirmacionData, nombreVicario: e.target.value })}
-                  placeholder="Ej. Rev. Alan Sánchez"
-                  className="w-full bg-[#F9F7F2] border border-[#D9D1C3] rounded-sm px-3 py-1.5 text-xs text-[#2D2926] focus:outline-none focus:border-[#800020]"
-                />
-              </div>
-              <div>
-                <label className="font-semibold text-[#444] block mb-1">Diáconos:</label>
-                <input
-                  type="text"
-                  value={confirmacionData.nombreDiaconos || ''}
-                  onChange={(e) => setConfirmacionData({ ...confirmacionData, nombreDiaconos: e.target.value })}
-                  placeholder="Ej. Rev. Mr. Juan Zamarripa, Rev. Mr. Ignacio Valdez"
-                  className="w-full bg-[#F9F7F2] border border-[#D9D1C3] rounded-sm px-3 py-1.5 text-xs text-[#2D2926] focus:outline-none focus:border-[#800020]"
-                />
-              </div>
-              <div>
-                <label className="font-semibold text-[#444] block mb-1">CRE (Director Catequesis):</label>
-                <input
-                  type="text"
-                  value={confirmacionData.nombreCRE || ''}
-                  onChange={(e) => setConfirmacionData({ ...confirmacionData, nombreCRE: e.target.value })}
-                  placeholder="Ej. Amanda Cantú (CRE)"
-                  className="w-full bg-[#F9F7F2] border border-[#D9D1C3] rounded-sm px-3 py-1.5 text-xs text-[#2D2926] focus:outline-none focus:border-[#800020]"
-                />
-              </div>
-              <div>
-                <label className="font-semibold text-[#444] block mb-1">Coro / Director Musical:</label>
-                <input
-                  type="text"
-                  value={confirmacionData.nombreCoro || ''}
-                  onChange={(e) => setConfirmacionData({ ...confirmacionData, nombreCoro: e.target.value })}
-                  placeholder="Ej. Daniel Castillo / Coro Parroquial"
-                  className="w-full bg-[#F9F7F2] border border-[#D9D1C3] rounded-sm px-3 py-1.5 text-xs text-[#2D2926] focus:outline-none focus:border-[#800020]"
-                />
-              </div>
-              <div>
-                <label className="font-semibold text-[#444] block mb-1">Parroquia / Iglesia:</label>
-                <input
-                  type="text"
-                  value={confirmacionData.nombreParroquia}
-                  onChange={(e) => setConfirmacionData({ ...confirmacionData, nombreParroquia: e.target.value })}
-                  placeholder="Ej. Our Lady of Guadalupe Catholic Church"
-                  className="w-full bg-[#F9F7F2] border border-[#D9D1C3] rounded-sm px-3 py-1.5 text-xs text-[#2D2926] focus:outline-none focus:border-[#800020]"
-                />
-              </div>
-              <div>
-                <label className="font-semibold text-[#444] block mb-1">Dirección:</label>
-                <input
-                  type="text"
-                  value={confirmacionData.parroquiaDireccion || ''}
-                  onChange={(e) => setConfirmacionData({ ...confirmacionData, parroquiaDireccion: e.target.value })}
-                  placeholder="Ej. 1718 San Jorge Ave."
-                  className="w-full bg-[#F9F7F2] border border-[#D9D1C3] rounded-sm px-3 py-1.5 text-xs text-[#2D2926] focus:outline-none focus:border-[#800020]"
-                />
-              </div>
-              <div>
-                <label className="font-semibold text-[#444] block mb-1">Ciudad / Lugar:</label>
-                <input
-                  type="text"
-                  value={confirmacionData.ciudadLugar || ''}
-                  onChange={(e) => setConfirmacionData({ ...confirmacionData, ciudadLugar: e.target.value })}
-                  placeholder="Ej. Laredo, Texas"
-                  className="w-full bg-[#F9F7F2] border border-[#D9D1C3] rounded-sm px-3 py-1.5 text-xs text-[#2D2926] focus:outline-none focus:border-[#800020]"
-                />
-              </div>
-              <div>
-                <label className="font-semibold text-[#444] block mb-1">Teléfono:</label>
-                <input
-                  type="text"
-                  value={confirmacionData.parroquiaTelefono || ''}
-                  onChange={(e) => setConfirmacionData({ ...confirmacionData, parroquiaTelefono: e.target.value })}
-                  placeholder="Ej. (956) 723-6954"
-                  className="w-full bg-[#F9F7F2] border border-[#D9D1C3] rounded-sm px-3 py-1.5 text-xs text-[#2D2926] focus:outline-none focus:border-[#800020]"
-                />
-              </div>
-              <div>
-                <label className="font-semibold text-[#444] block mb-1">Fecha / Año:</label>
-                <input
-                  type="text"
-                  value={confirmacionData.fecha}
-                  onChange={(e) => setConfirmacionData({ ...confirmacionData, fecha: e.target.value })}
-                  placeholder="Ej. 2025"
-                  className="w-full bg-[#F9F7F2] border border-[#D9D1C3] rounded-sm px-3 py-1.5 text-xs text-[#2D2926] focus:outline-none focus:border-[#800020]"
-                />
-              </div>
-              <div>
-                <label className="font-semibold text-[#444] block mb-1">Modo de Idioma:</label>
-                <select
-                  value={confirmacionData.idiomaModo || 'bilingue'}
-                  onChange={(e) => setConfirmacionData({ ...confirmacionData, idiomaModo: e.target.value as any })}
-                  className="w-full bg-[#F9F7F2] border border-[#D9D1C3] rounded-sm px-3 py-1.5 text-xs text-[#2D2926] focus:outline-none focus:border-[#800020]"
-                >
-                  <option value="bilingue">Bilingüe (Parallel 2 Col)</option>
-                  <option value="espanol">Solo Español</option>
-                  <option value="ingles">English Only</option>
-                </select>
               </div>
             </div>
           )}
         </div>
       )}
 
-      {/* Liturgical Ritual Content Canvas */}
-      <div className="bg-[#FDFBF7] rounded-md p-6 sm:p-12 border border-[#D9D1C3] shadow-xs space-y-12 max-w-4xl mx-auto text-[#2D2926] text-lg leading-relaxed">
-        
-        {/* RITUAL DE BAUTISMO */}
-        {activeSacramento === 'bautismo' && (
-          <div className="space-y-8">
-            <div className="border-b border-[#D9D1C3] pb-4 text-center">
-              <div className="text-xs font-sans text-[#800020] uppercase tracking-[0.25em] font-bold mb-1">
-                Ritual de Bautismo de Niños
-              </div>
-              <h2 className="text-3xl sm:text-4xl font-light font-serif italic text-[#2D2926]">
-                Recepción y Bautismo de {bautismoData.nombreBebe || <span className="rubric not-italic font-semibold">N.</span>}
-              </h2>
-              <p className="text-xs font-sans text-[#666] mt-1">
-                {bautismoData.nombreParroquia || 'la Parroquia'} • Celebrante: {bautismoData.nombreCelebrante || 'el Celebrante'}
-              </p>
-            </div>
+      {/* ===================================================================== */}
+      {/* CÓDICE ILUMINADO DEL RITUAL ROMANO (MISMA ESTÉTICA ORGÁNICA QUE MISA) */}
+      {/* ===================================================================== */}
+      <IlluminatedMissalFrame
+        color={currentMeta.color}
+        showArch={true}
+        archTitle={isEn ? currentMeta.titleEn : currentMeta.titleEs}
+        archSubtitle={isEn ? currentMeta.subtitleEn : currentMeta.subtitleEs}
+        animKey={`ritual-${activeSacramento}-${lang}`}
+        className="animate-in fade-in duration-200"
+      >
+        <div className="subsidio-solemne-root">
+          {activeSacramento === 'bautismo' && (
+            <BautismoRiteBody data={bautismoData} lang={lang} vigilia={isVigiliaMode} />
+          )}
 
-            {/* I. Recepción */}
-            <section className="space-y-4">
-              <div className="flex items-center gap-3">
-                <span className="h-[1px] w-6 bg-[#800020]"></span>
-                <h3 className="uppercase font-sans text-[11px] tracking-[0.2em] font-bold text-[#800020]">
-                  I. Rito de Acogida
-                </h3>
-              </div>
-              <div className="rubric">El sacerdote se dirige a los padres:</div>
-              <p className="priest-voice">
-                ¿Qué nombre han elegido para este niño(a)?
-              </p>
-              <p className="assembly-response pl-4">
-                Padres: <span className="font-bold text-[#800020]">{bautismoData.nombreBebe || 'N.'}</span>.
-              </p>
-              <p className="priest-voice pt-2">
-                ¿Qué piden a la Iglesia de Dios para {bautismoData.nombreBebe || 'este niño(a)'}?
-              </p>
-              <p className="assembly-response pl-4">
-                Padres: El Bautismo / La fe / La gracia de Cristo.
-              </p>
+          {activeSacramento === 'primeracomunion' && (
+            <PrimeraComunionRitualView data={primeraComunionData} />
+          )}
 
-              <div className="rubric pt-2">El celebrante hace la señal de la cruz en la frente del niño:</div>
-              <p className="priest-voice">
-                {bautismoData.nombreBebe || 'Querido niño(a)'}, la comunidad cristiana te recibe con gran alegría. En su nombre yo te signo con la señal de la cruz, y después de mí tus padres y padrinos harán lo mismo.
-              </p>
-            </section>
+          {activeSacramento === 'confirmacion' && (
+            <ConfirmacionRitualView data={confirmacionData} />
+          )}
 
-            {/* II. Unción Prebautismal */}
-            <section className="space-y-4 pt-4 border-t border-[#D9D1C3]">
-              <div className="flex items-center gap-3">
-                <span className="h-[1px] w-6 bg-[#800020]"></span>
-                <h3 className="uppercase font-sans text-[11px] tracking-[0.2em] font-bold text-[#800020]">
-                  II. Oración de Exorcismo y Óleo de los Catecúmenos
-                </h3>
-              </div>
-              <p className="priest-voice">
-                Dios todopoderoso y eterno, que has enviado a tu Hijo al mundo para librarnos del poder del demonio... Te pedimos por {bautismoData.nombreBebe || 'este siervo tuyo'}: líbrale del pecado original, haz de él templo de tu gloria y envía sobre él tu Santo Espíritu.
-              </p>
-              <div className="rubric">El sacerdote unge en el pecho al niño con el óleo de los catecúmenos:</div>
-              <p className="priest-voice">
-                Te ungimos con el óleo de salvación en el nombre de Cristo, Salvador nuestro; que él te fortalezca con su poder, él que vive y reina por los siglos de los siglos.
-              </p>
-              <p className="assembly-response pl-4"><span className="rubric font-sans">R.</span> Amén.</p>
-            </section>
+          {activeSacramento === 'matrimonio' && <MatrimonioRitualView data={matrimonioData} />}
 
-            {/* III. Bautismo */}
-            <section className="space-y-4 pt-4 border-t border-[#D9D1C3]">
-              <div className="flex items-center gap-3">
-                <span className="h-[1px] w-6 bg-[#800020]"></span>
-                <h3 className="uppercase font-sans text-[11px] tracking-[0.2em] font-bold text-[#800020]">
-                  III. Bendición del Agua e Invocación Trinitaria
-                </h3>
-              </div>
-              <div className="bg-[#F5F2EB] p-6 rounded-sm border-2 border-[#800020] text-center space-y-3">
-                <div className="rubric text-xs font-sans">El sacerdote derrama el agua tres veces diciendo:</div>
-                <p className="text-2xl sm:text-3xl font-cinzel font-bold text-[#800020] tracking-wide">
-                  {(bautismoData.nombreBebe || 'N.').toUpperCase()}, YO TE BAUTIZO EN EL NOMBRE DEL PADRE, Y DEL HIJO, Y DEL ESPÍRITU SANTO.
-                </p>
-                <p className="assembly-response font-bold text-lg pt-1">
-                  <span className="rubric font-sans text-sm">R.</span> ¡AMÉN!
-                </p>
-              </div>
-            </section>
+          {activeSacramento === 'xvanos' && <XVAñosRitualView data={xvAnosData} />}
 
-            {/* IV. Crisma, Vestidura y Luz */}
-            <section className="space-y-4 pt-4 border-t border-[#D9D1C3]">
-              <div className="flex items-center gap-3">
-                <span className="h-[1px] w-6 bg-[#800020]"></span>
-                <h3 className="uppercase font-sans text-[11px] tracking-[0.2em] font-bold text-[#800020]">
-                  IV. Ritos Explicativos (Santo Crisma, Vestidura Blanca y Cirio Pascual)
-                </h3>
-              </div>
-              <div className="rubric">Unción con el Santo Crisma en la coronilla:</div>
-              <p className="priest-voice">
-                Dios todopoderoso, Padre de nuestro Señor Jesucristo, que te ha librado del pecado y te ha dado nueva vida por el agua y el Espíritu Santo, te unge con el Crisma de salvación para que entres a formar parte de su pueblo y seas para siempre miembro de Cristo, sacerdote, profeta y rey.
-              </p>
-              <div className="rubric pt-2">Entrega de la vestidura blanca e iluminación con el Cirio:</div>
-              <p className="priest-voice">
-                Reciban la luz de Cristo. A ustedes, padres y padrinos ({bautismoData.nombrePadres || 'padres'} y {bautismoData.nombrePadrinos || 'padrinos'}), se les confía el cuidado de esta luz para que este niño(a), iluminado por Cristo, camine siempre como hijo de la luz.
-              </p>
-            </section>
-          </div>
-        )}
+          {activeSacramento === 'exequias' && (
+            <ExequiasRiteBody data={exequiasData} lang={lang} vigilia={isVigiliaMode} />
+          )}
 
-        {/* RITUAL DE PRIMERA COMUNIÓN (ESQUEMA CANÓNICO BILINGÜE DE 52 PÁGINAS) */}
-        {activeSacramento === 'primeracomunion' && (
-          <PrimeraComunionRitualView data={primeraComunionData} />
-        )}
+          {activeSacramento === 'uncion' && (
+            <UncionRiteBody data={uncionData} lang={lang} vigilia={isVigiliaMode} />
+          )}
 
-        {/* RITUAL DE MATRIMONIO (ESQUEMA CANÓNICO COMPLETO DE 23 PÁGINAS) */}
-        {activeSacramento === 'matrimonio' && (
-          <MatrimonioRitualView data={matrimonioData} />
-        )}
+          {activeSacramento === 'reconciliacion' && (
+            <ReconciliacionRiteBody data={reconciliacionData} lang={lang} vigilia={isVigiliaMode} />
+          )}
 
-        {/* RITUAL DE EXEQUIAS */}
-        {activeSacramento === 'exequias' && (
-          <div className="space-y-8">
-            <div className="border-b border-[#D9D1C3] pb-4 text-center">
-              <div className="text-xs font-sans text-[#800020] uppercase tracking-[0.25em] font-bold mb-1">
-                Ordo Exsequiarum
-              </div>
-              <h2 className="text-3xl sm:text-4xl font-light font-serif italic text-[#2D2926]">
-                Misa Exequial por el eterno descanso de {exequiasData.nombreDifunto || <span className="rubric not-italic font-semibold">N.</span>}
-              </h2>
-              <p className="text-xs font-sans text-[#666] mt-1">
-                {exequiasData.nombreParroquia || 'la Parroquia'} • Intención por: {exequiasData.nombreFamiliares || 'sus Familiares'}
-              </p>
-            </div>
-
-            <section className="space-y-4">
-              <div className="flex items-center gap-3">
-                <span className="h-[1px] w-6 bg-[#800020]"></span>
-                <h3 className="uppercase font-sans text-[11px] tracking-[0.2em] font-bold text-[#800020]">
-                  Último Adiós y Encomendación del Alma
-                </h3>
-              </div>
-              <p className="priest-voice">
-                Al despedir a nuestro hermano(a) {exequiasData.nombreDifunto || <span className="rubric not-italic font-semibold">N.</span>}, cumplimos con el piadoso deber de orar por él(ella). Encomendémoslo(a) con fe a Dios nuestro Padre, para que lo(a) acoja en su paz.
-              </p>
-              
-              <div className="bg-[#F5F2EB] p-6 rounded-sm border border-[#D9D1C3] space-y-3">
-                <p className="priest-voice font-bold">
-                  Santos de Dios, salgan a su encuentro; vengan a su encuentro, ángeles del Señor.
-                </p>
-                <p className="assembly-response pl-4">
-                  <span className="rubric font-sans">R.</span> Reciban su alma y preséntenla ante el Altísimo.
-                </p>
-                <p className="priest-voice">
-                  Cristo que te llamó, te reciba en su reino, y los ángeles te lleven a descansar en el seno de Abraham.
-                </p>
-                <p className="assembly-response pl-4">
-                  <span className="rubric font-sans">R.</span> Reciban su alma y preséntenla ante el Altísimo.
-                </p>
-              </div>
-
-              <div className="rubric">Aspersión del féretro con agua bendita e incensación:</div>
-              <p className="priest-voice">
-                Dale, Señor, el descanso eterno. <span className="assembly-response font-bold">R. Y brille para él (ella) la luz perpetua.</span>
-              </p>
-              <p className="priest-voice">
-                Descanse en paz. <span className="assembly-response font-bold">R. Amén.</span>
-              </p>
-            </section>
-          </div>
-        )}
-
-        {/* RITUAL DE XV AÑOS (ESQUEMA CANÓNICO COMPLETO DE 11 PÁGINAS) */}
-        {activeSacramento === 'xvanos' && (
-          <XVAñosRitualView data={xvAnosData} />
-        )}
-
-        {/* RITUAL DE CONFIRMACIÓN (ESQUEMA PONTIFICAL BILINGÜE COMPLETO DE 56 PÁGINAS) */}
-        {activeSacramento === 'confirmacion' && (
-          <ConfirmacionRitualView data={confirmacionData} />
-        )}
-
-        {/* RITUAL DE UNCIÓN DE LOS ENFERMOS */}
-        {activeSacramento === 'uncion' && (
-          <div className="space-y-8">
-            <div className="border-b border-[#D9D1C3] pb-4 text-center">
-              <div className="text-xs font-sans text-[#800020] uppercase tracking-[0.25em] font-bold mb-1">
-                Ritual de la Sagrada Unción de los Enfermos y Viático
-              </div>
-              <h2 className="text-3xl sm:text-4xl font-light font-serif italic text-[#2D2926]">
-                Santa Unción y Encomendación de la Salud
-              </h2>
-              <p className="text-xs font-sans text-[#666] mt-1">
-                Consuelo de Cristo para el alma y el cuerpo
-              </p>
-            </div>
-
-            <section className="space-y-4">
-              <div className="flex items-center gap-3">
-                <span className="h-[1px] w-6 bg-[#800020]"></span>
-                <h3 className="uppercase font-sans text-[11px] tracking-[0.2em] font-bold text-[#800020]">
-                  I. Imposición de Manos en Silencio
-                </h3>
-              </div>
-              <div className="rubric">El sacerdote impone en silencio sus manos sobre la cabeza del enfermo, invocando la presencia consoladora del Señor.</div>
-            </section>
-
-            <section className="space-y-4 pt-4 border-t border-[#D9D1C3]">
-              <div className="flex items-center gap-3">
-                <span className="h-[1px] w-6 bg-[#800020]"></span>
-                <h3 className="uppercase font-sans text-[11px] tracking-[0.2em] font-bold text-[#800020]">
-                  II. Sagrada Unción en Frente y Manos
-                </h3>
-              </div>
-              <div className="rubric">El sacerdote unge con el Óleo de los Enfermos la frente diciendo:</div>
-              <div className="bg-[#F5F2EB] p-6 rounded-sm border-l-3 border-[#800020] space-y-2">
-                <p className="font-serif text-[18px] leading-relaxed text-[#800020] font-bold">
-                  «POR ESTA SANTA UNCIÓN Y POR SU BONDADOSA MISERICORDIA, TE AYUDE EL SEÑOR CON LA GRACIA DEL ESPÍRITU SANTO.»
-                </p>
-                <p className="assembly-response pl-4"><span className="rubric font-sans">R.</span> Amén.</p>
-              </div>
-
-              <div className="rubric pt-2">Luego unge las palmas de las manos diciendo:</div>
-              <div className="bg-[#F5F2EB] p-6 rounded-sm border-l-3 border-[#800020] space-y-2">
-                <p className="font-serif text-[18px] leading-relaxed text-[#800020] font-bold">
-                  «PARA QUE, LIBRE DE TUS PECADOS, TE CONCEDA LA SALVACIÓN Y TE RECONFORTA EN TU ENFERMEDAD.»
-                </p>
-                <p className="assembly-response pl-4"><span className="rubric font-sans">R.</span> Amén.</p>
-              </div>
-            </section>
-          </div>
-        )}
-
-        {/* RITUAL DE RECONCILIACIÓN (CONFESIÓN) */}
-        {activeSacramento === 'reconciliacion' && (
-          <div className="space-y-8">
-            <div className="border-b border-[#D9D1C3] pb-4 text-center">
-              <div className="text-xs font-sans text-[#800020] uppercase tracking-[0.25em] font-bold mb-1">
-                Ordo Paenitentiae • Sacramento de la Reconciliación
-              </div>
-              <h2 className="text-3xl sm:text-4xl font-light font-serif italic text-[#2D2926]">
-                Fórmula Canónica de la Absolución Sacramental
-              </h2>
-              <p className="text-xs font-sans text-[#666] mt-1">
-                Fórmula canónica oficial del Rito Romano
-              </p>
-            </div>
-
-            <section className="space-y-4">
-              <div className="flex items-center gap-3">
-                <span className="h-[1px] w-6 bg-[#800020]"></span>
-                <h3 className="uppercase font-sans text-[11px] tracking-[0.2em] font-bold text-[#800020]">
-                  Fórmula Solemne de Absolución
-                </h3>
-              </div>
-              <div className="rubric">El confesor extiende las manos hacia el penitente y dice:</div>
-              <div className="bg-[#F5F2EB] p-6 rounded-sm border-l-3 border-[#800020] space-y-3">
-                <p className="font-serif text-[17px] leading-relaxed text-[#2D2926]">
-                  «Dios, Padre misericordioso, que reconcilió consigo al mundo por la muerte y la resurrección de su Hijo y derramó el Espíritu Santo para la remisión de los pecados, te conceda, por el ministerio de la Iglesia, el perdón y la paz.»
-                </p>
-                <p className="font-serif text-[19px] leading-relaxed text-[#800020] font-bold pt-2">
-                  «Y YO TE ABSUELVO DE TUS PECADOS EN EL NOMBRE DEL PADRE, Y DEL HIJO, ✠ Y DEL ESPÍRITU SANTO.»
-                </p>
-                <p className="assembly-response pl-4"><span className="rubric font-sans">El penitente responde:</span> <strong>Amén.</strong></p>
-              </div>
-
-              <div className="rubric pt-2">Alabanza y despedida en la paz de Cristo:</div>
-              <p className="priest-voice">
-                «Den gracias al Señor porque es bueno.»
-              </p>
-              <p className="assembly-response pl-4">
-                <span className="rubric font-sans">R.</span> Porque es eterna su misericordia.
-              </p>
-              <p className="priest-voice pt-1">
-                «El Señor ha perdonado tus pecados. Vete en paz.»
-              </p>
-            </section>
-          </div>
-        )}
-
-        {/* RITUAL DE ORDEN SAGRADO / MINISTERIOS */}
-        {activeSacramento === 'orden' && (
-          <div className="space-y-8">
-            <div className="border-b border-[#D9D1C3] pb-4 text-center">
-              <div className="text-xs font-sans text-[#800020] uppercase tracking-[0.25em] font-bold mb-1">
-                Pontificale Romanum • Ordenación y Ministerios Eclesiales
-              </div>
-              <h2 className="text-3xl sm:text-4xl font-light font-serif italic text-[#2D2926]">
-                Liturgia de la Ordenación y Promesa Sacerdotal
-              </h2>
-              <p className="text-xs font-sans text-[#666] mt-1">
-                Diaconado, Presbiterado y Ministerios Laicales
-              </p>
-            </div>
-
-            <section className="space-y-4">
-              <div className="flex items-center gap-3">
-                <span className="h-[1px] w-6 bg-[#800020]"></span>
-                <h3 className="uppercase font-sans text-[11px] tracking-[0.2em] font-bold text-[#800020]">
-                  Promesa de Obediencia y Plegaria de Consagración
-                </h3>
-              </div>
-              <div className="rubric">El ordenando pone sus manos entre las manos del Obispo:</div>
-              <div className="bg-[#F5F2EB] p-6 rounded-sm border-l-3 border-[#800020] space-y-3">
-                <p className="priest-voice font-bold">
-                  «¿Prometes respeto y obediencia a mí y a mis sucesores?»
-                </p>
-                <p className="assembly-response pl-4"><span className="rubric font-sans">El Elegido:</span> <strong>Prometo.</strong></p>
-                <p className="priest-voice pt-2">
-                  «Dios, que comenzó en ti la obra buena, Él mismo la lleve a término.»
-                </p>
-              </div>
-
-              <div className="rubric pt-3">Entrega de las Ofrendas y del Cáliz:</div>
-              <p className="priest-voice">
-                «Recibe la ofrenda del pueblo santo para presentarla a Dios. Considera lo que realizas, imita lo que conmemoras y conforma tu vida con el misterio de la cruz del Señor.»
-              </p>
-            </section>
-          </div>
-        )}
-
-      </div>
+          {activeSacramento === 'orden' && (
+            <OrdenRiteBody data={ordenData} lang={lang} vigilia={isVigiliaMode} />
+          )}
+        </div>
+      </IlluminatedMissalFrame>
     </div>
   );
 };

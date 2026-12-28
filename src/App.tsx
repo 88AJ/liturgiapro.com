@@ -347,6 +347,8 @@ export function App() {
             <SacramentosView
               initialType={activeView as SacramentoType}
               onOpenImpresor={() => setActiveView('impresor')}
+              lang={lang}
+              isVigiliaMode={isVigiliaMode}
             />
           )}
 
