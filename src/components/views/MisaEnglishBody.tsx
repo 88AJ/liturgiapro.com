@@ -82,6 +82,35 @@ export const MisaEnglishBody: React.FC<MisaEnglishBodyProps> = ({
           </div>
         )}
 
+        {day.oracion_fieles && day.oracion_fieles.length > 0 && (
+          <div className="space-y-4 pt-2">
+            <MissalDivider symbol="❖" label="Universal Prayer (Prayer of the Faithful)" vigilia={isVigiliaMode} />
+            <div className="text-right">
+              <span className="rubric text-sm">Stand</span>
+            </div>
+            <p className="priest-voice">
+              Let us pray to God our almighty Father, presenting our petitions with one heart:
+            </p>
+            <div className="space-y-3.5 pl-1">
+              {day.oracion_fieles.map((pet, idx) => (
+                <div key={idx} className="space-y-1">
+                  <p className="text-[#1A1A1A]">
+                    <span className="text-[#9E1B1B] mr-2">❖</span>
+                    {pet}
+                  </p>
+                  <p className="pl-5 assembly-response text-[17.5px]">
+                    <span className="rubric mr-1.5">℟.</span>Lord, hear our prayer.
+                  </p>
+                </div>
+              ))}
+            </div>
+            <p className="priest-voice pt-2">
+              Hear, O Father, the prayers of your people, and grant what we have asked in faith. Through Christ our Lord.
+            </p>
+            <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Amen.</p>
+          </div>
+        )}
+
         {day.oracion_ofrendas && (
           <div className="space-y-2.5 pt-2">
             <MissalDivider symbol="❖" label="Prayer over the Offerings" vigilia={isVigiliaMode} />

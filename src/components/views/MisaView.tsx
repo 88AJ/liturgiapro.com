@@ -680,88 +680,86 @@ ${day.oracion_comunion || ''}`;
         </div>
       </div>
 
-      {/* PESTAÑA 4: CANTOS DEL DÍA (Programa Musical Completo y Limpio para el Coro) */}
+      {/* PESTAÑA 4: CANTOS DEL DÍA (Códice Musical Editorial — Sin cajas grises) */}
       {activeTab === 'cantos' && (
-        <div className="lux-codex-card rounded-2xl p-5 sm:p-8 space-y-5 max-w-4xl mx-auto font-sans animate-in fade-in duration-200">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#D9D1C3] pb-3">
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-full bg-[#800020] text-[#F9F7F2] flex items-center justify-center shadow-xs">
-                <Music size={16} />
-              </div>
-              <div>
-                <h3 className="font-serif font-bold text-[#2D2926] text-lg">
-                  Guión de Música y Cantos Litúrgicos
-                </h3>
-                <p className="text-xs text-[#666]">
-                  Selección canónica propia para este día ({day.tiempo_liturgico} — {day.color})
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2">
+        <IlluminatedMissalFrame
+          color={day.color}
+          showArch={true}
+          archTitle={lang === 'en' ? 'Sacred Chants for the Mass' : 'Cantos de la Celebración'}
+          archSubtitle={`${day.titulo_celebracion || day.celebracion} · ${lang === 'en' ? translateSeasonEn(day.tiempo_liturgico) : day.tiempo_liturgico}`}
+          animKey={`cantos-${lang}-${day.fecha}`}
+          className="animate-in fade-in duration-200"
+        >
+          <div className="space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#E0D8CC]">
+              <p className="rubric text-[15px]">
+                {lang === 'en'
+                  ? `Canonical liturgical selection (${translateSeasonEn(day.tiempo_liturgico)} · Color: ${translateColorEn(day.color)})`
+                  : `Selección canónica para el coro parroquial (${day.tiempo_liturgico} · Color: ${day.color})`}
+              </p>
               <button
+                type="button"
                 onClick={onOpenImpresor}
-                className="flex items-center gap-1.5 px-3 py-1 bg-[#F9F7F2] hover:bg-[#EAE5DC] text-[#2D2926] text-xs font-semibold rounded-sm border border-[#D9D1C3] transition"
+                className="btn-missal px-3.5 py-1.5 rounded text-xs no-print"
               >
-                <Printer size={12} />
-                <span>Imprimir Coro</span>
+                <Printer size={13} />
+                <span>{lang === 'en' ? 'Print Choir Sheet' : 'Imprimir Coro'}</span>
               </button>
             </div>
-          </div>
 
-          {/* Song Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-2">
-            {musicMomentsList.map((m) => {
-              const cantoTitulo = currentCantos[m.key];
-              if (!cantoTitulo && m.key === 'gloria') return null;
+            <div className="divide-y divide-[#E0D8CC]">
+              {musicMomentsList.map((m) => {
+                const cantoTitulo = currentCantos[m.key];
+                if (!cantoTitulo && m.key === 'gloria') return null;
 
-              return (
-                <div 
-                  key={m.key}
-                  className="bg-[#FDFBF7] p-3.5 rounded-sm border border-[#D9D1C3] hover:border-[#800020]/40 transition space-y-2 flex flex-col justify-between"
-                >
-                  <div className="space-y-1">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold text-[#800020] uppercase tracking-wider">
-                        {m.label}
-                      </span>
-                      <span className="text-[9px] text-[#777] bg-[#EAE5DC] px-1.5 py-0.2 rounded-xs">
-                        {m.badge}
-                      </span>
+                return (
+                  <div
+                    key={m.key}
+                    className="py-4 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                  >
+                    <div className="min-w-0 space-y-0.5">
+                      <div className="flex flex-wrap items-baseline gap-2">
+                        <span className="missal-small-caps text-sm font-semibold text-[#9E1B1B]">
+                          {m.label}
+                        </span>
+                        <span className="rubric text-xs">· {m.badge}</span>
+                      </div>
+                      <p className="font-serif text-[19.5px] font-semibold text-[#1A1A1A] leading-snug">
+                        {cantoTitulo || (
+                          <span className="rubric text-base font-normal">
+                            {lang === 'en' ? 'Omitted by rubric' : 'Omitido en la rúbrica'}
+                          </span>
+                        )}
+                      </p>
                     </div>
 
-                    <p className="font-serif font-bold text-sm text-[#2D2926] line-clamp-1">
-                      {cantoTitulo || 'No asignado'}
-                    </p>
-                  </div>
-
-                  <div className="flex items-center justify-between pt-1 border-t border-[#EAE5DC] text-xs">
-                    {cantoTitulo ? (
+                    <div className="flex items-center gap-2 shrink-0 no-print">
+                      {cantoTitulo && (
+                        <button
+                          type="button"
+                          onClick={() => handleOpenCantoByName(cantoTitulo)}
+                          className="btn-missal px-3 py-1.5 rounded text-xs"
+                        >
+                          <BookOpen size={12} />
+                          <span>{lang === 'en' ? 'Chords & Lyrics' : 'Acordes y Letra'}</span>
+                        </button>
+                      )}
                       <button
-                        onClick={() => handleOpenCantoByName(cantoTitulo)}
-                        className="text-[#800020] hover:underline font-bold text-[11px] flex items-center gap-1"
+                        type="button"
+                        onClick={() => setChangingMomento(m.key)}
+                        className="btn-missal px-3 py-1.5 rounded text-xs"
+                        title={lang === 'en' ? 'Change chant' : 'Cambiar este canto por otro del cantoral'}
                       >
-                        <BookOpen size={12} />
-                        <span>Acordes & Letra</span>
+                        <RefreshCw size={12} />
+                        <span>{lang === 'en' ? 'Change' : 'Cambiar'}</span>
                       </button>
-                    ) : (
-                      <span className="text-[11px] text-[#999] italic">Omitido en la rúbrica</span>
-                    )}
-
-                    <button
-                      onClick={() => setChangingMomento(m.key)}
-                      className="text-[#666] hover:text-[#2D2926] text-[11px] flex items-center gap-1 hover:underline"
-                      title="Cambiar este canto por otro del cantoral"
-                    >
-                      <RefreshCw size={11} />
-                      <span>Cambiar</span>
-                    </button>
+                    </div>
                   </div>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
-        </div>
+        </IlluminatedMissalFrame>
       )}
 
       {/* PESTAÑA 5: SUBSIDIO LITÚRGICO SOLEMNE (Bilingüe ES CEM / EN USCCB + Parroquia/Capilla) */}
@@ -809,21 +807,21 @@ ${day.oracion_comunion || ''}`;
             />
           ) : (
           <div className="space-y-8">
-
             {day.antifona_entrada && (
-              <div className="missal-surface p-5 rounded-sm border-l-2 border-l-[#9E1B1B] space-y-1.5">
+              <div className="space-y-1.5">
                 <span className="missal-small-caps text-xs font-semibold text-[#9E1B1B] block">
                   Antífona de Entrada
                 </span>
-                <p className="font-serif italic text-[19px] text-[#1A1A1A] leading-relaxed">{day.antifona_entrada}</p>
+                <p className="font-serif italic text-[18.5px] leading-relaxed">{day.antifona_entrada}</p>
               </div>
             )}
 
             {day.oracion_colecta && (
-              <div className="space-y-3 pt-2">
-                <span className="missal-small-caps text-sm font-semibold text-[#9E1B1B] block">
-                  Oración Colecta
-                </span>
+              <div className="space-y-3 pt-1">
+                <MissalDivider symbol="❖" label="Oración Colecta" vigilia={isVigiliaMode} />
+                <div className="text-right">
+                  <span className="rubric text-sm">De pie · Con las manos extendidas</span>
+                </div>
                 <p className="priest-voice">Oremos.</p>
                 <MissalParagraph
                   text={day.oracion_colecta}
@@ -834,83 +832,130 @@ ${day.oracion_comunion || ''}`;
             )}
 
             {day.oracion_fieles && day.oracion_fieles.length > 0 && (
-              <>
-                <MissalDivider symbol="❖" vigilia={isVigiliaMode} />
-                <div className="space-y-3">
-                  <span className="missal-small-caps text-sm font-semibold text-[#9E1B1B] block">
-                    Oración Universal (Peticiones)
-                  </span>
-                  <ol className="list-decimal pl-5 space-y-2.5 text-[18px] leading-relaxed">
-                    {day.oracion_fieles.map((pet, idx) => (
-                      <li key={idx}>{pet}</li>
-                    ))}
-                  </ol>
+              <div className="space-y-4 pt-2">
+                <MissalDivider symbol="❖" label="Oración Universal de los Fieles" vigilia={isVigiliaMode} />
+                <div className="text-right">
+                  <span className="rubric text-sm">De pie</span>
                 </div>
-              </>
+                <p className="priest-voice">
+                  Oremos, hermanos, a Dios Padre todopoderoso, y presentémosle nuestras súplicas con un solo corazón:
+                </p>
+                <div className="space-y-3.5 pl-1">
+                  {day.oracion_fieles.map((pet, idx) => (
+                    <div key={idx} className="space-y-1">
+                      <p className="text-[#1A1A1A]">
+                        <span className="text-[#9E1B1B] mr-2">❖</span>
+                        {pet}
+                      </p>
+                      <p className="pl-5 assembly-response text-[17.5px]">
+                        <span className="rubric mr-1.5">℟.</span>Te rogamos, óyenos.
+                      </p>
+                    </div>
+                  ))}
+                </div>
+                <p className="priest-voice pt-2">
+                  Escucha, Padre, las oraciones de tu pueblo y concédenos lo que con fe te hemos pedido. Por Jesucristo, nuestro Señor.
+                </p>
+                <p className="assembly-response pl-4">
+                  <span className="rubric mr-1.5">℟.</span>Amén.
+                </p>
+              </div>
             )}
 
             {day.oracion_ofrendas && (
-              <>
-                <MissalDivider symbol="✠" vigilia={isVigiliaMode} />
-                <div className="space-y-3">
-                  <span className="missal-small-caps text-sm font-semibold text-[#9E1B1B] block">
-                    Oración sobre las Ofrendas
-                  </span>
-                  <MissalParagraph
-                    text={day.oracion_ofrendas}
-                    className="priest-voice missal-prose"
-                  />
-                  <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Amén.</p>
-                </div>
-              </>
+              <div className="space-y-3 pt-2">
+                <MissalDivider symbol="✠" label="Oración sobre las Ofrendas" vigilia={isVigiliaMode} />
+                <MissalParagraph
+                  text={day.oracion_ofrendas}
+                  className="priest-voice missal-prose"
+                />
+                <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Amén.</p>
+              </div>
             )}
 
-            {/* Prefacio Propio del Día en Oraciones del Altar */}
-            <div className="missal-surface rounded-sm p-5 border-l-2 border-l-[#B89758] space-y-2.5">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <span className="missal-small-caps text-sm font-semibold text-[#9E1B1B]">
-                  {properEucharist.prefacioTitulo}
-                </span>
-                <span className="rubric text-xs">{properEucharist.prefacioSubtitulo}</span>
-              </div>
-              <p className="font-serif text-[17.5px] leading-relaxed text-[#1A1A1A] whitespace-pre-line">
-                {properEucharist.prefacioTexto}
-              </p>
-              {properEucharist.communicantes && (
-                <div className="pt-2 border-t border-[#E0D8CC] space-y-1">
-                  <span className="rubric text-xs block">{properEucharist.communicantes.titulo}</span>
-                  <p className="font-serif text-[16.5px] leading-relaxed text-[#1A1A1A]">
-                    {properEucharist.communicantes.texto}
-                  </p>
+            {/* Prefacio Propio del Día abierto sobre la vitela (mismo formato que Misa Completa) */}
+            <div className="space-y-3 pt-2">
+              <MissalDivider symbol="✠" label={properEucharist.prefacioTitulo} vigilia={isVigiliaMode} />
+              <p className="rubric text-center text-[14.5px]">{properEucharist.prefacioSubtitulo}</p>
+              <div className="space-y-2">
+                <div className="space-y-0.5">
+                  <p className="priest-voice"><span className="rubric mr-1.5">℣.</span>El Señor esté con ustedes.</p>
+                  <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Y con tu espíritu.</p>
                 </div>
-              )}
+                <div className="space-y-0.5">
+                  <p className="priest-voice"><span className="rubric mr-1.5">℣.</span>Levantemos el corazón.</p>
+                  <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Lo tenemos levantado hacia el Señor.</p>
+                </div>
+                <div className="space-y-0.5">
+                  <p className="priest-voice"><span className="rubric mr-1.5">℣.</span>Demos gracias al Señor, nuestro Dios.</p>
+                  <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Es justo y necesario.</p>
+                </div>
+              </div>
+              <MissalParagraph
+                text={properEucharist.prefacioTexto}
+                className="priest-voice missal-prose whitespace-pre-line pt-1"
+              />
             </div>
 
+            {properEucharist.communicantes && (
+              <div className="pl-3.5 border-l-2 border-[#9E1B1B]/70 space-y-1.5">
+                <span className="missal-small-caps text-xs font-semibold text-[#9E1B1B] block">
+                  {properEucharist.communicantes.titulo}
+                </span>
+                <p className="priest-voice text-[18px] leading-[1.7]">
+                  {properEucharist.communicantes.texto}
+                </p>
+              </div>
+            )}
+
             {day.antifona_comunion && (
-              <div className="missal-surface p-5 rounded-sm border-l-2 border-l-[#9E1B1B] space-y-1.5">
+              <div className="space-y-1.5 pt-2">
                 <span className="missal-small-caps text-xs font-semibold text-[#9E1B1B] block">
                   Antífona de la Comunión
                 </span>
-                <p className="font-serif italic text-[19px] text-[#1A1A1A] leading-relaxed">{day.antifona_comunion}</p>
+                <p className="font-serif italic text-[18.5px] leading-relaxed">{day.antifona_comunion}</p>
               </div>
             )}
 
             {day.oracion_comunion && (
-              <>
-                <MissalDivider symbol="❖" vigilia={isVigiliaMode} />
-                <div className="space-y-3">
-                  <span className="missal-small-caps text-sm font-semibold text-[#9E1B1B] block">
-                    Oración después de la Comunión
-                  </span>
-                  <p className="priest-voice">Oremos.</p>
-                  <MissalParagraph
-                    text={day.oracion_comunion}
-                    className="priest-voice missal-prose"
-                  />
-                  <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Amén.</p>
+              <div className="space-y-3 pt-2">
+                <MissalDivider symbol="❖" label="Oración después de la Comunión" vigilia={isVigiliaMode} />
+                <div className="text-right">
+                  <span className="rubric text-sm">De pie</span>
                 </div>
-              </>
+                <p className="priest-voice">Oremos.</p>
+                <MissalParagraph
+                  text={day.oracion_comunion}
+                  className="priest-voice missal-prose"
+                />
+                <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Amén.</p>
+              </div>
             )}
+
+            {properEucharist.bendicionSolemne && (
+              <div className="space-y-3 pt-2">
+                <MissalDivider symbol="❖" label={properEucharist.bendicionSolemne.titulo} vigilia={isVigiliaMode} />
+                <p className="rubric text-[15px]">Inclinen la cabeza para recibir la bendición.</p>
+                <div className="space-y-3">
+                  {properEucharist.bendicionSolemne.invocaciones.map((inv, idx) => (
+                    <div key={idx} className="space-y-0.5">
+                      <p className="priest-voice">{inv}</p>
+                      <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Amén.</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <div className="space-y-2 pt-2">
+              <MissalDivider symbol="✠" label="Bendición Final y Despedida" vigilia={isVigiliaMode} />
+              <p className="priest-voice">
+                Y la bendición de Dios todopoderoso, Padre, Hijo <strong className="text-[#9E1B1B]">✠</strong> y Espíritu Santo, descienda sobre ustedes y permanezca para siempre.
+              </p>
+              <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Amén.</p>
+              <p className="priest-voice pt-1.5">Pueden ir en paz.</p>
+              <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Demos gracias a Dios.</p>
+            </div>
           </div>
           )}
         </IlluminatedMissalFrame>

@@ -102,8 +102,8 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
             <p className="text-[10.5px] text-[#DECBA3] font-serif italic tracking-wide mt-0.5 hidden md:block truncate">
               {lang === 'en'
-                ? 'Roman Missal & Lectionary (USCCB)'
-                : 'Misal Romano y Leccionario Oficial de México (CEM)'}
+                ? 'Liturgical Assistance & Management'
+                : 'Asistencia y Gestión Litúrgica'}
             </p>
           </div>
         </button>

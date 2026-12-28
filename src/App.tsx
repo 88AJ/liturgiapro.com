@@ -411,7 +411,13 @@ export function App() {
       </nav>
 
       {/* Modales útiles y 100% funcionales */}
-      <AtrilModal day={currentDay} isOpen={isAtrilOpen} onClose={() => setIsAtrilOpen(false)} />
+      <AtrilModal
+        day={currentDay}
+        isOpen={isAtrilOpen}
+        onClose={() => setIsAtrilOpen(false)}
+        lang={lang}
+        initialVigilia={isVigiliaMode}
+      />
       <CeremonieroDrawer
         isOpen={isCeremonieroOpen}
         onClose={() => setIsCeremonieroOpen(false)}

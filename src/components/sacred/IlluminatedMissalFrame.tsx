@@ -170,7 +170,7 @@ export const IlluminatedMissalFrame: React.FC<IlluminatedMissalFrameProps> = ({
             </div>
 
             {(archTitle || archSubtitle) && (
-              <div className="-mt-[13%] sm:-mt-[15%] relative z-10 text-center px-6 sm:px-14 pb-1">
+              <div className="-mt-[17%] sm:-mt-[19%] relative z-10 text-center px-6 sm:px-14 pb-1">
                 {archTitle && (
                   <h2 className="missal-small-caps text-lg sm:text-2xl font-semibold text-[#9E1B1B] leading-snug">
                     {archTitle}
