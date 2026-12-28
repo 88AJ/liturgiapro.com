@@ -1,46 +1,43 @@
 import React from 'react';
 import { BautismoParams, ExequiasParams } from '../../types/liturgia';
 import { MissalDivider, MissalParagraph, RubricatedText } from '../sacred/SacredOrnaments';
-
-export interface UncionParams {
-  nombreEnfermo: string;
-  nombreCelebrante: string;
-  nombreParroquia: string;
-  incluyeViatico: boolean;
-}
-
-export interface ReconciliacionParams {
-  nombreConfesor: string;
-  nombreParroquia: string;
-}
-
-export interface OrdenParams {
-  nombreCandidato: string;
-  tipoMinisterio: 'diaconado' | 'presbiterado' | 'ministros';
-  nombreObispo: string;
-  nombreParroquia: string;
-}
+export {
+  UncionRiteBody,
+  ReconciliacionRiteBody,
+  OrdenRiteBody,
+  type UncionParams,
+  type ReconciliacionParams,
+  type OrdenParams,
+} from './SacramentosPastoralRites';
 
 interface CommonProps {
   lang: 'es' | 'en';
   vigilia: boolean;
 }
 
-const DialogueLine: React.FC<{ priest: string; response: string }> = ({ priest, response }) => (
+export const DialogueLine: React.FC<{ priest: string; response: string }> = ({ priest, response }) => (
   <div className="space-y-1">
-    <p className="priest-voice">
+    <p className="priest-voice leading-[1.72]">
       <span className="rubric mr-1.5 not-italic">℣.</span>
       <RubricatedText text={priest} />
     </p>
-    <p className="assembly-response pl-4">
+    <p className="assembly-response pl-4 leading-[1.68]">
       <span className="rubric mr-1.5 not-italic">℟.</span>
       <RubricatedText text={response} />
     </p>
   </div>
 );
 
+export const OurFatherBlock: React.FC<{ lang: 'es' | 'en' }> = ({ lang }) => (
+  <p className="assembly-response whitespace-pre-line leading-[1.74] pl-3 border-l-2 border-[#B89758]/60">
+    {lang === 'en'
+      ? `Our Father, who art in heaven,\nhallowed be thy name;\nthy kingdom come,\nthy will be done on earth as it is in heaven.\nGive us this day our daily bread,\nand forgive us our trespasses,\nas we forgive those who trespass against us;\nand lead us not into temptation,\nbut deliver us from evil. Amen.`
+      : `Padre nuestro, que estás en el cielo,\nsantificado sea tu Nombre;\nvenga a nosotros tu reino;\nhágase tu voluntad en la tierra como en el cielo.\nDanos hoy nuestro pan de cada día;\nperdona nuestras ofensas,\ncomo también nosotros perdonamos a los que nos ofenden;\nno nos dejes caer en la tentación,\ny líbranos del mal. Amén.`}
+  </p>
+);
+
 /* ============================================================================
-   1. RITUAL DE BAUTISMO DE NIÑOS (7 etapas canónicas completas · ES / EN)
+   1. RITUAL DEL BAUTISMO DE NIÑOS (COMPLETO · ES / EN)
    ============================================================================ */
 export const BautismoRiteBody: React.FC<{ data: BautismoParams } & CommonProps> = ({
   data,
@@ -55,7 +52,7 @@ export const BautismoRiteBody: React.FC<{ data: BautismoParams } & CommonProps> 
   const isEn = lang === 'en';
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-9">
       <header className="text-center space-y-2 pb-5 border-b border-[#B89758]/40">
         <p className="font-cinzel text-[11px] font-bold uppercase tracking-[0.22em] text-[#9E1B1B]">
           ✠ {isEn ? 'Order of Baptism of Children' : 'Ritual del Bautismo de Niños'}
@@ -77,10 +74,10 @@ export const BautismoRiteBody: React.FC<{ data: BautismoParams } & CommonProps> 
           label={isEn ? 'I. Reception of the Child' : 'I. Rito de Acogida'}
           vigilia={vigilia}
         />
-        <p className="rubric text-[14.5px]">
+        <p className="rubric">
           {isEn
-            ? 'At the entrance of the church, the celebrant greets the parents, godparents, and family, and asks:'
-            : 'En la puerta del templo, el celebrante saluda a los padres, padrinos y familiares, y les pregunta:'}
+            ? 'At the entrance of the church, the celebrant greets the family and reminds them of the joy with which the Church welcomes this child. Then he questions the parents:'
+            : 'En la puerta del templo, el celebrante saluda a la familia con afecto y les recuerda la alegría con que la Iglesia acoge a este niño(a). Enseguida interroga a los padres:'}
         </p>
         <DialogueLine
           priest={isEn ? 'What name do you give your child?' : '¿Qué nombre han elegido para su hijo(a)?'}
@@ -94,76 +91,185 @@ export const BautismoRiteBody: React.FC<{ data: BautismoParams } & CommonProps> 
           }
           response={isEn ? 'Baptism.' : 'El Bautismo.'}
         />
-        <p className="rubric text-[14.5px] pt-1">
+        <p className="rubric pt-1">
           {isEn
-            ? `Addressing the parents (${parents}) and godparents (${godparents}), the celebrant reminds them of their mission to raise the child in the faith. Then he traces the Sign of the Cross on the child’s forehead:`
-            : `Dirigiéndose a los padres (${parents}) y padrinos (${godparents}), el celebrante les recuerda el compromiso de educar al niño(a) en la fe. Después traza la señal de la cruz en la frente:`}
+            ? `Addressing the parents (${parents}), the celebrant speaks of their Christian responsibility:`
+            : `Dirigiéndose a los padres (${parents}), el celebrante les recuerda su misión:`}
+        </p>
+        <DialogueLine
+          priest={
+            isEn
+              ? 'You have asked to have your child baptized. In doing so you are accepting the responsibility of training him (her) in the practice of the faith, keeping God’s commandments by loving God and neighbor as Christ taught us. Do you clearly understand what you are undertaking?'
+              : 'Al pedir el Bautismo para su hijo(a), ¿saben que se obligan a educarlo(a) en la fe, para que, guardando los mandamientos de Dios, ame al Señor y al prójimo como Cristo nos enseñó?'
+          }
+          response={isEn ? 'We do.' : 'Sí, lo sabemos.'}
+        />
+        <p className="rubric pt-1">
+          {isEn
+            ? `Turning to the godparents (${godparents}):`
+            : `Volviéndose a los padrinos (${godparents}):`}
+        </p>
+        <DialogueLine
+          priest={
+            isEn
+              ? 'Are you ready to help the parents of this child in their duty as Christian parents?'
+              : '¿Están dispuestos a ayudar a los padres de este niño(a) en el cumplimiento de su deber cristiano?'
+          }
+          response={isEn ? 'We are.' : 'Sí, estamos dispuestos.'}
+        />
+        <p className="rubric pt-1">
+          {isEn
+            ? 'The celebrant traces the Sign of the Cross on the child’s forehead, inviting the parents and godparents to do the same:'
+            : 'El celebrante traza la señal de la cruz en la frente del niño(a) e invita a los padres y padrinos a hacer lo mismo:'}
         </p>
         <MissalParagraph
           text={
             isEn
-              ? `${child}, the Church of God receives you with great joy. In her name I sign you with the Sign of the Cross ✠ of Christ our Savior; then, after me, your parents and godparents will do the same.`
-              : `${child}, la Iglesia de Dios te recibe con gran alegría. En su nombre yo te signo con la señal de la cruz ✠ de Cristo nuestro Salvador, y después de mí tus padres y padrinos harán lo mismo.`
+              ? `${child}, the Christian community welcomes you with great joy. In her name I claim you for Christ our Savior by the sign of his Cross ✠. I now trace the Cross on your forehead, and invite your parents and godparents to do the same.`
+              : `${child}, la comunidad cristiana te recibe con gran alegría. En su nombre yo te signo con la señal de la cruz ✠ de Cristo nuestro Salvador, y después de mí tus padres y padrinos harán también sobre tu frente la señal de la cruz.`
           }
           className="priest-voice missal-prose"
         />
       </section>
 
-      {/* II. Liturgia de la Palabra y Letanía */}
+      {/* II. Liturgia de la Palabra */}
       <section className="space-y-4">
         <MissalDivider
           symbol="❖"
-          label={isEn ? 'II. Liturgy of the Word & Intercessions' : 'II. Liturgia de la Palabra y Preces'}
+          label={isEn ? 'II. Celebration of God’s Word' : 'II. Liturgia de la Palabra'}
           vigilia={vigilia}
         />
-        <p className="rubric text-[14.5px]">
+        <p className="rubric">
           {isEn
-            ? 'Suggested Gospel passages: Mt 28:18–20 (Baptize all nations), Mk 10:13–16 (Let the children come to me), or Jn 3:1–6 (Born of water and Spirit). After a brief homily, the assembly prays:'
-            : 'Lecturas evangélicas sugeridas: Mt 28, 18-20 (Bautícenlos en el nombre del Padre), Mc 10, 13-16 (Dejen que los niños vengan a mí) o Jn 3, 1-6 (Nacer del agua y del Espíritu). Tras una breve homilía, se elevan las preces y la Letanía de los Santos:'}
+            ? 'All proceed into the church. Standing for the proclamation of the Holy Gospel (Mk 10:13–16):'
+            : 'Todos pasan al interior del templo. De pie para escuchar el santo Evangelio (Mc 10, 13-16):'}
         </p>
-        <div className="space-y-2 pl-1">
+        <DialogueLine
+          priest={isEn ? 'The Lord be with you.' : 'El Señor esté con ustedes.'}
+          response={isEn ? 'And with your spirit.' : 'Y con tu espíritu.'}
+        />
+        <DialogueLine
+          priest={
+            isEn
+              ? '✠ A reading from the holy Gospel according to Mark.'
+              : '✠ Lectura del santo Evangelio según san Marcos.'
+          }
+          response={isEn ? 'Glory to you, O Lord.' : 'Gloria a ti, Señor.'}
+        />
+        <MissalParagraph
+          text={
+            isEn
+              ? 'People were bringing children to Jesus that he might touch them, but the disciples rebuked them. When Jesus saw this he became indignant and said to them: “Let the children come to me; do not prevent them, for the kingdom of God belongs to such as these. Amen, I say to you, whoever does not accept the kingdom of God like a child will not enter it.” Then he embraced them and blessed them, placing his hands on them.'
+              : 'En aquel tiempo, le presentaron unos niños a Jesús para que los tocara, pero los discípulos los regañaban. Al ver esto, Jesús se disgustó y les dijo: «Dejen que los niños se acerquen a mí y no se lo impidan, porque de los que son como ellos es el Reino de Dios. Les aseguro que el que no reciba el Reino de Dios como un niño, no entrará en él». Después los tomó en brazos y los bendijo imponiéndoles las manos.'
+          }
+          className="priest-voice missal-prose"
+        />
+        <DialogueLine
+          priest={isEn ? 'The Gospel of the Lord.' : 'Palabra del Señor.'}
+          response={isEn ? 'Praise to you, Lord Jesus Christ.' : 'Gloria a ti, Señor Jesús.'}
+        />
+        <p className="rubric">
+          {isEn
+            ? 'Brief homily by the celebrant, followed by the Intercessions and Litany of the Saints.'
+            : 'Breve homilía del celebrante. Enseguida se elevan las preces y la Letanía de los Santos.'}
+        </p>
+      </section>
+
+      {/* III. Preces y Letanía de los Santos */}
+      <section className="space-y-4">
+        <MissalDivider
+          symbol="❖"
+          label={isEn ? 'III. Intercessions & Litany of the Saints' : 'III. Preces y Letanía de los Santos'}
+          vigilia={vigilia}
+        />
+        <div className="space-y-2.5 pl-1">
           <DialogueLine
             priest={
               isEn
-                ? `Give ${child} new life in abundance through Baptism. Let us pray to the Lord.`
-                : `Para que concedas a ${child} la vida nueva por el agua y el Espíritu Santo. Roguemos al Señor.`
+                ? `Give ${child} new birth into the Paschal Mystery of your Son and make him (her) a living member of your holy Church. Let us pray to the Lord.`
+                : `Para que concedas a ${child} renacer a la vida nueva por el agua y el Espíritu Santo e incorporarse a tu santa Iglesia. Roguemos al Señor.`
             }
             response={isEn ? 'Lord, we ask you, hear our prayer.' : 'Te rogamos, óyenos.'}
           />
           <DialogueLine
             priest={
               isEn
-                ? 'Strengthen these parents and godparents as living examples of faith. Let us pray to the Lord.'
-                : 'Para que fortalezcas a estos padres y padrinos como testigos vivos de la fe. Roguemos al Señor.'
+                ? 'Guide this child through a holy life to the joys of your heavenly kingdom. Let us pray to the Lord.'
+                : 'Para que, conducido(a) por una vida santa, llegue a participar de la alegría de tu reino eterno. Roguemos al Señor.'
             }
             response={isEn ? 'Lord, we ask you, hear our prayer.' : 'Te rogamos, óyenos.'}
           />
           <DialogueLine
-            priest={isEn ? 'Holy Mary, Mother of God — Saint Joseph — Saint John the Baptist — Saints Peter and Paul — All holy men and women:' : 'Santa María, Madre de Dios — San José — San Juan Bautista — Santos Pedro y Pablo — Todos los santos y santas de Dios:'}
-            response={isEn ? 'Pray for us.' : 'Rueguen por nosotros.'}
+            priest={
+              isEn
+                ? `Make the lives of ${parents} and ${godparents} shining examples of faith and charity for this child. Let us pray to the Lord.`
+                : `Para que la vida de sus padres (${parents}) y padrinos (${godparents}) sea siempre ejemplo luminoso de fe y caridad. Roguemos al Señor.`
+            }
+            response={isEn ? 'Lord, we ask you, hear our prayer.' : 'Te rogamos, óyenos.'}
           />
+          <DialogueLine
+            priest={
+              isEn
+                ? 'Renew the grace of Baptism in all of us gathered here today. Let us pray to the Lord.'
+                : 'Para que renueves en todos los aquí presentes la gracia de nuestro propio Bautismo. Roguemos al Señor.'
+            }
+            response={isEn ? 'Lord, we ask you, hear our prayer.' : 'Te rogamos, óyenos.'}
+          />
+        </div>
+
+        <p className="rubric pt-2">
+          {isEn ? 'Invocation of the Saints (standing):' : 'Invocación de los Santos (de pie):'}
+        </p>
+        <div className="space-y-1.5 pl-2">
+          {(isEn
+            ? [
+                ['Holy Mary, Mother of God,', 'Pray for us.'],
+                ['Saint John the Baptist,', 'Pray for us.'],
+                ['Saint Joseph,', 'Pray for us.'],
+                ['Saint Peter and Saint Paul,', 'Pray for us.'],
+                ['All holy men and women, Saints of God,', 'Pray for us.'],
+              ]
+            : [
+                ['Santa María, Madre de Dios,', 'Ruega por nosotros.'],
+                ['San Juan Bautista,', 'Ruega por nosotros.'],
+                ['San José,', 'Ruega por nosotros.'],
+                ['San Pedro y San Pablo,', 'Rueguen por nosotros.'],
+                ['Todos los santos y santas de Dios,', 'Rueguen por nosotros.'],
+              ]
+          ).map(([v, r], idx) => (
+            <p key={idx} className="priest-voice leading-[1.65]">
+              <span className="rubric mr-1.5 not-italic">℣.</span>
+              {v}{' '}
+              <span className="rubric mx-1 not-italic">℟.</span>
+              <span className="font-semibold">{r}</span>
+            </p>
+          ))}
         </div>
       </section>
 
-      {/* III. Exorcismo y Unción Prebautismal */}
+      {/* IV. Exorcismo y Unción Prebautismal */}
       <section className="space-y-4">
         <MissalDivider
           symbol="❖"
-          label={isEn ? 'III. Prayer of Exorcism & Anointing' : 'III. Exorcismo y Unción Prebautismal'}
+          label={isEn ? 'IV. Prayer of Exorcism & Anointing' : 'IV. Exorcismo y Unción Prebautismal'}
           vigilia={vigilia}
         />
         <MissalParagraph
           text={
             isEn
-              ? `Almighty ever-living God, who sent your Son into the world to drive out the power of evil and bring us into the kingdom of light: we humbly pray for ${child}; free this child from original sin, make him (her) a temple of your glory, and send your Holy Spirit to dwell within.`
-              : `Dios todopoderoso y eterno, que enviaste a tu Hijo al mundo para librarnos del poder del mal y trasladarnos al reino de tu luz: te pedimos humildemente por ${child}; líbralo(a) del pecado original, hazlo(a) templo de tu gloria y envía sobre él (ella) tu Espíritu Santo.`
+              ? `Almighty ever-living God, who sent your Only Begotten Son into the world to cast out the power of darkness and rescue humanity into the splendor of your kingdom: we humbly pray for ${child}. Set him (her) free from original sin, make him (her) a temple of your glory, and send your Holy Spirit to dwell within. Through Christ our Lord.`
+              : `Dios todopoderoso y eterno, que enviaste a tu Hijo único al mundo para librar al hombre del poder de las tinieblas y trasladarlo al reino admirable de tu luz: te pedimos humildemente por ${child}; líbralo(a) del pecado original, hazlo(a) templo de tu gloria y envía sobre él (ella) tu Espíritu Santo. Por Jesucristo, nuestro Señor.`
           }
           className="priest-voice missal-prose"
         />
-        <p className="rubric text-[14.5px]">
+        <p className="assembly-response pl-4">
+          <span className="rubric mr-1.5 not-italic">℟.</span>
+          {isEn ? 'Amen.' : 'Amén.'}
+        </p>
+        <p className="rubric">
           {isEn
             ? 'The celebrant anoints the child on the breast with the Oil of Catechumens:'
-            : 'El celebrante unge el pecho del niño(a) con el Óleo de los Catecúmenos:'}
+            : 'El celebrante unge el pecho del niño(a) con el Óleo de los Catecúmenos diciendo:'}
         </p>
         <DialogueLine
           priest={
@@ -175,22 +281,35 @@ export const BautismoRiteBody: React.FC<{ data: BautismoParams } & CommonProps> 
         />
       </section>
 
-      {/* IV. Bendición del Agua, Renuncias y Profesión de Fe */}
+      {/* V. Bendición del Agua, Renuncias y Profesión de Fe */}
       <section className="space-y-4">
         <MissalDivider
           symbol="✠"
-          label={isEn ? 'IV. Blessing of Water & Profession of Faith' : 'IV. Bendición del Agua y Profesión de Fe'}
+          label={isEn ? 'V. Blessing of the Water & Profession of Faith' : 'V. Bendición del Agua y Profesión de Fe'}
           vigilia={vigilia}
         />
-        <p className="rubric text-[14.5px]">
+        <p className="rubric">
           {isEn
-            ? 'At the baptismal font, the celebrant invokes God over the water (touching the water with his right hand) so that by the power of the Holy Spirit it may become a fountain of rebirth.'
-            : 'Junto a la pila bautismal, el celebrante bendice el agua tocándola con la mano derecha, pidiendo que el Espíritu Santo la fecunde como fuente de renacimiento.'}
+            ? 'Standing beside the baptismal font, the celebrant prays over the water:'
+            : 'Junto a la pila bautismal, el celebrante bendice el agua:'}
         </p>
-        <p className="rubric text-[14.5px]">
+        <MissalParagraph
+          text={
+            isEn
+              ? 'O God, who by invisible power accomplish a wondrous effect through sacramental signs, and who in many ways prepared water, your creation, to show forth the grace of Baptism: look now with love upon your Church and unseal for her the fountain of Baptism. By the power of the Holy Spirit give to this water ✠ the grace of your Son, so that created in your likeness, this child may be washed clean of sin and rise to new birth as a child of God. Through Christ our Lord.'
+              : 'Oh Dios, que realizas en tus sacramentos obras admirables con tu poder invisible, y de diversos modos preparaste el agua, creatura tuya, para significar la gracia del Bautismo: mira ahora con amor a tu Iglesia y haz brotar para ella la fuente bautismal. Infunde en esta agua ✠, por obra del Espíritu Santo, la gracia de tu Hijo único, para que este niño(a), creado(a) a tu imagen, quede limpio(a) de toda mancha y renazca como hijo(a) tuyo(a). Por Jesucristo, nuestro Señor.'
+          }
+          className="priest-voice missal-prose"
+        />
+        <p className="assembly-response pl-4">
+          <span className="rubric mr-1.5 not-italic">℟.</span>
+          {isEn ? 'Amen.' : 'Amén.'}
+        </p>
+
+        <p className="rubric pt-2">
           {isEn
-            ? 'Then the celebrant invites the parents and godparents to renew their baptismal promises:'
-            : 'Luego interroga a los padres y padrinos sobre las renuncias y la fe de la Iglesia:'}
+            ? 'Renunciation of Sin and Profession of Faith by parents and godparents:'
+            : 'Renuncias y Profesión de Fe de los padres y padrinos:'}
         </p>
         <div className="space-y-2.5 pl-1">
           <DialogueLine
@@ -198,7 +317,11 @@ export const BautismoRiteBody: React.FC<{ data: BautismoParams } & CommonProps> 
             response={isEn ? 'I do.' : 'Sí, renuncio.'}
           />
           <DialogueLine
-            priest={isEn ? 'Do you renounce the lure of evil, and Satan, the author and prince of sin?' : '¿Renuncian a todas las seducciones del mal y a Satanás, padre y autor del pecado?'}
+            priest={isEn ? 'Do you renounce the lure of evil, so that sin may have no mastery over you?' : '¿Renuncian a todas las seducciones del mal, para que el pecado no los esclavice?'}
+            response={isEn ? 'I do.' : 'Sí, renuncio.'}
+          />
+          <DialogueLine
+            priest={isEn ? 'Do you renounce Satan, the author and prince of sin?' : '¿Renuncian a Satanás, padre y autor del pecado?'}
             response={isEn ? 'I do.' : 'Sí, renuncio.'}
           />
           <DialogueLine
@@ -206,21 +329,37 @@ export const BautismoRiteBody: React.FC<{ data: BautismoParams } & CommonProps> 
             response={isEn ? 'I do.' : 'Sí, creo.'}
           />
           <DialogueLine
-            priest={isEn ? 'Do you believe in Jesus Christ, his only Son, our Lord, who was born of the Virgin Mary, suffered death and was buried, rose again from the dead, and is seated at the right hand of the Father?' : '¿Creen en Jesucristo, su único Hijo, nuestro Señor, que nació de santa María Virgen, murió, fue sepultado, resucitó de entre los muertos y está sentado a la derecha del Padre?'}
+            priest={
+              isEn
+                ? 'Do you believe in Jesus Christ, his only Son, our Lord, who was born of the Virgin Mary, suffered death and was buried, rose again from the dead, and is seated at the right hand of the Father?'
+                : '¿Creen en Jesucristo, su único Hijo, nuestro Señor, que nació de santa María Virgen, murió, fue sepultado, resucitó de entre los muertos y está sentado a la derecha del Padre?'
+            }
             response={isEn ? 'I do.' : 'Sí, creo.'}
           />
           <DialogueLine
-            priest={isEn ? 'Do you believe in the Holy Spirit, the holy Catholic Church, the communion of saints, the forgiveness of sins, the resurrection of the body, and life everlasting?' : '¿Creen en el Espíritu Santo, en la santa Iglesia católica, en la comunión de los santos, en el perdón de los pecados, en la resurrección de los muertos y en la vida eterna?'}
+            priest={
+              isEn
+                ? 'Do you believe in the Holy Spirit, the holy Catholic Church, the communion of saints, the forgiveness of sins, the resurrection of the body, and life everlasting?'
+                : '¿Creen en el Espíritu Santo, en la santa Iglesia católica, en la comunión de los santos, en el perdón de los pecados, en la resurrección de los muertos y en la vida eterna?'
+            }
             response={isEn ? 'I do.' : 'Sí, creo.'}
+          />
+          <DialogueLine
+            priest={
+              isEn
+                ? 'This is our faith. This is the faith of the Church. We are proud to profess it in Christ Jesus our Lord.'
+                : 'Ésta es nuestra fe. Ésta es la fe de la Iglesia, que nos gloriamos de profesar en Cristo Jesús, Señor nuestro.'
+            }
+            response={isEn ? 'Amen.' : 'Amén.'}
           />
         </div>
       </section>
 
-      {/* V. Rito del Bautismo */}
+      {/* VI. Bautismo */}
       <section className="space-y-4">
         <MissalDivider
           symbol="✠"
-          label={isEn ? 'V. Baptism' : 'V. Bautismo'}
+          label={isEn ? 'VI. Baptism' : 'VI. Rito del Bautismo'}
           vigilia={vigilia}
         />
         <DialogueLine
@@ -231,10 +370,10 @@ export const BautismoRiteBody: React.FC<{ data: BautismoParams } & CommonProps> 
           }
           response={isEn ? 'It is.' : 'Sí, queremos.'}
         />
-        <p className="rubric text-[14.5px]">
+        <p className="rubric">
           {isEn
-            ? 'The celebrant pours water over the child’s head three times, pronouncing the sacramental form:'
-            : 'El celebrante derrama el agua tres veces sobre la cabeza del niño(a) pronunciando la fórmula sacramental:'}
+            ? 'The celebrant pours water over the child’s head three times, invoking the Most Holy Trinity:'
+            : 'El celebrante derrama el agua tres veces sobre la cabeza del niño(a), invocando a la Santísima Trinidad:'}
         </p>
         <div className="py-3 pl-4 border-l-2 border-[#9E1B1B] space-y-2">
           <p className="text-[19px] sm:text-[21px] font-cinzel font-bold text-[#9E1B1B] leading-snug tracking-wide">
@@ -253,81 +392,100 @@ export const BautismoRiteBody: React.FC<{ data: BautismoParams } & CommonProps> 
         </div>
       </section>
 
-      {/* VI. Ritos Explicativos */}
+      {/* VII. Ritos Explicativos */}
       <section className="space-y-4">
         <MissalDivider
           symbol="❖"
-          label={isEn ? 'VI. Explanatory Rites (Chrism, Garment, Candle, Ephphatha)' : 'VI. Ritos Explicativos (Crisma, Vestidura, Cirio y Effetá)'}
+          label={isEn ? 'VII. Explanatory Rites' : 'VII. Ritos Explicativos'}
           vigilia={vigilia}
         />
-        <p className="rubric text-[14.5px]">
-          {isEn
-            ? '1. Anointing with Sacred Chrism on the crown of the head:'
-            : '1. Unción con el Santo Crisma en la coronilla:'}
+        <p className="rubric">
+          {isEn ? '1. Anointing with Sacred Chrism on the crown of the head:' : '1. Unción con el Santo Crisma en la coronilla:'}
         </p>
         <MissalParagraph
           text={
             isEn
-              ? 'Almighty God, the Father of our Lord Jesus Christ, has freed you from sin and given you new birth by water and the Holy Spirit. He now anoints you with the Chrism of salvation, so that you may remain always a member of Christ, Priest, Prophet, and King, unto eternal life.'
-              : 'Dios todopoderoso, Padre de nuestro Señor Jesucristo, que te ha librado del pecado y te ha dado nueva vida por el agua y el Espíritu Santo, te unge ahora con el Crisma de la salvación, para que permanezcas siempre como miembro de Cristo, sacerdote, profeta y rey, para la vida eterna.'
+              ? 'Almighty God, the Father of our Lord Jesus Christ, has freed you from sin and given you new birth by water and the Holy Spirit. He now anoints you with the Chrism of salvation, so that, united with his people, you may remain for ever a member of Christ, Priest, Prophet, and King, unto eternal life.'
+              : 'Dios todopoderoso, Padre de nuestro Señor Jesucristo, que te ha librado del pecado y te ha dado nueva vida por el agua y el Espíritu Santo, te unge ahora con el Crisma de la salvación, para que, incorporado(a) a su pueblo, seas para siempre miembro de Cristo, sacerdote, profeta y rey, para la vida eterna.'
           }
           className="priest-voice missal-prose"
         />
-        <p className="rubric text-[14.5px]">
-          {isEn
-            ? '2. Clothing with the White Garment & 3. Lighting of the Baptismal Candle from the Paschal Candle:'
-            : '2. Imposición de la Vestidura Blanca y 3. Entrega del Cirio encendido del Cirio Pascual:'}
+        <p className="assembly-response pl-4">
+          <span className="rubric mr-1.5 not-italic">℟.</span>
+          {isEn ? 'Amen.' : 'Amén.'}
         </p>
-        <p className="priest-voice">
-          <RubricatedText
-            text={
-              isEn
-                ? `${child}, you have become a new creation and have clothed yourself in Christ. Receive the light of Christ. Parents and godparents, this light is entrusted to you to be kept burning brightly.`
-                : `${child}, eres ya nueva creatura y te has revestido de Cristo. Reciban la luz de Cristo: a ustedes, padres y padrinos, se les confía el cuidado de mantener siempre encendida esta luz de la fe.`
-            }
-          />
-        </p>
-        <p className="rubric text-[14.5px]">
-          {isEn
-            ? '4. Optional Ephphatha Rite (touching the ears and mouth):'
-            : '4. Rito del Effetá (tocando los oídos y la boca, opcional):'}
+
+        <p className="rubric pt-1">
+          {isEn ? '2. Clothing with the White Garment:' : '2. Imposición de la Vestidura Blanca:'}
         </p>
         <DialogueLine
           priest={
             isEn
-              ? 'May the Lord Jesus, who made the deaf to hear and the mute to speak, grant that you may soon receive his word with your ears and profess the faith with your lips.'
-              : 'El Señor Jesús, que hizo oír a los sordos y hablar a los mudos, te conceda, a su tiempo, escuchar su Palabra y profesar la fe para alabanza y gloria de Dios Padre.'
+              ? `${child}, you have become a new creation and have clothed yourself in Christ. See in this white garment the outward sign of your Christian dignity; bring it unstained into eternal life.`
+              : `${child}, eres ya nueva creatura y te has revestido de Cristo. Esta vestidura blanca sea signo de tu dignidad cristiana; consérvala sin mancha hasta la vida eterna.`
+          }
+          response={isEn ? 'Amen.' : 'Amén.'}
+        />
+
+        <p className="rubric pt-1">
+          {isEn ? '3. Presentation of the Lighted Candle (from the Paschal Candle):' : '3. Entrega del Cirio encendido del Cirio Pascual:'}
+        </p>
+        <p className="priest-voice leading-[1.72]">
+          <RubricatedText
+            text={
+              isEn
+                ? 'Receive the light of Christ. Parents and godparents, this light is entrusted to you to be kept burning brightly, so that your child, enlightened by Christ, may walk always as a child of the light.'
+                : 'Reciban la luz de Cristo. A ustedes, padres y padrinos, se les confía acrecentar esta luz, para que este niño(a), iluminado(a) por Cristo, camine siempre como hijo(a) de la luz.'
+            }
+          />
+        </p>
+
+        <p className="rubric pt-1">
+          {isEn ? '4. Ephphatha (touching the child’s ears and mouth):' : '4. Rito del Effetá (tocando los oídos y la boca):'}
+        </p>
+        <DialogueLine
+          priest={
+            isEn
+              ? 'May the Lord Jesus, who made the deaf to hear and the mute to speak, grant that you may soon receive his word with your ears and profess the faith with your lips, to the glory and praise of God the Father.'
+              : 'El Señor Jesús, que hizo oír a los sordos y hablar a los mudos, te conceda, a su tiempo, escuchar su Palabra y profesar la fe, para alabanza y gloria de Dios Padre.'
           }
           response={isEn ? 'Amen.' : 'Amén.'}
         />
       </section>
 
-      {/* VII. Padre Nuestro y Triple Bendición Final */}
+      {/* VIII. Padre Nuestro y Triple Bendición Final */}
       <section className="space-y-4">
         <MissalDivider
           symbol="✠"
-          label={isEn ? 'VII. Lord’s Prayer & Solemn Final Blessing' : 'VII. Padre Nuestro y Triple Bendición Final'}
+          label={isEn ? 'VIII. Lord’s Prayer & Solemn Final Blessing' : 'VIII. Padre Nuestro y Triple Bendición Final'}
           vigilia={vigilia}
         />
-        <p className="rubric text-[14.5px]">
+        <p className="rubric">
           {isEn
-            ? 'Standing around the altar, all recite the Our Father together. Then the celebrant imparts the three-fold blessing over the mother, the father, and the whole assembly:'
-            : 'De pie en torno al altar, todos rezan juntos el Padre Nuestro. Enseguida el celebrante imparte la bendición especial a la madre, al padre y a todos los presentes:'}
+            ? 'Standing around the altar, the celebrant invites all to pray the Lord’s Prayer in the name of the newly baptized child:'
+            : 'De pie en torno al altar, el celebrante invita a rezar juntos el Padre Nuestro en nombre del recién bautizado:'}
+        </p>
+        <OurFatherBlock lang={lang} />
+
+        <p className="rubric pt-2">
+          {isEn
+            ? 'Solemn Blessing over the mother, the father, and the entire assembly:'
+            : 'Bendición Solemne sobre la madre, sobre el padre y sobre toda la asamblea:'}
         </p>
         <div className="space-y-2.5 pl-1">
           <DialogueLine
             priest={
               isEn
-                ? 'May God, who through his Son born of the Virgin Mary brings joy to Christian mothers, bless this mother in gratitude for the gift of her child.'
-                : 'El Señor todopoderoso, que por su Hijo nacido de María llena de alegría a las madres cristianas, bendiga a la madre de este niño(a) y la acompañe siempre con su gracia.'
+                ? 'The Lord God almighty, through his Son born of the Virgin Mary, brings joy to Christian mothers as the hope of eternal life shines forth upon their children. May he graciously bless the mother of this child.'
+                : 'El Señor Dios todopoderoso, que por su Hijo nacido de María llena de alegría a las madres cristianas al ver brillar sobre sus hijos la esperanza de la vida eterna, bendiga a la madre de este niño(a).'
             }
             response={isEn ? 'Amen.' : 'Amén.'}
           />
           <DialogueLine
             priest={
               isEn
-                ? 'May the Lord bless the father of this child, that together with his wife he may be the first witness of the faith by word and example.'
-                : 'El Señor bendiga también al padre de este niño(a), para que, junto con su esposa, sea el primer testigo de la fe con su palabra y su ejemplo.'
+                ? 'May God, the giver of all life, human and divine, bless the father of this child, that together with his wife he may be by word and example the first witness of the faith.'
+                : 'El Señor, dador de toda vida humana y divina, bendiga también al padre de este niño(a), para que, junto con su esposa, sea con su palabra y ejemplo el primer testigo de la fe.'
             }
             response={isEn ? 'Amen.' : 'Amén.'}
           />
@@ -346,7 +504,7 @@ export const BautismoRiteBody: React.FC<{ data: BautismoParams } & CommonProps> 
 };
 
 /* ============================================================================
-   2. RITUAL DE EXEQUIAS CRISTIANAS (5 etapas completas · ES / EN)
+   2. RITUAL DE EXEQUIAS CRISTIANAS (COMPLETO CON LECTURAS Y SALMO · ES / EN)
    ============================================================================ */
 export const ExequiasRiteBody: React.FC<{ data: ExequiasParams } & CommonProps> = ({
   data,
@@ -358,8 +516,20 @@ export const ExequiasRiteBody: React.FC<{ data: ExequiasParams } & CommonProps> 
   const parish = data.nombreParroquia.trim() || (lang === 'en' ? 'the Parish' : 'la Parroquia');
   const isEn = lang === 'en';
 
+  const psalm23Stanzas = isEn
+    ? [
+        'The Lord is my shepherd; I shall not want.\nIn verdant pastures he gives me repose;\nbeside restful waters he leads me;\nhe refreshes my soul.',
+        'He guides me in right paths for his name’s sake.\nEven though I walk in the dark valley I fear no evil;\nfor you are at my side with your rod and your staff\nthat give me courage.',
+        'Only goodness and kindness follow me all the days of my life;\nand I shall dwell in the house of the Lord\nfor years to come.',
+      ]
+    : [
+        'El Señor es mi pastor, nada me falta;\nen verdes praderas me hace recostar;\nme conduce hacia fuentes tranquilas\ny repara mis fuerzas.',
+        'Me guía por el sendero justo, por el honor de su nombre.\nAunque camine por cañadas oscuras, nada temo,\nporque tú vas conmigo:\ntu vara y tu cayado me sosiegan.',
+        'Tu bondad y tu misericordia me acompañan todos los días de mi vida,\ny habitaré en la casa del Señor\npor años sin término.',
+      ];
+
   return (
-    <div className="space-y-8">
+    <div className="space-y-9">
       <header className="text-center space-y-2 pb-5 border-b border-[#B89758]/40">
         <p className="font-cinzel text-[11px] font-bold uppercase tracking-[0.22em] text-[#9E1B1B]">
           ✠ {isEn ? 'Order of Christian Funerals' : 'Ordo Exsequiarum · Ritual de Exequias'}
@@ -374,25 +544,25 @@ export const ExequiasRiteBody: React.FC<{ data: ExequiasParams } & CommonProps> 
         </p>
       </header>
 
-      {/* I. Acogida del Cuerpo y Aspersión */}
+      {/* I. Acogida y Oración Colecta */}
       <section className="space-y-4">
         <MissalDivider
           symbol="✠"
-          label={isEn ? 'I. Reception of the Body & Sprinkling' : 'I. Acogida del Cuerpo y Aspersión'}
+          label={isEn ? 'I. Reception of the Body & Opening Prayer' : 'I. Acogida del Cuerpo y Oración Colecta'}
           vigilia={vigilia}
         />
-        <p className="rubric text-[14.5px]">
+        <p className="rubric">
           {isEn
-            ? 'At the entrance of the church, the celebrant greets the mourners, sprinkles the coffin or urn with holy water in remembrance of Baptism, and may place a white pall or Christian symbol (Cross / Gospel) upon it:'
-            : 'En la entrada del templo, el sacerdote saluda a los deudos, rocía el féretro o urna con agua bendita recordando el Bautismo, y coloca sobre él los signos cristianos (Cruz o Evangelio):'}
+            ? 'At the entrance of the church, the celebrant greets the family, sprinkles the coffin or urn with holy water in remembrance of Baptism, and may place a Cross or Book of the Gospels upon it:'
+            : 'En la puerta del templo, el sacerdote saluda a la familia, rocía el féretro o urna con agua bendita en memoria del Bautismo, y coloca sobre él la Cruz o el Evangeliario:'}
         </p>
         <DialogueLine
-          priest={
-            isEn
-              ? '✠ In the name of the Father, and of the Son, and of the Holy Spirit.'
-              : '✠ En el nombre del Padre, y del Hijo, y del Espíritu Santo.'
-          }
+          priest={isEn ? '✠ In the name of the Father, and of the Son, and of the Holy Spirit.' : '✠ En el nombre del Padre, y del Hijo, y del Espíritu Santo.'}
           response={isEn ? 'Amen.' : 'Amén.'}
+        />
+        <DialogueLine
+          priest={isEn ? 'The grace of our Lord Jesus Christ, and the love of God, and the communion of the Holy Spirit be with you all.' : 'La gracia de nuestro Señor Jesucristo, el amor del Padre y la comunión del Espíritu Santo estén con todos ustedes.'}
+          response={isEn ? 'And with your spirit.' : 'Y con tu espíritu.'}
         />
         <MissalParagraph
           text={
@@ -402,37 +572,127 @@ export const ExequiasRiteBody: React.FC<{ data: ExequiasParams } & CommonProps> 
           }
           className="priest-voice missal-prose"
         />
+
+        <p className="rubric pt-2">
+          {isEn ? 'Collect (standing, hands extended): Let us pray.' : 'Oración Colecta (de pie, manos extendidas): Oremos.'}
+        </p>
+        <MissalParagraph
+          text={
+            isEn
+              ? `O God, almighty Father, our faith professes that your Son died and rose again; mercifully grant that through this mystery your servant ${deceased}, who has fallen asleep in Christ, may rejoice to rise again through him. Who lives and reigns with you in the unity of the Holy Spirit, God, for ever and ever.`
+              : `Oh Dios, Padre todopoderoso, nuestra fe confiesa que tu Hijo murió y resucitó; concede misericordiosamente que, por este misterio, tu siervo(a) ${deceased}, que durmió en Cristo, alcance la alegría de resucitar con él. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios por los siglos de los siglos.`
+          }
+          className="priest-voice missal-prose"
+        />
+        <p className="assembly-response pl-4">
+          <span className="rubric mr-1.5 not-italic">℟.</span>
+          {isEn ? 'Amen.' : 'Amén.'}
+        </p>
       </section>
 
-      {/* II. Liturgia de la Palabra y Preces */}
-      <section className="space-y-4">
+      {/* II. Liturgia de la Palabra */}
+      <section className="space-y-5">
         <MissalDivider
           symbol="❖"
-          label={isEn ? 'II. Liturgy of the Word & Intercessions' : 'II. Liturgia de la Palabra y Preces'}
+          label={isEn ? 'II. Liturgy of the Word' : 'II. Liturgia de la Palabra'}
           vigilia={vigilia}
         />
-        <p className="rubric text-[14.5px]">
-          {isEn
-            ? 'Suggested readings: Wis 3:1–9 · Ps 23 (The Lord is my shepherd) · Rom 6:3–9 · Jn 11:17–27 or Jn 14:1–6. After the Homily, the community lifts up intercessions:'
-            : 'Lecturas sugeridas: Sab 3, 1-9 · Salmo 22 (El Señor es mi pastor) · Rom 6, 3-9 · Jn 11, 17-27 ó Jn 14, 1-6. Tras la homilía, se elevan las súplicas por el difunto y su familia:'}
-        </p>
-        <div className="space-y-2.5 pl-1">
-          <DialogueLine
-            priest={
+        <div className="space-y-2.5">
+          <p className="missal-small-caps text-sm font-semibold text-[#9E1B1B]">
+            {isEn ? 'First Reading · Wisdom 3:1–6, 9' : 'Primera Lectura · Sabiduría 3, 1-6. 9'}
+          </p>
+          <MissalParagraph
+            text={
               isEn
-                ? `In Baptism ${deceased} received the light of Christ: scatter the darkness now and lead him (her) over the waters of death. Let us pray to the Lord.`
-                : `Para que nuestro hermano(a) ${deceased}, que recibió en el Bautismo la semilla de la vida eterna, sea admitido(a) en la compañía de los santos. Roguemos al Señor.`
+                ? 'The souls of the just are in the hand of God, and no torment shall touch them. They seemed, in the view of the foolish, to be dead; and their passing away was thought an affliction and their going forth from us, utter destruction. But they are in peace. For if before men, indeed, they be punished, yet is their hope full of immortality. Chastised a little, they shall be greatly blessed, because God tried them and found them worthy of himself. Those who trust in him shall understand truth, and the faithful shall abide with him in love: because grace and mercy are with his holy ones, and his care is with his elect.'
+                : 'Las almas de los justos están en las manos de Dios y no los alcanzará ningún tormento. Los insensatos pensaban que los justos habían muerto, que su salida de este mundo era una desgracia y su partida de entre nosotros, una destrucción; pero ellos están en paz. Aunque a los ojos de los hombres hayan sufrido un castigo, su esperanza estaba llena de inmortalidad; tras una breve corrección recibirán grandes beneficios, porque Dios los puso a prueba y los halló dignos de sí. Los que confían en él comprenderán la verdad y los que le son fieles permanecerán junto a él en el amor, porque la gracia y la misericordia son para sus elegidos.'
             }
-            response={isEn ? 'Lord, hear our prayer.' : 'Te rogamos, Señor.'}
+            className="priest-voice missal-prose"
           />
           <DialogueLine
-            priest={
-              isEn
-                ? `Console ${family} in their sorrow, and strengthen their hope in the Resurrection. Let us pray to the Lord.`
-                : `Para que el Señor consuele a ${family} en su dolor y fortalezca su esperanza en la resurrección. Roguemos al Señor.`
-            }
-            response={isEn ? 'Lord, hear our prayer.' : 'Te rogamos, Señor.'}
+            priest={isEn ? 'The word of the Lord.' : 'Palabra de Dios.'}
+            response={isEn ? 'Thanks be to God.' : 'Te alabamos, Señor.'}
           />
+        </div>
+
+        {/* Salmo 22 / 23 */}
+        <div className="space-y-3 pt-2">
+          <p className="missal-small-caps text-sm font-semibold text-[#9E1B1B]">
+            {isEn ? 'Responsorial Psalm · Psalm 23' : 'Salmo Responsorial · Del Salmo 22'}
+          </p>
+          <p className="assembly-response font-semibold">
+            <span className="rubric mr-1.5 not-italic">℟.</span>
+            {isEn ? 'The Lord is my shepherd; there is nothing I shall want.' : 'El Señor es mi pastor, nada me falta.'}
+          </p>
+          <div className="space-y-3 pl-2">
+            {psalm23Stanzas.map((stanza, i) => (
+              <p key={i} className="priest-voice whitespace-pre-line leading-[1.68]">
+                {stanza} <span className="rubric not-italic font-semibold ml-1">℟.</span>
+              </p>
+            ))}
+          </div>
+        </div>
+
+        {/* Evangelio Jn 14, 1-6 */}
+        <div className="space-y-3 pt-2">
+          <MissalDivider
+            symbol="✠"
+            label={isEn ? 'Holy Gospel · John 14:1–6' : 'Santo Evangelio · San Juan 14, 1-6'}
+            vigilia={vigilia}
+          />
+          <DialogueLine
+            priest={isEn ? 'The Lord be with you.' : 'El Señor esté con ustedes.'}
+            response={isEn ? 'And with your spirit.' : 'Y con tu espíritu.'}
+          />
+          <DialogueLine
+            priest={isEn ? '✠ A reading from the holy Gospel according to John.' : '✠ Lectura del santo Evangelio según san Juan.'}
+            response={isEn ? 'Glory to you, O Lord.' : 'Gloria a ti, Señor.'}
+          />
+          <MissalParagraph
+            text={
+              isEn
+                ? 'Jesus said to his disciples: “Do not let your hearts be troubled. You have faith in God; have faith also in me. In my Father’s house there are many dwelling places. If there were not, would I have told you that I am going to prepare a place for you? And if I go and prepare a place for you, I will come back again and take you to myself, so that where I am you also may be. Thomas said to him, ‘Master, we do not know where you are going; how can we know the way?’ Jesus said to him, ‘I am the way and the truth and the life. No one comes to the Father except through me.’”'
+                : 'En aquel tiempo, dijo Jesús a sus discípulos: «No pierdan la paz. Si creen en Dios, crean también en mí. En la casa de mi Padre hay muchas habitaciones. Si no fuera así, ya se lo habría dicho a ustedes, porque ahora voy a prepararles un lugar. Cuando me haya ido y les haya preparado un lugar, volveré y los llevaré conmigo, para que donde yo esté, estén también ustedes. Tomás le dijo: “Señor, no sabemos adónde vas, ¿cómo podemos saber el camino?” Jesús le respondió: “Yo soy el camino, la verdad y la vida. Nadie va al Padre si no es por mí”».'
+            }
+            className="priest-voice missal-prose"
+          />
+          <DialogueLine
+            priest={isEn ? 'The Gospel of the Lord.' : 'Palabra del Señor.'}
+            response={isEn ? 'Praise to you, Lord Jesus Christ.' : 'Gloria a ti, Señor Jesús.'}
+          />
+        </div>
+
+        {/* Oración Universal */}
+        <div className="space-y-3 pt-2">
+          <p className="missal-small-caps text-sm font-semibold text-[#9E1B1B]">
+            {isEn ? 'Universal Prayer for the Deceased' : 'Oración de los Fieles'}
+          </p>
+          <div className="space-y-2.5 pl-1">
+            <DialogueLine
+              priest={
+                isEn
+                  ? `In Baptism ${deceased} received the light of Christ: scatter the darkness now and welcome him (her) into eternal life. Let us pray to the Lord.`
+                  : `Para que nuestro hermano(a) ${deceased}, que recibió en el Bautismo la semilla de la vida eterna, sea admitido(a) en la compañía de los santos. Roguemos al Señor.`
+              }
+              response={isEn ? 'Lord, hear our prayer.' : 'Te rogamos, óyenos.'}
+            />
+            <DialogueLine
+              priest={
+                isEn
+                  ? `He (she) was nourished at the table of Christ’s Body and Blood: raise him (her) up on the last day. Let us pray to the Lord.`
+                  : `Para que, habiendo participado en el banquete del Cuerpo y la Sangre de Cristo, sea resucitado(a) en el último día. Roguemos al Señor.`
+              }
+              response={isEn ? 'Lord, hear our prayer.' : 'Te rogamos, óyenos.'}
+            />
+            <DialogueLine
+              priest={
+                isEn
+                  ? `Comfort ${family} in their grief and fill their hearts with Christian hope. Let us pray to the Lord.`
+                  : `Para que el Señor consuele a ${family} en su dolor y fortalezca su esperanza en el reencuentro eterno. Roguemos al Señor.`
+              }
+              response={isEn ? 'Lord, hear our prayer.' : 'Te rogamos, óyenos.'}
+            />
+          </div>
         </div>
       </section>
 
@@ -443,62 +703,47 @@ export const ExequiasRiteBody: React.FC<{ data: ExequiasParams } & CommonProps> 
           label={isEn ? 'III. Final Commendation & Farewell' : 'III. Último Adiós y Encomendación'}
           vigilia={vigilia}
         />
-        <p className="rubric text-[14.5px]">
+        <p className="rubric">
           {isEn
-            ? 'After the Prayer after Communion, the celebrant stands beside the coffin facing the assembly and invites all to silent prayer:'
-            : 'Terminada la Oración después de la Comunión, el sacerdote se acerca al féretro y dirige la invitación al silencio y la oración:'}
+            ? 'After the Prayer after Communion, the celebrant stands beside the coffin or urn and invites all to silent prayer:'
+            : 'Concluida la Oración después de la Comunión, el sacerdote se acerca al féretro o urna e invita a la asamblea a orar:'}
         </p>
         <MissalParagraph
           text={
             isEn
               ? `Before we go our separate ways, let us take leave of our brother (sister) ${deceased}. May our farewell express our affection, ease our sadness, and strengthen our hope that we shall meet again in the joy of God’s kingdom.`
-              : `Antes de despedirnos de nuestro hermano(a) ${deceased}, cumplamos con el piadoso deber de orar por él (ella). Que este último adiós exprese nuestro afecto, alivie nuestra tristeza y avive nuestra esperanza en la vida eterna.`
+              : `Antes de despedirnos de nuestro hermano(a) ${deceased}, cumplamos con el piadoso deber de orar por él (ella). Que este último adiós exprese nuestro afecto, alivie nuestra tristeza y avive nuestra esperanza de volvernos a encontrar en el reino de Dios.`
           }
           className="priest-voice missal-prose"
         />
-        <p className="rubric text-[14.5px]">
+        <p className="rubric">
           {isEn
-            ? 'Silence is observed. Then the celebrant sprinkles the coffin with holy water and incenses it while the Song of Farewell is sung or recited:'
-            : 'Se guarda un momento de silencio. El sacerdote rocía el féretro con agua bendita y lo inciensa mientras se canta o recita el Responsorio:'}
+            ? 'Brief silence. The celebrant sprinkles the coffin with holy water and incenses it while the Song of Farewell is sung or recited:'
+            : 'Breve silencio. El sacerdote rocía el féretro con agua bendita y lo inciensa mientras se canta o recita el Responsorio:'}
         </p>
         <div className="space-y-2.5 pl-1">
           <DialogueLine
-            priest={
-              isEn
-                ? 'Saints of God, come to his (her) aid! Hasten to meet him (her), angels of the Lord!'
-                : 'Santos de Dios, salgan a su encuentro; vengan a su encuentro, ángeles del Señor.'
-            }
-            response={
-              isEn
-                ? 'Receive his (her) soul and present him (her) to God the Most High.'
-                : 'Reciban su alma y preséntenla ante el Altísimo.'
-            }
+            priest={isEn ? 'Saints of God, come to his (her) aid! Hasten to meet him (her), angels of the Lord!' : 'Santos de Dios, salgan a su encuentro; vengan a su encuentro, ángeles del Señor.'}
+            response={isEn ? 'Receive his (her) soul and present him (her) to God the Most High.' : 'Reciban su alma y preséntenla ante el Altísimo.'}
           />
           <DialogueLine
-            priest={
-              isEn
-                ? 'May Christ, who called you, take you to himself; may angels lead you to the bosom of Abraham.'
-                : 'Cristo que te llamó te reciba en su reino, y los ángeles te conduzcan al seno de Abraham.'
-            }
-            response={
-              isEn
-                ? 'Receive his (her) soul and present him (her) to God the Most High.'
-                : 'Reciban su alma y preséntenla ante el Altísimo.'
-            }
+            priest={isEn ? 'May Christ, who called you, take you to himself; may angels lead you to the bosom of Abraham.' : 'Cristo que te llamó te reciba en su reino, y los ángeles te conduzcan al seno de Abraham.'}
+            response={isEn ? 'Receive his (her) soul and present him (her) to God the Most High.' : 'Reciban su alma y preséntenla ante el Altísimo.'}
           />
           <DialogueLine
             priest={isEn ? 'Eternal rest grant unto him (her), O Lord.' : 'Dale, Señor, el descanso eterno.'}
             response={isEn ? 'And let perpetual light shine upon him (her).' : 'Y brille para él (ella) la luz perpetua.'}
           />
         </div>
-        <p className="rubric text-[14.5px] pt-1">
+
+        <p className="rubric pt-2">
           {isEn ? 'Prayer of Commendation (with hands extended):' : 'Oración de Encomendación (con las manos extendidas):'}
         </p>
         <MissalParagraph
           text={
             isEn
-              ? `Into your hands, Father of mercies, we commend our brother (sister) ${deceased} in the sure and certain hope that, together with all who have died in Christ, he (she) will rise with him on the last day. Through Christ our Lord.`
-              : `En tus manos, Padre de misericordia, encomendamos el alma de nuestro hermano(a) ${deceased}, con la firme esperanza de que resucitará con Cristo en el último día, como todos los que murieron en él. Por Jesucristo, nuestro Señor.`
+              ? `Into your hands, Father of mercies, we commend our brother (sister) ${deceased} in the sure and certain hope that, together with all who have died in Christ, he (she) will rise with him on the last day. Open to him (her) the gates of paradise, and help us who remain to comfort one another with assurances of faith. Through Christ our Lord.`
+              : `En tus manos, Padre de misericordia, encomendamos el alma de nuestro hermano(a) ${deceased}, con la firme esperanza de que resucitará con Cristo en el último día, como todos los que murieron en él. Ábrele las puertas del paraíso y ayúdanos a consolarnos mutuamente con palabras de fe. Por Jesucristo, nuestro Señor.`
           }
           className="priest-voice missal-prose"
         />
@@ -516,466 +761,36 @@ export const ExequiasRiteBody: React.FC<{ data: ExequiasParams } & CommonProps> 
             label={isEn ? 'IV. Rite of Committal (Cemetery / Columbarium)' : 'IV. Rito de Sepultura / Depósito de Urna'}
             vigilia={vigilia}
           />
-          <p className="rubric text-[14.5px]">
+          <p className="rubric">
             {isEn
-              ? 'At the grave or columbarium, the celebrant blesses the resting place and commits the body to the earth in the hope of the Resurrection:'
-              : 'Ante el sepulcro o nicho, el celebrante bendice el lugar de descanso y encomienda el cuerpo a la tierra en la esperanza de la resurrección:'}
+              ? 'At the grave or columbarium, the celebrant blesses the resting place, leads the Lord’s Prayer, and imparts the final dismissal:'
+              : 'Ante el sepulcro o nicho, el celebrante bendice el lugar de descanso, guía el Padre Nuestro e imparte la bendición final:'}
           </p>
-          <DialogueLine
-            priest={
+          <MissalParagraph
+            text={
               isEn
-                ? `Lord Jesus Christ, by your three days in the tomb you hallowed the graves of all who believe in you. Bless ✠ this resting place and grant that ${deceased} may sleep here in peace until you awaken him (her) to glory.`
-                : `Señor Jesucristo, que al permanecer tres días en el sepulcro santificaste la sepultura de todos los creyentes: bendice ✠ este lugar de descanso y concede a ${deceased} dormir en paz hasta el día de la resurrección.`
+                ? `Lord Jesus Christ, by your own three days in the tomb, you hallowed the graves of all who believe in you and so made the grave a sign of hope. Grant that our brother (sister) ${deceased} may sleep here in peace ✠ until you awaken him (her) to glory, for you are the resurrection and the life. Who live and reign for ever and ever.`
+                : `Señor Jesucristo, que al permanecer tres días en el sepulcro santificaste la sepultura de todos los creyentes, convirtiéndola en signo de esperanza en la resurrección: concede a nuestro hermano(a) ${deceased} descansar en paz ✠ en este lugar hasta el día en que lo(a) despiertes para la gloria eterna, tú que eres la resurrección y la vida, y vives y reinas por los siglos de los siglos.`
             }
-            response={isEn ? 'Amen.' : 'Amén.'}
+            className="priest-voice missal-prose"
           />
-          <DialogueLine
-            priest={isEn ? 'May he (she) rest in peace.' : 'Descanse en paz.'}
-            response={isEn ? 'Amen.' : 'Amén.'}
-          />
-        </section>
-      )}
-    </div>
-  );
-};
-
-/* ============================================================================
-   3. UNCIÓN DE LOS ENFERMOS Y VIÁTICO (6 etapas completas · ES / EN)
-   ============================================================================ */
-export const UncionRiteBody: React.FC<{ data: UncionParams } & CommonProps> = ({
-  data,
-  lang,
-  vigilia,
-}) => {
-  const sick = data.nombreEnfermo.trim() || 'N.';
-  const parish = data.nombreParroquia.trim() || (lang === 'en' ? 'Pastoral Care of the Sick' : 'Pastoral de los Enfermos');
-  const isEn = lang === 'en';
-
-  return (
-    <div className="space-y-8">
-      <header className="text-center space-y-2 pb-5 border-b border-[#B89758]/40">
-        <p className="font-cinzel text-[11px] font-bold uppercase tracking-[0.22em] text-[#9E1B1B]">
-          ✠ {isEn ? 'Anointing of the Sick & Viaticum' : 'Ritual de la Unción de los Enfermos y Viático'}
-        </p>
-        <h2 className="font-cinzel-decorative text-2xl sm:text-3xl font-bold text-[#1A1A1A]">
-          <RubricatedText
-            text={isEn ? `Anointing & Comfort for ${sick}` : `Santa Unción por la salud de ${sick}`}
-          />
-        </h2>
-        <p className="text-xs font-sans text-[#6E6357]">{parish}</p>
-      </header>
-
-      {/* I. Saludo y Aspersión */}
-      <section className="space-y-4">
-        <MissalDivider
-          symbol="✠"
-          label={isEn ? 'I. Greeting & Sprinkling with Holy Water' : 'I. Saludo Inicial y Aspersión'}
-          vigilia={vigilia}
-        />
-        <DialogueLine
-          priest={isEn ? 'Peace be to this house and to all who dwell in it.' : 'La paz del Señor esté en esta casa y en todos los que habitan en ella.'}
-          response={isEn ? 'And with your spirit.' : 'Y con tu espíritu.'}
-        />
-        <p className="rubric text-[14.5px]">
-          {isEn
-            ? 'The priest may sprinkle the sick person and the room with holy water, recalling Baptism, and then invites all to the Penitential Act (or hears the sick person’s confession privately).'
-            : 'El sacerdote puede rociar con agua bendita al enfermo y la habitación recordando el Bautismo; luego invita al Acto Penitencial (o escucha en privado la confesión del enfermo).'}
-        </p>
-      </section>
-
-      {/* II. Palabra de Dios y Letanía */}
-      <section className="space-y-4">
-        <MissalDivider
-          symbol="❖"
-          label={isEn ? 'II. Word of God & Litany' : 'II. Palabra de Dios y Letanía'}
-          vigilia={vigilia}
-        />
-        <p className="rubric text-[14.5px]">
-          {isEn
-            ? 'Short reading (Jas 5:14–15): “Is anyone among you sick? He should summon the presbyters of the church, and they should pray over him and anoint him with oil in the name of the Lord, and the prayer of faith will save the sick person.”'
-            : 'Lectura breve (Sant 5, 14-15): «¿Está enfermo alguno de ustedes? Llame a los presbíteros de la Iglesia, para que oren por él y lo unjan con aceite en el nombre del Señor; la oración hecha con fe salvará al enfermo y el Señor lo aliviará».'}
-        </p>
-        <div className="space-y-2 pl-1">
-          <DialogueLine
-            priest={
-              isEn
-                ? `Look with kindness on our brother (sister) ${sick} and restore his (her) strength of body and soul.`
-                : `Mira con bondad a nuestro hermano(a) ${sick} y devuélvele la fortaleza del alma y del cuerpo.`
-            }
-            response={isEn ? 'Lord, have mercy.' : 'Te rogamos, Señor.'}
-          />
-          <DialogueLine
-            priest={
-              isEn
-                ? 'Sustain those who care for the sick with patience, tenderness, and faith.'
-                : 'Sostén con paciencia, ternura y fe a quienes cuidan de nuestros enfermos.'
-            }
-            response={isEn ? 'Lord, have mercy.' : 'Te rogamos, Señor.'}
-          />
-        </div>
-      </section>
-
-      {/* III. Imposición de Manos y Acción de Gracias sobre el Óleo */}
-      <section className="space-y-4">
-        <MissalDivider
-          symbol="❖"
-          label={isEn ? 'III. Laying on of Hands & Prayer over the Oil' : 'III. Imposición de Manos y Oración sobre el Óleo'}
-          vigilia={vigilia}
-        />
-        <p className="rubric text-[14.5px]">
-          {isEn
-            ? 'In silence, the priest lays his hands on the head of the sick person. Then he says the Prayer of Thanksgiving over the blessed Oil of the Sick:'
-            : 'En silencio, el sacerdote impone las manos sobre la cabeza del enfermo. Enseguida recita la acción de gracias sobre el Óleo bendecido:'}
-        </p>
-        <DialogueLine
-          priest={
-            isEn
-              ? 'Praise to you, God, the almighty Father: you sent your Son to live among us and bring us salvation. Ease the sufferings and comfort the weakness of your servant whom the Church anoints with this holy oil.'
-              : 'Bendito seas, Dios, Padre todopoderoso, que enviaste a tu Hijo para nuestra salvación: alivia los dolores y conforta la debilidad de tu hijo(a) a quien la Iglesia unge en tu nombre con este óleo santo.'
-          }
-          response={isEn ? 'Blessed be God who heals us in Christ.' : 'Bendito seas por siempre, Señor.'}
-        />
-      </section>
-
-      {/* IV. Sagrada Unción */}
-      <section className="space-y-4">
-        <MissalDivider
-          symbol="✠"
-          label={isEn ? 'IV. Sacred Anointing' : 'IV. Sagrada Unción'}
-          vigilia={vigilia}
-        />
-        <p className="rubric text-[14.5px]">
-          {isEn
-            ? 'The priest anoints the forehead with the Oil of the Sick:'
-            : 'El sacerdote unge con el Óleo de los Enfermos la frente diciendo:'}
-        </p>
-        <div className="py-2.5 pl-4 border-l-2 border-[#9E1B1B] space-y-1.5">
-          <p className="text-[19px] font-cinzel font-bold text-[#9E1B1B] leading-snug">
-            <RubricatedText
-              text={
-                isEn
-                  ? 'THROUGH THIS HOLY ANOINTING ✠ MAY THE LORD IN HIS LOVE AND MERCY HELP YOU WITH THE GRACE OF THE HOLY SPIRIT.'
-                  : 'POR ESTA SANTA UNCIÓN ✠ Y POR SU BONDADOSA MISERICORDIA, TE AYUDE EL SEÑOR CON LA GRACIA DEL ESPÍRITU SANTO.'
-              }
-            />
-          </p>
-          <p className="assembly-response font-bold">
+          <p className="assembly-response pl-4">
             <span className="rubric mr-1.5 not-italic">℟.</span>
             {isEn ? 'Amen.' : 'Amén.'}
           </p>
-        </div>
-
-        <p className="rubric text-[14.5px] pt-1">
-          {isEn
-            ? 'Then he anoints the palms of the hands saying:'
-            : 'Después unge las palmas de las manos diciendo:'}
-        </p>
-        <div className="py-2.5 pl-4 border-l-2 border-[#9E1B1B] space-y-1.5">
-          <p className="text-[19px] font-cinzel font-bold text-[#9E1B1B] leading-snug">
-            <RubricatedText
-              text={
-                isEn
-                  ? 'MAY THE LORD WHO FREES YOU FROM SIN ✠ SAVE YOU AND RAISE YOU UP.'
-                  : 'PARA QUE, LIBRE DE TUS PECADOS, ✠ TE CONCEDA LA SALVACIÓN Y TE RECONFORTE EN TU ENFERMEDAD.'
-              }
-            />
-          </p>
-          <p className="assembly-response font-bold">
-            <span className="rubric mr-1.5 not-italic">℟.</span>
-            {isEn ? 'Amen.' : 'Amén.'}
-          </p>
-        </div>
-      </section>
-
-      {/* V. Oración Conclusiva, Padre Nuestro, Viático y Bendición */}
-      <section className="space-y-4">
-        <MissalDivider
-          symbol="❖"
-          label={isEn ? 'V. Concluding Prayer, Viaticum & Blessing' : 'V. Oración Conclusiva, Viático y Bendición'}
-          vigilia={vigilia}
-        />
-        <MissalParagraph
-          text={
-            isEn
-              ? `Father in heaven, through this holy anointing grant ${sick} comfort in suffering. When he (she) is afraid, give courage; when afflicted, give patience; when dejected, afford hope; and when alone, assure him (her) of the support of your holy people. Through Christ our Lord.`
-              : `Señor y Redentor nuestro, alivia con la gracia del Espíritu Santo los padecimientos de ${sick}, sana sus heridas, perdona sus pecados, ahuyenta sus temores y devuélvele la salud espiritual y corporal según tu santa voluntad. Por Jesucristo, nuestro Señor.`
-          }
-          className="priest-voice missal-prose"
-        />
-        <p className="assembly-response pl-4">
-          <span className="rubric mr-1.5 not-italic">℟.</span>
-          {isEn ? 'Amen.' : 'Amén.'}
-        </p>
-
-        {data.incluyeViatico && (
-          <div className="pl-3.5 border-l-2 border-[#B89758] space-y-2 py-1">
-            <p className="missal-small-caps text-xs font-semibold text-[#9E1B1B]">
-              {isEn ? 'Communion as Viaticum' : 'Sagrada Comunión como Viático'}
-            </p>
-            <p className="rubric text-[14px]">
-              {isEn
-                ? 'After the Our Father, the priest shows the consecrated Host and gives Holy Communion:'
-                : 'Después del Padre Nuestro, el sacerdote presenta la Hostia consagrada y da la Comunión:'}
-            </p>
+          <OurFatherBlock lang={lang} />
+          <div className="space-y-2 pt-2">
             <DialogueLine
-              priest={
-                isEn
-                  ? 'The Body of Christ. May the Lord Jesus Christ protect you and lead you to eternal life.'
-                  : 'El Cuerpo de Cristo. Que el Señor te proteja y te lleve a la vida eterna.'
-              }
+              priest={isEn ? 'Eternal rest grant unto him (her), O Lord.' : 'Dale, Señor, el descanso eterno.'}
+              response={isEn ? 'And let perpetual light shine upon him (her).' : 'Y brille para él (ella) la luz perpetua.'}
+            />
+            <DialogueLine
+              priest={isEn ? 'May he (she) rest in peace.' : 'Descanse en paz.'}
               response={isEn ? 'Amen.' : 'Amén.'}
             />
           </div>
-        )}
-
-        <DialogueLine
-          priest={
-            isEn
-              ? 'May almighty God bless you, the Father, and the Son, ✠ and the Holy Spirit.'
-              : 'La bendición de Dios todopoderoso, ✠ Padre, Hijo y Espíritu Santo, descienda sobre ti y permanezca para siempre.'
-          }
-          response={isEn ? 'Amen.' : 'Amén.'}
-        />
-      </section>
-    </div>
-  );
-};
-
-/* ============================================================================
-   4. RECONCILIACIÓN INDIVIDUAL (5 etapas completas · ES / EN)
-   ============================================================================ */
-export const ReconciliacionRiteBody: React.FC<{ data: ReconciliacionParams } & CommonProps> = ({
-  data,
-  lang,
-  vigilia,
-}) => {
-  const isEn = lang === 'en';
-  const parish = data.nombreParroquia.trim() || (lang === 'en' ? 'Order of Penance' : 'Ordo Paenitentiae');
-
-  return (
-    <div className="space-y-8">
-      <header className="text-center space-y-2 pb-5 border-b border-[#B89758]/40">
-        <p className="font-cinzel text-[11px] font-bold uppercase tracking-[0.22em] text-[#9E1B1B]">
-          ✠ {isEn ? 'Order of Penance · Individual Confession' : 'Ordo Paenitentiae · Reconciliación Individual'}
-        </p>
-        <h2 className="font-cinzel-decorative text-2xl sm:text-3xl font-bold text-[#1A1A1A]">
-          {isEn ? 'Rite for Reconciliation of Individual Penitents' : 'Ritual para la Reconciliación de un Solo Penitente'}
-        </h2>
-        <p className="text-xs font-sans text-[#6E6357]">{parish}</p>
-      </header>
-
-      <section className="space-y-4">
-        <MissalDivider
-          symbol="✠"
-          label={isEn ? 'I. Reception & Sign of the Cross' : 'I. Acogida y Señal de la Cruz'}
-          vigilia={vigilia}
-        />
-        <p className="rubric text-[14.5px]">
-          {isEn
-            ? 'The priest welcomes the penitent with fraternal charity. Together they make the Sign of the Cross:'
-            : 'El confesor acoge al penitente con caridad fraterna y ambos se santiguan:'}
-        </p>
-        <DialogueLine
-          priest={isEn ? '✠ In the name of the Father, and of the Son, and of the Holy Spirit.' : '✠ En el nombre del Padre, y del Hijo, y del Espíritu Santo.'}
-          response={isEn ? 'Amen.' : 'Amén.'}
-        />
-        <p className="priest-voice">
-          {isEn
-            ? 'May the Lord be in your heart and help you to confess your sins with true sorrow and trust in his mercy.'
-            : 'Que el Señor esté en tu corazón, para que confieses con humildad y confianza tus pecados.'}
-        </p>
-      </section>
-
-      <section className="space-y-4">
-        <MissalDivider
-          symbol="❖"
-          label={isEn ? 'II. Confession, Counsel & Act of Contrition' : 'II. Confesión, Consejo y Acto de Contrición'}
-          vigilia={vigilia}
-        />
-        <p className="rubric text-[14.5px]">
-          {isEn
-            ? 'The penitent confesses his or her sins. The confessor offers brief pastoral counsel, assigns an appropriate penance, and invites the penitent to express sorrow (Act of Contrition):'
-            : 'El penitente confiesa sus pecados. El sacerdote ofrece un breve consejo pastoral, impone una penitencia saludable e invita al penitente a manifestar su arrepentimiento:'}
-        </p>
-        <p className="font-serif italic text-[18px] text-[#2D2926] pl-3.5 border-l-2 border-[#B89758]">
-          {isEn
-            ? '“My God, I am sorry for my sins with all my heart. In choosing to do wrong and failing to do good, I have sinned against you whom I should love above all things. I firmly intend, with your help, to do penance, to sin no more, and to avoid whatever leads me to sin. Amen.”'
-            : '«Señor mío Jesucristo, Dios y Hombre verdadero, me pesa de todo corazón haber pecado contra ti; propongo firmemente, con la ayuda de tu gracia, enmendarme y evitar las ocasiones de pecar. Amén.»'}
-        </p>
-      </section>
-
-      <section className="space-y-4">
-        <MissalDivider
-          symbol="✠"
-          label={isEn ? 'III. Formula of Absolution' : 'III. Fórmula de Absolución'}
-          vigilia={vigilia}
-        />
-        <p className="rubric text-[14.5px]">
-          {isEn
-            ? 'The priest extends his hands (or at least his right hand) over the penitent’s head and says:'
-            : 'El confesor extiende las manos (o al menos la mano derecha) sobre la cabeza del penitente y dice:'}
-        </p>
-        <div className="py-3 pl-4 border-l-2 border-[#9E1B1B] space-y-2.5">
-          <p className="priest-voice leading-[1.72]">
-            {isEn
-              ? 'God, the Father of mercies, through the death and resurrection of his Son has reconciled the world to himself and poured out the Holy Spirit for the forgiveness of sins; through the ministry of the Church may God grant you pardon and peace.'
-              : 'Dios, Padre misericordioso, que reconcilió consigo al mundo por la muerte y la resurrección de su Hijo y derramó el Espíritu Santo para la remisión de los pecados, te conceda, por el ministerio de la Iglesia, el perdón y la paz.'}
-          </p>
-          <p className="text-[19px] sm:text-[21px] font-cinzel font-bold text-[#9E1B1B] leading-snug">
-            <RubricatedText
-              text={
-                isEn
-                  ? 'AND I ABSOLVE YOU FROM YOUR SINS IN THE NAME OF THE FATHER, AND OF THE SON, ✠ AND OF THE HOLY SPIRIT.'
-                  : 'Y YO TE ABSUELVO DE TUS PECADOS EN EL NOMBRE DEL PADRE, Y DEL HIJO, ✠ Y DEL ESPÍRITU SANTO.'
-              }
-            />
-          </p>
-          <p className="assembly-response font-bold">
-            <span className="rubric mr-1.5 not-italic">℟.</span>
-            {isEn ? 'Amen.' : 'Amén.'}
-          </p>
-        </div>
-      </section>
-
-      <section className="space-y-4">
-        <MissalDivider
-          symbol="❖"
-          label={isEn ? 'IV. Praise & Dismissal' : 'IV. Alabanza y Despedida'}
-          vigilia={vigilia}
-        />
-        <DialogueLine
-          priest={isEn ? 'Give thanks to the Lord, for he is good.' : 'Den gracias al Señor, porque es bueno.'}
-          response={isEn ? 'For his mercy endures for ever.' : 'Porque es eterna su misericordia.'}
-        />
-        <p className="priest-voice pt-1">
-          {isEn ? 'The Lord has freed you from your sins. Go in peace.' : 'El Señor ha perdonado tus pecados. Vete en paz.'}
-        </p>
-      </section>
-    </div>
-  );
-};
-
-/* ============================================================================
-   5. ORDEN SAGRADO Y ENVÍO DE MINISTROS (5 etapas completas · ES / EN)
-   ============================================================================ */
-export const OrdenRiteBody: React.FC<{ data: OrdenParams } & CommonProps> = ({
-  data,
-  lang,
-  vigilia,
-}) => {
-  const isEn = lang === 'en';
-  const candidate = data.nombreCandidato.trim() || 'N.';
-  const bishop = data.nombreObispo.trim() || (isEn ? 'the Bishop' : 'el Obispo');
-  const parish = data.nombreParroquia.trim() || (isEn ? 'Pontificale Romanum' : 'Pontifical Romano');
-
-  return (
-    <div className="space-y-8">
-      <header className="text-center space-y-2 pb-5 border-b border-[#B89758]/40">
-        <p className="font-cinzel text-[11px] font-bold uppercase tracking-[0.22em] text-[#9E1B1B]">
-          ✠ {isEn ? 'Roman Pontifical · Ordination & Ministries' : 'Pontifical Romano · Orden Sagrado y Ministerios'}
-        </p>
-        <h2 className="font-cinzel-decorative text-2xl sm:text-3xl font-bold text-[#1A1A1A]">
-          <RubricatedText
-            text={
-              data.tipoMinisterio === 'ministros'
-                ? isEn
-                  ? `Commissioning of Ministers · ${candidate}`
-                  : `Envío de Ministros Extraordinarios · ${candidate}`
-                : isEn
-                  ? `Rite of Ordination · ${candidate}`
-                  : `Liturgia de Ordenación · ${candidate}`
-            }
-          />
-        </h2>
-        <p className="text-xs font-sans text-[#6E6357]">
-          {parish} · {bishop}
-        </p>
-      </header>
-
-      <section className="space-y-4">
-        <MissalDivider
-          symbol="✠"
-          label={isEn ? 'I. Calling & Election of the Candidate' : 'I. Llamado y Elección del Candidato'}
-          vigilia={vigilia}
-        />
-        <p className="rubric text-[14.5px]">
-          {isEn
-            ? 'After the Gospel, the candidate is called by name and steps forward:'
-            : 'Después del Evangelio, el candidato es llamado por su nombre y responde:'}
-        </p>
-        <DialogueLine
-          priest={isEn ? `Let ${candidate} come forward.` : `Acérquese ${candidate}.`}
-          response={isEn ? 'Present.' : 'Presente.'}
-        />
-        <DialogueLine
-          priest={
-            isEn
-              ? 'Relying on the help of the Lord God and our Savior Jesus Christ, we choose this our brother for the Order / Ministry of service.'
-              : 'Con el auxilio de Dios y de Jesucristo, nuestro Salvador, elegimos a este hermano nuestro para el servicio del Altar y del Pueblo de Dios.'
-          }
-          response={isEn ? 'Thanks be to God.' : 'Demos gracias a Dios.'}
-        />
-      </section>
-
-      <section className="space-y-4">
-        <MissalDivider
-          symbol="❖"
-          label={isEn ? 'II. Promise of Fidelity & Obedience' : 'II. Promesa de Fidelidad y Obediencia'}
-          vigilia={vigilia}
-        />
-        <p className="rubric text-[14.5px]">
-          {isEn
-            ? 'After the homily, the elect stands before the celebrant and declares his willingness to serve faithfully:'
-            : 'Después de la homilía, el elegido se presenta ante el celebrante y manifiesta su disposición de servicio. Poniendo sus manos entre las del Obispo:'}
-        </p>
-        <DialogueLine
-          priest={
-            isEn
-              ? 'Do you promise respect and obedience to me and my successors?'
-              : '¿Prometes respeto y obediencia a mí y a mis sucesores?'
-          }
-          response={isEn ? 'I do.' : 'Prometo.'}
-        />
-        <p className="priest-voice">
-          {isEn
-            ? 'May God who has begun the good work in you bring it to fulfillment.'
-            : 'Dios, que comenzó en ti la obra buena, él mismo la lleve a término.'}
-        </p>
-      </section>
-
-      <section className="space-y-4">
-        <MissalDivider
-          symbol="✠"
-          label={isEn ? 'III. Litany, Laying on of Hands & Prayer' : 'III. Letanía, Imposición de Manos y Oración'}
-          vigilia={vigilia}
-        />
-        <p className="rubric text-[14.5px]">
-          {isEn
-            ? 'The assembly kneels for the Litany of the Saints. Then the Bishop lays hands on the elect in silence and proclaims the Prayer of Ordination (or Blessing of Ministers), invoking the outpouring of the Holy Spirit.'
-            : 'La asamblea se arrodilla para la Letanía de los Santos. Enseguida el Obispo impone las manos en silencio sobre la cabeza del elegido y proclama la Plegaria de Ordenación (o Bendición del Ministerio), invocando la efusión del Espíritu Santo.'}
-        </p>
-      </section>
-
-      <section className="space-y-4">
-        <MissalDivider
-          symbol="❖"
-          label={isEn ? 'IV. Explanatory Rites & Kiss of Peace' : 'IV. Ritos Explicativos y Abrazo de Paz'}
-          vigilia={vigilia}
-        />
-        <p className="rubric text-[14.5px]">
-          {isEn
-            ? 'Investiture with stole and chasuble (or dalmatic), anointing of hands (for priests), presentation of the Paten and Chalice, and Fraternal Kiss of Peace:'
-            : 'Imposición de las vestiduras litúrgicas, unción de las manos (en el presbiterado), entrega de la Patena y el Cáliz, y abrazo de paz:'}
-        </p>
-        <MissalParagraph
-          text={
-            isEn
-              ? 'Receive the oblation of the holy people, to be offered to God. Understand what you do, imitate what you celebrate, and conform your life to the mystery of the Lord’s Cross.'
-              : 'Recibe la ofrenda del pueblo santo para presentarla a Dios. Considera lo que realizas, imita lo que conmemoras y conforma tu vida con el misterio de la cruz del Señor.'
-          }
-          className="priest-voice missal-prose"
-        />
-      </section>
+        </section>
+      )}
     </div>
   );
 };

@@ -892,7 +892,7 @@ export const SacramentosView: React.FC<SacramentosViewProps> = ({
         animKey={`ritual-${activeSacramento}-${lang}`}
         className="animate-in fade-in duration-200"
       >
-        <div className="subsidio-solemne-root">
+        <div className="subsidio-solemne-root ritual-missal-canvas">
           {activeSacramento === 'bautismo' && (
             <BautismoRiteBody data={bautismoData} lang={lang} vigilia={isVigiliaMode} />
           )}

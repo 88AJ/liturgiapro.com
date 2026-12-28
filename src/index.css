@@ -571,6 +571,87 @@
 }
 
 /* ============================================================================
+   Caligrafía Editorial «Rituale Romanum» — Armoniza los 9 Rituales Sacramentales
+   con la estética impresa del Misal Romano Mexicano (sin cajas grises)
+   ============================================================================ */
+.ritual-missal-canvas {
+  font-family: 'EB Garamond', 'Crimson Pro', Georgia, serif;
+  font-size: 1.16rem;
+  line-height: 1.74;
+  color: #1A1A1A;
+}
+
+.ritual-missal-canvas h1,
+.ritual-missal-canvas h2 {
+  font-family: 'Cinzel Decorative', 'Cinzel', Georgia, serif !important;
+  font-style: normal !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em !important;
+  color: #1A1A1A !important;
+  line-height: 1.22 !important;
+}
+
+.ritual-missal-canvas h3,
+.ritual-missal-canvas h4 {
+  font-family: 'EB Garamond', 'Crimson Pro', Georgia, serif !important;
+  font-variant: small-caps !important;
+  font-size: 1.05rem !important;
+  letter-spacing: 0.09em !important;
+  font-weight: 600 !important;
+  color: #9E1B1B !important;
+}
+
+/* Elimina las cajas beige/grises antiguas dentro de subvistas para lectura abierta en vitela */
+.ritual-missal-canvas .bg-\[\#FDFBF7\],
+.ritual-missal-canvas .bg-\[\#FAF7F0\],
+.ritual-missal-canvas .bg-\[\#F5F2EB\],
+.ritual-missal-canvas .bg-\[\#F0EDE6\] {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.ritual-missal-canvas .border-\[\#D9D1C3\],
+.ritual-missal-canvas .border-\[\#800020\] {
+  border-color: rgba(158, 27, 27, 0.28) !important;
+}
+
+.ritual-missal-canvas .text-\[\#800020\] {
+  color: #9E1B1B !important;
+}
+
+.ritual-missal-canvas .text-xs.font-serif,
+.ritual-missal-canvas .text-sm.font-serif,
+.ritual-missal-canvas .text-\[15px\],
+.ritual-missal-canvas .text-\[16px\] {
+  font-size: 1.12rem !important;
+  line-height: 1.72 !important;
+}
+
+.ritual-missal-canvas .rubric {
+  color: #9E1B1B !important;
+  font-family: 'EB Garamond', 'Crimson Pro', Georgia, serif !important;
+  font-style: italic !important;
+  font-size: 0.98rem !important;
+}
+
+/* Modo Vigilia Nocturna en Rituales */
+.lux-vigilia .ritual-missal-canvas,
+.lux-vigilia .ritual-missal-canvas p,
+.lux-vigilia .ritual-missal-canvas li,
+.lux-vigilia .ritual-missal-canvas h1,
+.lux-vigilia .ritual-missal-canvas h2 {
+  color: #F3EAD7 !important;
+}
+
+.lux-vigilia .ritual-missal-canvas h3,
+.lux-vigilia .ritual-missal-canvas h4,
+.lux-vigilia .ritual-missal-canvas .rubric,
+.lux-vigilia .ritual-missal-canvas .text-\[\#800020\],
+.lux-vigilia .ritual-missal-canvas .text-\[\#9E1B1B\] {
+  color: #F0A4A8 !important;
+}
+
+/* ============================================================================
    Lenguaje Visual Editorial PRO — Boletín Parroquial «Sembrando»
    Inspirado en la identidad visual de Parroquia San Pedro Apóstol (Allende, N.L.)
    ============================================================================ */
