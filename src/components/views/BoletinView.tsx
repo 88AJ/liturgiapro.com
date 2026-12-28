@@ -781,7 +781,7 @@ export const BoletinView: React.FC<BoletinViewProps> = ({
             </div>
             <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-[#5C5248] border-t border-[#E4DAC7] pt-1.5">
               <span>{sembrando.nombre} · Boletín Parroquial</span>
-              <span>{sembrando.edicion.domingo_etiqueta}</span>
+              <span>{sembrando.edicion.fecha_etiqueta || sembrando.edicion.domingo_etiqueta}</span>
               <span>{sembrando.edicion.titulo_liturgico}</span>
             </div>
           </div>
@@ -795,7 +795,7 @@ export const BoletinView: React.FC<BoletinViewProps> = ({
                 {sembrando.pagina1.titulo_carta}
               </h2>
               <p className="rubric text-[15px] mt-1.5">
-                Lecturas del domingo: {sembrando.pagina1.citas_lecturas}
+                Lecturas del día: {sembrando.pagina1.citas_lecturas}
               </p>
 
               <div className="mt-5 space-y-4 missal-prose">
@@ -894,7 +894,7 @@ export const BoletinView: React.FC<BoletinViewProps> = ({
                 <p className="rubric text-[14px]">
                   {sembrando.pagina2.cuestiones.etiqueta} · {sembrando.pagina2.cuestiones.fuente}
                 </p>
-                <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#9E1B1B] leading-snug mt-1 mb-3 break-words">
+                <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#1A1A1A] leading-snug mt-1 mb-3 break-words">
                   {sembrando.pagina2.cuestiones.pregunta}
                 </h3>
 
