@@ -87,7 +87,9 @@ export const IlluminatedMissalFrame: React.FC<IlluminatedMissalFrameProps> = ({
     <div
       ref={frameRef}
       key={animKey}
-      className={`lux-illuminated-sheet lux-codex-card relative overflow-hidden rounded-xl sm:rounded-2xl max-w-4xl mx-auto ${className}`}
+      className={`lux-illuminated-sheet lux-codex-card relative overflow-hidden rounded-xl sm:rounded-2xl mx-auto ${
+        className.includes('max-w-') ? '' : 'max-w-4xl'
+      } ${className}`}
       style={
         {
           '--lux-glow-primary': theme.glowPrimary,

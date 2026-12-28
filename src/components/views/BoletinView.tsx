@@ -24,6 +24,12 @@ import {
   VolumeX,
 } from 'lucide-react';
 import { LiturgicalDay } from '../../types/liturgia';
+import { IlluminatedMissalFrame } from '../sacred/IlluminatedMissalFrame';
+import {
+  GothicArabicRosette,
+  MissalDivider,
+  MissalParagraph,
+} from '../sacred/SacredOrnaments';
 
 export interface BoletinViewProps {
   day: LiturgicalDay;
@@ -601,6 +607,15 @@ export const BoletinView: React.FC<BoletinViewProps> = ({
           />
         </div>
 
+        {/* Rosetón Gótico-Árabe y filete interior dorado (identidad Lux Nova) */}
+        <div className="pointer-events-none absolute -right-24 -top-24 sm:-right-16 sm:-top-16 w-[300px] h-[300px] sm:w-[380px] sm:h-[380px] opacity-35 z-[2]">
+          <GothicArabicRosette color={sembrando.edicion.color_liturgico} className="w-full h-full lux-rosette-spin" />
+        </div>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-2.5 sm:inset-4 rounded-xl border border-[#E8C36A]/28 z-[2]"
+        />
+
         {/* Barra superior flotante con los 3 escudos + navegación */}
         <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 pt-5 pb-3 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
@@ -760,7 +775,7 @@ export const BoletinView: React.FC<BoletinViewProps> = ({
       <main className="max-w-7xl mx-auto px-3 sm:px-6 pt-6 sm:pt-7 space-y-7 sm:space-y-8 print:max-w-none print:px-0 print:pt-0 print:space-y-0">
         {/* Aviso oficial de Año Nuevo con flyer de la parroquia (solo pantalla, con expiración automática) */}
         {avisoDestacadoActivo && (
-          <section className="no-print sembrando-surface rounded-2xl p-4 sm:p-6 border-l-8 border-[#9e1b24]">
+          <section className="no-print max-w-6xl mx-auto sembrando-surface rounded-2xl p-4 sm:p-6 border-l-4 border-l-[#9E1B1B]">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
               {avisoDestacadoActivo.imagen && (
                 <div className="md:col-span-4 lg:col-span-3">
@@ -938,12 +953,17 @@ export const BoletinView: React.FC<BoletinViewProps> = ({
         </section>
 
         {/* ================================================================
-            PÁGINA 1 — CARTA A LA COMUNIDAD + NUESTRA ORACIÓN
+            PÁGINA 1 — CARTA A LA COMUNIDAD + NUESTRA ORACIÓN (CÓDICE ILUMINADO)
            ================================================================ */}
-        <section
-          id="pagina-1"
-          className="print-sheet page-break-after sembrando-surface rounded-2xl p-6 sm:p-8 md:p-10 border-l-8 border-[#b7893d]"
-        >
+        <section id="pagina-1" className="print-sheet page-break-after">
+          <IlluminatedMissalFrame
+            color={sembrando.edicion.color_liturgico}
+            showArch={true}
+            archTitle={sembrando.pagina1.titulo_carta}
+            archSubtitle={`Página 1 · ${sembrando.edicion.domingo_etiqueta} · ${sembrando.edicion.ciclo}`}
+            animKey={`sembrando-p1-${sembrando.edicion.domingo_fecha}`}
+            className="max-w-6xl"
+          >
           {/* Cabecera impresa (visible al imprimir en hoja 1) */}
           <div className="hidden print:block border-b-2 border-[#800020] pb-3 mb-4">
             <div className="flex items-center justify-between gap-3 mb-2">
@@ -1008,12 +1028,14 @@ export const BoletinView: React.FC<BoletinViewProps> = ({
                 Lecturas del domingo: {sembrando.pagina1.citas_lecturas}
               </p>
 
-              <div className="space-y-4 font-garamond text-[18px] sm:text-[19px] leading-relaxed text-[#2a2118] text-justify">
-                {sembrando.pagina1.carta_parrafos.map((p, idx) => (
-                  <p key={idx} className={idx === 0 ? 'capitular-letter' : ''}>
-                    {p}
-                  </p>
-                ))}
+              <div className="space-y-4 font-serif text-[19px] leading-[1.72] text-[#1A1A1A]">
+                {sembrando.pagina1.carta_parrafos.map((p, idx) =>
+                  idx === 0 ? (
+                    <MissalParagraph key={idx} text={p} className="missal-prose" />
+                  ) : (
+                    <p key={idx}>{p}</p>
+                  )
+                )}
               </div>
 
               <div className="mt-5 pt-4 border-t border-[#d8c9ae] flex flex-wrap items-center justify-between gap-2">
@@ -1054,27 +1076,32 @@ export const BoletinView: React.FC<BoletinViewProps> = ({
 
           <footer className="hidden print:flex mt-4 pt-2 border-t border-[#d8c9ae] items-center justify-between text-[10px] text-[#6b5d4d]">
             <span>Sembrando · {parish.parroquia}</span>
-            <span className="font-bold text-[#800020]">Página 1</span>
+            <span className="font-bold text-[#9E1B1B]">Página 1</span>
           </footer>
+          </IlluminatedMissalFrame>
         </section>
 
         {/* ================================================================
             PÁGINA 2 — «REFLEXIONEMOS» (CEM) Y «CUESTIONES» (PASTORAL S. XXI)
            ================================================================ */}
-        <section
-          id="pagina-2"
-          className="print-sheet page-break-after sembrando-surface rounded-2xl p-6 sm:p-8 border-l-8 border-[#800020]"
-        >
+        <section id="pagina-2" className="print-sheet page-break-after">
+          <IlluminatedMissalFrame
+            color="Rojo"
+            showArch={false}
+            animKey={`sembrando-p2-${sembrando.edicion.domingo_fecha}`}
+            className="max-w-6xl"
+          >
+          <MissalDivider symbol="✠" label="Página 2 · Reflexionemos y Cuestiones de Fe" />
           <div className="flex flex-wrap items-end justify-between gap-2 mb-5">
             <div>
-              <p className="text-[11px] font-black uppercase tracking-[0.18em] text-[#800020]">
-                Página 2 · Formación y Vida Espiritual
+              <p className="rubric text-[14px]">
+                Formación y Vida Espiritual
               </p>
-              <h2 className="sembrando-fancy text-3xl sm:text-4xl font-bold uppercase text-[#241c15]">
+              <h2 className="sembrando-fancy text-2xl sm:text-3xl font-bold uppercase text-[#1A1A1A]">
                 Reflexionemos y Cuestiones de Fe
               </h2>
             </div>
-            <span className="text-xs font-semibold text-[#6e5e4e]">
+            <span className="text-xs font-sans font-semibold text-[#6E6357]">
               Fuentes oficiales: CEM México · Pastoral Siglo XXI
             </span>
           </div>
@@ -1096,12 +1123,14 @@ export const BoletinView: React.FC<BoletinViewProps> = ({
                   {sembrando.pagina2.reflexionemos.titulo}
                 </h3>
 
-                <div className="space-y-3 font-garamond text-[17.5px] leading-relaxed text-[#2a2118] text-justify">
-                  {sembrando.pagina2.reflexionemos.parrafos.map((p, idx) => (
-                    <p key={idx} className={idx === 0 ? 'capitular-letter' : ''}>
-                      {p}
-                    </p>
-                  ))}
+                <div className="space-y-3 font-serif text-[18.5px] leading-[1.7] text-[#1A1A1A]">
+                  {sembrando.pagina2.reflexionemos.parrafos.map((p, idx) =>
+                    idx === 0 ? (
+                      <MissalParagraph key={idx} text={p} className="missal-prose" />
+                    ) : (
+                      <p key={idx}>{p}</p>
+                    )
+                  )}
                 </div>
               </div>
 
@@ -1149,12 +1178,14 @@ export const BoletinView: React.FC<BoletinViewProps> = ({
                   {sembrando.pagina2.cuestiones.pregunta}
                 </h3>
 
-                <div className="space-y-3 font-garamond text-[17.5px] leading-relaxed text-[#2a2118] text-justify">
-                  {sembrando.pagina2.cuestiones.parrafos.map((p, idx) => (
-                    <p key={idx} className={idx === 0 ? 'capitular-letter' : ''}>
-                      {p}
-                    </p>
-                  ))}
+                <div className="space-y-3 font-serif text-[18.5px] leading-[1.7] text-[#1A1A1A]">
+                  {sembrando.pagina2.cuestiones.parrafos.map((p, idx) =>
+                    idx === 0 ? (
+                      <MissalParagraph key={idx} text={p} className="missal-prose" />
+                    ) : (
+                      <p key={idx}>{p}</p>
+                    )
+                  )}
                 </div>
               </div>
 
@@ -1189,23 +1220,28 @@ export const BoletinView: React.FC<BoletinViewProps> = ({
 
           <footer className="hidden print:flex mt-4 pt-2 border-t border-[#d8c9ae] items-center justify-between text-[10px] text-[#6b5d4d]">
             <span>Sembrando · Formación y Vida Espiritual</span>
-            <span className="font-bold text-[#800020]">Página 2</span>
+            <span className="font-bold text-[#9E1B1B]">Página 2</span>
           </footer>
+          </IlluminatedMissalFrame>
         </section>
 
         {/* ================================================================
             PÁGINA 3 — «ACTUALIDAD» Y «PASTORAL» (ARQUIDIÓCESIS DE MONTERREY)
            ================================================================ */}
-        <section
-          id="pagina-3"
-          className="print-sheet page-break-after sembrando-surface rounded-2xl p-6 sm:p-8 border-l-8 border-[#1D4E6B]"
-        >
+        <section id="pagina-3" className="print-sheet page-break-after">
+          <IlluminatedMissalFrame
+            color="Blanco"
+            showArch={false}
+            animKey={`sembrando-p3-${sembrando.edicion.domingo_fecha}`}
+            className="max-w-6xl"
+          >
+          <MissalDivider symbol="❖" label="Página 3 · Arquidiócesis de Monterrey" />
           <div className="flex flex-wrap items-end justify-between gap-2 mb-5">
             <div>
-              <p className="text-[11px] font-black uppercase tracking-[0.18em] text-[#1D4E6B]">
-                Página 3 · Iglesia Diocesana
+              <p className="rubric text-[14px]">
+                Iglesia Diocesana · Año Jubilar 250 Años
               </p>
-              <h2 className="sembrando-fancy text-3xl sm:text-4xl font-bold uppercase text-[#241c15]">
+              <h2 className="sembrando-fancy text-2xl sm:text-3xl font-bold uppercase text-[#1A1A1A]">
                 Arquidiócesis de Monterrey
               </h2>
             </div>
@@ -1234,12 +1270,14 @@ export const BoletinView: React.FC<BoletinViewProps> = ({
                 <h3 className="sembrando-fancy text-2xl sm:text-3xl font-bold text-[#800020] leading-snug mb-3">
                   {sembrando.pagina3.actualidad.titulo}
                 </h3>
-                <div className="space-y-3 font-garamond text-[17.5px] leading-relaxed text-[#2a2118] text-justify">
-                  {sembrando.pagina3.actualidad.parrafos.map((p, idx) => (
-                    <p key={idx} className={idx === 0 ? 'capitular-letter' : ''}>
-                      {p}
-                    </p>
-                  ))}
+                <div className="space-y-3 font-serif text-[18.5px] leading-[1.7] text-[#1A1A1A]">
+                  {sembrando.pagina3.actualidad.parrafos.map((p, idx) =>
+                    idx === 0 ? (
+                      <MissalParagraph key={idx} text={p} className="missal-prose" />
+                    ) : (
+                      <p key={idx}>{p}</p>
+                    )
+                  )}
                 </div>
               </div>
               <div className="mt-4 pt-3 border-t border-[#e8decb]">
@@ -1271,12 +1309,14 @@ export const BoletinView: React.FC<BoletinViewProps> = ({
                 <h3 className="sembrando-fancy text-2xl sm:text-3xl font-bold text-[#1D4E6B] leading-snug mb-3">
                   {sembrando.pagina3.pastoral.titulo}
                 </h3>
-                <div className="space-y-3 font-garamond text-[17.5px] leading-relaxed text-[#2a2118] text-justify">
-                  {sembrando.pagina3.pastoral.parrafos.map((p, idx) => (
-                    <p key={idx} className={idx === 0 ? 'capitular-letter' : ''}>
-                      {p}
-                    </p>
-                  ))}
+                <div className="space-y-3 font-serif text-[18.5px] leading-[1.7] text-[#1A1A1A]">
+                  {sembrando.pagina3.pastoral.parrafos.map((p, idx) =>
+                    idx === 0 ? (
+                      <MissalParagraph key={idx} text={p} className="missal-prose" />
+                    ) : (
+                      <p key={idx}>{p}</p>
+                    )
+                  )}
                 </div>
               </div>
               <div className="mt-4 pt-3 border-t border-[#e8decb]">
@@ -1326,23 +1366,28 @@ export const BoletinView: React.FC<BoletinViewProps> = ({
 
           <footer className="hidden print:flex mt-4 pt-2 border-t border-[#d8c9ae] items-center justify-between text-[10px] text-[#6b5d4d]">
             <span>Sembrando · Iglesia y Vida Pastoral</span>
-            <span className="font-bold text-[#800020]">Página 3</span>
+            <span className="font-bold text-[#9E1B1B]">Página 3</span>
           </footer>
+          </IlluminatedMissalFrame>
         </section>
 
         {/* ================================================================
             PÁGINA 4 — SERVICIOS, HORARIOS DE AÑO NUEVO, AVISOS Y ¡SONRÍE!
            ================================================================ */}
-        <section
-          id="pagina-4"
-          className="print-sheet sembrando-surface rounded-2xl p-6 sm:p-8 border-l-8 border-[#b7893d]"
-        >
+        <section id="pagina-4" className="print-sheet">
+          <IlluminatedMissalFrame
+            color="Verde"
+            showArch={false}
+            animKey={`sembrando-p4-${sembrando.edicion.domingo_fecha}`}
+            className="max-w-6xl"
+          >
+          <MissalDivider symbol="✠" label="Página 4 · Servicios, Horarios y Avisos Parroquiales" />
           <div className="flex flex-wrap items-end justify-between gap-2 mb-5">
             <div>
-              <p className="text-[11px] font-black uppercase tracking-[0.18em] text-[#7c5c28]">
-                Página 4 · Vida Parroquial
+              <p className="rubric text-[14px]">
+                Vida Parroquial · San Pedro Apóstol, Allende, N.L.
               </p>
-              <h2 className="sembrando-fancy text-3xl sm:text-4xl font-bold uppercase text-[#241c15]">
+              <h2 className="sembrando-fancy text-2xl sm:text-3xl font-bold uppercase text-[#1A1A1A]">
                 Servicios, Horarios y Avisos Parroquiales
               </h2>
             </div>
@@ -1581,16 +1626,17 @@ export const BoletinView: React.FC<BoletinViewProps> = ({
             <span>
               {parish.parroquia} · {parish.ciudad} · {parish.zonaPastoral}
             </span>
-            <span className="font-bold text-[#800020]">Página 4</span>
+            <span className="font-bold text-[#9E1B1B]">Página 4</span>
           </footer>
+          </IlluminatedMissalFrame>
         </section>
 
         {/* ================================================================
-            FACEBOOK PARROQUIAL EN TIEMPO REAL (ESTILO PASCUA-2026 · SOLO WEB)
+            FACEBOOK PARROQUIAL EN TIEMPO REAL (SOLO WEB)
            ================================================================ */}
         <section
           id="facebook-live"
-          className="no-print sembrando-surface rounded-2xl p-6 sm:p-8 border-l-8 border-[#b7893d]"
+          className="no-print max-w-6xl mx-auto sembrando-surface rounded-2xl p-6 sm:p-8 border-t-2 border-t-[#B89758]"
         >
           <div className="mb-5">
             <p className="text-[11px] font-black uppercase tracking-[0.18em] text-[#7c5c28]">
