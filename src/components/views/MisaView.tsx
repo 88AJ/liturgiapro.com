@@ -37,11 +37,9 @@ import {
 import { CeremonieroAuditReport } from '../../utils/ceremonieroEngine';
 import { InlineCantoCard } from './InlineCantoCard';
 import {
-  GothicArabicRosette,
   ArabesqueDivider,
   MissalDivider,
   MissalParagraph,
-  getLiturgicalLuxTheme,
 } from '../sacred/SacredOrnaments';
 import { IlluminatedMissalFrame } from '../sacred/IlluminatedMissalFrame';
 import { EucharisticPrayerRenderer } from '../sacred/EucharisticPrayerRenderer';
@@ -195,7 +193,6 @@ export const MisaView: React.FC<MisaViewProps> = ({
   );
 
   const colorStyle = getColorHex(day.color);
-  const luxTheme = getLiturgicalLuxTheme(day.color);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   const showToast = (msg: string) => {
@@ -402,283 +399,233 @@ ${day.oracion_comunion || ''}`;
         </div>
       )}
 
-      {/* Portada Monumental «Lux Nova» — Arco Ojival, Rosetón Gótico-Árabe y Vitral Dinámico */}
-      <div
-        className="lux-pointed-arch lux-cathedral-pattern rounded-2xl text-[#FFF9EA] relative no-print"
-        style={{ background: luxTheme.heroBg }}
-      >
-        {/* Haces radiales de luz de vitral */}
+      {/* Cabecera Editorial Abierta — Tipografía pura sin caja azul pesada ni duplicación */}
+      <header className="max-w-4xl mx-auto px-1 sm:px-2 space-y-3.5 no-print">
+        {/* Línea 1: Metadatos litúrgicos en letras limpias + Ceremoniero IGMR */}
         <div
-          aria-hidden="true"
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background: `radial-gradient(circle at 82% 24%, ${luxTheme.glowPrimary}, transparent 48%), radial-gradient(circle at 12% 85%, ${luxTheme.glowSecondary}, transparent 45%)`,
-          }}
-        />
-
-        {/* Rosetón Gótico-Árabe vivo */}
-        <div className="pointer-events-none absolute -right-24 -top-24 sm:-right-16 sm:-top-16 w-[310px] h-[310px] sm:w-[390px] sm:h-[390px] opacity-40 sm:opacity-65">
-          <GothicArabicRosette color={day.color} className="w-full h-full lux-rosette-spin" />
-        </div>
-
-        {/* Filete interior dorado tipo códice iluminado */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-2.5 sm:inset-3.5 rounded-xl border border-[#E8C36A]/30"
-        />
-
-        <div className="relative z-10 p-5 sm:p-8 md:p-10">
-          {/* Cinta superior: Fecha + Fuente CEM + Ceremoniero */}
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#E8C36A]/25">
-            <div className="flex flex-wrap items-center gap-2 font-sans text-[11px]">
-              <span
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-extrabold uppercase tracking-[0.16em]"
-                style={{
-                  backgroundColor: 'rgba(232, 195, 106, 0.16)',
-                  border: `1px solid ${luxTheme.gold}66`,
-                  color: luxTheme.goldSoft,
-                }}
-              >
+          className={`flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 text-sm font-serif border-b pb-2.5 ${
+            isVigiliaMode ? 'border-[#E8C36A]/25' : 'border-[#E0D8CC]/80'
+          }`}
+        >
+          <div
+            className={`flex flex-wrap items-center gap-x-2 gap-y-0.5 ${
+              isVigiliaMode ? 'text-[#D6C8AC]' : 'text-[#4A4138]'
+            }`}
+          >
+            <span
+              className="w-2.5 h-2.5 rounded-full inline-block ring-1 ring-[#B89758]/60 shrink-0"
+              style={{ backgroundColor: colorStyle.accent }}
+              aria-hidden="true"
+            />
+            <span className={`font-semibold capitalize ${isVigiliaMode ? 'text-[#FFF7E2]' : 'text-[#1A1A1A]'}`}>
+              {lang === 'en'
+                ? `${translateWeekdayEn(day.dia_semana, day.fecha)}, ${monthName} ${dayNum}`
+                : `${day.dia_semana} ${dayNum} de ${monthName}`}
+            </span>
+            <span className="text-[#B89758]">·</span>
+            <span className={`italic ${isVigiliaMode ? 'text-[#F0A4A8]' : 'text-[#9E1B1B]'}`}>
+              {lang === 'en' ? translateSeasonEn(day.tiempo_liturgico) : day.tiempo_liturgico}
+            </span>
+            {day.grado && (
+              <>
+                <span className="text-[#B89758]">·</span>
                 <span
-                  className="w-2 h-2 rounded-full ring-1 ring-white/50"
-                  style={{ backgroundColor: colorStyle.accent }}
-                />
-                {lang === 'en' ? translateSeasonEn(day.tiempo_liturgico) : day.tiempo_liturgico}
-              </span>
-              <span className="px-2.5 py-1 rounded-full bg-black/35 border border-white/15 text-[#EAD8B1] font-semibold">
-                {lang === 'en'
-                  ? `Cycle ${day.ciclo || 'B'} · Year ${day.ano_ferial || 'I'}`
-                  : `Ciclo ${day.ciclo || 'B'} · Año ${day.ano_ferial || 'I'}`}
-              </span>
-              {!isGeneric && (
-                <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-950/70 border border-emerald-400/35 text-emerald-200 font-semibold">
-                  <ShieldCheck size={12} />
+                  className={`missal-small-caps font-semibold ${
+                    isVigiliaMode ? 'text-[#FFF7E2]' : 'text-[#1A1A1A]'
+                  }`}
+                >
+                  {lang === 'en' ? translateGradeEn(day.grado) : day.grado}
+                </span>
+              </>
+            )}
+            <span className="text-[#B89758]">·</span>
+            <span>
+              Color{' '}
+              <strong className={`font-semibold ${isVigiliaMode ? 'text-[#FFF7E2]' : 'text-[#1A1A1A]'}`}>
+                {lang === 'en' ? translateColorEn(day.color) : day.color}
+              </strong>
+            </span>
+            <span className="hidden sm:inline text-[#B89758]">·</span>
+            <span className="hidden sm:inline">
+              {lang === 'en'
+                ? `Cycle ${day.ciclo || 'B'} · Year ${day.ano_ferial || 'I'}`
+                : `Ciclo ${day.ciclo || 'B'} · Año ${day.ano_ferial || 'I'}`}
+            </span>
+            {!isGeneric && (
+              <>
+                <span className="hidden md:inline text-[#B89758]">·</span>
+                <span
+                  className={`hidden md:inline text-xs italic ${
+                    isVigiliaMode ? 'text-[#C8B99B]' : 'text-[#6E6357]'
+                  }`}
+                >
                   {lang === 'en' ? 'USCCB · NABRE' : 'Oficial CEM'}
                 </span>
-              )}
-            </div>
-
-            {onOpenCeremoniero && (
-              <button
-                onClick={onOpenCeremoniero}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/40 hover:bg-black/60 border border-[#E8C36A]/40 text-[#F5DFAA] font-sans font-bold uppercase tracking-wider text-[10px] transition cursor-pointer"
-              >
-                <ShieldCheck size={12} />
-                <span>{lang === 'en' ? 'GIRM Rubrics' : 'Ceremoniero IGMR'}</span>
-              </button>
+              </>
             )}
           </div>
 
-          {/* Cuerpo central del Hero: Título solemne + Medallón de Fecha */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pt-5">
-            <div className="space-y-3 max-w-2xl">
-              <div className="flex flex-wrap items-center gap-2">
-                {day.grado && (
-                  <span
-                    className="inline-block px-3 py-0.5 rounded-full font-cinzel text-[10px] font-bold uppercase tracking-[0.22em]"
-                    style={{
-                      backgroundColor: luxTheme.ribbonBg,
-                      color: '#FFF6E0',
-                      border: `1px solid ${luxTheme.gold}70`,
-                    }}
-                  >
-                    {lang === 'en' ? translateGradeEn(day.grado) : day.grado}
-                  </span>
-                )}
-                <span className="text-xs font-sans font-semibold text-[#E8D5AE]">
-                  {lang === 'en' ? 'Liturgical Color: ' : 'Color Litúrgico: '}
-                  <strong className="text-white">{lang === 'en' ? translateColorEn(day.color) : day.color}</strong>
-                </span>
-              </div>
-
-              <h1 className="font-cinzel-decorative text-2xl sm:text-4xl md:text-[42px] font-bold leading-[1.12] tracking-wide text-[#FFF9EA] [text-shadow:0_4px_18px_rgba(0,0,0,0.55)]">
-                {day.titulo_celebracion || day.celebracion || 'Santa Misa'}
-              </h1>
-
-              {day.liturgia_palabra?.primera_lectura?.cita && (
-                <p className="text-xs sm:text-sm font-serif italic text-[#F1DFBA]/90">
-                  {day.liturgia_palabra.primera_lectura.cita}
-                  {day.liturgia_palabra.evangelio?.cita ? ` · ${day.liturgia_palabra.evangelio.cita}` : ''}
-                </p>
-              )}
-            </div>
-
-            {/* Medallón de Fecha */}
-            <div
-              className="self-start md:self-end shrink-0 rounded-2xl px-5 py-3.5 text-center backdrop-blur-sm"
-              style={{
-                background: 'rgba(10, 12, 20, 0.52)',
-                border: `1.5px solid ${luxTheme.gold}80`,
-                boxShadow: `inset 0 0 0 3px rgba(232, 195, 106, 0.14)`,
-              }}
+          {onOpenCeremoniero && (
+            <button
+              type="button"
+              onClick={onOpenCeremoniero}
+              className={`inline-flex items-center gap-1.5 text-xs font-serif missal-small-caps font-semibold hover:underline cursor-pointer shrink-0 ${
+                isVigiliaMode ? 'text-[#F2CF7E]' : 'text-[#9E1B1B]'
+              }`}
             >
-              <p className="font-cinzel-decorative text-3xl sm:text-4xl font-bold leading-none text-[#FFF6DC]">
-                {dayNum}
-              </p>
-              <p
-                className="font-cinzel uppercase text-[10px] tracking-[0.24em] font-bold mt-1"
-                style={{ color: luxTheme.goldSoft }}
-              >
-                {monthName}
-              </p>
-              <p className="text-[10px] font-sans text-[#D7C49E] mt-0.5 capitalize">
-                {lang === 'en' ? translateWeekdayEn(day.dia_semana, day.fecha) : day.dia_semana}
-              </p>
-            </div>
-          </div>
-
-          {/* Listones Marcadores de Misal (4 Vistas Prácticas) + Acciones sin redundancia */}
-          <div className="mt-6 pt-5 border-t border-[#E8C36A]/25 flex flex-wrap items-center justify-between gap-3 font-sans">
-            <div className="flex flex-wrap items-center gap-1.5">
-              {(
-                [
-                  { id: 'completa', label: lang === 'en' ? 'Full Mass' : 'Misa Completa' },
-                  { id: 'palabra', label: lang === 'en' ? 'Liturgy of the Word' : 'Solo Palabra' },
-                  { id: 'altar', label: lang === 'en' ? 'Altar Prayers' : 'Oraciones del Altar' },
-                  {
-                    id: 'cantos',
-                    label: `${lang === 'en' ? 'Chants' : 'Cantos'} (${Object.values(currentCantos).filter(Boolean).length})`,
-                  },
-                ] as const
-              ).map((tab) => {
-                const isSelected = activeTab === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => setActiveTab(tab.id)}
-                    className="px-3.5 py-2 rounded-lg text-xs font-extrabold uppercase tracking-wider transition cursor-pointer border"
-                    style={{
-                      backgroundColor: isSelected ? luxTheme.gold : 'rgba(9, 12, 20, 0.45)',
-                      color: isSelected ? '#1A130D' : '#F6E3B6',
-                      borderColor: isSelected ? luxTheme.goldSoft : 'rgba(232, 195, 106, 0.35)',
-                    }}
-                  >
-                    {tab.label}
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="flex flex-wrap items-center gap-1.5">
-              <button
-                type="button"
-                onClick={() => setShowConfig(!showConfig)}
-                className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/20 text-[#FFF6E0] border border-[#E8C36A]/35 transition cursor-pointer"
-              >
-                <Sliders size={13} className="text-[#E8C36A]" />
-                <span>{lang === 'en' ? 'Options' : 'Opciones'}</span>
-                {showConfig ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
-              </button>
-
-              <button
-                type="button"
-                onClick={handleCopyText}
-                className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/20 text-[#FFF6E0] border border-[#E8C36A]/35 transition cursor-pointer"
-                title={lang === 'en' ? 'Copy daily liturgical text' : 'Copiar texto litúrgico del día'}
-              >
-                {copied ? <Check size={13} className="text-emerald-300" /> : <Copy size={13} className="text-[#E8C36A]" />}
-                <span>{copied ? (lang === 'en' ? 'Copied' : 'Copiado') : lang === 'en' ? 'Copy' : 'Copiar'}</span>
-              </button>
-
-              <button
-                type="button"
-                disabled={!solemnInfo.allowed}
-                onClick={() => solemnInfo.allowed && setActiveTab(activeTab === 'solemne' ? 'completa' : 'solemne')}
-                title={lang === 'en' ? solemnInfo.reasonEn : solemnInfo.reasonEs}
-                className={`flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-extrabold uppercase tracking-wider border transition ${
-                  solemnInfo.allowed
-                    ? 'cursor-pointer shadow-sm'
-                    : 'opacity-45 cursor-not-allowed'
-                }`}
-                style={{
-                  backgroundColor:
-                    activeTab === 'solemne' && solemnInfo.allowed
-                      ? luxTheme.gold
-                      : solemnInfo.allowed
-                        ? 'rgba(158, 27, 27, 0.88)'
-                        : 'rgba(15, 18, 28, 0.4)',
-                  color: activeTab === 'solemne' && solemnInfo.allowed ? '#1A130D' : '#FFF6E0',
-                  borderColor:
-                    activeTab === 'solemne' && solemnInfo.allowed
-                      ? luxTheme.goldSoft
-                      : solemnInfo.allowed
-                        ? 'rgba(232, 195, 106, 0.72)'
-                        : 'rgba(232, 195, 106, 0.22)',
-                }}
-              >
-                <Sparkles size={13} className={activeTab === 'solemne' && solemnInfo.allowed ? 'text-[#1A130D]' : 'text-[#F5DFAA]'} />
-                <span>{lang === 'en' ? 'Solemn' : 'Solemne'}</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Opciones limpias y 100% locales (sin llamadas rotas a backend) */}
-          {showConfig && (
-            <div className="mt-5 pt-4 border-t border-[#E8C36A]/30 rounded-xl bg-[#FAF6EC] text-[#2D2926] p-4 sm:p-5 animate-in fade-in duration-200 font-sans">
-              <h4 className="text-[10px] font-cinzel font-bold uppercase tracking-[0.2em] text-[#800020] mb-3">
-                Personalizar Celebración
-              </h4>
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5 text-xs">
-                <label className="flex items-center gap-2 text-[#333] cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={includeMoniciones}
-                    onChange={(e) => setIncludeMoniciones(e.target.checked)}
-                    className="accent-[#800020]"
-                  />
-                  <span>Moniciones</span>
-                </label>
-                <label className="flex items-center gap-2 text-[#333] cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={includeGloria}
-                    onChange={(e) => setIncludeGloria(e.target.checked)}
-                    className="accent-[#800020]"
-                  />
-                  <span>Gloria</span>
-                </label>
-                <label className="flex items-center gap-2 text-[#333] cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={includeCredo}
-                    onChange={(e) => setIncludeCredo(e.target.checked)}
-                    className="accent-[#800020]"
-                  />
-                  <span>Credo</span>
-                </label>
-                <label className="flex items-center gap-2 text-[#333] cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={includeOracionFieles}
-                    onChange={(e) => setIncludeOracionFieles(e.target.checked)}
-                    className="accent-[#800020]"
-                  />
-                  <span>Oración Fieles</span>
-                </label>
-                <label className="flex items-center gap-2 text-[#333] cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={includeHomilia}
-                    onChange={(e) => setIncludeHomilia(e.target.checked)}
-                    className="accent-[#800020]"
-                  />
-                  <span>Reflexión</span>
-                </label>
-                <label className="flex items-center gap-2 text-[#333] cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={showInlineChants}
-                    onChange={(e) => setShowInlineChants(e.target.checked)}
-                    className="accent-[#800020]"
-                  />
-                  <span>Cantos en Misa</span>
-                </label>
-              </div>
-            </div>
+              <ShieldCheck size={13} />
+              <span>{lang === 'en' ? 'GIRM Rubrics' : 'Ceremoniero IGMR'}</span>
+            </button>
           )}
         </div>
-      </div>
+
+        {/* Línea 2: Pestañas editoriales equilibradas y bien distribuidas + acciones discretas */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <nav
+            aria-label={lang === 'en' ? 'Mass views' : 'Vistas de la Misa'}
+            className="flex flex-wrap items-center gap-x-1 gap-y-1.5"
+          >
+            {(
+              [
+                { id: 'completa', label: lang === 'en' ? 'Full Mass' : 'Misa Completa' },
+                { id: 'palabra', label: lang === 'en' ? 'Word Only' : 'Solo Palabra' },
+                { id: 'altar', label: lang === 'en' ? 'Altar Prayers' : 'Oraciones del Altar' },
+                {
+                  id: 'cantos',
+                  label: `${lang === 'en' ? 'Chants' : 'Cantos'} (${Object.values(currentCantos).filter(Boolean).length})`,
+                },
+              ] as const
+            ).map((tab) => {
+              const isSelected = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`px-3 py-1.5 text-[15px] font-serif missal-small-caps transition cursor-pointer border-b-2 ${
+                    isSelected
+                      ? isVigiliaMode
+                        ? 'border-[#E8C36A] text-[#F5DFAA] font-bold'
+                        : 'border-[#9E1B1B] text-[#9E1B1B] font-bold'
+                      : isVigiliaMode
+                        ? 'border-transparent text-[#C8B99B] hover:text-[#FFF7E2] hover:border-[#E8C36A]/50'
+                        : 'border-transparent text-[#4A4138] hover:text-[#9E1B1B] hover:border-[#B89758]/60'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+
+            {solemnInfo.allowed && (
+              <button
+                type="button"
+                onClick={() => setActiveTab(activeTab === 'solemne' ? 'completa' : 'solemne')}
+                title={lang === 'en' ? solemnInfo.reasonEn : solemnInfo.reasonEs}
+                className={`inline-flex items-center gap-1 px-3 py-1.5 text-[15px] font-serif missal-small-caps transition cursor-pointer border-b-2 ${
+                  activeTab === 'solemne'
+                    ? isVigiliaMode
+                      ? 'border-[#E8C36A] text-[#F5DFAA] font-bold'
+                      : 'border-[#9E1B1B] text-[#9E1B1B] font-bold'
+                    : isVigiliaMode
+                      ? 'border-transparent text-[#E8C36A] hover:text-[#FFF7E2] hover:border-[#E8C36A]/50 font-semibold'
+                      : 'border-transparent text-[#8A6D3B] hover:text-[#9E1B1B] hover:border-[#B89758]/60 font-semibold'
+                }`}
+              >
+                <Sparkles size={13} />
+                <span>{lang === 'en' ? 'Solemn' : 'Solemne'}</span>
+              </button>
+            )}
+          </nav>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => setShowConfig(!showConfig)}
+              className={`btn-missal px-3 py-1 rounded text-xs ${showConfig ? 'btn-missal-active' : ''}`}
+            >
+              <Sliders size={12} />
+              <span>{lang === 'en' ? 'Options' : 'Opciones'}</span>
+              {showConfig ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
+            </button>
+
+            <button
+              type="button"
+              onClick={handleCopyText}
+              className="btn-missal px-3 py-1 rounded text-xs"
+              title={lang === 'en' ? 'Copy daily liturgical text' : 'Copiar texto litúrgico del día'}
+            >
+              {copied ? <Check size={12} /> : <Copy size={12} />}
+              <span>{copied ? (lang === 'en' ? 'Copied' : 'Copiado') : lang === 'en' ? 'Copy' : 'Copiar'}</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Panel sobrio de personalización */}
+        {showConfig && (
+          <div className="pt-3 border-t border-[#E0D8CC] animate-in fade-in duration-200 font-serif">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-[#333]">
+              <span className="rubric text-xs">
+                {lang === 'en' ? 'Show in Mass:' : 'Mostrar en Misa:'}
+              </span>
+              <label className="flex items-center gap-1.5 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={includeMoniciones}
+                  onChange={(e) => setIncludeMoniciones(e.target.checked)}
+                  className="accent-[#9E1B1B]"
+                />
+                <span>{lang === 'en' ? 'Introductions' : 'Moniciones'}</span>
+              </label>
+              <label className="flex items-center gap-1.5 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={includeGloria}
+                  onChange={(e) => setIncludeGloria(e.target.checked)}
+                  className="accent-[#9E1B1B]"
+                />
+                <span>Gloria</span>
+              </label>
+              <label className="flex items-center gap-1.5 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={includeCredo}
+                  onChange={(e) => setIncludeCredo(e.target.checked)}
+                  className="accent-[#9E1B1B]"
+                />
+                <span>{lang === 'en' ? 'Creed' : 'Credo'}</span>
+              </label>
+              <label className="flex items-center gap-1.5 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={includeOracionFieles}
+                  onChange={(e) => setIncludeOracionFieles(e.target.checked)}
+                  className="accent-[#9E1B1B]"
+                />
+                <span>{lang === 'en' ? 'Universal Prayer' : 'Oración Fieles'}</span>
+              </label>
+              <label className="flex items-center gap-1.5 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={includeHomilia}
+                  onChange={(e) => setIncludeHomilia(e.target.checked)}
+                  className="accent-[#9E1B1B]"
+                />
+                <span>{lang === 'en' ? 'Reflection' : 'Reflexión'}</span>
+              </label>
+              <label className="flex items-center gap-1.5 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={showInlineChants}
+                  onChange={(e) => setShowInlineChants(e.target.checked)}
+                  className="accent-[#9E1B1B]"
+                />
+                <span>{lang === 'en' ? 'Chants in Mass' : 'Cantos en Misa'}</span>
+              </label>
+            </div>
+          </div>
+        )}
+      </header>
 
       {/* PESTAÑA 4: CANTOS DEL DÍA (Códice Musical Editorial — Sin cajas grises) */}
       {activeTab === 'cantos' && (
@@ -1428,7 +1375,6 @@ ${day.oracion_comunion || ''}`;
                   <span className="rubric mr-1.5">℟.</span>Gloria a ti, Señor Jesús.
                 </p>
               </div>
-              <MissalDivider symbol="❦" vigilia={isVigiliaMode} />
             </div>
           )}
 

@@ -299,7 +299,7 @@ export const ArabesqueDivider: React.FC<{
  * perfectamente centrado (sin huecos asimétricos cuando el título pasa a 2 líneas).
  */
 export const MissalDivider: React.FC<{
-  symbol?: '✠' | '❖' | '❦';
+  symbol?: '✠' | '❖';
   label?: string;
   vigilia?: boolean;
 }> = ({ symbol = '❖', label, vigilia = false }) => {

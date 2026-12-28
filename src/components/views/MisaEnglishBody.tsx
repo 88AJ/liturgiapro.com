@@ -470,7 +470,6 @@ export const MisaEnglishBody: React.FC<MisaEnglishBodyProps> = ({
                 <span className="rubric mr-1.5">℟.</span>Praise to you, Lord Jesus Christ.
               </p>
             </div>
-            <MissalDivider symbol="❦" vigilia={isVigiliaMode} />
           </div>
         )}
 
