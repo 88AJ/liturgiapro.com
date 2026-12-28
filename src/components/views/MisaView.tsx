@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { 
   Sparkles, 
   Printer, 
@@ -47,6 +47,7 @@ import { MisaEnglishBody } from './MisaEnglishBody';
 import { SubsidioSolemneView } from './SubsidioSolemneView';
 import { CanonKey, PLEGARIA_EUCARISTICA_DATA } from '../../data/plegariasEucaristicas';
 import { getProperEucharisticGuidance } from '../../data/prefaciosMisal';
+import { getLiturgicalGreetingForDay } from '../../data/saludosLiturgicos';
 import { isSolemnityAllowedForDay } from '../../data/subsidioSolemneData';
 import {
   translateColorEn,
@@ -147,6 +148,16 @@ export const MisaView: React.FC<MisaViewProps> = ({
   const solemnInfo = isSolemnityAllowedForDay(day);
   const [showInlineChants, setShowInlineChants] = useState(false);
   const [credoFormula, setCredoFormula] = useState<'niceno' | 'apostoles'>('niceno');
+  const greetingInfo = useMemo(() => getLiturgicalGreetingForDay(day), [day]);
+  const [greetingOffset, setGreetingOffset] = useState<number>(0);
+
+  useEffect(() => {
+    setGreetingOffset(0);
+  }, [day.fecha]);
+
+  const activeGreetingIndex =
+    (greetingInfo.defaultIndex + greetingOffset) % greetingInfo.options.length;
+  const activeGreeting = greetingInfo.options[activeGreetingIndex];
 
   // Canonical rubrics determination
   const isGloriaCanonical = Boolean(
@@ -862,9 +873,21 @@ ${day.oracion_comunion || ''}`;
             </div>
           )}
 
-          {/* Saludo */}
+          {/* Saludo — Automático según el tiempo litúrgico y rotación semanal */}
           <div className="space-y-2">
-            <div className="rubric">El sacerdote, de pie en la sede, se santigua junto con toda la asamblea diciendo:</div>
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <div className="rubric">
+                El sacerdote, de pie en la sede, se santigua junto con toda la asamblea diciendo:
+              </div>
+              <button
+                type="button"
+                onClick={() => setGreetingOffset((o) => o + 1)}
+                className="rubric text-xs underline decoration-[#9E1B1B]/40 hover:decoration-[#9E1B1B] cursor-pointer no-print shrink-0"
+                title="Alternar entre las fórmulas oficiales del saludo"
+              >
+                {activeGreeting.labelEs} · otra fórmula
+              </button>
+            </div>
             <p className="priest-voice">
               <strong className="text-[#9E1B1B]">✠</strong> En el nombre del Padre, y del Hijo, y del Espíritu Santo.
             </p>
@@ -872,11 +895,12 @@ ${day.oracion_comunion || ''}`;
               <span className="rubric mr-1.5">℟.</span>Amén.
             </p>
             <p className="priest-voice pt-1.5">
-              La gracia de nuestro Señor Jesucristo,
-              <br />
-              el amor del Padre y la comunión del Espíritu Santo
-              <br />
-              estén con todos ustedes.
+              {activeGreeting.linesEs.map((line, i) => (
+                <React.Fragment key={i}>
+                  {i > 0 && <br />}
+                  {line}
+                </React.Fragment>
+              ))}
             </p>
             <p className="assembly-response pl-4">
               <span className="rubric mr-1.5">℟.</span>Y con tu espíritu.

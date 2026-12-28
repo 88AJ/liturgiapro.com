@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { LiturgicalDay } from '../../types/liturgia';
 import { ArabesqueDivider, MissalDivider, MissalParagraph } from '../sacred/SacredOrnaments';
 import { EucharisticPrayerRenderer } from '../sacred/EucharisticPrayerRenderer';
 import { CanonKey, PLEGARIA_EUCARISTICA_DATA } from '../../data/plegariasEucaristicas';
 import { getProperEucharisticGuidance } from '../../data/prefaciosMisal';
+import { getLiturgicalGreetingForDay } from '../../data/saludosLiturgicos';
 import { cleanReadingText } from '../../utils/lectionaryFormatter';
 
 interface MisaEnglishBodyProps {
@@ -41,6 +42,13 @@ export const MisaEnglishBody: React.FC<MisaEnglishBodyProps> = ({
 }) => {
   const p = day.liturgia_palabra;
   const properEn = getProperEucharisticGuidance(day, 'en');
+  const greetingInfo = useMemo(() => getLiturgicalGreetingForDay(day), [day]);
+  const [greetingOffset, setGreetingOffset] = useState(0);
+  useEffect(() => {
+    setGreetingOffset(0);
+  }, [day.fecha]);
+  const activeGreeting =
+    greetingInfo.options[(greetingInfo.defaultIndex + greetingOffset) % greetingInfo.options.length];
   const isLent = day.tiempo_liturgico === 'Cuaresma' || day.tiempo_liturgico === 'Semana Santa';
   const isBaptismalSeason = isLent || day.tiempo_liturgico === 'Pascua';
   const isKneelSolemnity = (day.fecha || '').endsWith('-12-25') || (day.fecha || '').endsWith('-03-25');
@@ -205,17 +213,27 @@ export const MisaEnglishBody: React.FC<MisaEnglishBodyProps> = ({
         )}
 
         <div className="space-y-2">
-          <div className="rubric">The Priest and the faithful sign themselves with the Sign of the Cross:</div>
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <div className="rubric">The Priest and the faithful sign themselves with the Sign of the Cross:</div>
+            <button
+              type="button"
+              onClick={() => setGreetingOffset((o) => o + 1)}
+              className="rubric text-xs underline decoration-[#9E1B1B]/40 hover:decoration-[#9E1B1B] cursor-pointer no-print shrink-0"
+            >
+              {activeGreeting.labelEn} · other formula
+            </button>
+          </div>
           <p className="priest-voice">
             <strong className="text-[#9E1B1B]">✠</strong> In the name of the Father, and of the Son, and of the Holy Spirit.
           </p>
           <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Amen.</p>
           <p className="priest-voice pt-1.5">
-            The grace of our Lord Jesus Christ,
-            <br />
-            and the love of God,
-            <br />
-            and the communion of the Holy Spirit be with you all.
+            {activeGreeting.linesEn.map((line, i) => (
+              <React.Fragment key={i}>
+                {i > 0 && <br />}
+                {line}
+              </React.Fragment>
+            ))}
           </p>
           <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>And with your spirit.</p>
         </div>
