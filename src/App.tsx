@@ -359,6 +359,7 @@ export function App() {
 
           {activeView === 'cancionero' && (
             <CancioneroView
+              currentDay={currentDay}
               onOpenImpresor={() => setActiveView('impresor')}
               lang={lang}
               isVigiliaMode={isVigiliaMode}
