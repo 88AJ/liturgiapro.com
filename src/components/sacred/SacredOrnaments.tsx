@@ -415,21 +415,23 @@ export const RubricatedText: React.FC<{ text: string }> = ({ text }) => {
 export const MissalParagraph: React.FC<{
   text: string;
   className?: string;
-}> = ({ text, className = '' }) => {
+  vigilia?: boolean;
+}> = ({ text, className = '', vigilia = false }) => {
   const cleaned = (text || '').trim();
   if (!cleaned) return null;
 
+  const vigiliaTextClass = vigilia ? 'text-[#F6EBD4]' : '';
   const parts = splitMissalOpening(cleaned);
   if (!parts) {
     return (
-      <div className={className}>
+      <div className={`whitespace-pre-line ${vigiliaTextClass} ${className}`}>
         <RubricatedText text={cleaned} />
       </div>
     );
   }
 
   return (
-    <div className={`relative clearfix ${className}`}>
+    <div className={`relative clearfix whitespace-pre-line leading-[1.74] ${vigiliaTextClass} ${className}`}>
       <span
         aria-hidden="true"
         className="missal-dropcap-letter font-cinzel-decorative float-left mr-3 mt-1.5 mb-0.5 text-[3.5rem] sm:text-[4.15rem] leading-[0.76] font-bold text-[#9E1B1B] select-none"

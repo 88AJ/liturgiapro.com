@@ -16,18 +16,27 @@ interface CommonProps {
   vigilia: boolean;
 }
 
-export const DialogueLine: React.FC<{ priest: string; response: string }> = ({ priest, response }) => (
-  <div className="space-y-1">
-    <p className="priest-voice leading-[1.72]">
-      <span className="rubric mr-1.5 not-italic">℣.</span>
-      <RubricatedText text={priest} />
-    </p>
-    <p className="assembly-response pl-4 leading-[1.68]">
-      <span className="rubric mr-1.5 not-italic">℟.</span>
-      <RubricatedText text={response} />
-    </p>
-  </div>
-);
+export const DialogueLine: React.FC<{
+  priest?: string;
+  response?: string;
+  v?: string;
+  r?: string;
+}> = ({ priest, response, v, r }) => {
+  const vText = priest ?? v ?? '';
+  const rText = response ?? r ?? '';
+  return (
+    <div className="space-y-1">
+      <p className="priest-voice leading-[1.72]">
+        <span className="rubric mr-1.5 not-italic">℣.</span>
+        <RubricatedText text={vText} />
+      </p>
+      <p className="assembly-response pl-4 leading-[1.68]">
+        <span className="rubric mr-1.5 not-italic">℟.</span>
+        <RubricatedText text={rText} />
+      </p>
+    </div>
+  );
+};
 
 export const OurFatherBlock: React.FC<{ lang: 'es' | 'en' }> = ({ lang }) => (
   <p className="assembly-response whitespace-pre-line leading-[1.74] pl-3 border-l-2 border-[#B89758]/60">

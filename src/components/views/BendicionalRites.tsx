@@ -27,9 +27,12 @@ export const RiteSummaryNav: React.FC<{ items: { id: string; label: string }[] }
   </nav>
 );
 
-export const OrElseSeparator: React.FC<{ lang: 'es' | 'en' }> = ({ lang }) => (
+export const OrElseSeparator: React.FC<{ lang?: 'es' | 'en'; label?: string }> = ({
+  lang = 'es',
+  label,
+}) => (
   <p className="rubric text-center text-[13.5px] py-0.5 tracking-wide">
-    {lang === 'en' ? 'Or:' : 'O bien:'}
+    {label ?? (lang === 'en' ? 'Or:' : 'O bien:')}
   </p>
 );
 

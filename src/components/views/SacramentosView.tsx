@@ -30,11 +30,11 @@ import { XVAñosRitualView } from './XVAñosRitualView';
 import { ConfirmacionRitualView } from './ConfirmacionRitualView';
 import { PrimeraComunionRitualView } from './PrimeraComunionRitualView';
 import { BautismoRitualView } from './BautismoRitualView';
+import { OrdenRitualView } from './OrdenRitualView';
 import {
   ExequiasRiteBody,
   UncionRiteBody,
   ReconciliacionRiteBody,
-  OrdenRiteBody,
   UncionParams,
   ReconciliacionParams,
   OrdenParams,
@@ -177,10 +177,10 @@ const SACRAMENTOS_META: RiteMeta[] = [
     id: 'orden',
     labelEs: 'Orden / Ministros',
     labelEn: 'Orders / Ministers',
-    titleEs: 'Orden Sagrado y Envío de Ministros',
-    titleEn: 'Holy Orders & Commissioning',
-    subtitleEs: 'Pontificale Romanum · Servicio del Altar',
-    subtitleEn: 'Roman Pontifical · Ministry of the Altar',
+    titleEs: 'Ritual de Órdenes Sagradas',
+    titleEn: 'Ordination of Bishops, Priests & Deacons',
+    subtitleEs: 'Pontificale Romanum · Caps. I–III (nn. 1–247)',
+    subtitleEn: 'Roman Pontifical · Chaps. I–III (nn. 1–247)',
     color: 'Blanco',
     icon: Award,
   },
@@ -689,8 +689,9 @@ export const SacramentosView: React.FC<SacramentosViewProps> = ({
                   onChange={(e) => setOrdenData({ ...ordenData, tipoMinisterio: e.target.value as any })}
                   className={inputClass}
                 >
-                  <option value="presbiterado">{isEn ? 'Presbyterate' : 'Presbiterado'}</option>
-                  <option value="diaconado">{isEn ? 'Diaconate' : 'Diaconado'}</option>
+                  <option value="episcopado">{isEn ? 'Episcopate (Bishop)' : 'Episcopado (Obispo)'}</option>
+                  <option value="presbiterado">{isEn ? 'Presbyterate (Priests)' : 'Presbiterado (Presbíteros)'}</option>
+                  <option value="diaconado">{isEn ? 'Diaconate (Deacons)' : 'Diaconado (Diáconos)'}</option>
                   <option value="ministros">{isEn ? 'Extraordinary Ministers' : 'Envío de Ministros'}</option>
                 </select>
               </div>
@@ -979,7 +980,7 @@ export const SacramentosView: React.FC<SacramentosViewProps> = ({
           )}
 
           {activeSacramento === 'orden' && (
-            <OrdenRiteBody data={ordenData} lang={lang} vigilia={isVigiliaMode} />
+            <OrdenRitualView data={ordenData} lang={lang} vigilia={isVigiliaMode} />
           )}
 
           {activeSacramento === 'santisimo' && (

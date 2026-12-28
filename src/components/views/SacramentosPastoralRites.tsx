@@ -17,7 +17,7 @@ export interface ReconciliacionParams {
 
 export interface OrdenParams {
   nombreCandidato: string;
-  tipoMinisterio: 'diaconado' | 'presbiterado' | 'ministros';
+  tipoMinisterio: 'episcopado' | 'presbiterado' | 'diaconado' | 'ministros';
   nombreObispo: string;
   nombreParroquia: string;
 }
