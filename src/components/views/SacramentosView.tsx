@@ -32,16 +32,15 @@ import { PrimeraComunionRitualView } from './PrimeraComunionRitualView';
 import { BautismoRitualView } from './BautismoRitualView';
 import { OrdenRitualView } from './OrdenRitualView';
 import { ReconciliacionRitualView } from './ReconciliacionRitualView';
+import { UncionRitualView } from './UncionRitualView';
 import {
   ExequiasRiteBody,
-  UncionRiteBody,
   UncionParams,
   ReconciliacionParams,
   OrdenParams,
 } from './SacramentosInlineRites';
 import {
   SantisimoRiteBody,
-  ComunionEnfermosRiteBody,
   BendicionalRiteBody,
   RevestirseRiteBody,
 } from './BendicionalRites';
@@ -144,10 +143,10 @@ const SACRAMENTOS_META: RiteMeta[] = [
     id: 'uncion',
     labelEs: 'Unción Enfermos',
     labelEn: 'Anointing of Sick',
-    titleEs: 'Unción de los Enfermos y Viático',
-    titleEn: 'Anointing of the Sick & Viaticum',
-    subtitleEs: 'Ordo Unctionis Infirmorum · Consuelo de Cristo',
-    subtitleEn: 'Pastoral Care of the Sick · Comfort of Christ',
+    titleEs: 'Ritual de la Unción y Pastoral de Enfermos',
+    titleEn: 'Anointing & Pastoral Care of the Sick',
+    subtitleEs: 'Ordo Unctionis Infirmorum · Caps. I–VI (nn. 1–247)',
+    subtitleEn: 'Pastoral Care of the Sick · Chaps. I–VI (nn. 1–247)',
     color: 'Morado',
     icon: Cross,
   },
@@ -199,10 +198,10 @@ const SACRAMENTOS_META: RiteMeta[] = [
     id: 'comunion_enfermos',
     labelEs: 'Comunión Enfermos',
     labelEn: 'Communion Sick',
-    titleEs: 'Comunión a los Enfermos',
+    titleEs: 'Visita y Comunión de los Enfermos',
     titleEn: 'Communion of the Sick',
-    subtitleEs: 'Pastoral de Enfermos · Visita a Casa u Hospital',
-    subtitleEn: 'Pastoral Care of the Sick · Home or Hospital',
+    subtitleEs: 'Ritual de Enfermos · Cap. I (nn. 87–120) · Ordinario y Breve',
+    subtitleEn: 'Pastoral Care of the Sick · Chap. I (nn. 87–120)',
     color: 'Blanco',
     icon: HandHeart,
   },
@@ -982,7 +981,7 @@ export const SacramentosView: React.FC<SacramentosViewProps> = ({
           )}
 
           {activeSacramento === 'uncion' && (
-            <UncionRiteBody data={uncionData} lang={lang} vigilia={isVigiliaMode} />
+            <UncionRitualView data={uncionData} lang={lang} vigilia={isVigiliaMode} initialTab="cap2" />
           )}
 
           {activeSacramento === 'reconciliacion' && (
@@ -998,7 +997,7 @@ export const SacramentosView: React.FC<SacramentosViewProps> = ({
           )}
 
           {activeSacramento === 'comunion_enfermos' && (
-            <ComunionEnfermosRiteBody lang={lang} vigilia={isVigiliaMode} parishName={currentParishValue} />
+            <UncionRitualView data={uncionData} lang={lang} vigilia={isVigiliaMode} initialTab="cap1" />
           )}
 
           {activeSacramento === 'bendicional' && (
