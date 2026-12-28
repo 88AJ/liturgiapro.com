@@ -8,10 +8,8 @@ import {
   Award,
   Sparkles,
   Users,
-  Printer,
   Sliders,
   Wine,
-  Church,
   Sun,
   HandHeart,
   BookMarked,
@@ -48,7 +46,6 @@ import {
   RevestirseRiteBody,
 } from './BendicionalRites';
 import { IlluminatedMissalFrame } from '../sacred/IlluminatedMissalFrame';
-import { GothicArabicRosette, getLiturgicalLuxTheme } from '../sacred/SacredOrnaments';
 
 interface SacramentosViewProps {
   initialType?: SacramentoType;
@@ -239,7 +236,7 @@ export const SacramentosView: React.FC<SacramentosViewProps> = ({
   isVigiliaMode = false,
 }) => {
   const [activeSacramento, setActiveSacramento] = useState<SacramentoType>(initialType);
-  const [showForm, setShowForm] = useState<boolean>(false);
+  const [showForm, setShowForm] = useState<boolean>(true);
   const isEn = lang === 'en';
 
   useEffect(() => {
@@ -356,7 +353,6 @@ export const SacramentosView: React.FC<SacramentosViewProps> = ({
 
   const currentMeta =
     SACRAMENTOS_META.find((m) => m.id === activeSacramento) || SACRAMENTOS_META[0];
-  const luxTheme = getLiturgicalLuxTheme(currentMeta.color);
   const presets = isEn ? CHAPEL_PRESETS_EN : CHAPEL_PRESETS_ES;
 
   const applyParishPreset = (parish: string) => {
@@ -419,8 +415,12 @@ export const SacramentosView: React.FC<SacramentosViewProps> = ({
     }
   })();
 
-  const inputClass =
-    'w-full bg-white border border-[#D9D1C3] rounded-lg px-3 py-2 text-xs text-[#1A1A1A] focus:outline-none focus:border-[#9E1B1B]';
+  const inputClass = `w-full bg-transparent border-b px-1 py-1.5 text-sm font-serif focus:outline-none transition ${
+    isVigiliaMode
+      ? 'border-[#E8C36A]/35 text-[#F6EBD4] placeholder:text-[#C8B99B]/55 focus:border-[#E8C36A]'
+      : 'border-[#B89758]/50 text-[#1A1A1A] placeholder:text-[#786D62]/65 focus:border-[#9E1B1B]'
+  }`;
+  const labelClass = 'rubric text-[12px] block mb-0.5';
 
   return (
     <div className="space-y-6 font-serif">
@@ -484,49 +484,50 @@ export const SacramentosView: React.FC<SacramentosViewProps> = ({
       </header>
 
       {/* ===================================================================== */}
-      {/* PANEL DE PERSONALIZACIÓN (CON ACCESO RÁPIDO A TODAS LAS CAPILLAS)     */}
+      {/* BARRA EDITORIAL ABIERTA DE NOMBRES Y CAPILLAS (SIN CAJAS PESADAS)     */}
       {/* ===================================================================== */}
       {showForm && (
-        <div className="no-print max-w-4xl mx-auto rounded-xl border border-[#D4AF37]/45 bg-[#F5F0E4]/95 p-4 sm:p-5 space-y-4 font-sans text-xs shadow-sm animate-in fade-in duration-150">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D4AF37]/30 pb-2.5">
-            <h3 className="font-cinzel font-bold text-[#9E1B1B] uppercase tracking-[0.18em] text-[10px]">
-              {isEn ? 'Parish, Chapel & Names' : 'Parroquia, Capilla y Nombres para el Ritual'}
-            </h3>
-            <span className="text-[#6E6357] text-[11px]">
-              {isEn
-                ? 'Inserted automatically into all prayers and rubrics'
-                : 'Se insertan automáticamente en las oraciones y rúbricas'}
+        <div
+          className={`no-print max-w-4xl mx-auto px-1 sm:px-2 pb-5 border-b space-y-4 font-serif animate-in fade-in duration-150 ${
+            isVigiliaMode ? 'border-[#E8C36A]/25' : 'border-[#B89758]/40'
+          }`}
+        >
+          {/* Acceso rápido tipográfico para todas las capillas */}
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13px]">
+            <span className="rubric text-[12.5px]">
+              {isEn ? 'Parish / Chapel:' : 'Parroquia / Capilla:'}
             </span>
-          </div>
-
-          {/* Acceso rápido para todas las capillas */}
-          <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-            <span className="inline-flex items-center gap-1 text-[#6E563B] font-semibold mr-1">
-              <Church size={12} className="text-[#9E1B1B]" />
-              {isEn ? 'Quick fill:' : 'Acceso rápido:'}
-            </span>
-            {presets.map((preset) => (
-              <button
-                key={preset}
-                type="button"
-                onClick={() => applyParishPreset(preset)}
-                className={`px-2.5 py-1 rounded-full border transition cursor-pointer ${
-                  currentParishValue === preset
-                    ? 'bg-[#9E1B1B] text-white border-[#9E1B1B] font-semibold'
-                    : 'bg-white/85 text-[#5C544B] border-[#D9D1C3] hover:border-[#9E1B1B]/60'
-                }`}
-              >
-                {preset}
-              </button>
-            ))}
+            {presets.map((preset, idx) => {
+              const active = currentParishValue === preset;
+              return (
+                <React.Fragment key={preset}>
+                  <button
+                    type="button"
+                    onClick={() => applyParishPreset(preset)}
+                    className={`italic transition cursor-pointer ${
+                      active
+                        ? isVigiliaMode
+                          ? 'text-[#F5DFAA] font-bold underline decoration-[#E8C36A] underline-offset-4'
+                          : 'text-[#9E1B1B] font-bold underline decoration-[#9E1B1B] underline-offset-4'
+                        : isVigiliaMode
+                          ? 'text-[#C8B99B] hover:text-[#FFF7E2]'
+                          : 'text-[#6E6357] hover:text-[#9E1B1B]'
+                    }`}
+                  >
+                    {preset}
+                  </button>
+                  {idx < presets.length - 1 && (
+                    <span className="text-[#B89758]/60" aria-hidden="true">·</span>
+                  )}
+                </React.Fragment>
+              );
+            })}
           </div>
 
           {activeSacramento === 'bautismo' && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
               <div>
-                <label className="font-semibold text-[#444] block mb-1">
-                  {isEn ? 'Child’s Name:' : 'Nombre del Bautizando:'}
-                </label>
+                <label className={labelClass}>{isEn ? 'Child’s Name' : 'Nombre del Bautizando'}</label>
                 <input
                   type="text"
                   value={bautismoData.nombreBebe}
@@ -536,9 +537,7 @@ export const SacramentosView: React.FC<SacramentosViewProps> = ({
                 />
               </div>
               <div>
-                <label className="font-semibold text-[#444] block mb-1">
-                  {isEn ? 'Parents:' : 'Padres:'}
-                </label>
+                <label className={labelClass}>{isEn ? 'Parents' : 'Padres'}</label>
                 <input
                   type="text"
                   value={bautismoData.nombrePadres}
@@ -548,9 +547,7 @@ export const SacramentosView: React.FC<SacramentosViewProps> = ({
                 />
               </div>
               <div>
-                <label className="font-semibold text-[#444] block mb-1">
-                  {isEn ? 'Godparents:' : 'Padrinos:'}
-                </label>
+                <label className={labelClass}>{isEn ? 'Godparents' : 'Padrinos'}</label>
                 <input
                   type="text"
                   value={bautismoData.nombrePadrinos}
@@ -560,9 +557,7 @@ export const SacramentosView: React.FC<SacramentosViewProps> = ({
                 />
               </div>
               <div>
-                <label className="font-semibold text-[#444] block mb-1">
-                  {isEn ? 'Celebrant:' : 'Celebrante:'}
-                </label>
+                <label className={labelClass}>{isEn ? 'Celebrant' : 'Celebrante'}</label>
                 <input
                   type="text"
                   value={bautismoData.nombreCelebrante}
@@ -572,9 +567,7 @@ export const SacramentosView: React.FC<SacramentosViewProps> = ({
                 />
               </div>
               <div className="sm:col-span-2">
-                <label className="font-semibold text-[#444] block mb-1">
-                  {isEn ? 'Parish or Chapel:' : 'Parroquia o Capilla:'}
-                </label>
+                <label className={labelClass}>{isEn ? 'Parish or Chapel' : 'Parroquia o Capilla'}</label>
                 <input
                   type="text"
                   value={bautismoData.nombreParroquia}
@@ -586,11 +579,9 @@ export const SacramentosView: React.FC<SacramentosViewProps> = ({
           )}
 
           {activeSacramento === 'exequias' && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
               <div>
-                <label className="font-semibold text-[#444] block mb-1">
-                  {isEn ? 'Deceased Name:' : 'Nombre del Difunto(a):'}
-                </label>
+                <label className={labelClass}>{isEn ? 'Deceased Name' : 'Nombre del Difunto(a)'}</label>
                 <input
                   type="text"
                   value={exequiasData.nombreDifunto}
@@ -600,9 +591,7 @@ export const SacramentosView: React.FC<SacramentosViewProps> = ({
                 />
               </div>
               <div>
-                <label className="font-semibold text-[#444] block mb-1">
-                  {isEn ? 'Bereaved Family:' : 'Familiares:'}
-                </label>
+                <label className={labelClass}>{isEn ? 'Bereaved Family' : 'Familiares'}</label>
                 <input
                   type="text"
                   value={exequiasData.nombreFamiliares}
@@ -612,9 +601,7 @@ export const SacramentosView: React.FC<SacramentosViewProps> = ({
                 />
               </div>
               <div>
-                <label className="font-semibold text-[#444] block mb-1">
-                  {isEn ? 'Parish or Chapel:' : 'Parroquia o Capilla:'}
-                </label>
+                <label className={labelClass}>{isEn ? 'Parish or Chapel' : 'Parroquia o Capilla'}</label>
                 <input
                   type="text"
                   value={exequiasData.nombreParroquia}
@@ -622,7 +609,7 @@ export const SacramentosView: React.FC<SacramentosViewProps> = ({
                   className={inputClass}
                 />
               </div>
-              <label className="inline-flex items-center gap-2 text-[#333] cursor-pointer sm:col-span-2">
+              <label className="inline-flex items-center gap-2 cursor-pointer sm:col-span-2 text-sm priest-voice">
                 <input
                   type="checkbox"
                   checked={exequiasData.incluyeSepulcro}
@@ -635,11 +622,9 @@ export const SacramentosView: React.FC<SacramentosViewProps> = ({
           )}
 
           {activeSacramento === 'uncion' && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
               <div>
-                <label className="font-semibold text-[#444] block mb-1">
-                  {isEn ? 'Sick Person’s Name:' : 'Nombre del Enfermo(a):'}
-                </label>
+                <label className={labelClass}>{isEn ? 'Sick Person’s Name' : 'Nombre del Enfermo(a)'}</label>
                 <input
                   type="text"
                   value={uncionData.nombreEnfermo}
@@ -649,9 +634,7 @@ export const SacramentosView: React.FC<SacramentosViewProps> = ({
                 />
               </div>
               <div>
-                <label className="font-semibold text-[#444] block mb-1">
-                  {isEn ? 'Parish or Chapel:' : 'Parroquia o Capilla:'}
-                </label>
+                <label className={labelClass}>{isEn ? 'Parish or Chapel' : 'Parroquia o Capilla'}</label>
                 <input
                   type="text"
                   value={uncionData.nombreParroquia}
@@ -660,7 +643,7 @@ export const SacramentosView: React.FC<SacramentosViewProps> = ({
                 />
               </div>
               <div className="flex items-end pb-1">
-                <label className="inline-flex items-center gap-2 text-[#333] cursor-pointer">
+                <label className="inline-flex items-center gap-2 cursor-pointer text-sm priest-voice">
                   <input
                     type="checkbox"
                     checked={uncionData.incluyeViatico}
@@ -674,11 +657,9 @@ export const SacramentosView: React.FC<SacramentosViewProps> = ({
           )}
 
           {activeSacramento === 'reconciliacion' && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="font-semibold text-[#444] block mb-1">
-                  {isEn ? 'Parish or Chapel:' : 'Parroquia o Capilla:'}
-                </label>
+                <label className={labelClass}>{isEn ? 'Parish or Chapel' : 'Parroquia o Capilla'}</label>
                 <input
                   type="text"
                   value={reconciliacionData.nombreParroquia}
@@ -690,11 +671,9 @@ export const SacramentosView: React.FC<SacramentosViewProps> = ({
           )}
 
           {activeSacramento === 'orden' && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
               <div>
-                <label className="font-semibold text-[#444] block mb-1">
-                  {isEn ? 'Candidate Name:' : 'Nombre del Candidato:'}
-                </label>
+                <label className={labelClass}>{isEn ? 'Candidate Name' : 'Nombre del Candidato'}</label>
                 <input
                   type="text"
                   value={ordenData.nombreCandidato}
@@ -704,9 +683,7 @@ export const SacramentosView: React.FC<SacramentosViewProps> = ({
                 />
               </div>
               <div>
-                <label className="font-semibold text-[#444] block mb-1">
-                  {isEn ? 'Ministry Type:' : 'Tipo de Rito:'}
-                </label>
+                <label className={labelClass}>{isEn ? 'Ministry Type' : 'Tipo de Rito'}</label>
                 <select
                   value={ordenData.tipoMinisterio}
                   onChange={(e) => setOrdenData({ ...ordenData, tipoMinisterio: e.target.value as any })}
@@ -718,9 +695,7 @@ export const SacramentosView: React.FC<SacramentosViewProps> = ({
                 </select>
               </div>
               <div>
-                <label className="font-semibold text-[#444] block mb-1">
-                  {isEn ? 'Bishop / Celebrant:' : 'Obispo / Celebrante:'}
-                </label>
+                <label className={labelClass}>{isEn ? 'Bishop / Celebrant' : 'Obispo / Celebrante'}</label>
                 <input
                   type="text"
                   value={ordenData.nombreObispo}
@@ -729,9 +704,7 @@ export const SacramentosView: React.FC<SacramentosViewProps> = ({
                 />
               </div>
               <div>
-                <label className="font-semibold text-[#444] block mb-1">
-                  {isEn ? 'Parish or Chapel:' : 'Parroquia o Capilla:'}
-                </label>
+                <label className={labelClass}>{isEn ? 'Parish or Chapel' : 'Parroquia o Capilla'}</label>
                 <input
                   type="text"
                   value={ordenData.nombreParroquia}
@@ -743,18 +716,29 @@ export const SacramentosView: React.FC<SacramentosViewProps> = ({
           )}
 
           {activeSacramento === 'primeracomunion' && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
               <div>
-                <label className="font-semibold text-[#444] block mb-1">Celebrante:</label>
+                <label className={labelClass}>{isEn ? 'Celebrant' : 'Celebrante'}</label>
                 <input
                   type="text"
                   value={primeraComunionData.nombreCelebrante}
                   onChange={(e) => setPrimeraComunionData({ ...primeraComunionData, nombreCelebrante: e.target.value })}
+                  placeholder="Pbro. Alan Lorenzo Sánchez"
                   className={inputClass}
                 />
               </div>
               <div>
-                <label className="font-semibold text-[#444] block mb-1">Parroquia / Capilla:</label>
+                <label className={labelClass}>{isEn ? 'Number of Children' : 'Cantidad de Niños'}</label>
+                <input
+                  type="text"
+                  value={primeraComunionData.cantidadNinos}
+                  onChange={(e) => setPrimeraComunionData({ ...primeraComunionData, cantidadNinos: e.target.value })}
+                  placeholder={isEn ? 'e.g. 24' : 'Ej. 24'}
+                  className={inputClass}
+                />
+              </div>
+              <div>
+                <label className={labelClass}>{isEn ? 'Parish or Chapel' : 'Parroquia o Capilla'}</label>
                 <input
                   type="text"
                   value={primeraComunionData.nombreParroquia}
@@ -763,51 +747,52 @@ export const SacramentosView: React.FC<SacramentosViewProps> = ({
                 />
               </div>
               <div>
-                <label className="font-semibold text-[#444] block mb-1">Ciudad / Lugar:</label>
+                <label className={labelClass}>{isEn ? 'Date' : 'Fecha'}</label>
                 <input
                   type="text"
-                  value={primeraComunionData.ciudadLugar || ''}
-                  onChange={(e) => setPrimeraComunionData({ ...primeraComunionData, ciudadLugar: e.target.value })}
+                  value={primeraComunionData.fecha}
+                  onChange={(e) => setPrimeraComunionData({ ...primeraComunionData, fecha: e.target.value })}
+                  placeholder={isEn ? 'e.g. May 2027' : 'Ej. 16 de mayo de 2027'}
                   className={inputClass}
                 />
-              </div>
-              <div>
-                <label className="font-semibold text-[#444] block mb-1">Idioma del Guión:</label>
-                <select
-                  value={primeraComunionData.idiomaModo || 'bilingue'}
-                  onChange={(e) => setPrimeraComunionData({ ...primeraComunionData, idiomaModo: e.target.value as any })}
-                  className={inputClass}
-                >
-                  <option value="bilingue">Bilingüe (ES / EN)</option>
-                  <option value="espanol">Solo Español</option>
-                  <option value="ingles">English Only</option>
-                </select>
               </div>
             </div>
           )}
 
           {activeSacramento === 'confirmacion' && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
               <div>
-                <label className="font-semibold text-[#444] block mb-1">Obispo Celebrante:</label>
+                <label className={labelClass}>{isEn ? 'Bishop / Celebrant' : 'Obispo / Celebrante'}</label>
                 <input
                   type="text"
                   value={confirmacionData.nombreObispo}
                   onChange={(e) => setConfirmacionData({ ...confirmacionData, nombreObispo: e.target.value })}
+                  placeholder="Mons. Rogelio Cabrera"
                   className={inputClass}
                 />
               </div>
               <div>
-                <label className="font-semibold text-[#444] block mb-1">Párroco:</label>
+                <label className={labelClass}>{isEn ? 'Pastor' : 'Párroco que Presenta'}</label>
                 <input
                   type="text"
                   value={confirmacionData.nombrePastor}
                   onChange={(e) => setConfirmacionData({ ...confirmacionData, nombrePastor: e.target.value })}
+                  placeholder="Pbro. Arturo Bernardo Flores"
                   className={inputClass}
                 />
               </div>
               <div>
-                <label className="font-semibold text-[#444] block mb-1">Parroquia / Capilla:</label>
+                <label className={labelClass}>{isEn ? 'Candidates Count' : 'Número de Confirmandos'}</label>
+                <input
+                  type="text"
+                  value={confirmacionData.cantidadConfirmandos}
+                  onChange={(e) => setConfirmacionData({ ...confirmacionData, cantidadConfirmandos: e.target.value })}
+                  placeholder={isEn ? 'e.g. 35' : 'Ej. 35'}
+                  className={inputClass}
+                />
+              </div>
+              <div>
+                <label className={labelClass}>{isEn ? 'Parish or Chapel' : 'Parroquia o Capilla'}</label>
                 <input
                   type="text"
                   value={confirmacionData.nombreParroquia}
@@ -815,52 +800,43 @@ export const SacramentosView: React.FC<SacramentosViewProps> = ({
                   className={inputClass}
                 />
               </div>
-              <div>
-                <label className="font-semibold text-[#444] block mb-1">Idioma del Guión:</label>
-                <select
-                  value={confirmacionData.idiomaModo || 'bilingue'}
-                  onChange={(e) => setConfirmacionData({ ...confirmacionData, idiomaModo: e.target.value as any })}
-                  className={inputClass}
-                >
-                  <option value="bilingue">Bilingüe (ES / EN)</option>
-                  <option value="espanol">Solo Español</option>
-                  <option value="ingles">English Only</option>
-                </select>
-              </div>
             </div>
           )}
 
           {activeSacramento === 'matrimonio' && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
               <div>
-                <label className="font-semibold text-[#444] block mb-1">Novio / Esposo:</label>
+                <label className={labelClass}>{isEn ? 'Groom’s Name' : 'Nombre del Esposo'}</label>
                 <input
                   type="text"
                   value={matrimonioData.nombreEsposo}
                   onChange={(e) => setMatrimonioData({ ...matrimonioData, nombreEsposo: e.target.value })}
+                  placeholder="N."
                   className={inputClass}
                 />
               </div>
               <div>
-                <label className="font-semibold text-[#444] block mb-1">Novia / Esposa:</label>
+                <label className={labelClass}>{isEn ? 'Bride’s Name' : 'Nombre de la Esposa'}</label>
                 <input
                   type="text"
                   value={matrimonioData.nombreEsposa}
                   onChange={(e) => setMatrimonioData({ ...matrimonioData, nombreEsposa: e.target.value })}
+                  placeholder="N."
                   className={inputClass}
                 />
               </div>
               <div>
-                <label className="font-semibold text-[#444] block mb-1">Celebrante:</label>
+                <label className={labelClass}>{isEn ? 'Celebrant' : 'Celebrante'}</label>
                 <input
                   type="text"
                   value={matrimonioData.nombreCelebrante}
                   onChange={(e) => setMatrimonioData({ ...matrimonioData, nombreCelebrante: e.target.value })}
+                  placeholder="Pbro. Alan Lorenzo Sánchez"
                   className={inputClass}
                 />
               </div>
               <div>
-                <label className="font-semibold text-[#444] block mb-1">Parroquia / Capilla:</label>
+                <label className={labelClass}>{isEn ? 'Parish or Chapel' : 'Parroquia o Capilla'}</label>
                 <input
                   type="text"
                   value={matrimonioData.nombreParroquia}
@@ -868,44 +844,88 @@ export const SacramentosView: React.FC<SacramentosViewProps> = ({
                   className={inputClass}
                 />
               </div>
+              <div>
+                <label className={labelClass}>{isEn ? 'Ring Sponsors' : 'Padrinos de Anillos'}</label>
+                <input
+                  type="text"
+                  value={matrimonioData.nombrePadrinosAnillos}
+                  onChange={(e) => setMatrimonioData({ ...matrimonioData, nombrePadrinosAnillos: e.target.value })}
+                  placeholder={isEn ? 'Optional' : 'Opcional'}
+                  className={inputClass}
+                />
+              </div>
+              <div>
+                <label className={labelClass}>{isEn ? 'Arras Sponsors' : 'Padrinos de Arras'}</label>
+                <input
+                  type="text"
+                  value={matrimonioData.nombrePadrinosArras}
+                  onChange={(e) => setMatrimonioData({ ...matrimonioData, nombrePadrinosArras: e.target.value })}
+                  placeholder={isEn ? 'Optional' : 'Opcional'}
+                  className={inputClass}
+                />
+              </div>
+              <div>
+                <label className={labelClass}>{isEn ? 'Lazo Sponsors' : 'Padrinos de Lazo'}</label>
+                <input
+                  type="text"
+                  value={matrimonioData.nombrePadrinosLazo}
+                  onChange={(e) => setMatrimonioData({ ...matrimonioData, nombrePadrinosLazo: e.target.value })}
+                  placeholder={isEn ? 'Optional' : 'Opcional'}
+                  className={inputClass}
+                />
+              </div>
+              <div>
+                <label className={labelClass}>{isEn ? 'Date' : 'Fecha'}</label>
+                <input
+                  type="text"
+                  value={matrimonioData.fecha}
+                  onChange={(e) => setMatrimonioData({ ...matrimonioData, fecha: e.target.value })}
+                  placeholder={isEn ? 'Optional' : 'Opcional'}
+                  className={inputClass}
+                />
+              </div>
             </div>
           )}
 
           {activeSacramento === 'xvanos' && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
               <div>
-                <label className="font-semibold text-[#444] block mb-1">Quinceañera:</label>
+                <label className={labelClass}>{isEn ? 'Quinceañera’s Name' : 'Nombre de la Quinceañera'}</label>
                 <input
                   type="text"
                   value={xvAnosData.nombreQuinceanera}
                   onChange={(e) => setXvAnosData({ ...xvAnosData, nombreQuinceanera: e.target.value })}
+                  placeholder="N."
                   className={inputClass}
                 />
               </div>
               <div>
-                <label className="font-semibold text-[#444] block mb-1">Padres:</label>
+                <label className={labelClass}>{isEn ? 'Parents' : 'Padres'}</label>
                 <input
                   type="text"
                   value={xvAnosData.nombrePadres}
                   onChange={(e) => setXvAnosData({ ...xvAnosData, nombrePadres: e.target.value })}
+                  placeholder={isEn ? 'Parents’ names' : 'Nombre de los padres'}
                   className={inputClass}
                 />
               </div>
               <div>
-                <label className="font-semibold text-[#444] block mb-1">Celebrante:</label>
+                <label className={labelClass}>{isEn ? 'Godparents' : 'Padrinos'}</label>
+                <input
+                  type="text"
+                  value={xvAnosData.nombrePadrinosBibliaRosario}
+                  onChange={(e) => setXvAnosData({ ...xvAnosData, nombrePadrinosBibliaRosario: e.target.value })}
+                  placeholder={isEn ? 'Optional' : 'Opcional'}
+                  className={inputClass}
+                />
+              </div>
+              <div>
+                <label className={labelClass}>{isEn ? 'Celebrant' : 'Celebrante'}</label>
                 <input
                   type="text"
                   value={xvAnosData.nombreCelebrante}
                   onChange={(e) => setXvAnosData({ ...xvAnosData, nombreCelebrante: e.target.value })}
-                  className={inputClass}
-                />
-              </div>
-              <div>
-                <label className="font-semibold text-[#444] block mb-1">Parroquia / Capilla:</label>
-                <input
-                  type="text"
-                  value={xvAnosData.nombreParroquia}
-                  onChange={(e) => setXvAnosData({ ...xvAnosData, nombreParroquia: e.target.value })}
+                  placeholder="Pbro. Alan Lorenzo Sánchez"
                   className={inputClass}
                 />
               </div>
@@ -931,16 +951,20 @@ export const SacramentosView: React.FC<SacramentosViewProps> = ({
           )}
 
           {activeSacramento === 'primeracomunion' && (
-            <PrimeraComunionRitualView data={primeraComunionData} />
+            <PrimeraComunionRitualView data={primeraComunionData} lang={lang} vigilia={isVigiliaMode} />
           )}
 
           {activeSacramento === 'confirmacion' && (
-            <ConfirmacionRitualView data={confirmacionData} />
+            <ConfirmacionRitualView data={confirmacionData} lang={lang} vigilia={isVigiliaMode} />
           )}
 
-          {activeSacramento === 'matrimonio' && <MatrimonioRitualView data={matrimonioData} />}
+          {activeSacramento === 'matrimonio' && (
+            <MatrimonioRitualView data={matrimonioData} lang={lang} vigilia={isVigiliaMode} />
+          )}
 
-          {activeSacramento === 'xvanos' && <XVAñosRitualView data={xvAnosData} />}
+          {activeSacramento === 'xvanos' && (
+            <XVAñosRitualView data={xvAnosData} lang={lang} vigilia={isVigiliaMode} />
+          )}
 
           {activeSacramento === 'exequias' && (
             <ExequiasRiteBody data={exequiasData} lang={lang} vigilia={isVigiliaMode} />

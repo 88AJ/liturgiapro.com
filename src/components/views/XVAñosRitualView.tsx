@@ -1,574 +1,269 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { XVAñosParams } from '../../types/liturgia';
-import { Sparkles, Printer, Music, Heart, BookOpen, Crown } from 'lucide-react';
+import { MissalDivider, MissalParagraph, RubricatedText } from '../sacred/SacredOrnaments';
+import { DialogueLine, OurFatherBlock } from './SacramentosInlineRites';
+import { RiteSummaryNav } from './BendicionalRites';
 
 interface XVAñosRitualViewProps {
   data: XVAñosParams;
+  lang?: 'es' | 'en';
+  vigilia?: boolean;
 }
 
-export const XVAñosRitualView: React.FC<XVAñosRitualViewProps> = ({ data }) => {
-  const handlePrint = () => {
-    window.print();
-  };
+/**
+ * Celebración de Acción de Gracias al Cumplir Quince Años
+ * (Bendicional CEM México · USCCB Order for the Blessing on the Occasion of a Fifteenth Birthday).
+ * Estilo Misal Iluminado limpio, sin cajas blancas ni textos mezclados, dentro y fuera de la Misa.
+ */
+export const XVAñosRitualView: React.FC<XVAñosRitualViewProps> = ({
+  data,
+  lang = 'es',
+  vigilia = false,
+}) => {
+  const isEn = lang === 'en';
+  const [mode, setMode] = useState<'en_misa' | 'fuera_misa'>('en_misa');
 
-  const quinceanera = data.nombreQuinceanera || 'N. (La Quinceañera)';
-  const padres = data.nombrePadres || 'N. y N. (Padres)';
-  const padrinosBibliaRosario = data.nombrePadrinosBibliaRosario || data.nombrePadrinos || 'Padrinos de Biblia y Rosario';
-  const padrinosFlores = data.nombrePadrinosFlores || 'Padrinos de Flores para la Virgen';
-  const celebrante = data.nombreCelebrante || 'El Sacerdote Celebrante';
-  const parroquia = data.nombreParroquia || 'la Parroquia';
-  const ciudad = data.ciudadLugar || '';
-  const musicos = data.nombreMusicos || 'Coro Parroquial';
-  const fecha = data.fecha || new Date().toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' });
+  const quinceanera = data.nombreQuinceanera.trim() || 'N.';
+  const padres = data.nombrePadres.trim();
+  const padrinos = data.nombrePadrinosBibliaRosario.trim() || data.nombrePadrinos?.trim() || '';
+  const celebrante = data.nombreCelebrante.trim() || (isEn ? 'the Priest' : 'el Sacerdote');
+  const parroquia =
+    data.nombreParroquia.trim() ||
+    (isEn ? 'St. Peter the Apostle Parish' : 'Parroquia San Pedro Apóstol');
+  const fecha = data.fecha.trim();
 
   return (
-    <div className="space-y-10 font-serif text-[#1A1A1A]">
-      {/* ========================================================================= */}
-      {/* PÁGINA 1: PORTADA LITÚRGICA                                               */}
-      {/* ========================================================================= */}
-      <div className="border border-[#D9D1C3] bg-[#FDFBF7] p-8 sm:p-14 text-center rounded-sm shadow-xs space-y-6">
-        <div className="space-y-2">
-          <div className="text-xs font-sans text-[#800020] uppercase tracking-[0.3em] font-bold">
-            Acción de Gracias
-          </div>
-          <h1 className="font-serif font-bold text-3xl sm:text-4xl text-[#2D2926] tracking-tight">
-            Misa De XV Años
-          </h1>
-          <p className="font-serif italic text-xl text-[#800020]">
-            {quinceanera}
-          </p>
-          <p className="font-serif text-base text-[#666] pt-1">
-            {parroquia}{ciudad ? `, ${ciudad}` : ''} • {fecha}
-          </p>
-        </div>
-
-        <div className="py-4 space-y-1 text-sm font-serif text-[#444] border-t border-b border-[#D9D1C3] max-w-xs mx-auto">
-          <p><strong>Presider:</strong> {celebrante}</p>
-          <p><strong>Musicians:</strong> {musicos}</p>
-        </div>
-
-        {/* Emblema Sacro Floral / Cruz Mariana */}
-        <div className="flex justify-center py-4">
-          <svg width="100" height="130" viewBox="0 0 100 130" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="47" y="10" width="6" height="110" stroke="#2D2926" strokeWidth="2" fill="#F0EDE6" />
-            <rect x="20" y="35" width="60" height="6" stroke="#2D2926" strokeWidth="2" fill="#F0EDE6" />
-            <circle cx="50" cy="38" r="14" stroke="#800020" strokeWidth="2" fill="none" />
-            <path d="M45 75 Q50 68 55 75 Q50 82 45 75" fill="#D4AF37" stroke="#800020" />
-            <path d="M42 90 Q50 83 58 90 Q50 97 42 90" fill="#D4AF37" stroke="#800020" />
-          </svg>
-        </div>
-      </div>
-
-      {/* ========================================================================= */}
-      {/* PÁGINA 2: PROCESIÓN DE ENTRADA                                            */}
-      {/* ========================================================================= */}
-      <section className="bg-white p-8 rounded-sm border border-[#D9D1C3] shadow-xs space-y-6">
-        <div className="border-b border-[#D9D1C3] pb-3 text-center">
-          <h2 className="font-cinzel text-xl sm:text-2xl font-bold text-[#800020] tracking-wide">
-            Liturgia de Bendición al Cumplir Quince Años
-          </h2>
-          <p className="font-serif italic text-base text-[#555] mt-1">Procesión de Entrada</p>
-        </div>
-
-        <p className="rubric text-center">
-          El siguiente esquema será utilizado para la procesión de entrada:
+    <div className="space-y-9">
+      <header className="text-center space-y-2 pb-4 border-b border-[#B89758]/40">
+        <p className="font-cinzel text-[11px] font-bold uppercase tracking-[0.22em] text-[#9E1B1B]">
+          ✠ {isEn ? 'Book of Blessings · Quinceañera Celebration' : 'Bendicional CEM · Acción de Gracias por XV Años'}
+        </p>
+        <h2
+          className={`font-cinzel-decorative text-2xl sm:text-3xl font-bold ${
+            vigilia ? 'text-[#F6EBD4]' : 'text-[#1A1A1A]'
+          }`}
+        >
+          <RubricatedText
+            text={isEn ? `Thanksgiving of ${quinceanera}` : `Acción de Gracias de ${quinceanera}`}
+          />
+        </h2>
+        <p className="rubric text-[13.5px]">
+          {parroquia}
+          {padres ? ` · ${isEn ? 'Parents' : 'Padres'}: ${padres}` : ''}
+          {fecha ? ` · ${fecha}` : ''}
         </p>
 
-        <div className="max-w-xl mx-auto bg-[#F9F7F2] p-6 rounded-sm border border-[#D9D1C3] space-y-3 font-serif text-base">
-          <div className="flex items-center gap-3 text-[#800020] font-bold">
-            <span>+</span>
-            <span>Sacerdote Celebrante: {celebrante}</span>
-          </div>
-          <ol className="list-decimal pl-6 space-y-2 text-[#2D2926]">
-            <li>
-              <strong>Padrinos de Biblia y Rosario:</strong> {padrinosBibliaRosario}
-            </li>
-            <li>
-              <strong>Padrinos de Flores para la Virgen:</strong> {padrinosFlores}
-            </li>
-            <li>
-              <strong>Quinceañera (Con sus Padres):</strong> {quinceanera} (con {padres})
-            </li>
-          </ol>
+        <div className="no-print flex flex-wrap items-center justify-center gap-x-4 gap-y-1 pt-2 text-sm">
+          {(
+            [
+              { id: 'en_misa', es: 'Dentro de la Misa', en: 'Within Mass' },
+              { id: 'fuera_misa', es: 'Fuera de la Misa', en: 'Outside Mass' },
+            ] as const
+          ).map((m) => (
+            <button
+              key={m.id}
+              type="button"
+              onClick={() => setMode(m.id)}
+              className={`font-serif italic transition cursor-pointer ${
+                mode === m.id
+                  ? vigilia
+                    ? 'text-[#F5DFAA] font-bold underline decoration-[#E8C36A] underline-offset-4'
+                    : 'text-[#9E1B1B] font-bold underline decoration-[#9E1B1B] underline-offset-4'
+                  : vigilia
+                    ? 'text-[#C8B99B] hover:text-[#FFF7E2]'
+                    : 'text-[#9E1B1B]/70 hover:text-[#9E1B1B]'
+              }`}
+            >
+              {isEn ? m.en : m.es}
+            </button>
+          ))}
         </div>
-      </section>
+      </header>
 
-      {/* ========================================================================= */}
-      {/* PÁGINA 3: RITOS INICIALES                                                 */}
-      {/* ========================================================================= */}
-      <section className="bg-white p-8 rounded-sm border border-[#D9D1C3] shadow-xs space-y-6">
-        <div className="flex items-center gap-3 border-b border-[#D9D1C3] pb-3">
-          <span className="h-[1px] w-8 bg-[#800020]"></span>
-          <h2 className="uppercase font-sans text-xs tracking-[0.2em] font-bold text-[#800020]">
-            Ritos Iniciales
-          </h2>
-        </div>
+      <RiteSummaryNav
+        items={[
+          { id: 'xv-acogida', label: isEn ? 'I. Welcome & Collect' : 'I. Acogida y Colecta' },
+          { id: 'xv-compromiso', label: isEn ? 'II. Renewal & Thanksgiving' : 'II. Compromiso Bautismal' },
+          { id: 'xv-signos', label: isEn ? 'III. Blessing of Signs' : 'III. Bendición de Signos' },
+          { id: 'xv-maria', label: isEn ? 'IV. Act of Consecration' : 'IV. Consagración a María' },
+          { id: 'xv-bendicion', label: isEn ? 'V. Solemn Blessing' : 'V. Bendición Solemne' },
+        ]}
+      />
 
-        <div className="space-y-4 text-[17px] leading-relaxed">
-          <p className="priest-voice">
-            <span className="text-[#800020] font-bold">Sacerdote:</span> Nos hemos reunido aquí para celebrar el cumpleaños de <strong>{quinceanera}</strong>. Nos sentimos solidarios de su alegría y con ella queremos dar gracias a Dios.
-          </p>
-          <p className="priest-voice pl-4">
-            En momento de silencio reconozcamos que somos pecadores.
-          </p>
-
-          <div className="rubric bg-[#F5F2EB] p-3 text-center rounded-sm">
-            Momento de silencio para el examen de conciencia.
-          </div>
-
-          <div className="bg-[#F0EDE6] p-4 rounded-sm border-l-3 border-[#800020] text-sm font-sans flex items-center justify-between">
-            <div>
-              <span className="font-bold text-[#800020] uppercase tracking-wider block text-xs">Cantos Penitencial y Alabanza:</span>
-              <p className="text-[#2D2926] italic font-serif text-base">Coro: Se puede cantar “Señor Ten Piedad” y “Gloria a Dios en el Cielo”</p>
-            </div>
-            <Music className="text-[#800020]" size={20} />
-          </div>
-        </div>
-      </section>
-
-      {/* ========================================================================= */}
-      {/* PÁGINA 4: ORACIÓN COLECTA                                                 */}
-      {/* ========================================================================= */}
-      <section className="bg-white p-8 rounded-sm border border-[#D9D1C3] shadow-xs space-y-6">
-        <div className="flex items-center gap-3 border-b border-[#D9D1C3] pb-3">
-          <span className="h-[1px] w-8 bg-[#800020]"></span>
-          <h2 className="uppercase font-sans text-xs tracking-[0.2em] font-bold text-[#800020]">
-            Oración Colecta
-          </h2>
-        </div>
-
-        <div className="space-y-4 text-[17px] leading-relaxed">
-          <p className="priest-voice">
-            <span className="text-[#800020] font-bold">Oremos.</span>
-          </p>
-          <div className="bg-[#F9F7F2] p-6 rounded-sm border border-[#D9D1C3] font-serif text-[18px] leading-relaxed">
-            <p>
-              <span className="text-[#800020] font-bold">Celebrante:</span><br />
-              Dios y Padre generoso, de quien procede todo cuanto somos y tenemos,<br />
-              enséñanos a reconocer los beneficios de tu paterno amor,<br />
-              para que te amemos con todo el corazón y todas nuestras fuerzas.<br />
-              Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios por los siglos de los siglos.
-            </p>
-          </div>
-          <p className="assembly-response pl-4 font-bold text-lg">
-            <span className="rubric font-sans">Respuesta:</span> Amén.
-          </p>
-        </div>
-      </section>
-
-      {/* ========================================================================= */}
-      {/* PÁGINA 5-7: LITURGIA DE LA PALABRA                                        */}
-      {/* ========================================================================= */}
-      <section className="bg-white p-8 rounded-sm border border-[#D9D1C3] shadow-xs space-y-8">
-        <div className="flex items-center justify-between border-b border-[#D9D1C3] pb-3">
-          <div className="flex items-center gap-3">
-            <span className="h-[1px] w-8 bg-[#800020]"></span>
-            <h2 className="uppercase font-sans text-xs tracking-[0.2em] font-bold text-[#800020]">
-              Liturgia de la Palabra
-            </h2>
-          </div>
-          <span className="rubric text-xs font-sans uppercase tracking-widest font-semibold">Sentados</span>
-        </div>
-
-        {/* 1ra Lectura: Jeremías 1, 4-10 */}
-        <div className="space-y-4">
-          <div className="flex justify-between items-baseline">
-            <h3 className="font-serif font-bold text-lg text-[#2D2926]">
-              Lectura del libro del profeta Jeremías
-            </h3>
-            <span className="text-[#800020] font-sans font-bold text-sm">Jr 1, 4-10</span>
-          </div>
-
-          <div className="capitular-letter text-[#2D2926] text-[17px] leading-[1.8] whitespace-pre-line">
-            {`En tiempo de Josías, el Señor me dirigió estas palabras:
-"Desde antes de formarte en el seno materno, te conozco;
-desde antes de que nacieras, te consagré profeta para las naciones".
-Yo le contesté:
-"Pero, Señor mío, yo no sé expresarme,
-porque apenas soy un muchacho".
-El Señor me dijo:
-"No digas que eres un muchacho, pues irás
-adonde yo te envíe y dirás lo que yo te mandé.
-No tengas miedo, porque yo estoy contigo para
-protegerte", palabra del Señor.
-El Señor extendió entonces su brazo, con su mano me tocó la boca y me dijo:
-"Desde hoy pongo mis palabras en tu boca
-y te doy autoridad sobre pueblos y reyes, para que
-arranques y derribes, para que destruyas y
-deshagas, para que edifiques y plantes."`}
-          </div>
-
-          <div className="pt-2">
-            <p className="priest-voice text-base">Palabra de Dios.</p>
-            <p className="assembly-response pl-4 text-base">
-              <span className="rubric font-sans">R.</span> Te alabamos, Señor.
-            </p>
-          </div>
-        </div>
-
-        {/* Salmo Responsorial: Salmo 138 */}
-        <div className="bg-[#F0EDE6] p-6 rounded-sm border border-[#D9D1C3] space-y-4">
-          <div className="flex justify-between items-baseline">
-            <span className="font-sans text-xs font-bold text-[#800020] uppercase tracking-widest">
-              Coro: Salmo Responsorial
-            </span>
-            <span className="text-[#555] font-sans text-xs font-semibold">Salmo 138, 1-3. 13-14ab. 14c-15</span>
-          </div>
-
-          <div className="p-3 bg-[#FDFBF7] border border-[#D9D1C3] rounded-sm text-[#800020] font-serif font-bold text-lg">
-            R. Te doy gracias, Señor, porque me has formado maravillosamente.
-          </div>
-
-          <div className="space-y-3 text-[16px] text-[#2D2926] italic leading-relaxed">
-            <p>
-              Tú me conoces, Señor, profundamente:<br />
-              tú conoces cuándo me siento y me levanto.<br />
-              desde lejos sabes mis pensamientos,<br />
-              tú observas mi camino y mi descanso,<br />
-              todas mis sendas te son familiares. <strong className="text-[#800020] not-italic">R.</strong>
-            </p>
-            <p>
-              Tú formaste mis entrañas,<br />
-              me tejiste en el seno materno.<br />
-              Te doy gracias por tan grandes maravillas;<br />
-              soy un prodigio y tus obras son prodigiosas. <strong className="text-[#800020] not-italic">R.</strong>
-            </p>
-            <p>
-              Conocías plenamente mi alma;<br />
-              no se te escondía mi organismo,<br />
-              cuando en lo oculto me iba formando,<br />
-              y entretejiendo en lo profundo de la tierra. <strong className="text-[#800020] not-italic">R.</strong>
-            </p>
-          </div>
-        </div>
-
-        {/* Aclamación antes del Evangelio */}
-        <div className="bg-[#F0EDE6] p-4 rounded-sm border-l-3 border-[#800020] space-y-2">
-          <span className="font-sans text-xs font-bold text-[#800020] uppercase tracking-widest block">
-            Proclamación del Evangelio • Aclamación
-          </span>
-          <div className="text-center font-serif text-[#800020] font-bold text-base space-y-1">
-            <p className="text-lg">Coro: ¡Aleluya!</p>
-            <p className="text-[#2D2926] italic font-normal text-base">
-              ¡Feliz la que ha creído que se cumplirían las cosas que le fueron dichas de parte del Señor!
-            </p>
-            <p className="text-sm">¡Aleluya! <span className="text-[#555] font-normal">(Lc 1, 45)</span></p>
-          </div>
-        </div>
-
-        {/* Santo Evangelio: Lucas 1, 39-56 (Magníficat) */}
-        <div className="space-y-4 pt-4 border-t border-[#D9D1C3]">
-          <div className="flex justify-between items-baseline">
-            <h3 className="font-serif font-bold text-xl text-[#800020]">
-              † Lectura del Santo Evangelio según san Lucas
-            </h3>
-            <span className="text-[#800020] font-sans font-bold text-sm">Lucas 1, 39-56</span>
-          </div>
-
-          <div className="text-[#2D2926] text-[17px] leading-[1.8] whitespace-pre-line">
-            {`En aquellos días, se levantó María y se fue con prontitud a la región montañosa, a una ciudad de Judá; entró en casa de Zacarías y saludó a Isabel. Y sucedió que, en cuanto oyó Isabel el saludo de María, saltó de gozo el niño en su seno, e Isabel quedó llena de Espíritu Santo; y exclamando con gran voz, dijo:
-
-«Bendita tú entre las mujeres y bendito el fruto de tu seno; y ¿de dónde a mí que la madre de mi Señor venga a mí? Porque, apenas llegó a mis oídos la voz de tu saludo, saltó de gozo el niño en mi seno. ¡Feliz la que ha creído que se cumplirían las cosas que le fueron dichas de parte del Señor!»
-
-Y dijo María:
-
-«Engrandece mi alma al Señor y mi espíritu se alegra en Dios mi salvador porque ha puesto los ojos en la humildad de su esclava, por eso desde ahora todas las generaciones me llamarán bienaventurada, porque ha hecho en mi favor maravillas el Poderoso, Santo es su nombre y su misericordia alcanza de generación en generación a los que le temen.
-
-Desplegó la fuerza de su brazo, dispersó a los que son soberbios en su propio corazón. Derribó a los potentados de sus tronos y exaltó a los humildes. A los hambrientos colmó de bienes y a los ricos sin nada. Acogió a Israel, su siervo, acordándose de la misericordia como había anunciado a nuestros padres en favor de Abraham y de su linaje por los siglos.»
-
-María permaneció con ella unos tres meses, y se volvió a su casa.`}
-          </div>
-
-          <div className="pt-2">
-            <p className="priest-voice text-base font-bold text-[#800020]">Palabra del Señor.</p>
-            <p className="assembly-response pl-4 text-base font-bold">
-              <span className="rubric font-sans">R.</span> Gloria a ti, Señor Jesús.
-            </p>
-          </div>
-
-          <div className="rubric bg-[#F5F2EB] p-3 text-center rounded-sm">
-            Sigue la Homilía.
-          </div>
-        </div>
-      </section>
-
-      {/* ========================================================================= */}
-      {/* PÁGINA 8: RENOVACIÓN DE LAS PROMESAS DEL BAUTISMO                          */}
-      {/* ========================================================================= */}
-      <section className="bg-white p-8 rounded-sm border-2 border-[#800020] shadow-sm space-y-6">
-        <div className="border-b border-[#D9D1C3] pb-3 text-center">
-          <div className="text-xs font-sans text-[#800020] uppercase tracking-[0.25em] font-bold mb-1">
-            Rito de Acción de Gracias
-          </div>
-          <h2 className="font-cinzel text-xl sm:text-2xl font-bold text-[#800020]">
-            Renovación de las Promesas del Bautismo
-          </h2>
-        </div>
-
-        <p className="rubric text-center">
-          El sacerdote se dirige a la comunidad con estas palabras u otras parecidas:
+      {/* ====================================================================
+          I. RITO DE ACOGIDA Y ORACIÓN COLECTA
+         ==================================================================== */}
+      <section id="xv-acogida" className="space-y-4 scroll-mt-24">
+        <MissalDivider
+          symbol="✠"
+          label={isEn ? 'I. Reception & Opening Prayer' : 'I. Rito de Acogida y Oración Colecta'}
+          vigilia={vigilia}
+        />
+        <p className="rubric">
+          {isEn
+            ? `Presider: ${celebrante}. At the entrance of the church, the Priest greets ${quinceanera}, her parents${padres ? ` (${padres})` : ''}, and her godparents. After the Sign of the Cross, Greeting, and Penitential Act, he says the Collect:`
+            : `Preside: ${celebrante}. En la entrada del templo, el sacerdote acoge a ${quinceanera}, a sus padres${padres ? ` (${padres})` : ''} y a sus padrinos. Hechos la Señal de la Cruz, el Saludo y el Acto Penitencial, dice la Oración Colecta:`}
         </p>
-
-        <div className="space-y-4 text-[17px] leading-relaxed">
-          <div className="bg-[#F9F7F2] p-6 rounded-sm border border-[#D9D1C3] space-y-3">
-            <p className="priest-voice">
-              <span className="text-[#800020] font-bold">Sacerdote:</span> Cuando tus papás y tus padrinos te trajeron a las aguas bautismales ellos en tu nombre hicieron unas promesas en las cuales renuncias a satanás y a todas sus obras y prometiste servir fielmente a Dios en la santa iglesia católica.
-            </p>
-            <p className="priest-voice">
-              El día de hoy que celebras tus quince años la Iglesia pide que renueves esas mismas promesas, por eso hoy delante de esta comunidad cristiana que representa la Iglesia yo te pregunto:
-            </p>
-          </div>
-
-          {/* Renuncias */}
-          <div className="space-y-3 pl-4 border-l-3 border-[#800020]">
-            <div>
-              <p className="priest-voice">
-                <span className="text-[#800020] font-bold">Sacerdote:</span> ¿Renuncias al pecado, para que puedas vivir en la libertad de los hijos de Dios?
-              </p>
-              <p className="assembly-response font-bold text-[#800020] pl-6">
-                Todos: Sí, renuncio.
-              </p>
-            </div>
-
-            <div>
-              <p className="priest-voice">
-                <span className="text-[#800020] font-bold">Sacerdote:</span> ¿Renuncias a todas las seducciones del mal para que el pecado no te esclavice?
-              </p>
-              <p className="assembly-response font-bold text-[#800020] pl-6">
-                Todos: Sí, renuncio.
-              </p>
-            </div>
-
-            <div>
-              <p className="priest-voice">
-                <span className="text-[#800020] font-bold">Sacerdote:</span> ¿Renuncias a Satanás, padre y autor de todo pecado?
-              </p>
-              <p className="assembly-response font-bold text-[#800020] pl-6">
-                Todos: Sí, renuncio.
-              </p>
-            </div>
-          </div>
-
-          <div className="rubric pt-2">Prosigue el sacerdote:</div>
-
-          {/* Profesión de Fe */}
-          <div className="space-y-3 pl-4 border-l-3 border-[#D4AF37]">
-            <div>
-              <p className="priest-voice">
-                <span className="text-[#800020] font-bold">Sacerdote:</span> ¿Crees en Dios, Padre todopoderoso, creador del cielo y de la tierra?
-              </p>
-              <p className="assembly-response font-bold text-[#800020] pl-6">
-                Todos: Sí, creo.
-              </p>
-            </div>
-
-            <div>
-              <p className="priest-voice">
-                <span className="text-[#800020] font-bold">Sacerdote:</span> ¿Crees en Jesucristo, su Hijo único y Señor nuestro, que nació de la Virgen María, padeció y murió por nosotros, resucitó y está sentado a la derecha del Padre?
-              </p>
-              <p className="assembly-response font-bold text-[#800020] pl-6">
-                Todos: Sí, creo.
-              </p>
-            </div>
-
-            <div>
-              <p className="priest-voice">
-                <span className="text-[#800020] font-bold">Sacerdote:</span> ¿Crees en el Espíritu Santo, en la santa Iglesia católica, en la comunión de los santos, en el perdón de los pecados, en la resurrección de los muertos y en la vida eterna?
-              </p>
-              <p className="assembly-response font-bold text-[#800020] pl-6">
-                Todos: Sí, creo.
-              </p>
-            </div>
-          </div>
-
-          {/* Conclusión Sacerdotal */}
-          <div className="bg-[#F9F7F2] p-6 rounded-sm border border-[#D9D1C3]">
-            <p className="rubric mb-2">Y el sacerdote concluye:</p>
-            <p className="priest-voice text-[18px]">
-              Que Dios todopoderoso, Padre de nuestro Señor Jesucristo, que nos liberó del pecado y nos ha hecho renacer por el agua y el Espíritu Santo, nos conserve con su gracia unidos a Jesucristo nuestro Señor, hasta la vida eterna.
-            </p>
-            <p className="assembly-response pl-4 pt-2 font-bold text-lg text-[#800020]">
-              Todos: Amén.
-            </p>
-          </div>
-        </div>
+        <MissalParagraph
+          text={
+            isEn
+              ? `O God, from whom every good gift comes, look kindly upon your daughter ${quinceanera}, who today gives you thanks for the gift of fifteen years of life; grant that, always faithful to her Baptism, she may grow in wisdom, grace, and love before you and before her neighbor. Through our Lord Jesus Christ, your Son, who lives and reigns with you in the unity of the Holy Spirit, God, for ever and ever.`
+              : `Dios todopoderoso, fuente de toda vida y de todo bien, mira con bondad a tu hija ${quinceanera}, que hoy acude a tu altar para darte gracias por sus quince años de vida; concédele permanecer siempre fiel a su Bautismo y crecer en sabiduría, gracia y caridad delante de ti y de sus hermanos. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios por los siglos de los siglos.`
+          }
+          className="priest-voice missal-prose"
+        />
+        <p className="assembly-response pl-4">
+          <span className="rubric mr-1.5 not-italic">℟.</span>
+          {isEn ? 'Amen.' : 'Amén.'}
+        </p>
+        <p className="rubric">
+          {isEn
+            ? 'Liturgy of the Word (e.g. Prov 31 or 1 Sam 3 · Ps 139 «I praise you, for I am wonderfully made» · 1 Cor 13:1-13 · Lk 1:39-56 The Visitation & Magnificat), followed by the Homily.'
+            : 'Liturgia de la Palabra (v. gr. Prov 31 o 1 Sam 3 · Sal 138 «Te doy gracias, Señor, porque me has formado maravillosamente» · 1 Cor 13, 1-13 · Lc 1, 39-56 La Visitación y el Magníficat), seguida de la Homilía.'}
+        </p>
       </section>
 
-      {/* ========================================================================= */}
-      {/* PÁGINA 9: ORACIÓN UNIVERSAL                                               */}
-      {/* ========================================================================= */}
-      <section className="bg-white p-8 rounded-sm border border-[#D9D1C3] shadow-xs space-y-6">
-        <div className="flex items-center gap-3 border-b border-[#D9D1C3] pb-3">
-          <span className="h-[1px] w-8 bg-[#800020]"></span>
-          <h2 className="uppercase font-sans text-xs tracking-[0.2em] font-bold text-[#800020]">
-            Oración Universal
-          </h2>
+      {/* ====================================================================
+          II. RENOVACIÓN DE COMPROMISOS BAUTISMALES Y ORACIÓN DE LA JOVEN
+         ==================================================================== */}
+      <section id="xv-compromiso" className="space-y-4 scroll-mt-24">
+        <MissalDivider
+          symbol="❖"
+          label={isEn ? 'II. Renewal of Baptismal Commitment' : 'II. Renovación de Compromisos Bautismales'}
+          vigilia={vigilia}
+        />
+        <p className="rubric">
+          {isEn
+            ? `After the Homily, ${quinceanera} stands before the altar and renews her baptismal commitment:`
+            : `Después de la Homilía, ${quinceanera} se pone de pie ante el altar y renueva sus promesas bautismales:`}
+        </p>
+        <div className="space-y-2 pl-2">
+          <DialogueLine
+            priest={
+              isEn
+                ? `${quinceanera}, do you renounce sin and all that leads away from the love of God, so as to live in the freedom of the children of God?`
+                : `${quinceanera}, ¿renuncias al pecado y a todo lo que te aparte del amor de Dios, para vivir en la libertad de los hijos de Dios?`
+            }
+            response={isEn ? 'I do.' : 'Sí, renuncio.'}
+          />
+          <DialogueLine
+            priest={
+              isEn
+                ? 'Do you believe in God the Father almighty, in Jesus Christ his Son our Savior, and in the Holy Spirit, Lord and giver of life?'
+                : '¿Crees en Dios Padre todopoderoso, en Jesucristo su Hijo nuestro Salvador, y en el Espíritu Santo, Señor y dador de vida?'
+            }
+            response={isEn ? 'I do.' : 'Sí, creo.'}
+          />
         </div>
 
-        <div className="space-y-4 text-[17px] leading-relaxed">
-          <p className="priest-voice">
-            <span className="text-[#800020] font-bold">Sacerdote:</span> Elevemos, hermanos, nuestras oraciones a Dios, nuestro Padre, por el bien de la Iglesia y la salvación de todos diciendo: <strong>Te rogamos, Señor</strong>.
-          </p>
-
-          <div className="space-y-3 pl-4 border-l-2 border-[#D9D1C3]">
-            <div>
-              <p>
-                1. Por la Iglesia en el mundo, para que sea portadora de la paz de Dios y predique al mundo entero la buena noticia del evangelio, roguemos al Señor.
-              </p>
-              <p className="assembly-response font-bold text-[#800020]">R. Te rogamos, Señor.</p>
-            </div>
-
-            <div>
-              <p>
-                2. Para que los jóvenes crezcan siendo fieles a Dios y permanezcan firmes en la esperanza, roguemos al Señor.
-              </p>
-              <p className="assembly-response font-bold text-[#800020]">R. Te rogamos, Señor.</p>
-            </div>
-
-            <div>
-              <p>
-                3. Para que <strong>{quinceanera}</strong> pueda desarrollar todos sus dones, sepa valorar el esfuerzo de sus padres y educadores y corresponda con un gran espíritu de lealtad y sinceridad, roguemos al Señor.
-              </p>
-              <p className="assembly-response font-bold text-[#800020]">R. Te rogamos, Señor.</p>
-            </div>
-
-            <div>
-              <p>
-                4. Para que el Espíritu Santo le conceda inteligencia, entusiasmo y la sabiduría de Dios para hacer decisiones serenas y maduras, roguemos al Señor.
-              </p>
-              <p className="assembly-response font-bold text-[#800020]">R. Te rogamos, Señor.</p>
-            </div>
-
-            <div>
-              <p>
-                5. Por los enfermos y desahuciados, por los aquí presentes para que la sanidad de Jesucristo descienda en cada uno de ellos, roguemos al Señor.
-              </p>
-              <p className="assembly-response font-bold text-[#800020]">R. Te rogamos, Señor.</p>
-            </div>
-          </div>
-
-          <div className="bg-[#F9F7F2] p-5 rounded-sm border border-[#D9D1C3]">
-            <p className="priest-voice text-[17px]">
-              <span className="text-[#800020] font-bold">Sacerdote:</span><br />
-              Que nuestra oración, Dios de bondad, suba a tu presencia y que nuestras peticiones obtengan fruto abundante. Te lo pedimos por Jesucristo, nuestro Señor.
-            </p>
-            <p className="assembly-response pl-4 pt-2 font-bold">
-              <span className="rubric font-sans">R.</span> Amén.
-            </p>
-          </div>
-        </div>
+        <p className="rubric pt-1">
+          {isEn ? `Prayer of Thanksgiving recited by ${quinceanera}:` : `Oración de Acción de Gracias rezada por ${quinceanera}:`}
+        </p>
+        <p className="assembly-response missal-prose pl-3 border-l-2 border-[#B89758]/60">
+          {isEn
+            ? 'Heavenly Father, I thank you for the gift of life, for creating me in your image and likeness, and for calling me to be your daughter in Baptism. Thank you for sending your Son Jesus to save me and your Holy Spirit to guide me. To all that is past, I say: Thank you! To all that is to come, I say: Yes! Strengthen me with your grace to love and serve my family and my community every day of my life. Amen.'
+            : 'Padre celestial, te doy gracias por el don de la vida, por haberme creado a tu imagen y semejanza y por haberme hecho hija tuya en el Bautismo. Gracias por mi familia, mis padres, mis padrinos y todas las personas que me aman. A todo lo vivido hasta hoy te digo: ¡Gracias! A todo lo que vendrá te digo: ¡Sí! Fortaléceme con tu gracia para vivir mi juventud en la fe, la alegría y el servicio a los demás. Amén.'}
+        </p>
       </section>
 
-      {/* ========================================================================= */}
-      {/* PÁGINA 10: ACTO DE CONSAGRACIÓN Y FLORES PARA LA VIRGEN                   */}
-      {/* ========================================================================= */}
-      <section className="bg-white p-8 rounded-sm border-2 border-[#800020] shadow-sm space-y-6">
-        <div className="border-b border-[#D9D1C3] pb-3 text-center">
-          <div className="text-xs font-sans text-[#800020] uppercase tracking-[0.25em] font-bold mb-1">
-            Consagración Mariana
-          </div>
-          <h2 className="font-cinzel text-xl sm:text-2xl font-bold text-[#800020]">
-            Acto de Consagración y Flores para la Virgen
-          </h2>
-        </div>
+      {/* ====================================================================
+          III. BENDICIÓN Y ENTREGA DE SIGNOS RELIGIOSOS
+         ==================================================================== */}
+      <section id="xv-signos" className="space-y-4 scroll-mt-24">
+        <MissalDivider
+          symbol="✠"
+          label={isEn ? 'III. Blessing of Religious Articles' : 'III. Bendición y Entrega de Signos Religiosos'}
+          vigilia={vigilia}
+        />
+        <p className="rubric">
+          {isEn
+            ? `If customary, ${padrinos || 'the parents or sponsors'} present the Bible, Rosary, and Medal or Cross. The Priest blesses them:`
+            : `Según la costumbre, ${padrinos || 'los padres o padrinos'} presentan la Biblia, el Rosario y la Medalla o Cruz. El sacerdote los bendice:`}
+        </p>
+        <DialogueLine
+          priest={
+            isEn
+              ? `Bless, ✠ O Lord, these signs of faith (this Bible, this Rosary, and this Medal/Cross) that ${quinceanera} receives today: may your Word be a lamp for her feet, may the Rosary unite her to the Virgin Mary, and may the Cross of Christ always protect her life. Through Christ our Lord.`
+              : `Bendice, ✠ Señor, estos signos de fe (esta Biblia, este Rosario y esta Medalla/Cruz) que hoy recibe tu hija ${quinceanera}: que tu Palabra sea lámpara para sus pasos, que el Rosario la una siempre a la Virgen María y que la Cruz de Cristo proteja todos los días de su vida. Por Jesucristo, nuestro Señor.`
+          }
+          response={isEn ? 'Amen.' : 'Amén.'}
+        />
 
-        <div className="space-y-4 text-[17px] leading-relaxed">
-          <div className="rubric text-center">
-            La Quinceañera se acerca al altar de la Santísima Virgen María y proclama con devoción:
-          </div>
+        <p className="rubric pt-1">
+          {isEn ? 'Universal Prayer (for the Church, for the young woman, for her parents and youth):' : 'Oración de los Fieles (por la Iglesia, por la joven, por sus padres, padrinos y jóvenes):'}
+        </p>
+        <ol className="list-decimal pl-6 space-y-2 priest-voice text-[17.5px] leading-[1.68]">
+          {(isEn
+            ? [
+                `For ${quinceanera}, celebrating fifteen years of life: that she may walk always in the joy of the Gospel. Let us pray to the Lord.`,
+                'For her parents, godparents, and family: that the Lord may bless their love and unity. Let us pray to the Lord.',
+                'For all young people in our parish and throughout the world: that they may discover Christ as their true friend and hope. Let us pray to the Lord.',
+              ]
+            : [
+                `Por ${quinceanera}, que hoy da gracias por sus quince años: para que camine siempre en la alegría del Evangelio. Roguemos al Señor.`,
+                'Por sus padres, padrinos y toda su familia: para que el Señor bendiga su cariño, salud y unidad. Roguemos al Señor.',
+                'Por todos los jóvenes de nuestra parroquia y del mundo: para que descubran en Cristo un amigo fiel y un camino de esperanza. Roguemos al Señor.',
+              ]
+          ).map((pet, i) => (
+            <li key={i}>
+              <RubricatedText text={pet} /> <span className="rubric not-italic font-semibold ml-1">℟.</span>
+            </li>
+          ))}
+        </ol>
 
-          <div className="bg-[#FDFBF7] p-8 rounded-sm border-l-4 border-[#800020] text-[18px] leading-[1.8] space-y-3 font-serif">
-            <p>
-              Señor, Dios mío,<br />
-              te doy gracias por darme la vida<br />
-              al crearme a tu imagen y semejanza<br />
-              y por llamarme a ser tu hija en el Bautismo.<br />
-              Gracias por enviar a tu Hijo Jesucristo a salvarme<br />
-              y a tu Espíritu Santo para santificarme.<br />
-              Quiero responder que “sí”<br />
-              a todo lo que tú deseas de mí en tu bondad y amor.
-            </p>
-            <p className="pt-2">
-              Con tu gracia me comprometo a servir<br />
-              a mis hermanas y hermanos a lo largo de mi vida.
-            </p>
-            <p className="pt-2 font-bold text-[#800020]">
-              Me consagro a ti, María, Madre de Jesús y Madre nuestra,<br />
-              tú estás muy cerca de él y eres mi modelo de fe,<br />
-              concédeme que continuamente aprenda de ti<br />
-              lo que necesito para ser una mujer cristiana.
-            </p>
-            <p className="pt-2">
-              Ayúdame a escuchar la Palabra de Dios como tú lo hiciste,<br />
-              guardándola en mi corazón y amando a los demás para que,<br />
-              al caminar con Jesús en esta vida,<br />
-              merezca alabarle junto a ti para siempre en el cielo.<br />
-              Amén.
-            </p>
+        {mode === 'fuera_misa' && (
+          <div className="space-y-2 pt-2">
+            <p className="rubric">{isEn ? 'All stand and pray the Lord’s Prayer:' : 'Todos de pie rezan el Padre Nuestro:'}</p>
+            <OurFatherBlock lang={lang} />
           </div>
-
-          <div className="bg-[#F9F7F2] p-5 rounded-sm border border-[#D9D1C3] space-y-2">
-            <p className="rubric">El sacerdote responde:</p>
-            <p className="priest-voice text-[18px] font-bold text-[#800020]">
-              <strong>{quinceanera}</strong>, que este compromiso que hoy has hecho, Dios lo lleve a su feliz término.
-            </p>
-            <p className="assembly-response pl-4">
-              <span className="rubric font-sans">R.</span> Amén.
-            </p>
-          </div>
-        </div>
+        )}
       </section>
 
-      {/* ========================================================================= */}
-      {/* PÁGINA 11: BENDICIÓN FINAL SOLEMNE                                        */}
-      {/* ========================================================================= */}
-      <section className="bg-white p-8 rounded-sm border-2 border-[#800020] shadow-sm space-y-6">
-        <div className="border-b border-[#D9D1C3] pb-3 text-center">
-          <h2 className="font-cinzel text-xl sm:text-2xl font-bold text-[#800020]">
-            Bendición Final
-          </h2>
-        </div>
+      {/* ====================================================================
+          IV. CONSAGRACIÓN Y OFRENDA A LA SANTÍSIMA VIRGEN MARÍA
+         ==================================================================== */}
+      <section id="xv-maria" className="space-y-4 scroll-mt-24">
+        <MissalDivider
+          symbol="❖"
+          label={isEn ? 'IV. Consecration to the Blessed Virgin Mary' : 'IV. Consagración a la Santísima Virgen María'}
+          vigilia={vigilia}
+        />
+        <p className="rubric">
+          {isEn
+            ? `After Communion (or before the final blessing if outside Mass), ${quinceanera} places a bouquet of flowers before the image of the Blessed Virgin Mary and prays:`
+            : `Después de la Comunión (o antes de la bendición final si es fuera de Misa), ${quinceanera} ofrece un ramo de flores ante la imagen de la Santísima Virgen María y reza:`}
+        </p>
+        <p className="assembly-response missal-prose pl-3 border-l-2 border-[#B89758]/60">
+          {isEn
+            ? 'Oh Mary, my Mother, on this day when I give thanks to God for my fifteen years of life, I place my youth, my dreams, and my family into your maternal hands. Teach me to say «yes» to God with a generous and pure heart, just as you did, and guide me always to your Son, Jesus Christ. Amen.'
+            : 'Oh María, Madre mía y Madre nuestra: en este día en que doy gracias a Dios por mis quince años, pongo en tus manos maternales mi juventud, mis sueños y a toda mi familia. Enséñame a decir «sí» a Dios con un corazón limpio y generoso como el tuyo, y llévame siempre de la mano hacia tu Hijo Jesucristo. Amén.'}
+        </p>
+      </section>
 
-        <div className="space-y-4 text-[17px] leading-relaxed">
-          <p className="priest-voice">
-            <span className="text-[#800020] font-bold">Sacerdote:</span> El Señor esté con ustedes.
-          </p>
-          <p className="assembly-response pl-4">
-            <span className="rubric font-sans">R/.</span> Y con tu Espíritu.
-          </p>
-
-          <div className="bg-[#F9F7F2] p-6 rounded-sm border border-[#D9D1C3] space-y-4 text-[18px]">
-            <div>
-              <p className="priest-voice">
-                <span className="text-[#800020] font-bold">Sacerdote:</span><br />
-                Dios amoroso,<br />
-                tú creaste a todos los pueblos de la tierra<br />
-                y nos conoces a cada uno por nombre.<br />
-                Te damos gracias por <strong>{quinceanera}</strong>,<br />
-                que celebra hoy sus quince años.<br />
-                Bendícela con tu amor y amistad<br />
-                para que pueda crecer en sabiduría, conocimiento y gracia,<br />
-                amando siempre a su familia y siendo fiel a sus amigos.<br />
-                Por Jesucristo nuestro Señor.
-              </p>
-              <p className="assembly-response pl-4 font-bold text-[#800020] pt-2">
-                R/. Amén.
-              </p>
-            </div>
-
-            <div className="pt-3 border-t border-[#D9D1C3]">
-              <p className="priest-voice font-bold">
-                Y la Bendición de Dios Padre Todopoderoso + Hijo y Espíritu Santo esté con ustedes y los acompañe siempre.
-              </p>
-              <p className="assembly-response pl-4 font-bold text-[#800020] text-xl">
-                R/. Amén.
-              </p>
-            </div>
-          </div>
-
-          <div className="rubric text-center pt-2">
-            Pueden ir en paz. / Demos gracias a Dios. Sigue la felicitación y fotografías con los padres y padrinos.
-          </div>
+      {/* ====================================================================
+          V. BENDICIÓN SOLEMNE
+         ==================================================================== */}
+      <section id="xv-bendicion" className="space-y-4 scroll-mt-24">
+        <MissalDivider
+          symbol="✠"
+          label={isEn ? 'V. Solemn Blessing' : 'V. Bendición Solemne'}
+          vigilia={vigilia}
+        />
+        <div className="space-y-3 pl-1">
+          {(isEn
+            ? [
+                `May God our Father, who gave ${quinceanera} the gift of life, watch over her with tender love and fill her heart with wisdom and peace.`,
+                'May Christ our Lord walk beside her and her family in every joy and every trial, making her a radiant witness of his Gospel.',
+                'And may the blessing of almighty God, the Father, and the Son, ✠ and the Holy Spirit, come down on you and remain with you for ever.',
+              ]
+            : [
+                `Dios, nuestro Padre, que concedió a ${quinceanera} el don de la vida, la proteja con su amor y llene su corazón de sabiduría y alegría.`,
+                'Cristo, nuestro Señor, camine siempre junto a ella y a su familia en cada etapa de su vida y la haga testigo luminoso de su Evangelio.',
+                'Y la bendición de Dios todopoderoso, Padre, Hijo ✠ y Espíritu Santo, descienda sobre ustedes y permanezca para siempre.',
+              ]
+          ).map((inv, idx) => (
+            <DialogueLine key={idx} priest={inv} response={isEn ? 'Amen.' : 'Amén.'} />
+          ))}
         </div>
       </section>
     </div>
