@@ -33,8 +33,8 @@ import { BautismoRitualView } from './BautismoRitualView';
 import { OrdenRitualView } from './OrdenRitualView';
 import { ReconciliacionRitualView } from './ReconciliacionRitualView';
 import { UncionRitualView } from './UncionRitualView';
+import { ExequiasRitualView } from './ExequiasRitualView';
 import {
-  ExequiasRiteBody,
   UncionParams,
   ReconciliacionParams,
   OrdenParams,
@@ -167,8 +167,8 @@ const SACRAMENTOS_META: RiteMeta[] = [
     labelEn: 'Funerals',
     titleEs: 'Ritual de Exequias Cristianas',
     titleEn: 'Order of Christian Funerals',
-    subtitleEs: 'Ordo Exsequiarum · Esperanza de la Resurrección',
-    subtitleEn: 'Order of Christian Funerals · Hope of Resurrection',
+    subtitleEs: 'Ordo Exsequiarum · CEM México · Cuerpo Presente, Cenizas, Velorio y Panteón',
+    subtitleEn: 'Order of Christian Funerals · Body Present, Ashes, Vigil & Committal',
     color: 'Morado',
     icon: Users,
   },
@@ -977,7 +977,7 @@ export const SacramentosView: React.FC<SacramentosViewProps> = ({
           )}
 
           {activeSacramento === 'exequias' && (
-            <ExequiasRiteBody data={exequiasData} lang={lang} vigilia={isVigiliaMode} />
+            <ExequiasRitualView data={exequiasData} lang={lang} vigilia={isVigiliaMode} />
           )}
 
           {activeSacramento === 'uncion' && (
