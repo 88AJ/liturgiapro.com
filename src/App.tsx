@@ -342,6 +342,7 @@ export function App() {
             <OrdinarioView
               onOpenImpresor={() => setActiveView('impresor')}
               defaultLang={lang}
+              isVigiliaMode={isVigiliaMode}
             />
           )}
 
@@ -357,7 +358,11 @@ export function App() {
           )}
 
           {activeView === 'cancionero' && (
-            <CancioneroView onOpenImpresor={() => setActiveView('impresor')} />
+            <CancioneroView
+              onOpenImpresor={() => setActiveView('impresor')}
+              lang={lang}
+              isVigiliaMode={isVigiliaMode}
+            />
           )}
 
           {activeView === 'boletin' && (

@@ -424,90 +424,64 @@ export const SacramentosView: React.FC<SacramentosViewProps> = ({
 
   return (
     <div className="space-y-6 font-serif">
-      {/* ===================================================================== */}
-      {/* PORTADA MONUMENTAL LUX NOVA (COHERENTE CON MISA Y ORDINARIO)          */}
-      {/* ===================================================================== */}
-      <div
-        className="lux-pointed-arch lux-cathedral-pattern rounded-2xl text-[#FFF9EA] relative no-print"
-        style={{ background: luxTheme.heroBg }}
-      >
-        <div className="pointer-events-none absolute -right-24 -top-24 sm:-right-16 sm:-top-16 w-[280px] h-[280px] opacity-40">
-          <GothicArabicRosette color={currentMeta.color} className="w-full h-full lux-rosette-spin" />
-        </div>
+      {/* Cabecera Editorial Abierta — Mismo estándar limpio que Misa y Ordinario */}
+      <header className="max-w-4xl mx-auto px-1 sm:px-2 space-y-2.5 no-print">
         <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-2.5 sm:inset-3.5 rounded-xl border border-[#E8C36A]/30"
-        />
-
-        <div className="relative z-10 p-5 sm:p-8 space-y-5">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div className="space-y-2">
-              <span className="uppercase font-cinzel text-[10px] tracking-[0.26em] text-[#E8C36A] font-bold block">
-                {isEn ? currentMeta.subtitleEn : currentMeta.subtitleEs}
-              </span>
-              <h1 className="font-cinzel-decorative text-2xl sm:text-4xl font-bold leading-tight text-[#FFF9EA]">
-                {isEn ? currentMeta.titleEn : currentMeta.titleEs}
-              </h1>
-              <p className="text-xs sm:text-sm font-sans text-[#E8D5AE]">
-                {isEn
-                  ? 'Complete Roman Ritual scripts with parish/chapel personalization and clean PDF printing.'
-                  : 'Guiones completos del Ritual Romano con personalización de parroquia, capillas y nombres.'}
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2 font-sans">
-              <button
-                type="button"
-                onClick={() => setShowForm((v) => !v)}
-                className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/20 text-[#FFF6E0] border border-[#E8C36A]/40 transition cursor-pointer"
-              >
-                <Sliders size={13} className="text-[#E8C36A]" />
-                <span>
-                  {showForm
-                    ? isEn
-                      ? 'Hide Names'
-                      : 'Ocultar Datos'
-                    : isEn
-                      ? 'Personalize'
-                      : 'Personalizar'}
-                </span>
-              </button>
-              <button
-                type="button"
-                onClick={() => window.print()}
-                className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-extrabold uppercase tracking-wider bg-[#9E1B1B] hover:bg-[#7E1414] text-[#FFF6E0] border border-[#E8C36A]/60 transition shadow-sm cursor-pointer"
-              >
-                <Printer size={13} className="text-[#F5DFAA]" />
-                <span>{isEn ? 'Print / PDF' : 'Imprimir / PDF'}</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Selector de Rituales (Listones integrados en el Hero) */}
-          <div className="pt-4 border-t border-[#E8C36A]/25 flex flex-wrap items-center gap-1.5 font-sans">
-            {SACRAMENTOS_META.map((s) => {
-              const Icon = s.icon;
-              const isSelected = activeSacramento === s.id;
-              return (
-                <button
-                  key={s.id}
-                  type="button"
-                  onClick={() => setActiveSacramento(s.id)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer border"
-                  style={{
-                    backgroundColor: isSelected ? luxTheme.gold : 'rgba(9, 12, 20, 0.45)',
-                    color: isSelected ? '#1A130D' : '#F6E3B6',
-                    borderColor: isSelected ? luxTheme.goldSoft : 'rgba(232, 195, 106, 0.32)',
-                  }}
-                >
-                  <Icon size={13} />
-                  <span>{isEn ? s.labelEn : s.labelEs}</span>
-                </button>
-              );
-            })}
-          </div>
+          className={`flex flex-wrap items-center justify-between gap-2 text-sm font-serif border-b pb-2 ${
+            isVigiliaMode ? 'border-[#E8C36A]/25 text-[#D6C8AC]' : 'border-[#E0D8CC]/80 text-[#4A4138]'
+          }`}
+        >
+          <span className={`italic ${isVigiliaMode ? 'text-[#F0A4A8]' : 'text-[#9E1B1B]'}`}>
+            {isEn ? currentMeta.subtitleEn : currentMeta.subtitleEs}
+          </span>
+          <button
+            type="button"
+            onClick={() => setShowForm((v) => !v)}
+            className={`inline-flex items-center gap-1.5 text-xs font-serif missal-small-caps font-semibold hover:underline cursor-pointer ${
+              isVigiliaMode ? 'text-[#F2CF7E]' : 'text-[#9E1B1B]'
+            }`}
+          >
+            <Sliders size={13} />
+            <span>
+              {showForm
+                ? isEn
+                  ? 'Hide Details'
+                  : 'Ocultar Datos'
+                : isEn
+                  ? 'Personalize Names & Chapel'
+                  : 'Personalizar Nombres y Capilla'}
+            </span>
+          </button>
         </div>
-      </div>
+
+        {/* Selector limpio de Rituales en versalitas con subrayado carmesí */}
+        <nav
+          aria-label={isEn ? 'Sacraments and Blessings' : 'Sacramentos y Bendicional'}
+          className="flex flex-wrap items-center justify-center gap-x-1.5 sm:gap-x-3 gap-y-1"
+        >
+          {SACRAMENTOS_META.map((s) => {
+            const isSelected = activeSacramento === s.id;
+            return (
+              <button
+                key={s.id}
+                type="button"
+                onClick={() => setActiveSacramento(s.id)}
+                className={`px-2.5 py-1 text-[14px] sm:text-[15px] font-serif missal-small-caps transition cursor-pointer border-b-2 ${
+                  isSelected
+                    ? isVigiliaMode
+                      ? 'border-[#E8C36A] text-[#F5DFAA] font-bold'
+                      : 'border-[#9E1B1B] text-[#9E1B1B] font-bold'
+                    : isVigiliaMode
+                      ? 'border-transparent text-[#C8B99B] hover:text-[#FFF7E2] hover:border-[#E8C36A]/50'
+                      : 'border-transparent text-[#4A4138] hover:text-[#9E1B1B] hover:border-[#B89758]/60'
+                }`}
+              >
+                {isEn ? s.labelEn : s.labelEs}
+              </button>
+            );
+          })}
+        </nav>
+      </header>
 
       {/* ===================================================================== */}
       {/* PANEL DE PERSONALIZACIÓN (CON ACCESO RÁPIDO A TODAS LAS CAPILLAS)     */}
