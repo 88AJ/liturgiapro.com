@@ -5,8 +5,8 @@
     "tiempo_liturgico": "Adviento",
     "color": "Morado",
     "grado": "Feria",
-    "titulo_celebracion": "Feria de Adviento",
-    "celebracion": "Feria de Adviento",
+    "titulo_celebracion": "FERIA",
+    "celebracion": "FERIA",
     "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
     "antifona_entrada": "Vendrá el Señor, mi Dios, y con él todos sus santos; y brillará en aquel día una gran luz. (Cfr Zac 14, 5. 7)",
     "gloria": false,
@@ -46,8 +46,8 @@
     "tiempo_liturgico": "Adviento",
     "color": "Morado",
     "grado": "Feria",
-    "titulo_celebracion": "Feria de Adviento",
-    "celebracion": "Feria de Adviento",
+    "titulo_celebracion": "FERIA",
+    "celebracion": "FERIA",
     "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
     "antifona_entrada": "Ven, Señor, y no tardes; ilumina lo que esconden las tinieblas y manifiéstate a todas las naciones. (Cfr. Hab 2, 3; 1 Cor 4, 5)",
     "gloria": false,
@@ -86,8 +86,8 @@
     "tiempo_liturgico": "Tiempo Ordinario",
     "color": "Blanco",
     "grado": "Memoria Obligatoria",
-    "titulo_celebracion": "Memoria de San Francisco Javier, Presbítero",
-    "celebracion": "Memoria de San Francisco Javier, Presbítero",
+    "titulo_celebracion": "Memoria: SAN FRANCISCO JAVIER, Presbítero",
+    "celebracion": "Memoria: SAN FRANCISCO JAVIER, Presbítero",
     "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
     "antifona_entrada": "Te alabaré entre las naciones, Señor, y anunciaré tu nombre a mis hermanos. (Sal 17, 50; 21, 23)",
     "gloria": false,
@@ -129,8 +129,8 @@
     "tiempo_liturgico": "Adviento",
     "color": "Morado",
     "grado": "Feria",
-    "titulo_celebracion": "Feria de Adviento o San Juan Damasceno, Presbítero y Doctor de la Iglesia",
-    "celebracion": "Feria de Adviento o San Juan Damasceno, Presbítero y Doctor de la Iglesia",
+    "titulo_celebracion": "FERIA o SAN JUAN DAMASCENO Presbítero y Doctor de la Iglesia",
+    "celebracion": "FERIA o SAN JUAN DAMASCENO Presbítero y Doctor de la Iglesia",
     "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
     "antifona_entrada": "Que tus sacerdotes, Señor, se revistan de justicia, y tus fieles se llenen de júbilo. (Cfr. Sal 131, 9)",
     "gloria": false,
@@ -170,8 +170,8 @@
     "tiempo_liturgico": "Adviento",
     "color": "Morado",
     "grado": "Feria",
-    "titulo_celebracion": "Feria de Adviento",
-    "celebracion": "Feria de Adviento",
+    "titulo_celebracion": "FERIA",
+    "celebracion": "FERIA",
     "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
     "antifona_entrada": "Tú que habitas en lo alto, Señor, muéstranos tu rostro y nos salvaremos. (Cfr. Sal 79, 4. 2)",
     "gloria": false,
@@ -211,8 +211,8 @@
     "tiempo_liturgico": "Adviento",
     "color": "Morado",
     "grado": "Domingo",
-    "titulo_celebracion": "II Domingo de Adviento",
-    "celebracion": "II Domingo de Adviento",
+    "titulo_celebracion": "II DOMINGO DE ADVIENTO",
+    "celebracion": "II DOMINGO DE ADVIENTO",
     "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
     "antifona_entrada": "Pueblo de Sión, mira que el Señor va a venir para salvar a todas las naciones y dejará oír la majestad de su voz para alegría de tu corazón. (Cfr. Is 30, 19. 30)",
     "gloria": false,
@@ -234,7 +234,7 @@
       },
       "evangelio": {
         "titulo": "Enderecen los senderos del Señor.",
-        "cita": "Del santo Evangelio según san Marcos 1, 1-8",
+        "cita": "Del Santo Evangelio según san Marcos",
         "texto": "Este es el principio del Evangelio de Jesucristo, Hijo de Dios. En el libro del profeta Isaías está escrito:\n\nHe aquí que yo envío a mi mensajero delante de ti, a preparar tu camino. Voz del que clama en el desierto: “Preparen el camino del Señor, enderecen sus senderos”.\n\nEn cumplimiento de esto, apareció en el desierto Juan el Bautista predicando un bautismo de conversión, para el perdón de los pecados. A él acudían de toda la comarca de Judea y muchos habitantes de Jerusalén; reconocían sus pecados y él los bautizaba en el Jordán.\n\nJuan usaba un vestido de pelo de camello, ceñido con un cinturón de cuero y se alimentaba de saltamontes y miel silvestre. Proclamaba: “Ya viene detrás de mí uno que es más poderoso que yo, uno ante quien no merezco ni siquiera inclinarme para desatarle la correa de sus sandalias. Yo los he bautizado a ustedes con agua, pero él los bautizará con el Espíritu Santo”."
       },
       "segunda_lectura": {
@@ -247,10 +247,6 @@
     "oracion_ofrendas": "Que te sean agradables, Señor, nuestras humildes súplicas y ofrendas, y puesto que no tenemos merecimientos en qué apoyarnos, socórranos el poderoso auxilio de tu benevolencia. Por Jesucristo, nuestro Señor.",
     "antifona_comunion": "Levántate, Jerusalén, sube a lo alto, para que contemples la alegría que te viene de Dios. (Bar 5, 5; 4, 36)",
     "oracion_comunion": "Saciados por el alimento que nutre nuestro espíritu, te rogamos, Señor, que, por nuestra participación en estos misterios, nos enseñes a valorar sabiamente las cosas de la tierra y a poner nuestro corazón en las del cielo. Por Jesucristo, nuestro Señor.",
-    "prefacio": {
-      "titulo": "Prefacio de Adviento I o III, pp. 484 o 486 [485 o 487]",
-      "texto": "Se emplea el Prefacio de Adviento I o III, pp. 484 o 486 [485 o 487] del Misal Romano."
-    },
     "oracion_fieles": [
       "Para que la Iglesia viva alegre, sin inquietarse por nada, y, –llena de esperanza– crea que el Señor está cerca de ella, roguemos al Señor.",
       "Para que nuestro tiempo –con la ayuda de Dios– goce de seguridad, de alegría y de paz, roguemos al Señor.",
@@ -264,8 +260,8 @@
     "tiempo_liturgico": "Tiempo Ordinario",
     "color": "Blanco",
     "grado": "Memoria Obligatoria",
-    "titulo_celebracion": "Memoria de San Ambrosio, Obispo y Doctor de la Iglesia",
-    "celebracion": "Memoria de San Ambrosio, Obispo y Doctor de la Iglesia",
+    "titulo_celebracion": "Memoria: SAN AMBROSIO, Obispo y Doctor de la Iglesia",
+    "celebracion": "Memoria: SAN AMBROSIO, Obispo y Doctor de la Iglesia",
     "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
     "antifona_entrada": "En medio de la Iglesia abrió su boca, y el Señor lo llenó del espíritu de sabiduría e inteligencia, y lo revistió de gloria. (Cfr. Sir 15, 5)",
     "gloria": false,
@@ -305,8 +301,8 @@
     "tiempo_liturgico": "Tiempo Ordinario",
     "color": "Blanco",
     "grado": "Solemnidad",
-    "titulo_celebracion": "Solemnidad de la Inmaculada Concepción de la Santísima Virgen María",
-    "celebracion": "Solemnidad de la Inmaculada Concepción de la Santísima Virgen María",
+    "titulo_celebracion": "Solemnidad: INMACULADA CONCEPCIÓN DE LA SANTÍSIMA VIRGEN MARÍA",
+    "celebracion": "Solemnidad: INMACULADA CONCEPCIÓN DE LA SANTÍSIMA VIRGEN MARÍA",
     "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
     "antifona_entrada": "Me alegro en el Señor con toda el alma y me lleno de júbilo en mi Dios, porque me revistió con vestiduras de salvación y me cubrió con un manto de justicia, como la novia que se adorna con sus joyas. (Is 61, 10)",
     "gloria": true,
@@ -338,12 +334,12 @@
       }
     },
     "credo": true,
-    "oracion_ofrendas": "Recibe favorablemente, Señor, la ofrenda que te presentamos en la solemnidad de la Inmaculada Concepción de la santísima Virgen María, y concédenos que, así como profesamos que tu gracia la preservó de toda mancha de pecado, así también nosotros, por su intercesión, quedemos libres de toda culpa. Por Jesucristo, nuestro Señor. El misterio de María y la Iglesia.",
+    "oracion_ofrendas": "Recibe favorablemente, Señor, la ofrenda que te presentamos en la solemnidad de la Inmaculada Concepción de la santísima Virgen María, y concédenos que, así como profesamos que tu gracia la preservó de toda mancha de pecado, así también nosotros, por su intercesión, quedemos libres de toda culpa. Por Jesucristo, nuestro Señor.",
     "antifona_comunion": "Grandes cosas se cantan de ti, María, porque de ti ha nacido el sol de justicia, Cristo nuestro Dios.",
     "oracion_comunion": "Que el sacramento que acabamos de recibir, Señor Dios nuestro, repare en nosotros las consecuencias de aquella culpa de la cual preservaste singularmente a la Virgen María en su Inmaculada Concepción. Por Jesucristo, nuestro Señor.",
     "prefacio": {
-      "titulo": "PREFACIO:",
-      "texto": "En verdad es justo y necesario, es nuestro deber y salvación darte gracias siempre y en todo lugar, Señor, Padre santo, Dios todopoderoso y eterno. Porque preservaste a la santísima Virgen María de toda mancha de pecado original, para preparar en ella, enriquecida con la plenitud de tu gracia, una digna Madre para tu Hijo y significar el nacimiento de su Esposa, la Iglesia, toda hermosa y sin mancha ni arruga. Pues purísima debía ser la Virgen que diera a luz a tu Hijo, el Cordero inocente que quita el pecado del mundo, y así a ella misma, para bien de todos, la preparabas como abogada para tu pueblo, modelo de gracia y de santidad. Por eso, unidos a los coros angélicos, te alabamos, proclamando con alegría: Santo, Santo, Santo…"
+      "titulo": "Prefacio propio",
+      "texto": "El misterio de María y la Iglesia.\n\nEn verdad es justo y necesario, es nuestro deber y salvación darte gracias siempre y en todo lugar, Señor, Padre santo, Dios todopoderoso y eterno.\n\nPorque preservaste a la santísima Virgen María de toda mancha de pecado original, para preparar en ella, enriquecida con la plenitud de tu gracia, una digna Madre para tu Hijo y significar el nacimiento de su Esposa, la Iglesia, toda hermosa y sin mancha ni arruga.\n\nPues purísima debía ser la Virgen que diera a luz a tu Hijo, el Cordero inocente que quita el pecado del mundo, y así a ella misma, para bien de todos, la preparabas como abogada para tu pueblo, modelo de gracia y de santidad.\n\nPor eso, unidos a los coros angélicos, te alabamos, proclamando con alegría: Santo, Santo, Santo…"
     },
     "reflexion_homiletica": [
       "• Hoy celebramos una de las fiestas de la santísima Virgen más bellas y populares: la «Inmaculada Concepción». María no sólo no cometió pecado alguno, sino que fue preservada incluso de la herencia común del género humano que es la culpa original, por la misión a la que Dios la destinó desde siempre: ser la Madre del Redentor. Todo esto está contenido en esta verdad de fe… El fundamento bíblico de este dogma se encuentra en las palabras que el ángel dirigió a la joven de Nazaret: «Alégrate, llena de gracia, el Señor está contigo» (Lc 1, 28). “Llena de gracia” –en el original griego kejaritoméne– es el nombre más hermoso de María, un nombre que le dio Dios mismo para indicar que desde siempre y para siempre es la amada, la elegida, la escogida para acoger el don más precioso, Jesús, “el amor encarnado de Dios” (DC 12). Así llegó a ser la Madre de Dios, imagen y modelo de la Iglesia, elegida entre los pueblos para recibir la bendición del Señor y difundirla a toda la familia humana. • Esta “bendición” es Jesucristo. Él es la fuente de la «gracia», de la que María quedó llena desde el primer instante de su existencia. Acogió con fe a Jesús y con amor lo donó al mundo. Esta es también nuestra vocación y nuestra misión, la vocación y la misión de la Iglesia: acoger a Cristo en nuestra vida y donarlo al mundo «para que el mundo se salve por él» (Jn 3, 17)… La fiesta de la Inmaculada ilumina como un faro el período de Adviento, que es un tiempo de vigilante y confiada espera del Salvador. Mientras salimos al encuentro de Dios que viene, miramos a María que “brilla como signo de esperanza segura y de consuelo para el pueblo de Dios en camino” (LG 68). [Sintetizado de: BXVI, Ángelus, 8-XII-2006]."
@@ -356,8 +352,8 @@
     "tiempo_liturgico": "Tiempo Ordinario",
     "color": "Blanco",
     "grado": "Memoria Obligatoria",
-    "titulo_celebracion": "Memoria de San Juan Diego Cuauhtlatoatzin",
-    "celebracion": "Memoria de San Juan Diego Cuauhtlatoatzin",
+    "titulo_celebracion": "Memoria: SAN JUAN DIEGO",
+    "celebracion": "Memoria: SAN JUAN DIEGO",
     "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
     "antifona_entrada": "Qué hermoso es ver correr sobre los montes al mensajero que anuncia la paz, que trae buenas noticias, que anuncia la salvación. (Is 52, 7)",
     "gloria": false,
@@ -398,8 +394,8 @@
     "tiempo_liturgico": "Tiempo Ordinario",
     "color": "Blanco",
     "grado": "Memoria Libre",
-    "titulo_celebracion": "Memoria de la Bienaventurada Virgen María de Loreto",
-    "celebracion": "Memoria de la Bienaventurada Virgen María de Loreto",
+    "titulo_celebracion": "Memoria: BIENAVENTURADA VIRGEN MARÍA DE LORETO",
+    "celebracion": "Memoria: BIENAVENTURADA VIRGEN MARÍA DE LORETO",
     "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
     "antifona_entrada": "Dejen, cielos, caer su rocío y que las nubes lluevan al justo; que la tierra se abra y haga germinar al Salvador. (Cfr. Is 45, 8)",
     "gloria": false,
@@ -440,8 +436,8 @@
     "tiempo_liturgico": "Adviento",
     "color": "Morado",
     "grado": "Feria",
-    "titulo_celebracion": "Feria de Adviento o San Dámaso I, Papa",
-    "celebracion": "Feria de Adviento o San Dámaso I, Papa",
+    "titulo_celebracion": "FERIA o SAN DÁMASO I, Papa",
+    "celebracion": "FERIA o SAN DÁMASO I, Papa",
     "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
     "antifona_entrada": "El Señor lo eligió sumo sacerdote, le abrió sus tesoros y derramó sobre él toda clase de bendiciones.",
     "gloria": false,
@@ -481,8 +477,8 @@
     "tiempo_liturgico": "Tiempo Ordinario",
     "color": "Blanco",
     "grado": "Solemnidad",
-    "titulo_celebracion": "Solemnidad de Nuestra Señora de Guadalupe, Patrona de América",
-    "celebracion": "Solemnidad de Nuestra Señora de Guadalupe, Patrona de América",
+    "titulo_celebracion": "Solemnidad: NUESTRA SEÑORA DE GUADALUPE, PATRONA DE AMÉRICA",
+    "celebracion": "Solemnidad: NUESTRA SEÑORA DE GUADALUPE, PATRONA DE AMÉRICA",
     "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
     "antifona_entrada": "Una gran señal apareció en el cielo: una mujer vestida de sol, con la luna bajo sus pies y una corona de doce estrellas sobre su cabeza. (Cfr. Apoc 12, 1)",
     "gloria": true,
@@ -514,20 +510,20 @@
       }
     },
     "credo": true,
-    "oracion_ofrendas": "Acepta, Señor, los dones que te presentamos en esta solemnidad de nuestra Señora de Guadalupe, y haz que este sacrificio nos dé fuerza para cumplir tus mandamientos, como verdaderos hijos de la Virgen María. Por Jesucristo, nuestro Señor. La Virgen María, signo materno del amor de Dios.",
+    "oracion_ofrendas": "Acepta, Señor, los dones que te presentamos en esta solemnidad de nuestra Señora de Guadalupe, y haz que este sacrificio nos dé fuerza para cumplir tus mandamientos, como verdaderos hijos de la Virgen María. Por Jesucristo, nuestro Señor.",
     "antifona_comunion": "No ha hecho nada semejante con ningún otro pueblo; a ninguno le ha manifestado tan claramente su amor. (Cfr. Sal 147, 20)",
     "oracion_comunion": "Que el Cuerpo y la Sangre de tu Hijo, que hemos recibido en este sacramento nos ayuden, Señor, por intercesión de nuestra santísima Madre de Guadalupe, a reconocernos y a amarnos todos como verdaderos hermanos. Por Jesucristo, nuestro Señor.",
     "prefacio": {
-      "titulo": "PREFACIO:",
-      "texto": "En verdad es justo y necesario, es nuestro deber y salvación darte gracias siempre y en todo lugar, Señor, Padre santo, Dios todopoderoso y eterno, por Cristo, Señor nuestro. Porque en tu inmensa bondad has querido que la Madre de tu Hijo, bajo el título de Guadalupe, fuera especial Madre nuestra, refugio y Señora, presencia viva en la historia de este pueblo tuyo. Ella, mensajera de tu verdad y signo materno de tu amor, nos brindó compasión, auxilio y defensa, y hoy nos invita a reconciliarnos contigo y entre nosotros, y a proclamar el Evangelio de tu Hijo, para hacer que florezcan en nuestras tierras la fraternidad y la paz. Por eso, con todos los ángeles y los santos, te alabamos, proclamando sin cesar: Santo, Santo, Santo…"
+      "titulo": "Prefacio propio",
+      "texto": "La Virgen María, signo materno del amor de Dios.\n\nEn verdad es justo y necesario, es nuestro deber y salvación darte gracias siempre y en todo lugar, Señor, Padre santo, Dios todopoderoso y eterno, por Cristo, Señor nuestro.\n\nPorque en tu inmensa bondad has querido que la Madre de tu Hijo, bajo el título de Guadalupe, fuera especial Madre nuestra, refugio y Señora, presencia viva en la historia de este pueblo tuyo.\n\nElla, mensajera de tu verdad y signo materno de tu amor, nos brindó compasión, auxilio y defensa, y hoy nos invita a reconciliarnos contigo y entre nosotros, y a proclamar el Evangelio de tu Hijo, para hacer que florezcan en nuestras tierras la fraternidad y la paz.\n\nPor eso, con todos los ángeles y los santos, te alabamos, proclamando sin cesar: Santo, Santo, Santo…"
     },
-    "monicion_entrada": "Era el mes de diciembre de 1531, diez años solamente después de conquistada Tenochtitlan por los españoles, cuando la santísima Virgen se apareció al indígena Juan Diego en el cerro del Tepeyac. Lo nombró su embajador ante el obispo, fray Juan de Zumárraga, para que le construyeran un templo. La prueba de que las palabras de Juan Diego eran ciertas fueron las rosas que llevó en su tilma y la preciosa imagen que apareció dibujada en ella. La santísima Virgen es nuestra Madre. Toda la historia de Juan Diego y de las apariciones de la Virgen están fundadas en una constante y sólida tradición.",
     "oracion_fieles": [
       "Oremos por la santa Iglesia de Dios, para que la gracia de este santo tiempo de Adviento la haga crecer más en la fe, reavive su esperanza por la próxima venida del Salvador y la lleve a irradiar un amor misericordioso a todos los hombres. Roguemos al Señor.",
       "Oremos por los responsables de la vida política, económica, social y cultural, para que sean respetuosos de la vida, de la libertad y de la dignidad de toda persona humana. Roguemos al Señor.",
       "Oremos por todos los que sufren –especialmente por los enfermos, los ancianos, los desocupados, los emigrantes, los refugiados, los que viven en pobreza y marginación o son víctimas de la violencia y de la droga– para que sean oportunamente sostenidos por nuestra cristiana solidaridad. Roguemos al Señor.",
       "Oremos por los que estamos reunidos para honrar a nuestra Señora en su advocación de Guadalupe, para que –por su intercesión– lleguemos a ser auténticos discípulos-misioneros y testigos creíbles del Señor Resucitado. Roguemos al Señor."
-    ]
+    ],
+    "monicion_entrada": "Era el mes de diciembre de 1531, diez años solamente después de conquistada Tenochtitlan por los españoles, cuando la santísima Virgen se apareció al indígena Juan Diego en el cerro del Tepeyac. Lo nombró su embajador ante el obispo, fray Juan de Zumárraga, para que le construyeran un templo. La prueba de que las palabras de Juan Diego eran ciertas fueron las rosas que llevó en su tilma y la preciosa imagen que apareció dibujada en ella. La santísima Virgen es nuestra Madre. Toda la historia de Juan Diego y de las apariciones de la Virgen están fundadas en una constante y sólida tradición."
   },
   "2026-12-13": {
     "fecha": "2026-12-13",
@@ -535,8 +531,8 @@
     "tiempo_liturgico": "Adviento",
     "color": "Rosa",
     "grado": "Domingo",
-    "titulo_celebracion": "III Domingo de Adviento «Gaudete»",
-    "celebracion": "III Domingo de Adviento «Gaudete»",
+    "titulo_celebracion": "III DOMINGO DE ADVIENTO o «GAUDETE»",
+    "celebracion": "III DOMINGO DE ADVIENTO o «GAUDETE»",
     "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
     "antifona_entrada": "Estén siempre alegres en el Señor, les repito, estén alegres. El Señor está cerca. (Flp 4, 4.5)",
     "gloria": false,
@@ -572,8 +568,8 @@
     "antifona_comunion": "Digan a los cobardes: “¡Ánimo, no teman!; miren a su Dios: viene en persona a salvarlos”. (Is 35, 4)",
     "oracion_comunion": "Imploramos, Señor, tu misericordia, para que estos divinos auxilios nos preparen, purificados de nuestros pecados, para celebrar las fiestas venideras. Por Jesucristo, nuestro Señor.",
     "prefacio": {
-      "titulo": "Prefacio I o III de Adviento, pp. 484 o 486 [485 o 487], o bien: II o IV de Adviento, pp. 485 o 487 [486 o 488]",
-      "texto": "Se emplea el Prefacio I o III de Adviento, pp. 484 o 486 [485 o 487], o bien: II o IV de Adviento, pp. 485 o 487 [486 o 488] del Misal Romano."
+      "titulo": "Prefacio propio",
+      "texto": "II o IV de Adviento, pp. 485 o 487 [486 o 488]."
     },
     "oracion_fieles": [
       "Para que Dios visite a la santa Iglesia con su venida y la gobierne con su continua asistencia, roguemos al Señor.",
@@ -588,8 +584,8 @@
     "tiempo_liturgico": "Tiempo Ordinario",
     "color": "Blanco",
     "grado": "Memoria Obligatoria",
-    "titulo_celebracion": "Memoria de San Juan de la Cruz, Presbítero y Doctor de la Iglesia",
-    "celebracion": "Memoria de San Juan de la Cruz, Presbítero y Doctor de la Iglesia",
+    "titulo_celebracion": "Memoria: SAN JUAN DE LA CRUZ, Presbítero y Doctor de la Iglesia",
+    "celebracion": "Memoria: SAN JUAN DE LA CRUZ, Presbítero y Doctor de la Iglesia",
     "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
     "antifona_entrada": "No permita Dios que yo me gloríe en algo que no sea la cruz de nuestro Señor Jesucristo, por la cual el mundo está crucificado para mí y yo para el mundo. (Gal 6, 14)",
     "gloria": false,
@@ -630,8 +626,8 @@
     "tiempo_liturgico": "Adviento",
     "color": "Morado",
     "grado": "Feria",
-    "titulo_celebracion": "Feria de Adviento",
-    "celebracion": "Feria de Adviento",
+    "titulo_celebracion": "FERIA",
+    "celebracion": "FERIA",
     "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
     "antifona_entrada": "Vendrá el Señor, mi Dios, y con él, todos sus santos; y brillará en aquel día una gran luz. (Cfr. Zac 14, 5. 7)",
     "gloria": false,
@@ -670,8 +666,8 @@
     "tiempo_liturgico": "Adviento",
     "color": "Morado",
     "grado": "Feria",
-    "titulo_celebracion": "Feria de Adviento",
-    "celebracion": "Feria de Adviento",
+    "titulo_celebracion": "FERIA",
+    "celebracion": "FERIA",
     "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
     "antifona_entrada": "Ven, Señor, y no tardes; ilumina lo que esconden las tinieblas y manifiéstate a todas las naciones. (Cfr. Hab 2, 3; 1 Cor 4, 5)",
     "gloria": false,
@@ -711,8 +707,8 @@
     "tiempo_liturgico": "Adviento",
     "color": "Morado",
     "grado": "Feria",
-    "titulo_celebracion": "Feria Mayor de Adviento («O Sapientia»)",
-    "celebracion": "Feria Mayor de Adviento («O Sapientia»)",
+    "titulo_celebracion": "FERIA MAYOR DE ADVIENTO, “O Sapientia” * “Oh Sabiduría”",
+    "celebracion": "FERIA MAYOR DE ADVIENTO, “O Sapientia” * “Oh Sabiduría”",
     "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
     "antifona_entrada": "Alégrense los cielos y regocíjese la tierra, porque vendrá el Señor y tendrá compasión de sus pobres. (Cfr. Is 49, 13)",
     "gloria": false,
@@ -751,8 +747,8 @@
     "tiempo_liturgico": "Adviento",
     "color": "Morado",
     "grado": "Feria",
-    "titulo_celebracion": "Feria Mayor de Adviento («O Adonai»)",
-    "celebracion": "Feria Mayor de Adviento («O Adonai»)",
+    "titulo_celebracion": "FERIA MAYOR DE ADVIENTO, “O Adonai” * “Oh, Señor Poderoso”",
+    "celebracion": "FERIA MAYOR DE ADVIENTO, “O Adonai” * “Oh, Señor Poderoso”",
     "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
     "antifona_entrada": "Vendrá Cristo, nuestro Rey, el Cordero cuya venida fue anunciada por Juan.",
     "gloria": false,
@@ -791,8 +787,8 @@
     "tiempo_liturgico": "Adviento",
     "color": "Morado",
     "grado": "Feria",
-    "titulo_celebracion": "Feria Mayor de Adviento («O Radix Jesse»)",
-    "celebracion": "Feria Mayor de Adviento («O Radix Jesse»)",
+    "titulo_celebracion": "FERIA MAYOR DE ADVIENTO, “O Radix Jesse” “Oh, Raíz de Jesé”. un signo para los pueblos, ante quien los reyes enmudecen y cuyo auxilio imploran las naciones, ven a librarnos, no tardes más!",
+    "celebracion": "FERIA MAYOR DE ADVIENTO, “O Radix Jesse” “Oh, Raíz de Jesé”. un signo para los pueblos, ante quien los reyes enmudecen y cuyo auxilio imploran las naciones, ven a librarnos, no tardes más!",
     "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
     "antifona_entrada": "El que ha de venir, vendrá sin tardanza, y ya no tendremos nada que temer, porque él es nuestro Salvador. (Cfr. Heb 10, 37)",
     "gloria": false,
@@ -831,8 +827,8 @@
     "tiempo_liturgico": "Adviento",
     "color": "Morado",
     "grado": "Domingo",
-    "titulo_celebracion": "IV Domingo de Adviento («O Clavis David»)",
-    "celebracion": "IV Domingo de Adviento («O Clavis David»)",
+    "titulo_celebracion": "FERIA MAYOR DE ADVIENTO, “O Clavis David” * “Oh Llave de David”. IV DOMINGO DE ADVIENTO",
+    "celebracion": "FERIA MAYOR DE ADVIENTO, “O Clavis David” * “Oh Llave de David”. IV DOMINGO DE ADVIENTO",
     "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
     "antifona_entrada": "Cielos, destilen el rocío; nubes, lluevan la salvación; que la tierra se abra, y germine el Salvador. (Is 45, 8)",
     "gloria": false,
@@ -867,17 +863,13 @@
     "oracion_ofrendas": "Que santifique, Señor, estos dones, colocados en tu altar, el mismo Espíritu Santo que fecundó con su poder el seno de la bienaventurada Virgen María. Por Jesucristo, nuestro Señor.",
     "antifona_comunion": "Miren: la Virgen concebirá y dará a luz un hijo, a quien le pondrá el nombre de Emmanuel. (Is 7, 14)",
     "oracion_comunion": "Habiendo recibido esta prenda de redención eterna, te rogamos, Dios todopoderoso, que, cuanto más se acerca el día de la festividad que nos trae la salvación, con tanto mayor fervor nos apresuremos a celebrar dignamente el misterio del nacimiento de tu Hijo. Él, que vive y reina por los siglos de los siglos.",
-    "prefacio": {
-      "titulo": "Prefacio II o IV de Adviento, pp. 485 o 487 [486 o 488]",
-      "texto": "Se emplea el Prefacio II o IV de Adviento, pp. 485 o 487 [486 o 488] del Misal Romano."
-    },
-    "monicion_entrada": "que abres y nadie puede cerrar, cierras y nadie puede abrir, ven y libra a los cautivos que viven en tinieblas y en sombras de muerte!",
     "oracion_fieles": [
       "Para que todos los fieles se dispongan a recibir a Cristo como lo recibió María y como ella conserven sus palabras en el corazón, roguemos al Señor.",
       "Para que aquellos hermanos que han abandonado las prácticas cristianas –pero que acudirán, sin embargo, a la iglesia en las próximas fiestas de Navidad– descubran la buena noticia del Evangelio, no como rayo fugaz, sino como luz permanente que ilumina y alegra toda su vida, roguemos al Señor.",
       "Para que las fiestas del nacimiento del Señor alejen las tinieblas de quienes viven sumergidos en dudas e incertidumbres y colmen los deseos de quienes se sienten descorazonados y tristes, roguemos al Señor.",
       "Para que el nacimiento de Cristo nos ayude a renunciar a los deseos mundanos y a vivir sobria y honradamente, esperando la aparición definitiva del Señor, roguemos al Señor."
-    ]
+    ],
+    "monicion_entrada": "que abres y nadie puede cerrar, cierras y nadie puede abrir, ven y libra a los cautivos que viven en tinieblas y en sombras de muerte!"
   },
   "2026-12-21": {
     "fecha": "2026-12-21",
@@ -885,17 +877,17 @@
     "tiempo_liturgico": "Adviento",
     "color": "Morado",
     "grado": "Feria",
-    "titulo_celebracion": "Feria Mayor de Adviento («O Oriens»)",
-    "celebracion": "Feria Mayor de Adviento («O Oriens»)",
+    "titulo_celebracion": "FERIA MAYOR DE ADVIENTO, “O Oriens” * “Oh Sol”, o Conmemoración de SAN PEDRO CANISIO, Presbítero y Doctor de la Iglesia",
+    "celebracion": "FERIA MAYOR DE ADVIENTO, “O Oriens” * “Oh Sol”, o Conmemoración de SAN PEDRO CANISIO, Presbítero y Doctor de la Iglesia",
     "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
     "antifona_entrada": "Pronto llegará el Señor que domina los pueblos, y será llamado Emmanuel, es decir, Dios-con-nosotros. (Cfr. Is 7, 14; 8, 10)",
     "gloria": false,
     "oracion_colecta": "Dios nuestro, que para defender la fe católica colmaste de fortaleza y sabiduría a san Pedro Canisio, presbítero, por su intercesión concede, a quienes buscan la verdad, la alegría de encontrarte, y a tu pueblo fiel la perseverancia en la confesión de tu nombre. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios por los siglos de los siglos.",
     "liturgia_palabra": {
       "primera_lectura": {
-        "titulo": "Aquí viene mi amado saltando por los montes.",
-        "cita": "Del libro del Cantar de los Cantares 2, 8-14",
-        "texto": "Aquí viene mi amado saltando por los montes, retozando por las colinas. Mi amado es como una gacela, es como un venadito, que se detiene detrás de nuestra tapia, espía por las ventanas y mira a través del enrejado.\n\nMi amado me habla así: “Levántate, amada mía, hermosa mía, y ven. Mira que el invierno ya pasó; han terminado las lluvias y se han ido.\n\nLas flores brotan ya sobre la tierra; ha llegado la estación de los cantos; el arrullo de las tórtolas se escucha en el campo; ya apuntan los frutos en la higuera y las viñas en flor exhalan su fragancia.\n\nLevántate, amada mía, hermosa mía, y ven. Paloma mía, que anidas en las hendiduras de las rocas, en las grietas de las peñas escarpadas, déjame ver tu rostro y hazme oír tu voz, porque tu voz es dulce y tu rostro encantador”."
+        "titulo": "En años pares",
+        "cita": "Primera Lectura",
+        "texto": "[Aquí viene mi amado saltando por los montes.]\n\nDel libro del Cantar de los Cantares\n\n2, 8-14\n\nAquí viene mi amado saltando por los montes, retozando por las colinas. Mi amado es como una gacela, es como un venadito, que se detiene detrás de nuestra tapia, espía por las ventanas y mira a través del enrejado.\n\nMi amado me habla así: “Levántate, amada mía, hermosa mía, y ven. Mira que el invierno ya pasó; han terminado las lluvias y se han ido.\n\nLas flores brotan ya sobre la tierra; ha llegado la estación de los cantos; el arrullo de las tórtolas se escucha en el campo; ya apuntan los frutos en la higuera y las viñas en flor exhalan su fragancia.\n\nLevántate, amada mía, hermosa mía, y ven. Paloma mía, que anidas en las hendiduras de las rocas, en las grietas de las peñas escarpadas, déjame ver tu rostro y hazme oír tu voz, porque tu voz es dulce y tu rostro encantador”."
       },
       "salmo_responsorial": {
         "cita": "Salmo 32",
@@ -926,8 +918,8 @@
     "tiempo_liturgico": "Adviento",
     "color": "Morado",
     "grado": "Feria",
-    "titulo_celebracion": "Feria Mayor de Adviento («O Rex Gentium»)",
-    "celebracion": "Feria Mayor de Adviento («O Rex Gentium»)",
+    "titulo_celebracion": "FERIA MAYOR DE ADVIENTO, “O Rex gentium” * “Oh Rey de las naciones”",
+    "celebracion": "FERIA MAYOR DE ADVIENTO, “O Rex gentium” * “Oh Rey de las naciones”",
     "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
     "antifona_entrada": "¡Puertas, ábranse de par en par; agrándense portones eternos, porque va a entrar el rey de la gloria! (Sal 23, 7)",
     "gloria": false,
@@ -967,8 +959,8 @@
     "tiempo_liturgico": "Adviento",
     "color": "Morado",
     "grado": "Feria",
-    "titulo_celebracion": "Feria Mayor de Adviento («O Emmanuel»)",
-    "celebracion": "Feria Mayor de Adviento («O Emmanuel»)",
+    "titulo_celebracion": "FERIA MAYOR DE ADVIENTO, “O Emmanuel” * “Oh, Emmanuel”, o Conmemoración de SAN JUAN DE KETY, Presbítero",
+    "celebracion": "FERIA MAYOR DE ADVIENTO, “O Emmanuel” * “Oh, Emmanuel”, o Conmemoración de SAN JUAN DE KETY, Presbítero",
     "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
     "antifona_entrada": "Un niño nos nacerá y será llamado Dios todopoderoso, en él serán bendecidos todos los pueblos de la tierra. (Cfr. Is 9, 6; Sal 71, 17)",
     "gloria": false,
@@ -1008,8 +1000,8 @@
     "tiempo_liturgico": "Adviento",
     "color": "Morado",
     "grado": "Feria",
-    "titulo_celebracion": "Feria Mayor de Adviento · Misa Matutina",
-    "celebracion": "Feria Mayor de Adviento · Misa Matutina",
+    "titulo_celebracion": "FERIA MAYOR DE ADVIENTO, En la Misa Matutina",
+    "celebracion": "FERIA MAYOR DE ADVIENTO, En la Misa Matutina",
     "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
     "antifona_entrada": "He aquí que llega ya la plenitud de los tiempos, cuando Dios envió a su Hijo a la tierra. Cfr. Ex 16, 6-7 Esta noche sabrán que el Señor vendrá a salvarnos y por la mañana contemplarán su gloria. (Cfr. Gál 4, 4)",
     "gloria": true,
@@ -1031,7 +1023,7 @@
       "evangelio": {
         "titulo": "Nos visitará el sol que nace de lo alto.",
         "cita": "Del santo Evangelio según san Lucas 1, 67-79",
-        "texto": "En aquel tiempo, Zacarías, padre de Juan, lleno del Espíritu Santo, profetizó diciendo:\n\n“Bendito sea el Señor, Dios de Israel,\n\nporque ha visitado y redimido a su pueblo, y ha hecho surgir en favor nuestro un poderoso salvador en la casa de David, su siervo. Así lo había anunciado desde antiguo, por boca de sus santos profetas: que nos salvaría de nuestros enemigos y de las manos de todos los que nos aborrecen, para mostrar su misericordia a nuestros padres y acordarse de su santa alianza.\n\nEl Señor juró a nuestro padre Abraham concedernos que, libres ya de nuestros enemigos, lo sirvamos sin temor, en santidad y justicia delante de él, todos los días de nuestra vida.\n\nY a ti, niño, te llamarán profeta del Altísimo, porque irás\n\ndelante del Señor a preparar sus caminos\n\ny a anunciar a su pueblo la salvación, mediante el perdón de los pecados.\n\nPor la entrañable misericordia de nuestro Dios, nos visitará el sol que nace de lo alto,\n\npara iluminar a los que viven en tinieblas y en sombras de muerte,\n\npara guiar nuestros pasos por el camino de la paz”."
+        "texto": "En aquel tiempo, Zacarías, padre de Juan, lleno del Espíritu Santo, profetizó diciendo:\n\n“Bendito sea el Señor, Dios de Israel,\n\nporque ha visitado y redimido a su pueblo, y ha hecho surgir en favor nuestro un poderoso salvador en la casa de David, su siervo. Así lo había anunciado desde antiguo, por boca de sus santos profetas: que nos salvaría de nuestros enemigos y de las manos de todos los que nos aborrecen, para mostrar su misericordia a nuestros padres y acordarse de su santa alianza.\n\nEl Señor juró a nuestro padre Abraham concedernos que, libres ya de nuestros enemigos, lo sirvamos sin temor, en santidad y justicia delante de él, todos los días de nuestra vida.\n\nY a ti, niño, te llamarán profeta del Altísimo, porque irás\n\ndelante del Señor a preparar sus caminos\n\ny a anunciar a su pueblo la salvación, mediante el perdón de los pecados.\n\nPor la entrañable misericordia de nuestro Dios, nos visitará el sol que nace de lo alto,\n\npara iluminar a los que viven en tinieblas y en sombras de muerte,\n\npara guiar nuestros pasos por el camino de la paz”.\n\nPalabra del Señor.\n\n[forma breve]\n\n[Dará a luz un hijo y tú le pondrás el nombre de Jesús.]\n\nDel santo Evangelio según san Mateo\n\n1, 1-25\n\nCristo vino al mundo de la siguiente manera: Estando María, su madre, desposada con José, y antes de que vivieran juntos, sucedió que ella, por obra del Espíritu Santo, estaba esperando un hijo. José, su esposo, que era hombre justo, no queriendo ponerla en evidencia, pensó dejarla en secreto.\n\nMientras pensaba en estas cosas, un ángel del Señor le dijo en sueños: “José, hijo de David, no dudes en recibir en tu casa a María, tu esposa, porque ella ha concebido por obra del Espíritu Santo. Dará a luz un hijo y tú le pondrás el nombre de Jesús, porque él salvará a su pueblo de sus pecados”.\n\nTodo esto sucedió para que se cumpliera lo que había dicho el Señor por boca del profeta Isaías:\n\nHe aquí que la virgen concebirá y dará a luz un hijo, a quien pondrán el nombre de Emmanuel, que quiere decir Dios-con-nosotros.\n\nCuando José despertó de aquel sueño, hizo lo que le había mandado el ángel del Señor y recibió a su esposa. Y sin que él hubiera tenido relaciones con ella, María dio a luz un hijo y él le puso por nombre Jesús."
       },
       "segunda_lectura": {
         "titulo": "Testimonio de Pablo acerca de Cristo, hijo de David.",
@@ -1040,12 +1032,12 @@
       }
     },
     "credo": true,
-    "oracion_ofrendas": "Acepta benignamente, Señor, los dones que te presentamos, para que, al recibirlos, quedemos limpios de pecado y merezcamos estar listos, con el alma purificada, para recibir la venida gloriosa de tu Hijo. Por Jesucristo, nuestro Señor.",
+    "oracion_ofrendas": "Acepta benignamente, Señor, los dones que te presentamos, para que, al recibirlos, quedemos limpios de pecado y merezcamos estar listos, con el alma purificada, para recibir la venida gloriosa de tu Hijo. Por Jesucristo, nuestro Señor. Concédenos, Señor, iniciar la celebración de esta solemnidad con una voluntad tan grande de servirte, como merece la manifestación del comienzo de nuestra redención. Por Jesucristo, nuestro Señor.",
     "antifona_comunion": "Bendito sea el Señor Dios de Israel, porque ha visitado y redimido a su pueblo. Cfr. Is 40, 5 Se manifestará la gloria del Señor y todos verán la salvación que viene de Dios. (Lc 1, 68)",
     "oracion_comunion": "Renovados por este admirable don tuyo, concédenos Señor, que, así como hemos preparado la fiesta del admirable nacimiento de tu Hijo, de la misma manera alcancemos un día, gozosos, los premios eternos. Él, que vive y reina por los siglos de los siglos. 24 jueves Blanco Solemnidad, LA NATIVIDAD DEL SEÑOR En la Misa Vespertina de la Vigilia MR p.161 [175] / Lecc. I p. 422 Esta Misa se dice en la tarde del 24 de diciembre, antes o después de las primeras vísperas de la Navidad. Concede, Señor, que nos reanime la conmemoración del nacimiento de tu Hijo Unigénito, de cuyo misterio celestial hemos comido y bebido. Él, que vive y reina por los siglos de los siglos.",
     "prefacio": {
-      "titulo": "Prefacio I-III de Navidad",
-      "texto": "Se emplea el Prefacio I-III de Navidad del Misal Romano."
+      "titulo": "Prefacio propio",
+      "texto": "Si se utiliza el Canon romano, se dice Reunidos en comunión... propio, p. 557 [559]. En las otras Plegarias eucarísticas también se dicen las partes propias para esta Misa."
     },
     "reflexion_homiletica": [
       "Después de haber estado mudo por largo tiempo, el anciano Zacarías recobra el habla y ahora, diríamos, “presta” de buen grado su voz al Espíritu Santo. En el «Benedictus» Zacarías bendice y da gracias al Señor por el cumplimiento de las promesas hechas a Abraham y a David. Signo de esa fidelidad es el nacimiento de Juan el Bautista, que consistirá en prepararle el camino al Mesías. La intervención del precursor abre así paso al Salvador, a quien celebraremos en la “Nochebuena”, y que nos brinda una gozosa y esperanzadora visión del futuro.",
@@ -1058,12 +1050,12 @@
     "tiempo_liturgico": "Octava de Navidad",
     "color": "Blanco",
     "grado": "Solemnidad",
-    "titulo_celebracion": "Solemnidad de la Natividad del Señor (Misa de la Noche)",
-    "celebracion": "Solemnidad de la Natividad del Señor (Misa de la Noche)",
+    "titulo_celebracion": "Solemnidad con Octava, LA NATIVIDAD DEL SEÑOR",
+    "celebracion": "Solemnidad con Octava, LA NATIVIDAD DEL SEÑOR",
     "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
     "antifona_entrada": "El Señor me dijo: Tú eres mi Hijo, yo te he engendrado hoy. Cfr. Is 9, 2. 6; Lc 1, 33 Hoy brillará una luz sobre nosotros porque nos ha nacido el Señor; se le llamará Admirable, Dios, Príncipe de la paz, Padre del mundo futuro, y su Reino no tendrá fin. Is 9, 6 Un niño nos ha nacido, un hijo se nos ha dado; lleva sobre sus hombros el imperio y su nombre será Ángel del gran consejo. (Sal 2, 7)",
     "gloria": true,
-    "oracion_colecta": "Señor Dios, que hiciste resplandecer esta noche santísima con la claridad de Cristo, luz verdadera, concede a quienes hemos conocido los misterios de esa luz en la tierra, que podamos disfrutar también de su gloria en el cielo. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios por los siglos de los siglos.",
+    "oracion_colecta": "Señor Dios, que hiciste resplandecer esta noche santísima con la claridad de Cristo, luz verdadera, concede a quienes hemos conocido los misterios de esa luz en la tierra, que podamos disfrutar también de su gloria en el cielo. Por nuestro Señor Jesucristo... Concede, Dios todopoderoso, que, al vernos envueltos en la luz nueva de tu Palabra hecha carne, resplandezca por nuestras buenas obras, lo que por la fe brilla en nuestras almas. Por nuestro Señor Jesucristo... Señor Dios, que de manera admirable creaste la naturaleza humana y, de modo aún más admirable, la restauraste, concédenos compartir la divinidad de aquel que se dignó compartir nuestra humanidad. Él, que vive y reina contigo en la unidad del Espíritu Santo y es Dios por los siglos de los siglos.",
     "liturgia_palabra": {
       "primera_lectura": {
         "titulo": "Un hijo nos ha nacido.",
@@ -1076,13 +1068,13 @@
         "texto": "Cantemos al Señor un canto nuevo, que le cante al Señor toda la tierra; cantemos al Señor y bendigámoslo.\n\nProclamemos su amor día tras día, su grandeza anunciemos a los pueblos; de nación en nación, sus maravillas.\n\nAlégrense los cielos y la tierra, retumbe el mar y el mundo submarino. Salten de gozo el campo y cuanto encierra, manifiesten los bosques regocijo.\n\nRegocíjese todo ante el Señor, porque ya viene a gobernar el orbe. Justicia y rectitud serán las normas con las que rija a todas las naciones.\n\ndel salmo 96\n\nR. Reina el Señor, alégrese la tierra.\n\nReina el Señor, alégrese la tierra; cante de regocijo el mundo entero. Los cielos pregonan su justicia, su inmensa gloria ven todos los pueblos.\n\nAmanece la luz para el justo y la alegría para los rectos de corazón. Alégrense, justos, con el Señor y bendigan su santo nombre.\n\ndel salmo 97\n\nR. Toda la tierra ha visto al Salvador.\n\nCantemos al Señor un canto nuevo, pues ha hecho maravillas. Su diestra y su santo brazo le han dado la victoria.\n\nEl Señor ha dado a conocer su victoria y ha revelado a las naciones su justicia. Una vez más ha demostrado Dios su amor y su lealtad hacia Israel.\n\nLa tierra entera ha contemplado la victoria de nuestro Dios. Que todos los pueblos y naciones aclamen con júbilo al Señor.\n\nCantemos al Señor al son del arpa, suenen los instrumentos. Aclamemos al son de los clarines al Señor, nuestro rey."
       },
       "aclamacion_evangelio": {
-        "cita": "Cfr. Lc 2, 10-11",
-        "texto": "R. Aleluya, aleluya.\nLes anuncio una gran alegría: Hoy nos ha nacido el Salvador, que es Cristo, el Señor.\nR. Aleluya."
+        "texto": "R. Aleluya, aleluya.\nLes anuncio una gran alegría: Hoy nos ha nacido el Salvador, que es Cristo, el Señor.\nR. Aleluya.\nLc 2, 14\nR. Aleluya, aleluya.\nGloria a Dios en las alturas y en la tierra paz a los hombres de buena voluntad.\nR. Aleluya.\nR. Aleluya, aleluya.\nUn día sagrado ha brillado para nosotros. Vengan naciones, y adoren al Señor, porque hoy ha descendido una gran luz sobre la tierra.\nR. Aleluya.\nLo que va entre […] se puede omitir por motivos pastorales.",
+        "cita": "Cfr. Lc 2, 10-11"
       },
       "evangelio": {
-        "titulo": "Hoy nos ha nacido el Salvador.",
-        "cita": "Del santo Evangelio según san Lucas 2, 1-14",
-        "texto": "Por aquellos días, se promulgó un edicto de César Augusto, que ordenaba un censo de todo el imperio. Este primer censo se hizo cuando Quirino era gobernador de Siria. Todos iban a empadronarse, cada uno en su propia ciudad; así es que también José, perteneciente a la casa y familia de David, se dirigió desde la ciudad de Nazaret, en Galilea, a la ciudad de David, llamada Belén, para empadronarse, juntamente con María, su esposa, que estaba encinta.\n\nMientras estaban ahí, le llegó a María el tiempo de dar a luz y tuvo a su hijo primogénito; lo envolvió en pañales y lo recostó en un pesebre, porque no hubo lugar para ellos en la posada.\n\nEn aquella región había unos pastores que pasaban la noche en el campo, vigilando por turno sus rebaños. Un ángel del Señor se les apareció y la gloria de Dios los envolvió con su luz y se llenaron de temor. El ángel les dijo: “No teman. Les traigo una buena noticia, que causará gran alegría a todo el pueblo: hoy les ha nacido, en la ciudad de David, un salvador, que es el Mesías, el Señor. Esto les servirá de señal: encontrarán al niño envuelto en pañales y recostado en un pesebre”.\n\nDe pronto se le unió al ángel una multitud del ejército celestial, que alababa a Dios, diciendo: “¡Gloria a Dios en el cielo, y en la tierra paz a los hombres de buena voluntad!”"
+        "titulo": "Santo Evangelio",
+        "cita": "[Lc 2, 1-14] La primera manifestación",
+        "texto": "del admirable nacimiento de Jesús no es a los sabios y poderosos, sino a unos humildes pastores… Con todo, la proclamación de los ángeles confirma la identidad mesiánica del Niño de Belén.\n\nOFRENDAS:\n\nAl presentar nuestros dones al Señor, agradezcámosle el que se ha dignado compartir nuestra pobre condición humana… Con su entrega sin reservas por nosotros, Él quiere hacernos partícipes de su condición divina.\n\nCOMUNIÓN:\n\nHoy Jesús se nos ofrece de nuevo y de una forma muy especial... Con renovado fervor, acerquémonos a recibirlo en la santa comunión, pidiéndole que su venida traiga prosperidad a nuestros hogares.\n\nDESPEDIDA:\n\nCristo –el Príncipe de paz– nos envía ahora al mundo a ser signos de su presencia salvadora… ¡Que, al tratar de ser mejores, logremos sembrar armonía y bienestar a nuestro alrededor!\n\n[Hoy nos ha nacido el Salvador.]\n\nDel santo Evangelio según san Lucas\n\n2, 1-14\n\nPor aquellos días, se promulgó un edicto de César Augusto, que ordenaba un censo de todo el imperio. Este primer censo se hizo cuando Quirino era gobernador de Siria. Todos iban a empadronarse, cada uno en su propia ciudad; así es que también José, perteneciente a la casa y familia de David, se dirigió desde la ciudad de Nazaret, en Galilea, a la ciudad de David, llamada Belén, para empadronarse, juntamente con María, su esposa, que estaba encinta.\n\nMientras estaban ahí, le llegó a María el tiempo de dar a luz y tuvo a su hijo primogénito; lo envolvió en pañales y lo recostó en un pesebre, porque no hubo lugar para ellos en la posada.\n\nEn aquella región había unos pastores que pasaban la noche en el campo, vigilando por turno sus rebaños. Un ángel del Señor se les apareció y la gloria de Dios los envolvió con su luz y se llenaron de temor. El ángel les dijo: “No teman. Les traigo una buena noticia, que causará gran alegría a todo el pueblo: hoy les ha nacido, en la ciudad de David, un salvador, que es el Mesías, el Señor. Esto les servirá de señal: encontrarán al niño envuelto en pañales y recostado en un pesebre”.\n\nDe pronto se le unió al ángel una multitud del ejército celestial, que alababa a Dios, diciendo: “¡Gloria a Dios en el cielo, y en la tierra paz a los hombres de buena voluntad!”"
       },
       "segunda_lectura": {
         "titulo": "La gracia de Dios se ha manifestado a todos los hombres.",
@@ -1091,18 +1083,18 @@
       }
     },
     "credo": true,
-    "oracion_ofrendas": "Te rogamos, Señor, que la ofrenda de esta festividad sea de tu agrado, para que, mediante este sagrado intercambio, lleguemos a ser semejantes a aquel por quien nuestra naturaleza quedó unida a la tuya. Él, que vive y reina por los siglos de los siglos.",
+    "oracion_ofrendas": "Te rogamos, Señor, que la ofrenda de esta festividad sea de tu agrado, para que, mediante este sagrado intercambio, lleguemos a ser semejantes a aquel por quien nuestra naturaleza quedó unida a la tuya. Él, que vive y reina por los siglos de los siglos. Te pedimos, Señor, que nuestras ofrendas sean dignas del misterio de la Navidad que hoy celebramos, para que, así como el que nació como hombre resplandeció él mismo como Dios, así también estas realidades terrenas nos transmitan la vida divina. Por Jesucristo, nuestro Señor. Que sea aceptable ante ti, Señor, la oblación de la presente solemnidad, por la que llegó a nosotros tu benevolencia para nuestra perfecta reconciliación y nos fue concedido participar en plenitud del culto divino. Por Jesucristo, nuestro Señor.",
     "antifona_comunion": "El Verbo se hizo hombre y hemos visto su gloria. Cfr. Zac 9, 9 ¡Salta de alegría, hija de Sión! ¡Canta, hija de Jerusalén! Mira que ya viene tu Rey, el Santo, el Salvador del mundo. Sal 97, 3 Los confines de la tierra han contemplado la salvación que nos viene de Dios. (Jn 1, 14)",
-    "oracion_comunion": "Señor, Dios nuestro, que nos has concedido el gozo de celebrar el nacimiento de nuestro Redentor, haz que después de una vida santa, merezcamos alcanzar la perfecta comunión con él. Él, que vive y reina por los siglos de los siglos.",
+    "oracion_comunion": "Señor, Dios nuestro, que nos has concedido el gozo de celebrar el nacimiento de nuestro Redentor, haz que después de una vida santa, merezcamos alcanzar la perfecta comunión con él. Que vive y reina por los siglos de los siglos.",
     "prefacio": {
-      "titulo": "Prefacio I-III de Navidad, pp. 488-490 [489-491] Si se utiliza el Canon romano, se dice Reunidos en comunión... propio, p. 557 [559]. En las otras Plegarias eucarísticas también se dicen las partes propias para esta Misa",
-      "texto": "Se emplea el Prefacio I-III de Navidad, pp. 488-490 [489-491] Si se utiliza el Canon romano, se dice Reunidos en comunión... propio, p. 557 [559]. En las otras Plegarias eucarísticas también se dicen las partes propias para esta Misa del Misal Romano."
+      "titulo": "Prefacio propio",
+      "texto": "Si se utiliza el Canon romano, se dice Reunidos en comunión... propio, p. 557 [559]. En las otras Plegarias eucarísticas también se dicen las partes propias para esta Misa.\n\nSi se utiliza el Canon romano, se dice Reunidos en comunión... propio, p. 557 [559]. En las otras Plegarias eucarísticas también se dicen las partes propias para esta Misa."
     },
-    "monicion_entrada": "Estamos reunidos en nombre del Señor para festejar –unidos a toda la Iglesia y a todos los hombres de buena voluntad– esta gran noche, esta «Noche Buena». Nuestra misma asamblea, ahora radiante de gozo, nos invita a abrirle las puertas de nuestro corazón a Cristo, que es la «luz verdadera que ilumina a todo hombre que viene a este mundo»… ¡Que esta noche de gracia traiga la paz a todos los pueblos, pero especialmente al nuestro, tan necesitado de su protección!",
     "oracion_fieles": [
       "Para que los hijos de la Iglesia –que celebran hoy con alegría el misterio de la Navidad– renazcan a una nueva vida de justicia, de amor y de paz, roguemos al Señor.",
       "Para que todos los hombres lleguen a conocer a Cristo, el Señor, y se reúnan alrededor del que ha venido a buscar y a salvar a los que estaban perdidos, roguemos al Señor. 3. Para que el Hijo de Dios –que ha querido compartir nuestra naturaleza humana– dé alegría a los que lloran, salud a los enfermos, ayuda a los moribundos y consuelo a los que en estas fiestas se sienten solos y tristes, roguemos al Señor. 4. Para que crezca en nuestras familias –reunidas en estas fiestas– la fe en Jesús, Hijo de Dios y Salvador nuestro, roguemos al Señor."
-    ]
+    ],
+    "monicion_entrada": "Estamos reunidos en nombre del Señor para festejar –unidos a toda la Iglesia y a todos los hombres de buena voluntad– esta gran noche, esta «Noche Buena». Nuestra misma asamblea, ahora radiante de gozo, nos invita a abrirle las puertas de nuestro corazón a Cristo, que es la «luz verdadera que ilumina a todo hombre que viene a este mundo»… ¡Que esta noche de gracia traiga la paz a todos los pueblos, pero especialmente al nuestro, tan necesitado de su protección!"
   },
   "2026-12-26": {
     "fecha": "2026-12-26",
@@ -1110,8 +1102,8 @@
     "tiempo_liturgico": "Octava de Navidad",
     "color": "Rojo",
     "grado": "Fiesta",
-    "titulo_celebracion": "Fiesta de San Esteban, Protomártir",
-    "celebracion": "Fiesta de San Esteban, Protomártir",
+    "titulo_celebracion": "Fiesta: SAN ESTEBAN, PROTOMÁRTIR",
+    "celebracion": "Fiesta: SAN ESTEBAN, PROTOMÁRTIR",
     "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
     "antifona_entrada": "Las puertas del cielo se abrieron para san Esteban, el primero de los mártires, y por esto ha recibido el premio de la gloria.",
     "gloria": true,
@@ -1141,10 +1133,6 @@
     "oracion_ofrendas": "Te rogamos, Señor, que te sean aceptables los dones que te presentamos hoy con alegría en la gloriosa conmemoración del mártir san Esteban. Por Jesucristo, nuestro Señor.",
     "antifona_comunion": "Mientras lo apedreaban, Esteban repetía esta oración: Señor Jesús, recibe mi espíritu. (Hech 7, 58)",
     "oracion_comunion": "Te damos gracias, Señor, por tu inmensa misericordia para con nosotros, ya que nos ofreces la salvación con el nacimiento de tu Hijo, y nos alegras con la celebración del mártir san Esteban. Por Jesucristo, nuestro Señor.",
-    "prefacio": {
-      "titulo": "Prefacio I-III de Navidad",
-      "texto": "Se emplea el Prefacio I-III de Navidad del Misal Romano."
-    },
     "reflexion_homiletica": [
       "La liturgia prolonga la solemnidad de la Navidad durante un tiempo de particular alegría para todo el pueblo de Dios. Durante esta “octava privilegiada” se nos irán mostrando varios insignes «testigos» de Cristo. El primero de ellos es Esteban, uno de los siete diáconos elegidos por los Apóstoles como sus ayudantes cualificados en la conducción de la Iglesia de Jerusalén. El elemento predominante en el relato de su martirio es el múltiple paralelismo que se establece entre la muerte de Cristo y la de su fiel discípulo. Mientras él moría, un joven llamado Saulo, comenzaba a aproximarse a Jesús, quien muy pronto llegará a ser su «Luz» y su «Vida»."
     ],
@@ -1156,8 +1144,8 @@
     "tiempo_liturgico": "Octava de Navidad",
     "color": "Blanco",
     "grado": "Fiesta",
-    "titulo_celebracion": "Fiesta de la Sagrada Familia de Jesús, María y José",
-    "celebracion": "Fiesta de la Sagrada Familia de Jesús, María y José",
+    "titulo_celebracion": "Fiesta: LA SAGRADA FAMILIA",
+    "celebracion": "Fiesta: LA SAGRADA FAMILIA",
     "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
     "antifona_entrada": "Llegaron los pastores a toda prisa y encontraron a María y a José, y al niño recostado en un pesebre. (Lc 2, 16)",
     "gloria": true,
@@ -1179,7 +1167,7 @@
       },
       "evangelio": {
         "titulo": "El niño iba creciendo y se llenaba de sabiduría.",
-        "cita": "Del santo Evangelio según san Lucas 2, 22-40",
+        "cita": "Del santo Evangelio según san Lucas 2, 22. 39-40",
         "texto": "Transcurrido el tiempo de la purificación de María, según la ley de Moisés, ella y José llevaron al niño a Jerusalén para presentarlo al Señor, de acuerdo con lo escrito en la ley:\n\nTodo primogénito varón será consagrado al Señor,\n\ny también para ofrecer, como dice la ley,\n\nun par de tórtolas o dos pichones.\n\nVivía en Jerusalén un hombre llamado Simeón, varón justo y temeroso de Dios, que aguardaba el consuelo de Israel; en él moraba el Espíritu Santo, el cual le había revelado que no moriría sin haber visto antes al Mesías del Señor. Movido por el Espíritu, fue al templo, y cuando José y María entraban con el niño Jesús para cumplir con lo prescrito por la ley, Simeón lo tomó en brazos y bendijo a Dios, diciendo:\n\n“Señor, ya puedes dejar morir en paz a tu siervo, según lo que me habías prometido, porque mis ojos han visto a tu Salvador, al que has preparado para bien de todos los pueblos; luz que alumbra a las naciones y gloria de tu pueblo, Israel”.\n\nEl padre y la madre del niño estaban admirados de semejantes palabras. Simeón los bendijo, y a María, la madre de Jesús, le anunció: “Este niño ha sido puesto para ruina y resurgimiento de muchos en Israel, como signo que provocará contradicción, para que queden al descubierto los pensamientos de todos los corazones. Y a ti, una espada te atravesará el alma”.\n\nHabía también una profetisa, Ana, hija de Fanuel, de la tribu de Aser. Era una mujer muy anciana. De joven, había vivido siete años casada y tenía ya ochenta y cuatro años de edad. No se apartaba del templo ni de día ni de noche, sirviendo a Dios con ayunos y oraciones. Ana se acercó en aquel momento, dando gracias a Dios y hablando del niño a todos los que aguardaban la liberación de Israel.\n\nY cuando cumplieron todo lo que prescribía la ley del Señor, se volvieron a Galilea, a su ciudad de Nazaret. El niño iba creciendo y fortaleciéndose, se llenaba de sabiduría y la gracia de Dios estaba con él."
       },
       "segunda_lectura": {
@@ -1193,8 +1181,8 @@
     "antifona_comunion": "Nuestro Dios apareció en el mundo y convivió con los hombres. (Bar 3, 38)",
     "oracion_comunion": "Padre misericordioso, haz que, reanimados con este sacramento celestial, imitemos constantemente los ejemplos de la Sagrada Familia, para que, superadas las aflicciones de esta vida, consigamos gozar eternamente de su compañía. Por Jesucristo, nuestro Señor.",
     "prefacio": {
-      "titulo": "Prefacio I-III de Navidad",
-      "texto": "Se emplea el Prefacio I-III de Navidad del Misal Romano."
+      "titulo": "Prefacio propio",
+      "texto": "Si se utiliza el Canon romano, se dice Reunidos en comunión... propio, p. 557 [559].. En las otras Plegarias eucarísticas también se dicen las partes propias para esta Misa."
     },
     "oracion_fieles": [
       "Para que el Señor –que quiso participar de la vida de familia en el hogar de María y José– mantenga en paz y armonía a todas las familias cristianas, roguemos al Señor.",
@@ -1209,8 +1197,8 @@
     "tiempo_liturgico": "Octava de Navidad",
     "color": "Rojo",
     "grado": "Fiesta",
-    "titulo_celebracion": "Fiesta de los Santos Inocentes, Mártires",
-    "celebracion": "Fiesta de los Santos Inocentes, Mártires",
+    "titulo_celebracion": "Fiesta: LOS SANTOS INOCENTES",
+    "celebracion": "Fiesta: LOS SANTOS INOCENTES",
     "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
     "antifona_entrada": "Los niños inocentes murieron por Cristo; ahora siguen al Cordero sin mancha, cantando: Gloria a ti, Señor.",
     "gloria": true,
@@ -1239,10 +1227,6 @@
     "oracion_ofrendas": "Recibe, Señor, la devota ofrenda de tus siervos, y purifícalos con la celebración piadosa de tus misterios, que también justifican a los que no te conocen. Por Jesucristo, nuestro Señor.",
     "antifona_comunion": "Ellos son los rescatados como primicias de la humanidad para Dios y para el Cordero; ellos son el cortejo del Cordero donde quiera que vaya. (Ap 14, 4)",
     "oracion_comunion": "Concede, Señor, la abundancia de tu salvación a los fieles que reciben tus sacramentos en la festividad de los santos Inocentes, quienes, por el nacimiento de tu Hijo, fueron coronados con la gracia celestial, aun antes de haberlo podido confesar con palabras. Por Jesucristo, nuestro Señor.",
-    "prefacio": {
-      "titulo": "Prefacio I-III de Navidad",
-      "texto": "Se emplea el Prefacio I-III de Navidad del Misal Romano."
-    },
     "reflexion_homiletica": [
       "Desde el siglo VI los calendarios litúrgicos le han encontrado una lógica ubicación a este trágico relato, ligándolo precisamente al misterio de la Navidad. La celebración de estos que confesaron a Cristo «no con las palabras, sino con su muerte» (Cfr. Oración Colecta), nos viene a recordar que el martirio –antes que ser un humano homenaje a Dios, el Dueño de la vida– es una gracia, un don gratuito del Señor. El relato de san Mateo pone el énfasis en la vocación de Jesús como el «Nuevo Moisés» (Cfr. Ex 1, 8-10; Mt 2, 13-18)."
     ],
@@ -1254,8 +1238,8 @@
     "tiempo_liturgico": "Octava de Navidad",
     "color": "Blanco",
     "grado": "Feria",
-    "titulo_celebracion": "Quinto Día dentro de la Octava de Navidad",
-    "celebracion": "Quinto Día dentro de la Octava de Navidad",
+    "titulo_celebracion": "QUINTA FERIA DENTRO DE LA OCTAVA DE NAVIDAD o Conmemoración de SANTO TOMÁS BECKET, Obispo y Mártir",
+    "celebracion": "QUINTA FERIA DENTRO DE LA OCTAVA DE NAVIDAD o Conmemoración de SANTO TOMÁS BECKET, Obispo y Mártir",
     "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
     "antifona_entrada": "Tanto amó Dios al mundo, que le dio a su Hijo único, para que todo el que crea en él, no perezca, sino que tenga la vida eterna. (Jn 3, 16)",
     "gloria": true,
@@ -1285,10 +1269,6 @@
     "oracion_ofrendas": "Recibe, Señor, nuestros dones, con los que se realiza tan glorioso intercambio, para que, al ofrecerte lo que tú nos diste, merezcamos recibirte a ti mismo. Por Jesucristo, nuestro Señor.",
     "antifona_comunion": "Por la entrañable misericordia de nuestro Dios, nos ha visitado, el Sol que nace de lo alto. (Lc 1, 78)",
     "oracion_comunion": "Concédenos, Dios todopoderoso, que la eficacia de estos sagrados misterios constantemente fortalezca nuestra vida. Por Jesucristo, nuestro Señor.",
-    "prefacio": {
-      "titulo": "Prefacio I-III de Navidad",
-      "texto": "Se emplea el Prefacio I-III de Navidad del Misal Romano."
-    },
     "reflexion_homiletica": [
       "La presentación de Jesús en el templo es la oferta pública de Él a Dios. El anciano Simeón toma al pequeño en sus brazos y prorrumpe en un inspirado cántico. Este célebre cántico [«Nunc dimittis»], en realidad lo podemos interpretar como una serena y confiada despedida de su estancia en este mundo. Simeón predice que este niño será «signo de contradicción». Efectivamente, Jesús será una bandera levantada entre los pueblos: o se está con Él o se está contra Él (Cfr. Mt 12, 30; Lc 11, 23). Incluso su Madre estará invitada a participar en esta prueba de amor sacrificado (Cfr. Mt 12, 50; Mc 3, 35)."
     ],
@@ -1300,8 +1280,8 @@
     "tiempo_liturgico": "Octava de Navidad",
     "color": "Blanco",
     "grado": "Feria",
-    "titulo_celebracion": "Sexto Día dentro de la Octava de Navidad",
-    "celebracion": "Sexto Día dentro de la Octava de Navidad",
+    "titulo_celebracion": "SEXTA FERIA DENTRO DE LA OCTAVA DE NAVIDAD",
+    "celebracion": "SEXTA FERIA DENTRO DE LA OCTAVA DE NAVIDAD",
     "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
     "antifona_entrada": "Cuando un profundo silencio envolvía todas las cosas y la noche estaba a la mitad de su camino, tu Palabra todopoderosa, Señor, bajó desde el trono real del cielo. (Sab 18, 14-15)",
     "gloria": true,
@@ -1330,10 +1310,6 @@
     "oracion_ofrendas": "Acepta benignamente, Señor, los dones de tu pueblo, para que recibamos, por este sacramento celestial, aquello mismo que el fervor de nuestra fe nos mueve a proclamar. Por Jesucristo, nuestro Señor.",
     "antifona_comunion": "De su plenitud todos hemos recibido gracia sobre gracia. (Jn 1, 16)",
     "oracion_comunion": "Señor Dios, que nos unes a ti al permitirnos participar en tus sacramentos, realiza su poderoso efecto en nuestros corazones, y que la misma recepción de este don tuyo nos haga más dignos de seguirlo recibiendo. Por Jesucristo, nuestro Señor.",
-    "prefacio": {
-      "titulo": "Prefacio I-III de Navidad",
-      "texto": "Se emplea el Prefacio I-III de Navidad del Misal Romano."
-    },
     "reflexion_homiletica": [
       "La ley judía requería la presencia de, al menos, dos testigos para garantizar la autenticidad de un hecho importante. Simeón y Ana expresan aquí la larga espera de los «pobres del Señor» que –a lo largo de los siglos (Cfr. Miq 2, 12-13)– aguardaban la salvación. La profetisa Ana reconoce a Jesús como el Mesías y, por ello, no duda en glorificar con gran entusiasmo al Señor. Ella y Simeón son figura de las almas humildes y sencillas que el mundo normalmente desprecia o ignora. A éstas Dios suele revelar los secretos que, en cambio, permanecen ocultos a los engreídos y orgullosos (Cfr. Mt, 11, 25)."
     ]
@@ -1344,8 +1320,8 @@
     "tiempo_liturgico": "Octava de Navidad",
     "color": "Blanco",
     "grado": "Feria",
-    "titulo_celebracion": "Séptimo Día dentro de la Octava de Navidad",
-    "celebracion": "Séptimo Día dentro de la Octava de Navidad",
+    "titulo_celebracion": "SÉPTIMA FERIA DENTRO DE LA OCTAVA DE NAVIDAD, o Conmemoración de SAN SILVESTRE I, Papa",
+    "celebracion": "SÉPTIMA FERIA DENTRO DE LA OCTAVA DE NAVIDAD, o Conmemoración de SAN SILVESTRE I, Papa",
     "fuente_oficial": "Misal Romano y Leccionario Oficial de México (CEM)",
     "antifona_entrada": "Un niño nos ha nacido, un hijo se nos ha dado; lleva sobre sus hombros el imperio y su nombre será Ángel del gran consejo. (Is 9, 6)",
     "gloria": true,
@@ -1376,8 +1352,8 @@
     "antifona_comunion": "Dios envió al mundo a su Hijo unigénito, para que vivamos por él. (1 Jn 4, 9)",
     "oracion_comunion": "Señor, que tu pueblo, al que acompañas con variados auxilios, obtenga de tu misericordia la ayuda presente y la futura, para que, mientras se afana en procurar el necesario consuelo de las cosas pasajeras, más confiadamente aspire a las eternas. Por Jesucristo, nuestro Señor.",
     "prefacio": {
-      "titulo": "Prefacio I-III de Navidad",
-      "texto": "Se emplea el Prefacio I-III de Navidad del Misal Romano."
+      "titulo": "Prefacio propio",
+      "texto": "Si se utiliza el Canon romano, se dice Reunidos en comunión... propio, p. 557 [559]. En las otras Plegarias eucarísticas también se dicen las partes propias para esta Misa."
     },
     "reflexion_homiletica": [
       "Jesucristo, «Palabra» eterna de Dios por quien el mundo mismo fue hecho, se encarna en la naturaleza humana. A partir de entonces esta naturaleza quedará transformada radicalmente, como nos lo recuerda hoy el célebre Prólogo del Evangelio de san Juan. El «Hijo de Dios» se ha hecho también «Hijo del hombre» y vive entre los humanos que –gracias a la fe en Él– pueden «llegar a ser hijos de Dios». Así podrán alcanzar la felicidad en una «vida eterna». Sólo de esta manera podrán unirse, ya desde ahora, a quien es «el Alfa y la Omega, el principio y el fin» de todas las cosas. (Cfr. Jn 1, 12 y 17, 3; Ap 22, 13)."
