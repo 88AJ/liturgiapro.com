@@ -236,3 +236,197 @@ export function getLiturgicalGreetingForDay(day: LiturgicalDay): GreetingSelecti
     defaultIndex,
   };
 }
+
+export type PenitentialFormKey = 'forma1' | 'forma2' | 'forma3';
+
+export interface PenitentialTrope {
+  invocationEs: string;
+  responseEs: string;
+  invocationEn: string;
+  responseEn: string;
+}
+
+export interface PenitentialSelectionResult {
+  defaultForm: PenitentialFormKey;
+  tropes: PenitentialTrope[];
+  seasonTropeLabelEs: string;
+}
+
+const SEASONAL_TROPES_ES: Record<
+  keyof typeof SEASONAL_GREETINGS_ES,
+  { labelEs: string; tropes: PenitentialTrope[] }
+> = {
+  navidad: {
+    labelEs: 'Forma III · Navidad',
+    tropes: [
+      {
+        invocationEs: 'Tú, que eres el Hijo de Dios, nacido de María, la Virgen: Señor, ten piedad.',
+        responseEs: 'Señor, ten piedad.',
+        invocationEn: 'You were sent to heal the contrite of heart: Lord, have mercy.',
+        responseEn: 'Lord, have mercy.',
+      },
+      {
+        invocationEs: 'Tú, que eres el Hijo del hombre, hermano nuestro: Cristo, ten piedad.',
+        responseEs: 'Cristo, ten piedad.',
+        invocationEn: 'You came to call sinners: Christ, have mercy.',
+        responseEn: 'Christ, have mercy.',
+      },
+      {
+        invocationEs: 'Tú, que eres la Luz verdadera que ilumina a todo hombre: Señor, ten piedad.',
+        responseEs: 'Señor, ten piedad.',
+        invocationEn: 'You are seated at the right hand of the Father to intercede for us: Lord, have mercy.',
+        responseEn: 'Lord, have mercy.',
+      },
+    ],
+  },
+  adviento: {
+    labelEs: 'Forma III · Adviento',
+    tropes: [
+      {
+        invocationEs: 'Tú, que has venido a visitar a tu pueblo con la paz: Señor, ten piedad.',
+        responseEs: 'Señor, ten piedad.',
+        invocationEn: 'You were sent to heal the contrite of heart: Lord, have mercy.',
+        responseEn: 'Lord, have mercy.',
+      },
+      {
+        invocationEs: 'Tú, que vienes hoy a salvar a los que buscan tu rostro: Cristo, ten piedad.',
+        responseEs: 'Cristo, ten piedad.',
+        invocationEn: 'You came to call sinners: Christ, have mercy.',
+        responseEn: 'Christ, have mercy.',
+      },
+      {
+        invocationEs: 'Tú, que vendrás en gloria a juzgar al mundo: Señor, ten piedad.',
+        responseEs: 'Señor, ten piedad.',
+        invocationEn: 'You are seated at the right hand of the Father to intercede for us: Lord, have mercy.',
+        responseEn: 'Lord, have mercy.',
+      },
+    ],
+  },
+  cuaresma: {
+    labelEs: 'Forma III · Cuaresma',
+    tropes: [
+      {
+        invocationEs: 'Tú, que nos llamas a la conversión y a creer en el Evangelio: Señor, ten piedad.',
+        responseEs: 'Señor, ten piedad.',
+        invocationEn: 'You were sent to heal the contrite of heart: Lord, have mercy.',
+        responseEn: 'Lord, have mercy.',
+      },
+      {
+        invocationEs: 'Tú, que te entregaste por nosotros en la cruz: Cristo, ten piedad.',
+        responseEs: 'Cristo, ten piedad.',
+        invocationEn: 'You came to call sinners: Christ, have mercy.',
+        responseEn: 'Christ, have mercy.',
+      },
+      {
+        invocationEs: 'Tú, que perdonas los pecados y renuevas nuestro corazón: Señor, ten piedad.',
+        responseEs: 'Señor, ten piedad.',
+        invocationEn: 'You are seated at the right hand of the Father to intercede for us: Lord, have mercy.',
+        responseEn: 'Lord, have mercy.',
+      },
+    ],
+  },
+  semana_santa: {
+    labelEs: 'Forma III · Pasión',
+    tropes: [
+      {
+        invocationEs: 'Tú, que te hiciste obediente hasta la muerte de cruz: Señor, ten piedad.',
+        responseEs: 'Señor, ten piedad.',
+        invocationEn: 'You were sent to heal the contrite of heart: Lord, have mercy.',
+        responseEn: 'Lord, have mercy.',
+      },
+      {
+        invocationEs: 'Tú, que cargaste con nuestros pecados en el madero: Cristo, ten piedad.',
+        responseEs: 'Cristo, ten piedad.',
+        invocationEn: 'You came to call sinners: Christ, have mercy.',
+        responseEn: 'Christ, have mercy.',
+      },
+      {
+        invocationEs: 'Tú, que nos abriste el camino de la vida eterna: Señor, ten piedad.',
+        responseEs: 'Señor, ten piedad.',
+        invocationEn: 'You are seated at the right hand of the Father to intercede for us: Lord, have mercy.',
+        responseEn: 'Lord, have mercy.',
+      },
+    ],
+  },
+  pascua: {
+    labelEs: 'Forma III · Pascua',
+    tropes: [
+      {
+        invocationEs: 'Tú, que has destruido la muerte y nos has dado la vida: Señor, ten piedad.',
+        responseEs: 'Señor, ten piedad.',
+        invocationEn: 'You were sent to heal the contrite of heart: Lord, have mercy.',
+        responseEn: 'Lord, have mercy.',
+      },
+      {
+        invocationEs: 'Tú, que vives glorioso a la derecha del Padre: Cristo, ten piedad.',
+        responseEs: 'Cristo, ten piedad.',
+        invocationEn: 'You came to call sinners: Christ, have mercy.',
+        responseEn: 'Christ, have mercy.',
+      },
+      {
+        invocationEs: 'Tú, que nos envías tu Espíritu de paz: Señor, ten piedad.',
+        responseEs: 'Señor, ten piedad.',
+        invocationEn: 'You are seated at the right hand of the Father to intercede for us: Lord, have mercy.',
+        responseEn: 'Lord, have mercy.',
+      },
+    ],
+  },
+  ordinario: {
+    labelEs: 'Forma III (Invocaciones)',
+    tropes: [
+      {
+        invocationEs: 'Tú, que has sido enviado a sanar los corazones afligidos: Señor, ten piedad.',
+        responseEs: 'Señor, ten piedad.',
+        invocationEn: 'You were sent to heal the contrite of heart: Lord, have mercy.',
+        responseEn: 'Lord, have mercy.',
+      },
+      {
+        invocationEs: 'Tú, que has venido a llamar a los pecadores: Cristo, ten piedad.',
+        responseEs: 'Cristo, ten piedad.',
+        invocationEn: 'You came to call sinners: Christ, have mercy.',
+        responseEn: 'Christ, have mercy.',
+      },
+      {
+        invocationEs: 'Tú, que estás sentado a la derecha del Padre para interceder por nosotros: Señor, ten piedad.',
+        responseEs: 'Señor, ten piedad.',
+        invocationEn: 'You are seated at the right hand of the Father to intercede for us: Lord, have mercy.',
+        responseEn: 'Lord, have mercy.',
+      },
+    ],
+  },
+};
+
+export const PENITENTIAL_FORMS_ORDER: PenitentialFormKey[] = ['forma1', 'forma2', 'forma3'];
+
+/**
+ * Selecciona la forma del Acto Penitencial:
+ * - Domingo, Solemnidad o Fiesta: Forma I (Yo confieso), la más común y tradicional.
+ * - Ferias: rotación automática Lunes=I, Martes=II, Miércoles=III, Jueves=I, Viernes=II, Sábado=III.
+ */
+export function getPenitentialActForDay(day: LiturgicalDay): PenitentialSelectionResult {
+  const seasonKey = detectGreetingSeason(day);
+  const seasonBucket = SEASONAL_TROPES_ES[seasonKey] || SEASONAL_TROPES_ES.ordinario;
+
+  const grado = (day.grado || '').toLowerCase();
+  const isSolemnOrSunday =
+    grado.includes('solemnidad') ||
+    grado.includes('fiesta') ||
+    (day.dia_semana || '').toLowerCase().includes('domingo');
+
+  let defaultForm: PenitentialFormKey = 'forma1';
+  if (!isSolemnOrSunday && day.fecha) {
+    const dt = new Date(`${day.fecha}T12:00:00Z`);
+    if (!isNaN(dt.getTime())) {
+      const dow = dt.getUTCDay();
+      if (dow !== 0) {
+        defaultForm = PENITENTIAL_FORMS_ORDER[(dow - 1) % 3];
+      }
+    }
+  }
+
+  return {
+    defaultForm,
+    tropes: seasonBucket.tropes,
+    seasonTropeLabelEs: seasonBucket.labelEs,
+  };
+}

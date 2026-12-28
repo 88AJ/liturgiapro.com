@@ -4,7 +4,11 @@ import { ArabesqueDivider, MissalDivider, MissalParagraph } from '../sacred/Sacr
 import { EucharisticPrayerRenderer } from '../sacred/EucharisticPrayerRenderer';
 import { CanonKey, PLEGARIA_EUCARISTICA_DATA } from '../../data/plegariasEucaristicas';
 import { getProperEucharisticGuidance } from '../../data/prefaciosMisal';
-import { getLiturgicalGreetingForDay } from '../../data/saludosLiturgicos';
+import {
+  getLiturgicalGreetingForDay,
+  getPenitentialActForDay,
+  PENITENTIAL_FORMS_ORDER,
+} from '../../data/saludosLiturgicos';
 import { cleanReadingText } from '../../utils/lectionaryFormatter';
 
 interface MisaEnglishBodyProps {
@@ -43,12 +47,24 @@ export const MisaEnglishBody: React.FC<MisaEnglishBodyProps> = ({
   const p = day.liturgia_palabra;
   const properEn = getProperEucharisticGuidance(day, 'en');
   const greetingInfo = useMemo(() => getLiturgicalGreetingForDay(day), [day]);
+  const penitentialInfo = useMemo(() => getPenitentialActForDay(day), [day]);
   const [greetingOffset, setGreetingOffset] = useState(0);
+  const [penitentialOffset, setPenitentialOffset] = useState(0);
   useEffect(() => {
     setGreetingOffset(0);
+    setPenitentialOffset(0);
   }, [day.fecha]);
   const activeGreeting =
     greetingInfo.options[(greetingInfo.defaultIndex + greetingOffset) % greetingInfo.options.length];
+  const defaultPenIdx = PENITENTIAL_FORMS_ORDER.indexOf(penitentialInfo.defaultForm);
+  const activePenitentialForm =
+    PENITENTIAL_FORMS_ORDER[(defaultPenIdx + penitentialOffset) % PENITENTIAL_FORMS_ORDER.length];
+  const activePenitentialLabelEn =
+    activePenitentialForm === 'forma1'
+      ? 'Form A (Confiteor)'
+      : activePenitentialForm === 'forma2'
+        ? 'Form B (Dialogue)'
+        : 'Form C (Invocations)';
   const isLent = day.tiempo_liturgico === 'Cuaresma' || day.tiempo_liturgico === 'Semana Santa';
   const isBaptismalSeason = isLent || day.tiempo_liturgico === 'Pascua';
   const isKneelSolemnity = (day.fecha || '').endsWith('-12-25') || (day.fecha || '').endsWith('-03-25');
@@ -238,40 +254,87 @@ export const MisaEnglishBody: React.FC<MisaEnglishBodyProps> = ({
           <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>And with your spirit.</p>
         </div>
 
-        {/* Penitential Act */}
+        {/* Penitential Act — 3 Official USCCB Forms (A, B, C) with weekly rotation */}
         <div className="space-y-3.5 pt-2">
           <MissalDivider symbol="❖" label="Penitential Act" vigilia={isVigiliaMode} />
-          <div className="rubric">The Priest invites the faithful to the Penitential Act:</div>
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <div className="rubric">The Priest invites the faithful to the Penitential Act:</div>
+            <button
+              type="button"
+              onClick={() => setPenitentialOffset((o) => o + 1)}
+              className="rubric text-xs underline decoration-[#9E1B1B]/40 hover:decoration-[#9E1B1B] cursor-pointer no-print shrink-0"
+            >
+              {activePenitentialLabelEn} · other form
+            </button>
+          </div>
           <p className="priest-voice">
             Brethren (brothers and sisters), let us acknowledge our sins,
             <br />
             and so prepare ourselves to celebrate the sacred mysteries.
           </p>
-          <div className="rubric">A brief pause for silence follows. Then all recite together:</div>
-          <div className="pl-3.5 border-l-2 border-[#B89758]/70 space-y-1.5">
-            <p>
-              I confess to almighty God
-              <br />
-              and to you, my brothers and sisters,
-              <br />
-              that I have greatly sinned,
-              <br />
-              in my thoughts and in my words,
-              <br />
-              in what I have done and in what I have failed to do,
-            </p>
-            <p className="rubric text-[15px]">And, striking their breast, they say:</p>
-            <p>through my fault, through my fault, through my most grievous fault;</p>
-            <p>
-              therefore I ask blessed Mary ever-Virgin,
-              <br />
-              all the Angels and Saints,
-              <br />
-              and you, my brothers and sisters,
-              <br />
-              to pray for me to the Lord our God.
-            </p>
+          <div className="rubric">
+            {activePenitentialForm === 'forma1'
+              ? 'A brief pause for silence follows. Then all recite together:'
+              : 'A brief pause for silence follows. Then the Priest says:'}
           </div>
+
+          {activePenitentialForm === 'forma1' && (
+            <div className="pl-3.5 border-l-2 border-[#B89758]/70 space-y-1.5">
+              <p>
+                I confess to almighty God
+                <br />
+                and to you, my brothers and sisters,
+                <br />
+                that I have greatly sinned,
+                <br />
+                in my thoughts and in my words,
+                <br />
+                in what I have done and in what I have failed to do,
+              </p>
+              <p className="rubric text-[15px]">And, striking their breast, they say:</p>
+              <p>through my fault, through my fault, through my most grievous fault;</p>
+              <p>
+                therefore I ask blessed Mary ever-Virgin,
+                <br />
+                all the Angels and Saints,
+                <br />
+                and you, my brothers and sisters,
+                <br />
+                to pray for me to the Lord our God.
+              </p>
+            </div>
+          )}
+
+          {activePenitentialForm === 'forma2' && (
+            <div className="space-y-2.5 pl-1">
+              <div className="space-y-0.5">
+                <p className="priest-voice"><span className="rubric mr-1.5">℣.</span>Have mercy on us, O Lord.</p>
+                <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>For we have sinned against you.</p>
+              </div>
+              <div className="space-y-0.5">
+                <p className="priest-voice"><span className="rubric mr-1.5">℣.</span>Show us, O Lord, your mercy.</p>
+                <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>And grant us your salvation.</p>
+              </div>
+            </div>
+          )}
+
+          {activePenitentialForm === 'forma3' && (
+            <div className="space-y-2.5 pl-1">
+              {penitentialInfo.tropes.map((trope, idx) => (
+                <div key={idx} className="space-y-0.5">
+                  <p className="priest-voice">
+                    <span className="rubric mr-1.5">℣.</span>
+                    {trope.invocationEn}
+                  </p>
+                  <p className="assembly-response pl-4">
+                    <span className="rubric mr-1.5">℟.</span>
+                    {trope.responseEn}
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
+
           <div className="rubric">The absolution by the Priest follows:</div>
           <p className="priest-voice">
             May almighty God have mercy on us,
@@ -282,20 +345,22 @@ export const MisaEnglishBody: React.FC<MisaEnglishBodyProps> = ({
           </p>
           <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Amen.</p>
 
-          <div className="pt-2 space-y-2.5">
-            <div className="space-y-0.5">
-              <p className="priest-voice"><span className="rubric mr-1.5">℣.</span>Lord, have mercy.</p>
-              <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Lord, have mercy.</p>
+          {activePenitentialForm !== 'forma3' && (
+            <div className="pt-2 space-y-2.5">
+              <div className="space-y-0.5">
+                <p className="priest-voice"><span className="rubric mr-1.5">℣.</span>Lord, have mercy.</p>
+                <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Lord, have mercy.</p>
+              </div>
+              <div className="space-y-0.5">
+                <p className="priest-voice"><span className="rubric mr-1.5">℣.</span>Christ, have mercy.</p>
+                <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Christ, have mercy.</p>
+              </div>
+              <div className="space-y-0.5">
+                <p className="priest-voice"><span className="rubric mr-1.5">℣.</span>Lord, have mercy.</p>
+                <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Lord, have mercy.</p>
+              </div>
             </div>
-            <div className="space-y-0.5">
-              <p className="priest-voice"><span className="rubric mr-1.5">℣.</span>Christ, have mercy.</p>
-              <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Christ, have mercy.</p>
-            </div>
-            <div className="space-y-0.5">
-              <p className="priest-voice"><span className="rubric mr-1.5">℣.</span>Lord, have mercy.</p>
-              <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Lord, have mercy.</p>
-            </div>
-          </div>
+          )}
         </div>
 
         {/* Gloria */}

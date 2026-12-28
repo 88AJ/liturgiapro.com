@@ -47,7 +47,11 @@ import { MisaEnglishBody } from './MisaEnglishBody';
 import { SubsidioSolemneView } from './SubsidioSolemneView';
 import { CanonKey, PLEGARIA_EUCARISTICA_DATA } from '../../data/plegariasEucaristicas';
 import { getProperEucharisticGuidance } from '../../data/prefaciosMisal';
-import { getLiturgicalGreetingForDay } from '../../data/saludosLiturgicos';
+import {
+  getLiturgicalGreetingForDay,
+  getPenitentialActForDay,
+  PENITENTIAL_FORMS_ORDER,
+} from '../../data/saludosLiturgicos';
 import { isSolemnityAllowedForDay } from '../../data/subsidioSolemneData';
 import {
   translateColorEn,
@@ -149,15 +153,28 @@ export const MisaView: React.FC<MisaViewProps> = ({
   const [showInlineChants, setShowInlineChants] = useState(false);
   const [credoFormula, setCredoFormula] = useState<'niceno' | 'apostoles'>('niceno');
   const greetingInfo = useMemo(() => getLiturgicalGreetingForDay(day), [day]);
+  const penitentialInfo = useMemo(() => getPenitentialActForDay(day), [day]);
   const [greetingOffset, setGreetingOffset] = useState<number>(0);
+  const [penitentialOffset, setPenitentialOffset] = useState<number>(0);
 
   useEffect(() => {
     setGreetingOffset(0);
+    setPenitentialOffset(0);
   }, [day.fecha]);
 
   const activeGreetingIndex =
     (greetingInfo.defaultIndex + greetingOffset) % greetingInfo.options.length;
   const activeGreeting = greetingInfo.options[activeGreetingIndex];
+
+  const defaultPenIdx = PENITENTIAL_FORMS_ORDER.indexOf(penitentialInfo.defaultForm);
+  const activePenitentialForm =
+    PENITENTIAL_FORMS_ORDER[(defaultPenIdx + penitentialOffset) % PENITENTIAL_FORMS_ORDER.length];
+  const activePenitentialLabelEs =
+    activePenitentialForm === 'forma1'
+      ? 'Forma I (Yo confieso)'
+      : activePenitentialForm === 'forma2'
+        ? 'Forma II (Diálogo)'
+        : penitentialInfo.seasonTropeLabelEs;
 
   // Canonical rubrics determination
   const isGloriaCanonical = Boolean(
@@ -907,34 +924,90 @@ ${day.oracion_comunion || ''}`;
             </p>
           </div>
 
-          {/* Acto Penitencial — Colometría abierta del Misal Romano Mexicano */}
+          {/* Acto Penitencial — 3 Formas canónicas con rotación semanal y cambio manual discreto */}
           <div className="space-y-3.5 pt-2">
             <MissalDivider symbol="❖" label="Acto Penitencial" vigilia={isVigiliaMode} />
-            <div className="rubric">El sacerdote invita a los fieles al arrepentimiento:</div>
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <div className="rubric">El sacerdote invita a los fieles al arrepentimiento:</div>
+              <button
+                type="button"
+                onClick={() => setPenitentialOffset((o) => o + 1)}
+                className="rubric text-xs underline decoration-[#9E1B1B]/40 hover:decoration-[#9E1B1B] cursor-pointer no-print shrink-0"
+                title="Alternar entre las 3 formas oficiales del Acto Penitencial"
+              >
+                {activePenitentialLabelEs} · otra forma
+              </button>
+            </div>
             <p className="priest-voice">
               Hermanos: Para celebrar dignamente estos sagrados misterios,
               <br />
               reconozcamos nuestros pecados.
             </p>
-            <div className="rubric">Se hace una breve pausa en silencio. Después, todos dicen a una voz:</div>
-            <div className="assembly-response pl-3.5 border-l-2 border-[#B89758]/70 space-y-1.5 font-normal">
-              <p>
-                Yo confieso ante Dios todopoderoso
-                <br />
-                y ante ustedes, hermanos,
-                <br />
-                que he pecado mucho de pensamiento, palabra, obra y omisión.
-              </p>
-              <p className="rubric text-[15px]">Golpeándose el pecho, dicen:</p>
-              <p>Por mi culpa, por mi culpa, por mi gran culpa.</p>
-              <p>
-                Por eso ruego a santa María, siempre Virgen,
-                <br />
-                a los ángeles, a los santos y a ustedes, hermanos,
-                <br />
-                que intercedan por mí ante Dios, nuestro Señor.
-              </p>
+            <div className="rubric">
+              {activePenitentialForm === 'forma1'
+                ? 'Se hace una breve pausa en silencio. Después, todos dicen a una voz:'
+                : 'Se hace una breve pausa en silencio. Después, el sacerdote dice:'}
             </div>
+
+            {activePenitentialForm === 'forma1' && (
+              <div className="assembly-response pl-3.5 border-l-2 border-[#B89758]/70 space-y-1.5 font-normal">
+                <p>
+                  Yo confieso ante Dios todopoderoso
+                  <br />
+                  y ante ustedes, hermanos,
+                  <br />
+                  que he pecado mucho de pensamiento, palabra, obra y omisión.
+                </p>
+                <p className="rubric text-[15px]">Golpeándose el pecho, dicen:</p>
+                <p>Por mi culpa, por mi culpa, por mi gran culpa.</p>
+                <p>
+                  Por eso ruego a santa María, siempre Virgen,
+                  <br />
+                  a los ángeles, a los santos y a ustedes, hermanos,
+                  <br />
+                  que intercedan por mí ante Dios, nuestro Señor.
+                </p>
+              </div>
+            )}
+
+            {activePenitentialForm === 'forma2' && (
+              <div className="space-y-2.5 pl-1">
+                <div className="space-y-0.5">
+                  <p className="priest-voice">
+                    <span className="rubric mr-1.5">℣.</span>Señor, ten misericordia de nosotros.
+                  </p>
+                  <p className="assembly-response pl-4">
+                    <span className="rubric mr-1.5">℟.</span>Porque hemos pecado contra ti.
+                  </p>
+                </div>
+                <div className="space-y-0.5">
+                  <p className="priest-voice">
+                    <span className="rubric mr-1.5">℣.</span>Muéstranos, Señor, tu misericordia.
+                  </p>
+                  <p className="assembly-response pl-4">
+                    <span className="rubric mr-1.5">℟.</span>Y danos tu salvación.
+                  </p>
+                </div>
+              </div>
+            )}
+
+            {activePenitentialForm === 'forma3' && (
+              <div className="space-y-2.5 pl-1">
+                {penitentialInfo.tropes.map((trope, idx) => (
+                  <div key={idx} className="space-y-0.5">
+                    <p className="priest-voice">
+                      <span className="rubric mr-1.5">℣.</span>
+                      {trope.invocationEs}
+                    </p>
+                    <p className="assembly-response pl-4">
+                      <span className="rubric mr-1.5">℟.</span>
+                      {trope.responseEs}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
+
             <div className="rubric">El sacerdote concluye con la absolución:</div>
             <p className="priest-voice">
               Dios todopoderoso tenga misericordia de nosotros,
@@ -946,7 +1019,7 @@ ${day.oracion_comunion || ''}`;
             </p>
 
             {/* Canto de Kyrie / Piedad */}
-            {showInlineChants && currentCantos.kyrie && (
+            {showInlineChants && currentCantos.kyrie && activePenitentialForm !== 'forma3' && (
               <InlineCantoCard
                 momentoLabel="Canto Penitencial / Kyrie"
                 cantoTitle={currentCantos.kyrie}
@@ -957,20 +1030,23 @@ ${day.oracion_comunion || ''}`;
               />
             )}
 
-            <div className="pt-2 space-y-2.5">
-              <div className="space-y-0.5">
-                <p className="priest-voice"><span className="rubric mr-1.5">℣.</span>Señor, ten piedad.</p>
-                <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Señor, ten piedad.</p>
+            {/* IGMR 52: El Kyrie sigue a las Formas I y II; en Forma III ya está incluido */}
+            {activePenitentialForm !== 'forma3' && (
+              <div className="pt-2 space-y-2.5">
+                <div className="space-y-0.5">
+                  <p className="priest-voice"><span className="rubric mr-1.5">℣.</span>Señor, ten piedad.</p>
+                  <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Señor, ten piedad.</p>
+                </div>
+                <div className="space-y-0.5">
+                  <p className="priest-voice"><span className="rubric mr-1.5">℣.</span>Cristo, ten piedad.</p>
+                  <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Cristo, ten piedad.</p>
+                </div>
+                <div className="space-y-0.5">
+                  <p className="priest-voice"><span className="rubric mr-1.5">℣.</span>Señor, ten piedad.</p>
+                  <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Señor, ten piedad.</p>
+                </div>
               </div>
-              <div className="space-y-0.5">
-                <p className="priest-voice"><span className="rubric mr-1.5">℣.</span>Cristo, ten piedad.</p>
-                <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Cristo, ten piedad.</p>
-              </div>
-              <div className="space-y-0.5">
-                <p className="priest-voice"><span className="rubric mr-1.5">℣.</span>Señor, ten piedad.</p>
-                <p className="assembly-response pl-4"><span className="rubric mr-1.5">℟.</span>Señor, ten piedad.</p>
-              </div>
-            </div>
+            )}
           </div>
 
           {/* Himno de Gloria — Colometría en estrofas litúrgicas (IGMR 53) */}
