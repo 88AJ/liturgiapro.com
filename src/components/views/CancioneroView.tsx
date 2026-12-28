@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Music, Search, Play, Minus, Plus, RotateCcw, Sparkles } from 'lucide-react';
 import { CANTICOS_LIST } from '../../data/liturgyData';
+import { CANTICOS_ENGLISH } from '../../data/cantoralEnglishData';
 import {
   CANTICOS_ESTACIONALES,
   SEASON_FILTERS,
@@ -67,7 +68,7 @@ const LiturgicalLyrics: React.FC<{ text: string; vigilia: boolean }> = ({ text, 
         if (!trimmed) {
           return <div key={lineIdx} className="h-3" />;
         }
-        const isSectionHeader = /^(CORO|ESTRIBILLO|ESTROFA|VERSO|FINAL|PUENTE|ANT[ÍI]FONA)/i.test(trimmed);
+        const isSectionHeader = /^(CORO|ESTRIBILLO|ESTROFA|VERSO|FINAL|PUENTE|ANT[ÍI]FONA|CHORUS|VERSE|ANTIPHON|REFRAIN|BRIDGE)/i.test(trimmed);
         if (isSectionHeader) {
           return (
             <p
@@ -111,8 +112,11 @@ export const CancioneroView: React.FC<CancioneroViewProps> = ({
 }) => {
   const isEn = lang === 'en';
 
-  // Catálogo unificado (estacionales + repertorio base sin duplicados)
+  // Catálogo unificado según idioma (ES: repertorio mexicano CEM; EN: himnario católico USCCB)
   const fullCatalog = useMemo<Cantico[]>(() => {
+    if (isEn) {
+      return CANTICOS_ENGLISH;
+    }
     const seen = new Set<string>();
     const combined: Cantico[] = [];
     for (const c of [...CANTICOS_ESTACIONALES, ...CANTICOS_LIST]) {
@@ -122,7 +126,43 @@ export const CancioneroView: React.FC<CancioneroViewProps> = ({
       }
     }
     return combined;
-  }, []);
+  }, [isEn]);
+
+  const formatMomento = (momento: string) => {
+    if (!isEn) return momento;
+    const map: Record<string, string> = {
+      Entrada: 'Entrance',
+      Kyrie: 'Kyrie',
+      Gloria: 'Gloria',
+      Ofertorio: 'Offertory',
+      Santo: 'Holy (Sanctus)',
+      Cordero: 'Lamb of God',
+      Comunión: 'Communion',
+      Salida: 'Recessional',
+      Mariano: 'Marian',
+    };
+    return map[momento] || momento;
+  };
+
+  const formatTiempo = (tiempo: string) => {
+    if (!isEn) return tiempo;
+    return tiempo.split('·')[0].trim();
+  };
+
+  const formatLiturgicalSeasonHeader = (raw?: string) => {
+    if (!raw) return isEn ? activeSeasonMeta.en : activeSeasonMeta.es;
+    if (!isEn) return raw;
+    const low = raw.toLowerCase();
+    if (low.includes('octava de navidad')) return 'Octave of Christmas';
+    if (low.includes('navidad')) return 'Christmas Season';
+    if (low.includes('adviento')) return 'Advent Season';
+    if (low.includes('semana santa')) return 'Holy Week';
+    if (low.includes('cuaresma')) return 'Lent Season';
+    if (low.includes('octava de pascua')) return 'Octave of Easter';
+    if (low.includes('pascua')) return 'Easter Season';
+    if (low.includes('ordinario')) return 'Ordinary Time';
+    return activeSeasonMeta.en;
+  };
 
   const currentSeasonId = useMemo<SeasonFilterId>(
     () => detectSeasonFromLiturgicalTime(currentDay?.tiempo_liturgico),
@@ -218,7 +258,7 @@ export const CancioneroView: React.FC<CancioneroViewProps> = ({
             <Sparkles size={13} />
             {isEn ? 'Current Liturgical Season:' : 'Tiempo Litúrgico Actual:'}{' '}
             <strong className="not-italic font-semibold">
-              {currentDay?.tiempo_liturgico || (isEn ? activeSeasonMeta.en : activeSeasonMeta.es)}
+              {formatLiturgicalSeasonHeader(currentDay?.tiempo_liturgico)}
             </strong>
           </span>
           <span className="rubric text-xs">
@@ -305,7 +345,11 @@ export const CancioneroView: React.FC<CancioneroViewProps> = ({
           </div>
           {searchTerm.trim() && (
             <a
-              href={`https://www.youtube.com/results?search_query=${encodeURIComponent(`${searchTerm.trim()} canto catolico misa`)}`}
+              href={`https://www.youtube.com/results?search_query=${encodeURIComponent(
+                isEn
+                  ? `${searchTerm.trim()} catholic hymn choir`
+                  : `${searchTerm.trim()} canto catolico misa`
+              )}`}
               target="_blank"
               rel="noopener noreferrer"
               className={`inline-flex items-center gap-1.5 text-xs font-serif italic shrink-0 hover:underline ${
@@ -336,7 +380,7 @@ export const CancioneroView: React.FC<CancioneroViewProps> = ({
         }
         archSubtitle={
           selectedCanto
-            ? `${selectedCanto.momento} · ${selectedCanto.tiempo}${selectedCanto.autor ? ` · ${selectedCanto.autor}` : ''}`
+            ? `${formatMomento(selectedCanto.momento)} · ${formatTiempo(selectedCanto.tiempo)}${selectedCanto.autor ? ` · ${selectedCanto.autor}` : ''}`
             : isEn
               ? 'Choir Repertoire, Chords & YouTube Reference'
               : 'Repertorio Coral CEM, Acordes y Referencia en YouTube'
@@ -500,7 +544,7 @@ export const CancioneroView: React.FC<CancioneroViewProps> = ({
                           {c.titulo}
                         </span>
                         <span className="rubric text-xs ml-2">
-                          {c.momento} · {c.tiempo}
+                          {formatMomento(c.momento)} · {formatTiempo(c.tiempo)}
                         </span>
                       </div>
                       {c.tonalidad && (
