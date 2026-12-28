@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { ArabesqueDivider } from '../sacred/SacredOrnaments';
 import { IlluminatedMissalFrame } from '../sacred/IlluminatedMissalFrame';
 import { EucharisticPrayerRenderer } from '../sacred/EucharisticPrayerRenderer';
-import { PLEGARIA_EUCARISTICA_DATA, CanonKey } from '../../data/plegariasEucaristicas';
+import { PLEGARIA_EUCARISTICA_DATA, CANON_SELECTOR_LIST, CanonKey } from '../../data/plegariasEucaristicas';
 import { OrdinarioFormulasSecretasTab, OrdinarioPrefaciosTab } from './OrdinarioFormulasTab';
 
 interface OrdinarioViewProps {
@@ -50,7 +50,7 @@ export const OrdinarioView: React.FC<OrdinarioViewProps> = ({
         >
           {(
             [
-              { id: 'plegarias', es: 'Plegarias (I–IV)', en: 'Eucharistic Prayers (I–IV)' },
+              { id: 'plegarias', es: 'Plegarias Eucarísticas', en: 'Eucharistic Prayers' },
               { id: 'formulas', es: 'Fórmulas y Aspersión', en: 'Formulas & Sprinkling' },
               { id: 'prefacios', es: 'Prefacios', en: 'Prefaces' },
             ] as const
@@ -66,31 +66,28 @@ export const OrdinarioView: React.FC<OrdinarioViewProps> = ({
           ))}
         </nav>
 
-        {/* Sub-selector discreto de Plegaria (I–IV) + toggle discreto Latín */}
+        {/* Sub-selector elegante de las 10 Plegarias del Misal + toggle discreto Latín */}
         {sectionTab === 'plegarias' && (
-          <div className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 pt-0.5 text-sm">
-            {(['canon1', 'canon2', 'canon3', 'canon4'] as const).map((c) => {
-              const active = selectedCanon === c;
+          <div className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 pt-0.5 text-sm">
+            {CANON_SELECTOR_LIST.map((item) => {
+              const active = selectedCanon === item.key;
               return (
                 <button
-                  key={c}
+                  key={item.key}
                   type="button"
-                  onClick={() => setSelectedCanon(c)}
-                  className={`px-2.5 py-1 rounded text-xs sm:text-sm font-serif transition cursor-pointer ${
+                  onClick={() => setSelectedCanon(item.key)}
+                  title={isEn ? item.tooltipEn : item.tooltipEs}
+                  className={`px-1.5 py-0.5 text-sm font-serif italic transition cursor-pointer ${
                     active
                       ? isVigiliaMode
                         ? 'text-[#F5DFAA] font-bold underline decoration-[#E8C36A] underline-offset-4'
                         : 'text-[#9E1B1B] font-bold underline decoration-[#9E1B1B] underline-offset-4'
                       : isVigiliaMode
                         ? 'text-[#C8B99B] hover:text-[#FFF7E2]'
-                        : 'text-[#5C5248] hover:text-[#9E1B1B]'
+                        : 'text-[#9E1B1B]/70 hover:text-[#9E1B1B]'
                   }`}
                 >
-                  {useLatin
-                    ? PLEGARIA_EUCARISTICA_DATA[c].shortLabel.la
-                    : isEn
-                      ? PLEGARIA_EUCARISTICA_DATA[c].shortLabel.en
-                      : PLEGARIA_EUCARISTICA_DATA[c].shortLabel.es}
+                  {item.roman}
                 </button>
               );
             })}

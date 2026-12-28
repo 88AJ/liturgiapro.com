@@ -45,7 +45,7 @@ import { IlluminatedMissalFrame } from '../sacred/IlluminatedMissalFrame';
 import { EucharisticPrayerRenderer } from '../sacred/EucharisticPrayerRenderer';
 import { MisaEnglishBody } from './MisaEnglishBody';
 import { SubsidioSolemneView } from './SubsidioSolemneView';
-import { CanonKey, PLEGARIA_EUCARISTICA_DATA } from '../../data/plegariasEucaristicas';
+import { CanonKey, CANON_SELECTOR_LIST, PLEGARIA_EUCARISTICA_DATA } from '../../data/plegariasEucaristicas';
 import { getProperEucharisticGuidance } from '../../data/prefaciosMisal';
 import {
   getLiturgicalGreetingForDay,
@@ -1688,19 +1688,20 @@ ${day.oracion_comunion || ''}`;
                 <span className="missal-small-caps text-sm font-semibold text-[#9E1B1B]">
                   {PLEGARIA_EUCARISTICA_DATA[selectedCanon].title.es}
                 </span>
-                <span className="rubric text-xs flex items-center gap-2 no-print">
-                  {(['canon1', 'canon2', 'canon3', 'canon4'] as const).map((ck, i) => (
+                <span className="rubric text-xs flex flex-wrap items-center gap-x-2.5 gap-y-1 no-print">
+                  {CANON_SELECTOR_LIST.map((item) => (
                     <button
-                      key={ck}
+                      key={item.key}
                       type="button"
-                      onClick={() => setSelectedCanon(ck)}
+                      onClick={() => setSelectedCanon(item.key)}
+                      title={item.tooltipEs}
                       className={`cursor-pointer ${
-                        selectedCanon === ck
+                        selectedCanon === item.key
                           ? 'font-bold underline decoration-[#9E1B1B]'
                           : 'opacity-70 hover:opacity-100'
                       }`}
                     >
-                      {['I', 'II', 'III', 'IV'][i]}
+                      {item.roman}
                     </button>
                   ))}
                 </span>

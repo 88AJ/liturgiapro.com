@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Printer, Copy, Check, Church, Clock, MapPin, Sparkles, Flame } from 'lucide-react';
 import { LiturgicalDay } from '../../types/liturgia';
-import { CanonKey, PLEGARIA_EUCARISTICA_DATA } from '../../data/plegariasEucaristicas';
+import { CanonKey, CANON_SELECTOR_LIST, PLEGARIA_EUCARISTICA_DATA } from '../../data/plegariasEucaristicas';
 import { getProperEucharisticGuidance } from '../../data/prefaciosMisal';
 import { getSolemnSubsidyContent, SolemnEligibility } from '../../data/subsidioSolemneData';
 import { translateColorEn } from '../../data/englishMissalPropers';
@@ -1006,25 +1006,23 @@ export const SubsidioSolemneView: React.FC<SubsidioSolemneViewProps> = ({
             <span className="missal-small-caps text-xs font-semibold text-[#9E1B1B]">
               {lang === 'en' ? 'Eucharistic Prayer' : 'Plegaria Eucarística'}
             </span>
-            <div className="flex flex-wrap gap-1.5 font-sans">
-              {(['canon1', 'canon2', 'canon3', 'canon4'] as CanonKey[]).map((key) => {
-                const isActive = selectedCanon === key;
-                return (
-                  <button
-                    key={key}
-                    type="button"
-                    onClick={() => onSelectCanon(key)}
-                    className={`px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider rounded border transition cursor-pointer ${
-                      isActive
-                        ? 'bg-[#9E1B1B] text-[#FAF8F5] border-[#9E1B1B]'
-                        : 'bg-transparent text-[#9E1B1B] border-[#9E1B1B]/35 hover:bg-[#9E1B1B]/10'
-                    }`}
-                  >
-                    {PLEGARIA_EUCARISTICA_DATA[key].shortLabel[lang]}
-                  </button>
-                );
-              })}
-            </div>
+            <span className="rubric text-xs flex flex-wrap items-center gap-x-2.5 gap-y-1">
+              {CANON_SELECTOR_LIST.map((item) => (
+                <button
+                  key={item.key}
+                  type="button"
+                  onClick={() => onSelectCanon(item.key)}
+                  title={lang === 'en' ? item.tooltipEn : item.tooltipEs}
+                  className={`cursor-pointer ${
+                    selectedCanon === item.key
+                      ? 'font-bold underline decoration-[#9E1B1B]'
+                      : 'opacity-70 hover:opacity-100'
+                  }`}
+                >
+                  {item.roman}
+                </button>
+              ))}
+            </span>
           </div>
 
           <p className="hidden print:block missal-small-caps text-sm font-semibold text-[#9E1B1B] text-center">

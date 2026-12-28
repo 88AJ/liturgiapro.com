@@ -1,4 +1,34 @@
-export type CanonKey = 'canon1' | 'canon2' | 'canon3' | 'canon4';
+export type CanonKey =
+  | 'canon1'
+  | 'canon2'
+  | 'canon3'
+  | 'canon4'
+  | 'reconciliacion1'
+  | 'reconciliacion2'
+  | 'diversas1'
+  | 'diversas2'
+  | 'diversas3'
+  | 'diversas4';
+
+export interface CanonSelectorItem {
+  key: CanonKey;
+  roman: string;
+  tooltipEs: string;
+  tooltipEn: string;
+}
+
+export const CANON_SELECTOR_LIST: CanonSelectorItem[] = [
+  { key: 'canon1', roman: 'I', tooltipEs: 'Plegaria Eucarística I · Canon Romano', tooltipEn: 'Eucharistic Prayer I · Roman Canon' },
+  { key: 'canon2', roman: 'II', tooltipEs: 'Plegaria Eucarística II', tooltipEn: 'Eucharistic Prayer II' },
+  { key: 'canon3', roman: 'III', tooltipEs: 'Plegaria Eucarística III', tooltipEn: 'Eucharistic Prayer III' },
+  { key: 'canon4', roman: 'IV', tooltipEs: 'Plegaria Eucarística IV', tooltipEn: 'Eucharistic Prayer IV' },
+  { key: 'reconciliacion1', roman: 'R-I', tooltipEs: 'Plegaria de la Reconciliación I', tooltipEn: 'Reconciliation I' },
+  { key: 'reconciliacion2', roman: 'R-II', tooltipEs: 'Plegaria de la Reconciliación II', tooltipEn: 'Reconciliation II' },
+  { key: 'diversas1', roman: 'V-A', tooltipEs: 'Diversas Necesidades I · La Iglesia en camino hacia la unidad', tooltipEn: 'Various Needs I · The Church on the Path to Unity' },
+  { key: 'diversas2', roman: 'V-B', tooltipEs: 'Diversas Necesidades II · Dios guía a su Iglesia', tooltipEn: 'Various Needs II · God Guides His Church' },
+  { key: 'diversas3', roman: 'V-C', tooltipEs: 'Diversas Necesidades III · Jesús, camino hacia el Padre', tooltipEn: 'Various Needs III · Jesus, the Way to the Father' },
+  { key: 'diversas4', roman: 'V-D', tooltipEs: 'Diversas Necesidades IV · Jesús, que pasó haciendo el bien', tooltipEn: 'Various Needs IV · Jesus, Who Went About Doing Good' },
+];
 
 export type PrayerBlockKind =
   | 'rubric'
@@ -503,6 +533,528 @@ export const PLEGARIA_EUCARISTICA_DATA: Record<CanonKey, EucharisticPrayerData> 
         es: 'Por eso, Señor, nosotros, al celebrar ahora el memorial de nuestra redención, recordamos la muerte de Cristo y su descenso al lugar de los muertos, proclamamos su resurrección y ascensión a tu derecha; y, mientras esperamos su venida gloriosa, te ofrecemos su Cuerpo y su Sangre, sacrificio agradable a ti y salvación para todo el mundo.\n\nAhora, Señor, acuérdate de todos aquellos por quienes te ofrecemos este sacrificio: de tu servidor el Papa N., de nuestro Obispo N., del orden episcopal y de los presbíteros y diáconos, de los oferentes y de los aquí reunidos, de todo tu pueblo santo y de aquellos que te buscan con sincero corazón.\n\nAcuérdate también de los que murieron en la paz de Cristo y de todos los difuntos, cuya fe sólo tú conociste. Padre de bondad, que todos tus hijos nos reunamos en la heredad de tu reino, con María, la Virgen Madre de Dios, con su esposo san José, con los apóstoles y los santos; y allí, junto con toda la creación libre ya del pecado y de la muerte, te glorifiquemos por Cristo, Señor nuestro, por quien concedes al mundo todos los bienes.',
         en: 'Therefore, O Lord, as we now celebrate the memorial of our redemption, we remember Christ’s Death and his descent to the realm of the dead, we proclaim his Resurrection and his Ascension to your right hand, and, as we await his coming in glory, we offer you his Body and Blood, the sacrifice acceptable to you which brings salvation to the whole world.\n\nTherefore, Lord, remember now all for whom we offer this sacrifice: especially your servant N. our Pope, N. our Bishop, and the whole Order of Bishops, all the clergy, those who take part in this offering, those gathered here before you, your entire people, and all who seek you with a sincere heart.\n\nRemember also those who have died in the peace of your Christ and all the dead, whose faith you alone have known. To all of us, your children, grant, O merciful Father, that we may enter into a heavenly inheritance with the Blessed Virgin Mary, Mother of God, with blessed Joseph, her Spouse, and with your Apostles and Saints in your kingdom.',
         la: 'Unde et nos, Dómine, redemptiónis nostrae memoriále nunc celebrántes, mortem Christi eiúsque descénsum ad ínferos recólimus, eius resurrectiónem et ascensiónem ad tuam déxteram profitémur, et, exspectántes ipsíus advéntum in glória, offérimus tibi eius Corpus et Sánguinem, sacrifícium tibi acceptábile et toti mundo salutáre.\n\nNunc ergo, Dómine, ómnium recordáre, pro quibus tibi hanc oblatiónem offérimus: in primis fámuli tui, Papae nostri N., Epíscopi nostri N., et Episcopórum órdinis univérsi, sed et omnis cleri, et offeréntium, et circumstántium, et cuncti pópuli tui, et ómnium, qui te quaerunt corde sincéro.',
+      },
+      DOXOLOGY_RUBRIC,
+      DOXOLOGY_WORDS,
+    ],
+  },
+
+  reconciliacion1: {
+    key: 'reconciliacion1',
+    shortLabel: { es: 'Reconciliación I', en: 'Reconciliation I', la: 'De Reconciliatione I' },
+    title: {
+      es: 'Plegaria Eucarística de la Reconciliación I',
+      en: 'Eucharistic Prayer for Reconciliation I',
+      la: 'Prex Eucharistica de Reconciliatione I',
+    },
+    usage: {
+      es: 'Propia de Cuaresma, celebraciones penitenciales y Misas por la reconciliación.',
+      en: 'Especially suited for Lent and Masses focused on reconciliation and penance.',
+      la: 'Praesertim tempore Quadragesimae et in Missis de reconciliatione.',
+    },
+    blocks: [
+      {
+        kind: 'rubric',
+        es: 'El sacerdote, con las manos extendidas, dice:',
+        en: 'The Priest, with hands extended, says:',
+        la: 'Sacerdos, manibus extensis, dicit:',
+      },
+      {
+        kind: 'priest',
+        es: 'Te bendecimos, Padre santo, porque siempre caminas con nosotros por el mundo y nos acompañas con amor, especialmente cuando tu Hijo nos congrega en la cena pascual. Como antes a los discípulos de Emaús, él nos explica las Escrituras y parte para nosotros el pan.',
+        en: 'You are indeed Holy, O Lord, from the world’s beginning, and are ceaselessly at work so that the human race may become holy, just as you yourself are holy.',
+        la: 'Vere Sanctus es, a saéculi exórdio, semper óperans ut homo sit sanctus, sicut tu ipse es sanctus.',
+      },
+      {
+        kind: 'rubric',
+        es: 'Junta las manos y, manteniéndolas extendidas sobre las ofrendas, dice:',
+        en: 'He joins his hands and, holding them extended over the offerings, says:',
+        la: 'Iungit manus, easque super oblata extendens, dicit:',
+      },
+      {
+        kind: 'priest',
+        es: 'Te pedimos, pues, Padre todopoderoso, que envíes tu Espíritu sobre este pan y este vino,',
+        en: 'Look, we pray, upon your people’s offerings and pour out on them the power of your Spirit,',
+        la: 'Réspice, quaésumus, super oblatiónem pópuli tui, et infúnde in eam virtútem Spíritus tui,',
+      },
+      {
+        kind: 'rubric',
+        es: 'Junta las manos y traza el signo de la cruz sobre el pan y el cáliz juntamente, diciendo:',
+        en: 'He joins his hands and makes the Sign of the Cross once over the bread and chalice together, saying:',
+        la: 'Iungit manus et signat semel super panem et calicem simul, dicens:',
+      },
+      {
+        kind: 'priest',
+        es: 'para que se conviertan para nosotros en el Cuerpo y ✠ la Sangre de tu Hijo amado, Jesucristo, en quien también nosotros somos hijos tuyos.',
+        en: 'that they may become the Body and ✠ Blood of your beloved Son, Jesus Christ, in whom we, too, are your sons and daughters.',
+        la: 'ut fiat Corpus et ✠ Sanguis dilécti Fílii tui Iesu Christi, in quo et nos fílii tui sumus.',
+      },
+      {
+        kind: 'priest',
+        es: 'Cuando estábamos perdidos y éramos incapaces de volver a ti, nos amaste hasta el extremo: tu Hijo, el único justo, se entregó a sí mismo a la muerte por nosotros, dejando que lo clavaran en el madero de la cruz. Pero antes de extender sus brazos entre el cielo y la tierra, en señal de alianza eterna, quiso celebrar la Pascua con sus discípulos.',
+        en: 'Indeed, though we once were lost and could not approach you, you loved us with the greatest love: for your Son, who alone is just, handed himself over to death, and did not disdain to be nailed for our sake to the wood of the Cross. But before his arms were outstretched between heaven and earth, to become the lasting sign of your covenant, he desired to celebrate the Passover with his disciples.',
+        la: 'Cum enim aliquándo perdíti essémus, nec tibi appropinquáre valerémus, dilexísti nos dilectióne máxima: Fílius enim tuus, qui solus est iustus, seípsum pro nobis trádidit ad mortem.',
+      },
+      CONSECRATION_BREAD_RUBRIC,
+      {
+        kind: 'priest',
+        es: 'Mientras cenaba con ellos, tomó pan, te dio gracias, lo partió y se lo dio, diciendo:',
+        en: 'As he ate with them, he took bread and, giving you thanks, he said the blessing, broke the bread and gave it to them, saying:',
+        la: 'Manducans cum eis, accépit panem, grátias agens benedíxit, fregit, dedítque eis, dicens:',
+      },
+      CONSECRATION_BREAD_WORDS,
+      CONSECRATION_BREAD_GENUFLECT,
+      CONSECRATION_CHALICE_RUBRIC,
+      {
+        kind: 'priest',
+        es: 'De igual modo, acabada la cena, sabiendo que iba a reconciliar todas las cosas en sí mismo por su sangre derramada en la cruz, tomó el cáliz lleno del fruto de la vid, te dio gracias de nuevo y lo pasó a sus discípulos, diciendo:',
+        en: 'In a similar way, when supper was ended, knowing that he was about to reconcile all things in himself through his Blood to be shed on the Cross, he took the chalice, filled with the fruit of the vine. And once more giving you thanks, handed the chalice to his disciples, saying:',
+        la: 'Símili modo, postquam cenátum est, sciens se ómnia in se reconciliatúrum per Sánguinem Crucis suae, accépit cálicem, fructu vitis replétum, et íterum grátias agens, trádidit discípulis suis, dicens:',
+      },
+      CONSECRATION_CHALICE_WORDS,
+      CONSECRATION_CHALICE_GENUFLECT,
+      MEMORIAL_ACCLAMATION,
+      {
+        kind: 'rubric',
+        es: 'Después, el sacerdote, con las manos extendidas, dice:',
+        en: 'Then the Priest, with hands extended, says:',
+        la: 'Deinde sacerdos, manibus extensis, dicit:',
+      },
+      {
+        kind: 'priest',
+        es: 'Así pues, al hacer el memorial de tu Hijo Jesucristo, nuestra Pascua y nuestra paz definitiva, celebramos su muerte y resurrección de entre los muertos y, esperando el día feliz de su venida, te ofrecemos, Dios fiel y misericordioso, la Víctima que reconcilia a los hombres contigo.\n\nMira con amor, Padre compasivo, a quienes unes a ti por el sacrificio de tu Hijo, y concédenos que, por la fuerza del Espíritu Santo, participando de un mismo pan y de un mismo cáliz, seamos congregados en un solo cuerpo en Cristo, que cure toda división.\n\nGuárdanos siempre en comunión de fe y de amor con nuestro Papa N. y nuestro Obispo N. Ayúdanos a esperar juntos la venida de tu Reino hasta la hora en que nos presentemos ante ti, santos entre los santos del cielo, con santa María, la Virgen Madre de Dios, con su esposo san José, los apóstoles y todos los santos, y con nuestros hermanos difuntos, que confiamos humildemente a tu misericordia. Entonces, en la creación nueva, liberada por fin de toda corrupción, te cantaremos la acción de gracias de Cristo, que vive eternamente.',
+        en: 'Therefore, as we celebrate the memorial of your Son Jesus Christ, who is our Passover and our surest peace, we celebrate his Death and Resurrection from the dead, and looking forward to his blessed coming, we offer you, who are our faithful and merciful God, this sacrificial Victim who reconciles to you the human race.\n\nLook kindly, most compassionate Father, on those you unite to yourself by the Sacrifice of your Son, and grant that, by the power of the Holy Spirit, as they partake of this one Bread and one Chalice, they may be gathered into one Body in Christ, who heals every division.\n\nBe pleased to keep us always in communion of mind and heart, together with N. our Pope and N. our Bishop. Help us to work together for the coming of your Kingdom, until the hour when we stand before you, Saints among the Saints in the halls of heaven, with the Blessed Virgin Mary, Mother of God, with blessed Joseph, her Spouse, the blessed Apostles and all the Saints, and with our deceased brothers and sisters, whom we humbly commend to your mercy. Then, freed at last from the wound of corruption and made fully into a new creation, we shall sing to you with gladness the thanksgiving of Christ, who lives for all eternity.',
+        la: 'Mémores ígitur Fílii tui Iesu Christi, qui est Pascha nostrum et pax nostra certíssima, eius mortem et resurrectiónem a mórtuis celebrámus, atque, diem beátum advéntus eius exspectántes, tibi offérimus, Deus fidélis et miséricors, hóstiam quae hómines tibi reconcíliat.\n\nBenígne réspice, Pater piíssime, eos quos per sacrifícium Fílii tui tibi coniúngis, et da ut, virtúte Spíritus Sancti, unum panem et unum cálicem participántes, in unum corpus congregéntur in Christo, qui omnem sanit divisiónem. Consérva nos semper in communióne mentis et cordis una cum Papa nostro N. et Epíscopo nostro N.',
+      },
+      DOXOLOGY_RUBRIC,
+      DOXOLOGY_WORDS,
+    ],
+  },
+
+  reconciliacion2: {
+    key: 'reconciliacion2',
+    shortLabel: { es: 'Reconciliación II', en: 'Reconciliation II', la: 'De Reconciliatione II' },
+    title: {
+      es: 'Plegaria Eucarística de la Reconciliación II',
+      en: 'Eucharistic Prayer for Reconciliation II',
+      la: 'Prex Eucharistica de Reconciliatione II',
+    },
+    usage: {
+      es: 'Propia de Cuaresma, Misas por la paz, la justicia y la reconciliación de los pueblos.',
+      en: 'Especially suited for Lent and Masses for peace, justice, and reconciliation.',
+      la: 'Praesertim tempore Quadragesimae et in Missis pro pace et reconciliatione.',
+    },
+    blocks: [
+      {
+        kind: 'rubric',
+        es: 'El sacerdote, con las manos extendidas, dice:',
+        en: 'The Priest, with hands extended, says:',
+        la: 'Sacerdos, manibus extensis, dicit:',
+      },
+      {
+        kind: 'priest',
+        es: 'A ti, pues, Padre todopoderoso, te bendecimos por Jesucristo, tu Hijo, que ha venido en tu nombre. Él es la Palabra de salvación para los hombres, la mano que tiendes a los pecadores, el camino que nos conduce a tu paz. Cuando nos habíamos apartado de ti por nuestros pecados, nos reconciliaste contigo para que, convertidos a ti, nos amáramos unos a otros por tu Hijo, a quien entregaste a la muerte por nosotros.',
+        en: 'You, therefore, almighty Father, we bless through Jesus Christ your Son, who comes in your name. He himself is the Word that brings salvation, the hand you extend to sinners, the way by which your peace is offered to us. When we ourselves had turned away from you on account of our sins, you brought us back to be reconciled, O Lord, so that, converted at last to you, we might love one another through your Son, whom for our sake you handed over to death.',
+        la: 'Te ígitur, Pater omnípotens, benedícimus per Iesum Christum Fílium tuum, qui venit in nómine tuo. Ipse est verbum salútis homínibus, manus quam peccatóribus pórrigis, via per quam pax tua nobis offértur.',
+      },
+      {
+        kind: 'rubric',
+        es: 'Junta las manos y, manteniéndolas extendidas sobre las ofrendas, dice:',
+        en: 'He joins his hands and, holding them extended over the offerings, says:',
+        la: 'Iungit manus, easque super oblata extendens, dicit:',
+      },
+      {
+        kind: 'priest',
+        es: 'Y ahora, celebrando la reconciliación que Cristo nos trajo, te suplicamos por la efusión de tu Espíritu que santifiques estos dones,',
+        en: 'And now, celebrating the reconciliation Christ has brought us, we entreat you: sanctify these gifts by the outpouring of your Spirit,',
+        la: 'Et nunc, reconciliatiónem quam Christus nobis áttulit celebrántes, te deprecámur: has oblatiónes effusióne Spíritus tui sanctífica,',
+      },
+      {
+        kind: 'rubric',
+        es: 'Junta las manos y traza el signo de la cruz sobre el pan y el cáliz juntamente, diciendo:',
+        en: 'He joins his hands and makes the Sign of the Cross once over the bread and chalice together, saying:',
+        la: 'Iungit manus et signat semel super panem et calicem simul, dicens:',
+      },
+      {
+        kind: 'priest',
+        es: 'para que se conviertan en el Cuerpo y ✠ la Sangre de tu Hijo, que nos mandó celebrar estos misterios.',
+        en: 'that they may become the Body and ✠ Blood of your Son, whose command we fulfill when we celebrate these mysteries.',
+        la: 'ut Corpus et ✠ Sanguis fiant Fílii tui, cuius mandátum adimpléntes haec mystéria celebrámus.',
+      },
+      CONSECRATION_BREAD_RUBRIC,
+      {
+        kind: 'priest',
+        es: 'Porque él mismo, cuando iba a dar su vida por nuestra liberación, sentado a la mesa, tomó pan en sus manos y, dando gracias te bendijo, lo partió y lo dio a sus discípulos, diciendo:',
+        en: 'For when about to give his life to set us free, as he reclined at supper, he himself took bread into his hands, and, giving you thanks, he said the blessing, broke the bread and gave it to his disciples, saying:',
+        la: 'Ipse enim, cum vitam suam pro nostra liberatióne esset datúrus, accúmbens ad mensam, accépit panem in manus suas, et tibi grátias agens benedíxit, fregit, dedítque discípulis suis, dicens:',
+      },
+      CONSECRATION_BREAD_WORDS,
+      CONSECRATION_BREAD_GENUFLECT,
+      CONSECRATION_CHALICE_RUBRIC,
+      {
+        kind: 'priest',
+        es: 'Del mismo modo, aquella noche, tomó en sus manos el cáliz de la bendición y, proclamando tu misericordia, se lo dio a sus discípulos, diciendo:',
+        en: 'In a similar way, on that same evening, he took the chalice of blessing in his hands, confessing your mercy, and gave the chalice to his disciples, saying:',
+        la: 'Símili modo, eádem nocte, accépit cálicem benedictiónis in manus suas, tuam misericórdiam confiténs, dedítque discípulis suis, dicens:',
+      },
+      CONSECRATION_CHALICE_WORDS,
+      CONSECRATION_CHALICE_GENUFLECT,
+      MEMORIAL_ACCLAMATION,
+      {
+        kind: 'rubric',
+        es: 'Después, el sacerdote, con las manos extendidas, dice:',
+        en: 'Then the Priest, with hands extended, says:',
+        la: 'Deinde sacerdos, manibus extensis, dicit:',
+      },
+      {
+        kind: 'priest',
+        es: 'Al celebrar, pues, el memorial de la muerte y resurrección de tu Hijo, que nos dejó esta prenda de su amor, te ofrecemos lo que tú nos entregaste: el sacrificio de la reconciliación perfecta.\n\nTe pedimos humildemente, Padre santo, que nos aceptes también a nosotros, juntamente con tu Hijo; y en este banquete salvífico concédenos el mismo Espíritu, que haga desaparecer todo lo que nos divide. Que este Espíritu nos conserve en comunión con nuestro Papa N., nuestro Obispo N., con todos los obispos y con todo tu pueblo.\n\nHaz de tu Iglesia signo de unidad entre los hombres e instrumento de tu paz. Y así como nos has congregado ahora en torno a la mesa de tu Hijo, reúnenos también con la gloriosa Virgen María, Madre de Dios, con su esposo san José, con tus apóstoles y todos los santos, y con nuestros hermanos y con los hombres de toda raza y lengua que murieron en tu amistad, en el banquete de la unidad eterna, en un mundo nuevo donde brille la plenitud de tu paz.',
+        en: 'Celebrating, therefore, the memorial of the Death and Resurrection of your Son, who left us this pledge of his love, we offer you what you have bestowed on us, the Sacrifice of perfect reconciliation.\n\nHoly Father, we humbly beseech you to accept us also, together with your Son, and in this saving banquet graciously to endow us with his very Spirit, who takes away everything that estranges us from one another. May he make your Church a sign of unity and an instrument of your peace among all people and may he keep us in communion with N. our Pope and N. our Bishop and all the Bishops and your entire people.\n\nJust as you have gathered us now at the table of your Son, so also bring us together, with the glorious Virgin Mary, Mother of God, with blessed Joseph, her Spouse, with your blessed Apostles and all the Saints, with our brothers and sisters and those of every race and tongue who have died in your friendship. Bring us to share with them the unending banquet of unity in a new heaven and a new earth, where the fullness of your peace will shine forth in Christ Jesus our Lord.',
+        la: 'Celebrántes ígitur mortis et resurrectiónis Fílii tui memoriále, qui hoc nobis amoris sui pignus relíquit, offérimus tibi quod tu nobis dedísti, sacrifícium perféctae reconciliatiónis.\n\nTe súpplices rogámus, Pater sancte, ut nos quoque cum Fílio tuo suscípias, et in hoc convívio salutári eúndem Spíritum nobis donáre dignéris, qui ómnia áuferat quae nos ab ínvicem séparent. Fáciat Ecclésiam tuam signum unitátis et instruméntum pacis tuae inter hómines, nosque consérvet in communióne cum Papa nostro N., Epíscopo nostro N., ómnibus Epíscopis et univérsi pópulo tuo.',
+      },
+      DOXOLOGY_RUBRIC,
+      DOXOLOGY_WORDS,
+    ],
+  },
+
+  diversas1: {
+    key: 'diversas1',
+    shortLabel: { es: 'Diversas I (Unidad)', en: 'Various Needs I', la: 'Pro Variis I' },
+    title: {
+      es: 'Plegaria para Diversas Necesidades I · La Iglesia en camino hacia la unidad',
+      en: 'Eucharistic Prayer for Various Needs I · The Church on the Path to Unity',
+      la: 'Prex Eucharistica pro Variis Necessitatibus I',
+    },
+    usage: {
+      es: 'Propia para Misas por la Iglesia, por la unidad de los cristianos o por la comunidad parroquial.',
+      en: 'For Masses for the Church, Christian unity, or the local parish community.',
+      la: 'Pro Ecclesia, pro unitate christianorum et pro communitate.',
+    },
+    blocks: [
+      {
+        kind: 'rubric',
+        es: 'El sacerdote, con las manos extendidas, dice:',
+        en: 'The Priest, with hands extended, says:',
+        la: 'Sacerdos, manibus extensis, dicit:',
+      },
+      {
+        kind: 'priest',
+        es: 'Santo eres en verdad y digno de gloria, Dios que amas a los hombres, que siempre los acompañas en el camino de la vida. Bendito es en verdad tu Hijo, que está presente en medio de nosotros, cuando somos congregados por su amor y como hizo en otro tiempo con sus discípulos, nos explica las Escrituras y parte para nosotros el pan.',
+        en: 'You are indeed Holy and to be glorified, O God, who love the human race and who always walk with us on the journey of life. Blessed indeed is your Son, present in our midst when we are gathered by his love, and when, as once for the disciples, so now for us, he opens the Scriptures and breaks the bread.',
+        la: 'Vere Sanctus es et glória dignus, Deus qui hómines díligis, iísque in via vitae semper adstas. Benedíctus vere Fílius tuus, qui in médio nostrum praesens adest, cum eius caritáte congregámur.',
+      },
+      {
+        kind: 'rubric',
+        es: 'Junta las manos y, manteniéndolas extendidas sobre las ofrendas, dice:',
+        en: 'He joins his hands and, holding them extended over the offerings, says:',
+        la: 'Iungit manus, easque super oblata extendens, dicit:',
+      },
+      {
+        kind: 'priest',
+        es: 'Por eso te rogamos, Padre misericordioso, que envíes tu Espíritu Santo para que santifique estos dones del pan y del vino,',
+        en: 'Therefore, Father most merciful, we ask that you send forth your Holy Spirit to sanctify these gifts of bread and wine,',
+        la: 'Te ígitur, Pater misericors, rogámus ut Spíritum Sanctum emíttas, qui haec dona panis et vini sanctíficet,',
+      },
+      {
+        kind: 'rubric',
+        es: 'Junta las manos y traza el signo de la cruz sobre el pan y el cáliz juntamente, diciendo:',
+        en: 'He joins his hands and makes the Sign of the Cross once over the bread and chalice together, saying:',
+        la: 'Iungit manus et signat semel super panem et calicem simul, dicens:',
+      },
+      {
+        kind: 'priest',
+        es: 'de manera que se conviertan para nosotros en el Cuerpo y ✠ la Sangre de Jesucristo, nuestro Señor.',
+        en: 'that they may become for us the Body and ✠ Blood of our Lord Jesus Christ.',
+        la: 'ut nobis Corpus et ✠ Sanguis fiant Dómini nostri Iesu Christi.',
+      },
+      CONSECRATION_BREAD_RUBRIC,
+      {
+        kind: 'priest',
+        es: 'El cual, la víspera de su Pasión, en la noche de la última Cena, tomó pan, te bendijo, lo partió y lo dio a sus discípulos, diciendo:',
+        en: 'On the day before he was to suffer, on the night of the Last Supper, he took bread and said the blessing, broke the bread and gave it to his disciples, saying:',
+        la: 'Qui prídie quam paterétur, in nocte novíssimae Cenae, accépit panem, tibi grátias agens benedíxit, fregit, dedítque discípulis suis, dicens:',
+      },
+      CONSECRATION_BREAD_WORDS,
+      CONSECRATION_BREAD_GENUFLECT,
+      CONSECRATION_CHALICE_RUBRIC,
+      {
+        kind: 'priest',
+        es: 'Del mismo modo, acabada la cena, tomó el cáliz, te dio gracias y lo pasó a sus discípulos, diciendo:',
+        en: 'In a similar way, when supper was ended, he took the chalice, gave you thanks and gave the chalice to his disciples, saying:',
+        la: 'Símili modo, postquam cenátum est, accépit cálicem, tibi grátias egit, dedítque discípulis suis, dicens:',
+      },
+      CONSECRATION_CHALICE_WORDS,
+      CONSECRATION_CHALICE_GENUFLECT,
+      MEMORIAL_ACCLAMATION,
+      {
+        kind: 'rubric',
+        es: 'Después, el sacerdote, con las manos extendidas, dice:',
+        en: 'Then the Priest, with hands extended, says:',
+        la: 'Deinde sacerdos, manibus extensis, dicit:',
+      },
+      {
+        kind: 'priest',
+        es: 'Por eso, Padre santo, al celebrar el memorial de Cristo, tu Hijo, nuestro Salvador, al que condujiste por su pasión y muerte en cruz a la gloria de la resurrección y lo sentaste a tu derecha, anunciamos la obra de tu amor hasta que él venga, y te ofrecemos el pan de vida y el cáliz de bendición.\n\nMira con bondad la ofrenda de tu Iglesia, en la que se hace presente el sacrificio pascual de Cristo, que se nos ha confiado, y concédenos, por la fuerza del Espíritu de tu amor, ser contados ahora y por siempre entre el número de los miembros de tu Hijo, cuyo Cuerpo y Sangre comulgamos.\n\nLlévanos, Señor, a la unidad perfecta, con nuestro Papa N. y nuestro Obispo N., con todos los obispos, presbíteros y diáconos y con todo tu pueblo, para que, caminando por tus sendas en la fe y la esperanza, manifestemos al mundo la alegría y la confianza. Acuérdate de nuestros hermanos que se durmieron en la paz de Cristo, y de todos los difuntos cuya fe sólo tú conociste; admítelos a contemplar la luz de tu rostro y dales la plenitud de la vida en la resurrección. Y terminada nuestra peregrinación por este mundo, concédenos también llegar a la morada eterna, donde viviremos siempre contigo y, con santa María, la Virgen Madre de Dios, con su esposo san José, los apóstoles, los mártires y todos los santos, te alabaremos y te glorificaremos por Jesucristo, Señor nuestro.',
+        en: 'Therefore, Holy Father, as we celebrate the memorial of Christ your Son, our Savior, whom you led through his Passion and Death on the Cross to the glory of the Resurrection, and whom you have seated at your right hand, we proclaim the work of your love until he comes again and we offer you the Bread of life and the Chalice of blessing.\n\nLook with favor on the oblation of your Church, in which we show forth the paschal Sacrifice of Christ that has been handed on to us, and grant that, by the power of the Spirit of your love, we may be counted now and until the day of eternity among the members of your Son, in whose Body and Blood we have communion.\n\nBring your Church, O Lord, to perfect faith and charity, together with N. our Pope and N. our Bishop, with all Bishops, Priests, and Deacons, and the entire people you have made your own. Open our eyes to the needs of our brothers and sisters; inspire in us words and actions to comfort those who labor and are burdened. Remember our brothers and sisters, who have fallen asleep in the peace of your Christ, and all the dead, whose faith you alone have known. Admit them to rejoice in the light of your face, and in the resurrection give them the fullness of life. Grant also to us, when our earthly pilgrimage is done, that we may come to an eternal dwelling place and live with you for ever; there, in communion with the Blessed Virgin Mary, Mother of God, with blessed Joseph, her Spouse, with the Apostles and Martyrs, and with all the Saints, we shall praise and exalt you through Jesus Christ, your Son.',
+        la: 'Mémores ígitur, Pater sancte, Christi Fílii tui, Salvatóris nostri, quem per passiónem et mortem crucis ad resurrectiónis glóriam perduxísti et ad déxteram tuam collocásti, opus amóris tui annuntiámus donec véniat, et panem vitae ac cálicem benedictiónis tibi offérimus.\n\nBenígne réspice oblatiónem Ecclésiae tuae, in qua paschále sacrifícium Christi nobis tráditum osténditur, et praesta ut, virtúte Spíritus amóris tui, inter membra Fílii tui nunc et usque in diem aeternitátis computémur. Perduc Ecclésiam tuam, Dómine, ad perféctam fidem et caritátem cum Papa nostro N. et Epíscopo nostro N.',
+      },
+      DOXOLOGY_RUBRIC,
+      DOXOLOGY_WORDS,
+    ],
+  },
+
+  diversas2: {
+    key: 'diversas2',
+    shortLabel: { es: 'Diversas II (Salvación)', en: 'Various Needs II', la: 'Pro Variis II' },
+    title: {
+      es: 'Plegaria para Diversas Necesidades II · Dios guía a su Iglesia',
+      en: 'Eucharistic Prayer for Various Needs II · God Guides His Church',
+      la: 'Prex Eucharistica pro Variis Necessitatibus II',
+    },
+    usage: {
+      es: 'Propia para Misas de evangelización, vocaciones, misiones o asambleas pastorales.',
+      en: 'For Masses for evangelization, vocations, missions, or pastoral gatherings.',
+      la: 'Pro evangelizatione populorum, vocationibus et missionibus.',
+    },
+    blocks: [
+      {
+        kind: 'rubric',
+        es: 'El sacerdote, con las manos extendidas, dice:',
+        en: 'The Priest, with hands extended, says:',
+        la: 'Sacerdos, manibus extensis, dicit:',
+      },
+      {
+        kind: 'priest',
+        es: 'Santo eres en verdad y digno de gloria, Dios que amas a los hombres, que siempre los acompañas en el camino de la vida. Bendito es en verdad tu Hijo, que está presente en medio de nosotros, cuando somos congregados por su amor y nos explica las Escrituras y parte para nosotros el pan.',
+        en: 'You are indeed Holy and to be glorified, O God, who love the human race and who always walk with us on the journey of life. Blessed indeed is your Son, present in our midst when we are gathered by his love, and when he opens the Scriptures and breaks the bread for us.',
+        la: 'Vere Sanctus es et glória dignus, Deus qui hómines díligis, iísque in via vitae semper adstas.',
+      },
+      {
+        kind: 'rubric',
+        es: 'Junta las manos y, manteniéndolas extendidas sobre las ofrendas, dice:',
+        en: 'He joins his hands and, holding them extended over the offerings, says:',
+        la: 'Iungit manus, easque super oblata extendens, dicit:',
+      },
+      {
+        kind: 'priest',
+        es: 'Por eso te rogamos, Padre misericordioso, que envíes tu Espíritu Santo para que santifique estos dones del pan y del vino,',
+        en: 'Therefore, Father most merciful, we ask that you send forth your Holy Spirit to sanctify these gifts of bread and wine,',
+        la: 'Te ígitur, Pater misericors, rogámus ut Spíritum Sanctum emíttas, qui haec dona panis et vini sanctíficet,',
+      },
+      {
+        kind: 'rubric',
+        es: 'Junta las manos y traza el signo de la cruz sobre el pan y el cáliz juntamente, diciendo:',
+        en: 'He joins his hands and makes the Sign of the Cross once over the bread and chalice together, saying:',
+        la: 'Iungit manus et signat semel super panem et calicem simul, dicens:',
+      },
+      {
+        kind: 'priest',
+        es: 'de manera que se conviertan para nosotros en el Cuerpo y ✠ la Sangre de Jesucristo, nuestro Señor.',
+        en: 'that they may become for us the Body and ✠ Blood of our Lord Jesus Christ.',
+        la: 'ut nobis Corpus et ✠ Sanguis fiant Dómini nostri Iesu Christi.',
+      },
+      CONSECRATION_BREAD_RUBRIC,
+      {
+        kind: 'priest',
+        es: 'El cual, la víspera de su Pasión, en la noche de la última Cena, tomó pan, te bendijo, lo partió y lo dio a sus discípulos, diciendo:',
+        en: 'On the day before he was to suffer, on the night of the Last Supper, he took bread and said the blessing, broke the bread and gave it to his disciples, saying:',
+        la: 'Qui prídie quam paterétur, in nocte novíssimae Cenae, accépit panem, tibi grátias agens benedíxit, fregit, dedítque discípulis suis, dicens:',
+      },
+      CONSECRATION_BREAD_WORDS,
+      CONSECRATION_BREAD_GENUFLECT,
+      CONSECRATION_CHALICE_RUBRIC,
+      {
+        kind: 'priest',
+        es: 'Del mismo modo, acabada la cena, tomó el cáliz, te dio gracias y lo pasó a sus discípulos, diciendo:',
+        en: 'In a similar way, when supper was ended, he took the chalice, gave you thanks and gave the chalice to his disciples, saying:',
+        la: 'Símili modo, postquam cenátum est, accépit cálicem, tibi grátias egit, dedítque discípulis suis, dicens:',
+      },
+      CONSECRATION_CHALICE_WORDS,
+      CONSECRATION_CHALICE_GENUFLECT,
+      MEMORIAL_ACCLAMATION,
+      {
+        kind: 'rubric',
+        es: 'Después, el sacerdote, con las manos extendidas, dice:',
+        en: 'Then the Priest, with hands extended, says:',
+        la: 'Deinde sacerdos, manibus extensis, dicit:',
+      },
+      {
+        kind: 'priest',
+        es: 'Por eso, Padre santo, al celebrar el memorial de Cristo, tu Hijo, nuestro Salvador, anunciamos la obra de tu amor hasta que él venga, y te ofrecemos el pan de vida y el cáliz de bendición.\n\nRenueva, Señor, a tu Iglesia que peregrina en este mundo con la luz del Evangelio; consolida el vínculo de unidad entre los fieles y los pastores de tu pueblo, con nuestro Papa N., nuestro Obispo N. y todo el orden episcopal, para que tu pueblo brille en medio de un mundo dividido por las discordias como signo profético de unidad y de concordia.\n\nAcuérdate de nuestros hermanos que murieron en la paz de Cristo y de todos los difuntos cuya fe sólo tú conociste; admítelos a contemplar la luz de tu rostro y dales la plenitud de la vida en la resurrección. Y terminada nuestra peregrinación por este mundo, concédenos llegar a la morada eterna con santa María, la Virgen Madre de Dios, con su esposo san José, los apóstoles y todos los santos.',
+        en: 'Therefore, Holy Father, as we celebrate the memorial of Christ your Son, our Savior, we proclaim the work of your love until he comes again and we offer you the Bread of life and the Chalice of blessing.\n\nBy our partaking of this mystery, almighty Father, give us life through your Spirit, grant that we may be conformed to the image of your Son, and confirm us in the bond of communion together with N. our Pope and N. our Bishop, with all other Bishops, with Priests and Deacons, and with your entire people. Grant that all the faithful of the Church, looking into the signs of the times by the light of faith, may constantly devote themselves to the service of the Gospel.\n\nRemember our brothers and sisters, who have fallen asleep in the peace of your Christ, and all the dead, whose faith you alone have known. Admit them to rejoice in the light of your face, and in the resurrection give them the fullness of life. Grant also to us, when our earthly pilgrimage is done, that we may come to an eternal dwelling place with the Blessed Virgin Mary, Mother of God, with blessed Joseph, her Spouse, with the Apostles and all the Saints.',
+        la: 'Mémores ígitur, Pater sancte, Christi Fílii tui, Salvatóris nostri, opus amóris tui annuntiámus donec véniat. Rénova Ecclésiam tuam luce Evangélii; consólida vínculum unitátis inter fidéles et pastóres pópuli tui, cum Papa nostro N. et Epíscopo nostro N.',
+      },
+      DOXOLOGY_RUBRIC,
+      DOXOLOGY_WORDS,
+    ],
+  },
+
+  diversas3: {
+    key: 'diversas3',
+    shortLabel: { es: 'Diversas III (Camino)', en: 'Various Needs III', la: 'Pro Variis III' },
+    title: {
+      es: 'Plegaria para Diversas Necesidades III · Jesús, camino hacia el Padre',
+      en: 'Eucharistic Prayer for Various Needs III · Jesus, the Way to the Father',
+      la: 'Prex Eucharistica pro Variis Necessitatibus III',
+    },
+    usage: {
+      es: 'Propia para Misas por las familias, acción de gracias o comunidades en peregrinación.',
+      en: 'For Masses for families, thanksgiving, or pilgrimages.',
+      la: 'Pro familiis, pro gratiarum actione et in peregrinationibus.',
+    },
+    blocks: [
+      {
+        kind: 'rubric',
+        es: 'El sacerdote, con las manos extendidas, dice:',
+        en: 'The Priest, with hands extended, says:',
+        la: 'Sacerdos, manibus extensis, dicit:',
+      },
+      {
+        kind: 'priest',
+        es: 'Santo eres en verdad y digno de gloria, Dios que amas a los hombres, que siempre los acompañas en el camino de la vida. Bendito es en verdad tu Hijo, que está presente en medio de nosotros, cuando somos congregados por su amor y nos explica las Escrituras y parte para nosotros el pan.',
+        en: 'You are indeed Holy and to be glorified, O God, who love the human race and who always walk with us on the journey of life. Blessed indeed is your Son, present in our midst when we are gathered by his love.',
+        la: 'Vere Sanctus es et glória dignus, Deus qui hómines díligis, iísque in via vitae semper adstas.',
+      },
+      {
+        kind: 'rubric',
+        es: 'Junta las manos y, manteniéndolas extendidas sobre las ofrendas, dice:',
+        en: 'He joins his hands and, holding them extended over the offerings, says:',
+        la: 'Iungit manus, easque super oblata extendens, dicit:',
+      },
+      {
+        kind: 'priest',
+        es: 'Por eso te rogamos, Padre misericordioso, que envíes tu Espíritu Santo para que santifique estos dones del pan y del vino,',
+        en: 'Therefore, Father most merciful, we ask that you send forth your Holy Spirit to sanctify these gifts of bread and wine,',
+        la: 'Te ígitur, Pater misericors, rogámus ut Spíritum Sanctum emíttas, qui haec dona panis et vini sanctíficet,',
+      },
+      {
+        kind: 'rubric',
+        es: 'Junta las manos y traza el signo de la cruz sobre el pan y el cáliz juntamente, diciendo:',
+        en: 'He joins his hands and makes the Sign of the Cross once over the bread and chalice together, saying:',
+        la: 'Iungit manus et signat semel super panem et calicem simul, dicens:',
+      },
+      {
+        kind: 'priest',
+        es: 'de manera que se conviertan para nosotros en el Cuerpo y ✠ la Sangre de Jesucristo, nuestro Señor.',
+        en: 'that they may become for us the Body and ✠ Blood of our Lord Jesus Christ.',
+        la: 'ut nobis Corpus et ✠ Sanguis fiant Dómini nostri Iesu Christi.',
+      },
+      CONSECRATION_BREAD_RUBRIC,
+      {
+        kind: 'priest',
+        es: 'El cual, la víspera de su Pasión, en la noche de la última Cena, tomó pan, te bendijo, lo partió y lo dio a sus discípulos, diciendo:',
+        en: 'On the day before he was to suffer, on the night of the Last Supper, he took bread and said the blessing, broke the bread and gave it to his disciples, saying:',
+        la: 'Qui prídie quam paterétur, in nocte novíssimae Cenae, accépit panem, tibi grátias agens benedíxit, fregit, dedítque discípulis suis, dicens:',
+      },
+      CONSECRATION_BREAD_WORDS,
+      CONSECRATION_BREAD_GENUFLECT,
+      CONSECRATION_CHALICE_RUBRIC,
+      {
+        kind: 'priest',
+        es: 'Del mismo modo, acabada la cena, tomó el cáliz, te dio gracias y lo pasó a sus discípulos, diciendo:',
+        en: 'In a similar way, when supper was ended, he took the chalice, gave you thanks and gave the chalice to his disciples, saying:',
+        la: 'Símili modo, postquam cenátum est, accépit cálicem, tibi grátias egit, dedítque discípulis suis, dicens:',
+      },
+      CONSECRATION_CHALICE_WORDS,
+      CONSECRATION_CHALICE_GENUFLECT,
+      MEMORIAL_ACCLAMATION,
+      {
+        kind: 'rubric',
+        es: 'Después, el sacerdote, con las manos extendidas, dice:',
+        en: 'Then the Priest, with hands extended, says:',
+        la: 'Deinde sacerdos, manibus extensis, dicit:',
+      },
+      {
+        kind: 'priest',
+        es: 'Por eso, Padre santo, al celebrar el memorial de Cristo, tu Hijo, nuestro Salvador, anunciamos la obra de tu amor hasta que él venga, y te ofrecemos el pan de vida y el cáliz de bendición.\n\nHaz, Padre omnipotente, que vivificados por tu Espíritu mediante la comunión en este misterio, nos configuremos a la imagen de tu Hijo y nos fortalezcamos en el vínculo de la comunión con nuestro Papa N., nuestro Obispo N., con todos los obispos, presbíteros y diáconos y con todo tu pueblo. Que todos los fieles de la Iglesia, sabiendo discernir los signos de los tiempos a la luz de la fe, se consagren plenamente al servicio del Evangelio; que estén atentos a las necesidades de todos los hombres para que, participando en sus tristezas y angustias, en sus alegrías y esperanzas, les anuncien fielmente el camino de la salvación.\n\nAcuérdate de nuestros hermanos que se durmieron en la paz de Cristo y de todos los difuntos cuya fe sólo tú conociste; admítelos a contemplar la luz de tu rostro, y concédenos también a nosotros llegar a la morada eterna con santa María, la Virgen Madre de Dios, con su esposo san José, los apóstoles y todos los santos.',
+        en: 'Therefore, Holy Father, as we celebrate the memorial of Christ your Son, our Savior, we proclaim the work of your love until he comes again and we offer you the Bread of life and the Chalice of blessing.\n\nGrant, O Lord, that we who are nourished by the Body and Blood of your Son may be filled with his Holy Spirit and become one body, one spirit in Christ. Keep us in communion with N. our Pope and N. our Bishop, with all Bishops, Priests, and Deacons, and with your entire people. Make us attentive to the needs of all, so that sharing their grief and pain, their joy and hope, we may faithfully bring them the good news of salvation and go forward with them along the way of your Kingdom.\n\nRemember our brothers and sisters, who have fallen asleep in the peace of your Christ, and all the dead, whose faith you alone have known. Admit them to rejoice in the light of your face, and grant that we may come to an eternal dwelling place with the Blessed Virgin Mary, Mother of God, with blessed Joseph, her Spouse, with the Apostles and all the Saints.',
+        la: 'Mémores ígitur, Pater sancte, Christi Fílii tui, Salvatóris nostri, opus amóris tui annuntiámus donec véniat. Fac ut omnes Ecclésiae fidéles, signa témporum in fidei lúmine perspiciéntes, in servítio Evangélii constánter insístant, una cum Papa nostro N. et Epíscopo nostro N.',
+      },
+      DOXOLOGY_RUBRIC,
+      DOXOLOGY_WORDS,
+    ],
+  },
+
+  diversas4: {
+    key: 'diversas4',
+    shortLabel: { es: 'Diversas IV (Caridad)', en: 'Various Needs IV', la: 'Pro Variis IV' },
+    title: {
+      es: 'Plegaria para Diversas Necesidades IV · Jesús, que pasó haciendo el bien',
+      en: 'Eucharistic Prayer for Various Needs IV · Jesus, Who Went About Doing Good',
+      la: 'Prex Eucharistica pro Variis Necessitatibus IV',
+    },
+    usage: {
+      es: 'Propia para Misas por los enfermos, los pobres, obras de caridad o en tiempos de necesidad.',
+      en: 'For Masses for the sick, the poor, works of charity, or times of need.',
+      la: 'Pro infirmis, pauperibus et in qualibet necessitate.',
+    },
+    blocks: [
+      {
+        kind: 'rubric',
+        es: 'El sacerdote, con las manos extendidas, dice:',
+        en: 'The Priest, with hands extended, says:',
+        la: 'Sacerdos, manibus extensis, dicit:',
+      },
+      {
+        kind: 'priest',
+        es: 'Santo eres en verdad y digno de gloria, Dios que amas a los hombres, que siempre los acompañas en el camino de la vida. Bendito es en verdad tu Hijo, que está presente en medio de nosotros, cuando somos congregados por su amor y nos explica las Escrituras y parte para nosotros el pan.',
+        en: 'You are indeed Holy and to be glorified, O God, who love the human race and who always walk with us on the journey of life. Blessed indeed is your Son, present in our midst when we are gathered by his love.',
+        la: 'Vere Sanctus es et glória dignus, Deus qui hómines díligis, iísque in via vitae semper adstas.',
+      },
+      {
+        kind: 'rubric',
+        es: 'Junta las manos y, manteniéndolas extendidas sobre las ofrendas, dice:',
+        en: 'He joins his hands and, holding them extended over the offerings, says:',
+        la: 'Iungit manus, easque super oblata extendens, dicit:',
+      },
+      {
+        kind: 'priest',
+        es: 'Por eso te rogamos, Padre misericordioso, que envíes tu Espíritu Santo para que santifique estos dones del pan y del vino,',
+        en: 'Therefore, Father most merciful, we ask that you send forth your Holy Spirit to sanctify these gifts of bread and wine,',
+        la: 'Te ígitur, Pater misericors, rogámus ut Spíritum Sanctum emíttas, qui haec dona panis et vini sanctíficet,',
+      },
+      {
+        kind: 'rubric',
+        es: 'Junta las manos y traza el signo de la cruz sobre el pan y el cáliz juntamente, diciendo:',
+        en: 'He joins his hands and makes the Sign of the Cross once over the bread and chalice together, saying:',
+        la: 'Iungit manus et signat semel super panem et calicem simul, dicens:',
+      },
+      {
+        kind: 'priest',
+        es: 'de manera que se conviertan para nosotros en el Cuerpo y ✠ la Sangre de Jesucristo, nuestro Señor.',
+        en: 'that they may become for us the Body and ✠ Blood of our Lord Jesus Christ.',
+        la: 'ut nobis Corpus et ✠ Sanguis fiant Dómini nostri Iesu Christi.',
+      },
+      CONSECRATION_BREAD_RUBRIC,
+      {
+        kind: 'priest',
+        es: 'El cual, la víspera de su Pasión, en la noche de la última Cena, tomó pan, te bendijo, lo partió y lo dio a sus discípulos, diciendo:',
+        en: 'On the day before he was to suffer, on the night of the Last Supper, he took bread and said the blessing, broke the bread and gave it to his disciples, saying:',
+        la: 'Qui prídie quam paterétur, in nocte novíssimae Cenae, accépit panem, tibi grátias agens benedíxit, fregit, dedítque discípulis suis, dicens:',
+      },
+      CONSECRATION_BREAD_WORDS,
+      CONSECRATION_BREAD_GENUFLECT,
+      CONSECRATION_CHALICE_RUBRIC,
+      {
+        kind: 'priest',
+        es: 'Del mismo modo, acabada la cena, tomó el cáliz, te dio gracias y lo pasó a sus discípulos, diciendo:',
+        en: 'In a similar way, when supper was ended, he took the chalice, gave you thanks and gave the chalice to his disciples, saying:',
+        la: 'Símili modo, postquam cenátum est, accépit cálicem, tibi grátias egit, dedítque discípulis suis, dicens:',
+      },
+      CONSECRATION_CHALICE_WORDS,
+      CONSECRATION_CHALICE_GENUFLECT,
+      MEMORIAL_ACCLAMATION,
+      {
+        kind: 'rubric',
+        es: 'Después, el sacerdote, con las manos extendidas, dice:',
+        en: 'Then the Priest, with hands extended, says:',
+        la: 'Deinde sacerdos, manibus extensis, dicit:',
+      },
+      {
+        kind: 'priest',
+        es: 'Por eso, Padre santo, al celebrar el memorial de Cristo, tu Hijo, nuestro Salvador, anunciamos la obra de tu amor hasta que él venga, y te ofrecemos el pan de vida y el cáliz de bendición.\n\nPerfecciona a tu Iglesia, Señor, en la fe y en la caridad, con nuestro Papa N., nuestro Obispo N., con todos los obispos, presbíteros y diáconos y con todo el pueblo que tú has adquirido. Abre nuestros ojos para que conozcamos las necesidades de los hermanos; inspíranos las palabras y las obras para confortar a los que están cansados y agobiados; haz que les sirvamos con sinceridad, siguiendo el ejemplo y el mandato de Cristo. Que tu Iglesia sea un vivo testimonio de verdad y libertad, de paz y justicia, para que todos los hombres se animen con una nueva esperanza.\n\nAcuérdate de nuestros hermanos que murieron en la paz de Cristo y de todos los difuntos cuya fe sólo tú conociste; admítelos a contemplar la luz de tu rostro, y concédenos también a nosotros llegar a la morada eterna con santa María, la Virgen Madre de Dios, con su esposo san José, los apóstoles y todos los santos.',
+        en: 'Therefore, Holy Father, as we celebrate the memorial of Christ your Son, our Savior, we proclaim the work of your love until he comes again and we offer you the Bread of life and the Chalice of blessing.\n\nBring your Church, O Lord, to perfect faith and charity, together with N. our Pope and N. our Bishop, with all Bishops, Priests, and Deacons, and the entire people you have made your own. Open our eyes to the needs of our brothers and sisters; inspire in us words and actions to comfort those who labor and are burdened. Make us serve them truly, after the example of Christ and at his command. And may your Church stand as a living witness to truth and freedom, to peace and justice, that all people may be raised up to a new hope.\n\nRemember our brothers and sisters, who have fallen asleep in the peace of your Christ, and all the dead, whose faith you alone have known. Admit them to rejoice in the light of your face, and grant that we may come to an eternal dwelling place with the Blessed Virgin Mary, Mother of God, with blessed Joseph, her Spouse, with the Apostles and all the Saints.',
+        la: 'Mémores ígitur, Pater sancte, Christi Fílii tui, Salvatóris nostri, opus amóris tui annuntiámus donec véniat. Aperi óculos nostros ad fratrum necessitátes cognoscéndas; verba et ópera nobis inspíra ad eos confortándos qui labórant et oneráti sunt, una cum Papa nostro N. et Epíscopo nostro N.',
       },
       DOXOLOGY_RUBRIC,
       DOXOLOGY_WORDS,
