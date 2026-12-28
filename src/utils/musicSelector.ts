@@ -1,222 +1,202 @@
-import { Cantico, SchemaCantosMisa, LiturgiaPalabra } from '../types/liturgia';
-import { CANTICOS_LIST } from '../data/liturgyData';
+import { SchemaCantosMisa, LiturgiaPalabra } from '../types/liturgia';
 
 /**
- * Curated thematic catalog of hymns for every moment of the Catholic Mass
+ * Curated thematic catalog of hymns (ES - CEM México & EN - USCCB)
+ * aligned with CANTICOS_ESTACIONALES, CANTICOS_LIST, and CANTICOS_ENGLISH.
  */
-const POOLS = {
+const POOLS_ES = {
   entrada: {
-    pastores_vocacion: [
-      'Vienen con alegría, Señor',
-      'Pueblo Santo y Elegido',
-      'El Señor es mi fuerza y mi cántico',
-      'Acerquémonos todos al altar',
-      'Alrededor de tu mesa'
-    ],
-    martires: [
-      'Pueblo Santo y Elegido',
-      'Somos un pueblo que camina',
-      'Iglesia peregrina de Dios',
-      'Testigos de tu amor'
-    ],
-    mariano: [
-      'Junto a Ti, María',
-      'Santa María del Camino',
-      'Ave María de Lourdes',
-      'La Guadalupana (Desde el cielo una hermosa mañana)',
-      'Madre de los creyentes'
-    ],
-    cuaresma: [
-      'Hacia ti, morada santa',
-      'Caminaré en presencia del Señor',
-      'Perdona a tu pueblo, Señor',
-      'Sí, me levantaré',
-      'A ti levanto mis ojos'
-    ],
-    pascua: [
-      'Cantando la alegría de vivir',
-      'El Señor resucitó, aleluya',
-      'Resucitó, resucitó, resucitó, ¡aleluya!',
-      'Pueblo de reyes, asamblea santa',
-      'Acuérdate de Jesucristo'
+    navidad: [
+      'Venid, Fieles Todos (Adeste Fideles)',
+      'Ángeles Cantando Están (Gloria in Excelsis Deo)',
+      'Vamos, Pastores, Vamos',
     ],
     adviento: [
-      'Ven, Señor, no tardes más',
-      'Un pueblo que camina por el mundo',
-      'Cerca está el Señor',
-      'La Virgen sueña caminos',
-      'Esperando con María'
+      'Oh Ven, Oh Ven, Emmanuel',
+      'Ven, Señor, No Tardes Más',
+      'Hacia ti, morada santa',
     ],
-    navidad: [
-      'Vamos, pastores, vamos',
-      'Campana sobre campana',
-      'Adeste Fideles (Venid, fieles todos)',
-      'Noche de Paz',
-      'Los pastores a Belén'
+    cuaresma: [
+      'Perdona a tu Pueblo, Señor',
+      'Hacia ti, morada santa',
+      'Victoria, Tú Reinarás',
+    ],
+    pascua: [
+      'El Señor Resucitó, ¡Aleluya!',
+      'Ven, Espíritu Creador (Veni Creator)',
+      'Vienen con alegría, Señor',
+    ],
+    mariano: [
+      'La Guadalupana (Desde el cielo una hermosa mañana)',
+      'Santa María del Camino',
+      'Junto a Ti, María',
+      'Buenos Días, Paloma Blanca',
+    ],
+    martires: [
+      'Vienen con alegría, Señor',
+      'Hacia ti, morada santa',
     ],
     ordinario: [
       'Vienen con alegría, Señor',
-      'Alrededor de tu mesa',
-      'Alegre la mañana',
-      'Alabaré, alabaré a mi Señor',
-      'Juntos como hermanos',
-      'Cantando la alegría de vivir',
-      'Pueblo Santo y Elegido'
-    ]
+      'Hacia ti, morada santa',
+    ],
   },
   kyrie: {
     general: 'Señor, Ten Piedad (Mejía)',
     cuaresma: 'Señor, Ten Piedad (Kyrie Cuaresmal)',
     pascua: 'Señor, Ten Piedad (Misa Pascual)',
-    solemne: 'Kyrie Eleison (Gregoriano)'
   },
   gloria: {
     general: 'Gloria a Dios en el Cielo (Palazón)',
-    mejia: 'Gloria a Dios (Mejía)',
-    solemne: 'Gloria in Excelsis Deo (Misa Solemne)',
-    villancico: 'Gloria in Excelsis Deo (Tradicional Navideño)'
+    navidad: 'Gloria a Dios en el Cielo (Palazón)',
   },
   ofertorio: {
-    pastores: [
+    navidad: [
+      'Los Pastores a Belén (Ofertorio Navideño)',
       'Te Ofrecemos, Padre Nuestro',
-      'Entre tus Manos',
-      'Saber que Vendrás',
-      'Te presentamos el vino y el pan'
     ],
-    martires: [
-      'Entre tus Manos',
-      'Si el grano de trigo no muere',
-      'Te ofrecemos, Señor, nuestras vidas'
+    adviento: [
+      'Te Ofrecemos, Padre Nuestro',
+      'Entre Tus Manos Está Mi Vida',
+    ],
+    cuaresma: [
+      'Entre Tus Manos Está Mi Vida',
+      'Te Ofrecemos, Padre Nuestro',
+    ],
+    pascua: [
+      'Te Ofrecemos, Padre Nuestro',
+      'Entre Tus Manos Está Mi Vida',
     ],
     mariano: [
       'Te Ofrecemos, Padre Nuestro',
-      'María, Madre del Sí',
-      'Llevamos hacia tu altar con María',
-      'Saber que Vendrás'
-    ],
-    cuaresma: [
-      'Entre tus Manos',
-      'Te ofrecemos, Señor, este pan y este vino',
-      'Acepta, Señor, nuestros dones',
-      'Por los niños que empiezan la vida'
-    ],
-    pascua: [
-      'Saber que Vendrás',
-      'Este es el pan que te ofrecemos',
-      'Te ofrecemos, Padre Nuestro',
-      'Bendito seas, Señor, por este pan'
-    ],
-    adviento: [
-      'Te ofrecemos, Señor, este pan y este vino',
-      'Saber que Vendrás',
-      'En tus manos de Padre',
-      'Con el vino y con el pan'
-    ],
-    navidad: [
-      'Los pastores a Belén',
-      'En un pobre pesebre',
-      'Te ofrecemos, Niño Dios',
-      'Te Ofrecemos, Padre Nuestro'
+      'Entre Tus Manos Está Mi Vida',
     ],
     ordinario: [
       'Te Ofrecemos, Padre Nuestro',
-      'Saber que Vendrás',
-      'Entre tus Manos',
-      'Bendito seas, Señor, por este pan',
-      'Llevamos hacia tu altar',
-      'Con amor te presento, Señor'
-    ]
+      'Entre Tus Manos Está Mi Vida',
+    ],
   },
   santo: {
     general: 'Santo (Gen Rosso / Mejía)',
-    palazon: 'Santo (Francisco Palazón)',
-    solemne: 'Santo Solemne (Haugen)',
-    querubines: 'Santo de los Querubines'
   },
   cordero: {
     general: 'Cordero de Dios (Rito de la Paz)',
-    mejia: 'Cordero de Dios (Alejandro Mejía)',
-    pascual: 'Cordero de Dios (Pascual)'
   },
   comunion: {
-    pastor_guia: [
-      'Pescador de Hombres (Tú has venido a la orilla)',
-      'Yo soy el Pan de Vida',
-      'El Señor es mi pastor, nada me falta',
-      'Una Espiga Dorada por el Sol'
-    ],
-    martires: [
-      'Nadie tiene mayor amor que el que da la vida',
-      'Donde hay caridad y amor, allí está Dios',
-      'Yo soy el Pan de Vida',
-      'Una Espiga Dorada por el Sol'
-    ],
-    mariano: [
-      'Yo soy el Pan de Vida',
-      'Magníficat (Mi alma glorifica al Señor)',
-      'Una Espiga Dorada por el Sol',
-      'Altísimo Señor (Alabanza Eucarística)'
-    ],
-    cuaresma: [
-      'No podemos caminar con hambre bajo el sol',
-      'Hambre de Dios (Tú nos das la vida)',
-      'Oh Buen Jesús (Alabanza)',
-      'Yo soy el Pan de Vida'
-    ],
-    pascua: [
-      'Yo soy el Pan de Vida',
-      'Quédate con nosotros, la tarde está cayendo',
-      'Una Espiga Dorada por el Sol',
-      'Cantemos al Amor de los Amores'
+    navidad: [
+      'Noche de Paz (Stille Nacht)',
+      'A la Nanita Nana',
+      'Bendito, Bendito sea Dios',
     ],
     adviento: [
-      'Oh Ven, Emmanuel',
-      'Tú eres, Señor, el Pan de Vida',
+      'Cerca Está el Señor',
       'Una Espiga Dorada por el Sol',
-      'Pescador de Hombres'
+      'Pescador de Hombres',
     ],
-    navidad: [
-      'Noche de Paz, Noche de Amor',
-      'Campana sobre campana',
-      'Yo soy el Pan de Vida',
-      'El Niño Dios ha nacido en Belén'
+    cuaresma: [
+      'El Señor es Mi Pastor (Salmo 22)',
+      'Pescador de Hombres',
+      'Bendito, Bendito sea Dios',
+    ],
+    pascua: [
+      'Quédate con Nosotros, Señor (Emaús)',
+      'Una Espiga Dorada por el Sol',
+      'Bendito, Bendito sea Dios',
+    ],
+    mariano: [
+      'Bendito, Bendito sea Dios',
+      'Una Espiga Dorada por el Sol',
+      'Tantum Ergo (Adoremos Reverentes)',
     ],
     ordinario: [
-      'Pescador de Hombres (Tú has venido a la orilla)',
-      'Yo soy el Pan de Vida',
+      'Pescador de Hombres',
       'Una Espiga Dorada por el Sol',
-      'Altísimo Señor (Alabanza Eucarística)',
-      'Cantemos al Amor de los Amores',
-      'Donde hay caridad y amor',
-      'Tomad y comed, éste es mi cuerpo'
-    ]
+      'Bendito, Bendito sea Dios',
+      'El Señor es Mi Pastor (Salmo 22)',
+    ],
   },
   salida: {
-    martires: 'El testigo (Por ti mi Dios cantando voy)',
-    pastores: 'Demos Gracias al Señor, Demos Gracias',
+    navidad: [
+      'Campana sobre Campana',
+      'Vamos, Pastores, Vamos',
+      'Venid, Fieles Todos (Adeste Fideles)',
+    ],
+    adviento: 'Santa María del Camino',
+    cuaresma: 'Victoria, Tú Reinarás',
+    pascua: 'El Señor Resucitó, ¡Aleluya!',
     mariano_guadalupe: 'La Guadalupana (Desde el cielo una hermosa mañana)',
-    mariano_general: 'Santa María del Camino',
-    mariano_intimo: 'Junto a Ti, María',
-    cuaresma: 'Perdona a tu pueblo, Señor',
-    pascua: 'Resucitó, Resucitó, Resucitó, ¡Aleluya!',
-    adviento: 'La Virgen sueña caminos',
-    navidad: 'El Niño del Tambor (El Tamborilero)',
+    mariano_general: 'Oh María, Madre Mía',
     ordinario: [
-      'Demos Gracias al Señor, Demos Gracias',
-      'Alabaré, alabaré',
       'Santa María del Camino',
       'Junto a Ti, María',
-      'Id y enseñad por el mundo',
-      'Anunciaremos tu Reino, Señor'
-    ]
-  }
+      'Oh María, Madre Mía',
+    ],
+  },
 };
 
-/**
- * Deterministic helper to pick an item from an array based on date hash
- */
+const POOLS_EN = {
+  entrada: {
+    navidad: [
+      'O Come, All Ye Faithful (Adeste Fideles)',
+      'Angels We Have Heard on High',
+      'Joy to the World',
+    ],
+    adviento: [
+      'O Come, O Come, Emmanuel',
+      'Come, Thou Long-Expected Jesus',
+    ],
+    cuaresma: [
+      'Lord, Who Throughout These Forty Days',
+      'All Glory, Laud, and Honor',
+    ],
+    pascua: [
+      'Jesus Christ Is Risen Today',
+      'Come, Holy Ghost (Veni Creator Spiritus)',
+    ],
+    mariano: [
+      'Immaculate Mary (Lourdes Hymn)',
+      'Hail, Holy Queen Enthroned Above (Salve Regina)',
+    ],
+    ordinario: [
+      'Holy, Holy, Holy! Lord God Almighty',
+      'Holy God, We Praise Thy Name (Te Deum)',
+    ],
+  },
+  kyrie: 'Lord, Have Mercy (Kyrie Eleison)',
+  gloria: {
+    general: 'Glory to God in the Highest (USCCB)',
+    navidad: 'Glory to God in the Highest (USCCB)',
+  },
+  ofertorio: {
+    navidad: ['What Child Is This? (Greensleeves)', 'Angels We Have Heard on High'],
+    adviento: ['Creator of the Stars of Night (Conditor Alme Siderum)'],
+    cuaresma: ['O Sacred Head, Surrounded', 'Amazing Grace'],
+    pascua: ['Alleluia! Sing to Jesus', 'Amazing Grace'],
+    mariano: ['Amazing Grace', 'Immaculate Mary (Lourdes Hymn)'],
+    ordinario: ['Amazing Grace', 'The King of Love My Shepherd Is (Psalm 23)'],
+  },
+  santo: 'Holy, Holy, Holy (Sanctus — USCCB)',
+  cordero: 'Lamb of God (Agnus Dei — USCCB)',
+  comunion: {
+    navidad: ['Silent Night, Holy Night', 'Down in Adoration Falling (Tantum Ergo)'],
+    adviento: ['Creator of the Stars of Night (Conditor Alme Siderum)', 'Soul of My Savior (Anima Christi)'],
+    cuaresma: ['O Sacred Head, Surrounded', 'Soul of My Savior (Anima Christi)'],
+    pascua: ['Alleluia! Sing to Jesus', 'Soul of My Savior (Anima Christi)'],
+    mariano: ['Soul of My Savior (Anima Christi)', 'Down in Adoration Falling (Tantum Ergo)'],
+    ordinario: ['Soul of My Savior (Anima Christi)', 'The King of Love My Shepherd Is (Psalm 23)', 'Down in Adoration Falling (Tantum Ergo)'],
+  },
+  salida: {
+    navidad: ['Joy to the World', 'O Come, All Ye Faithful (Adeste Fideles)'],
+    adviento: 'Come, Thou Long-Expected Jesus',
+    cuaresma: 'All Glory, Laud, and Honor',
+    pascua: 'Jesus Christ Is Risen Today',
+    mariano: 'Hail, Holy Queen Enthroned Above (Salve Regina)',
+    ordinario: 'Holy God, We Praise Thy Name (Te Deum)',
+  },
+};
+
 function pickByDate<T>(list: T[], seedStr: string, offset: number = 0): T {
-  if (!list || list.length === 0) return '' as any;
+  if (!list || list.length === 0) return '' as unknown as T;
   let hash = 0;
   for (let i = 0; i < seedStr.length; i++) {
     hash = (hash * 31 + seedStr.charCodeAt(i) + offset) & 0xfffffff;
@@ -225,176 +205,245 @@ function pickByDate<T>(list: T[], seedStr: string, offset: number = 0): T {
   return list[idx];
 }
 
+type SeasonCategory = 'navidad' | 'adviento' | 'cuaresma' | 'pascua' | 'mariano' | 'martires' | 'ordinario';
+
+function classifyDaySeason(tiempoLiturgico: string, color: string, tituloCelebracion: string): SeasonCategory {
+  const t = (tiempoLiturgico || '').toLowerCase();
+  const c = (color || '').toLowerCase();
+  const cel = (tituloCelebracion || '').toLowerCase();
+
+  // 1. Christmas / Octave of Christmas / Epiphany / Holy Family / Baptism of the Lord
+  // IMPORTANT: Check Christmas BEFORE Easter ("octava") and BEFORE Marian ("Sagrada Familia de Jesús, María y José")!
+  if (
+    t.includes('navidad') ||
+    t.includes('christmas') ||
+    t.includes('epifan') ||
+    t.includes('epiphany') ||
+    cel.includes('navidad') ||
+    cel.includes('christmas') ||
+    cel.includes('natividad del señor') ||
+    cel.includes('nativity of the lord') ||
+    cel.includes('sagrada familia') ||
+    cel.includes('holy family') ||
+    cel.includes('epifan') ||
+    cel.includes('epiphany') ||
+    cel.includes('bautismo del señor') ||
+    cel.includes('baptism of the lord') ||
+    cel.includes('santos inocentes') ||
+    cel.includes('holy innocents') ||
+    cel.includes('santa maría, madre de dios') ||
+    cel.includes('mary, the holy mother of god')
+  ) {
+    return 'navidad';
+  }
+
+  // 2. Advent
+  if (t.includes('adviento') || t.includes('advent')) {
+    return 'adviento';
+  }
+
+  // 3. Lent & Holy Week
+  if (
+    t.includes('cuaresma') ||
+    t.includes('lent') ||
+    t.includes('semana santa') ||
+    t.includes('holy week') ||
+    t.includes('triduo') ||
+    t.includes('triduum') ||
+    t.includes('ceniza') ||
+    t.includes('ash wednesday')
+  ) {
+    return 'cuaresma';
+  }
+
+  // 4. Easter & Pentecost (never bare "octava", which collides with Octave of Christmas)
+  if (
+    t.includes('pascua') ||
+    t.includes('easter') ||
+    t.includes('pentecost') ||
+    cel.includes('resurrección') ||
+    cel.includes('resurrection') ||
+    cel.includes('pentecost')
+  ) {
+    return 'pascua';
+  }
+
+  // 5. Marian Solemnities, Feasts & Memorials
+  if (
+    cel.includes('maría') ||
+    cel.includes('mary') ||
+    cel.includes('virgen') ||
+    cel.includes('virgin') ||
+    cel.includes('guadalupe') ||
+    cel.includes('asunción') ||
+    cel.includes('assumption') ||
+    cel.includes('rosario') ||
+    cel.includes('rosary') ||
+    cel.includes('carmen') ||
+    cel.includes('dolores') ||
+    cel.includes('inmaculada') ||
+    cel.includes('immaculate')
+  ) {
+    return 'mariano';
+  }
+
+  // 6. Martyrs & Apostles (Red vestments outside Christmas/Holy Week/Pentecost)
+  if (c === 'rojo' || c === 'red' || cel.includes('mártir') || cel.includes('martyr') || cel.includes('apóstol') || cel.includes('apostle')) {
+    return 'martires';
+  }
+
+  return 'ordinario';
+}
+
 /**
- * Intelligently suggests liturgical songs based on the day's readings,
- * feast, saints, liturgical color, season and date.
+ * Intelligently suggests canonical liturgical chants for every moment of the Mass
+ * in Spanish (CEM Mexico) or English (USCCB), strictly aligned with the season.
  */
 export function getSuggestedChantsForDay(
   tiempoLiturgico: string,
   color: string,
   tituloCelebracion: string,
   lecturas?: LiturgiaPalabra,
-  isoDate?: string
+  isoDate?: string,
+  lang: 'es' | 'en' = 'es'
 ): SchemaCantosMisa {
-  const t = (tiempoLiturgico || '').toLowerCase();
-  const c = (color || '').toLowerCase();
   const cel = (tituloCelebracion || '').toLowerCase();
-  const dateKey = isoDate || '2026-08-19';
+  const dateKey = isoDate || '2026-12-28';
+  const cat = classifyDaySeason(tiempoLiturgico, color, tituloCelebracion);
 
-  // Read biblical text cues from readings
-  const lecturasText = lecturas ? [
-    lecturas.primera_lectura?.cita || '',
-    lecturas.primera_lectura?.texto || '',
-    lecturas.salmo_responsorial?.respuesta || '',
-    lecturas.evangelio?.cita || '',
-    lecturas.evangelio?.texto || ''
-  ].join(' ').toLowerCase() : '';
+  if (lang === 'en') {
+    const rawPsalmCita = lecturas?.salmo_responsorial?.cita || '';
+    const rawPsalmResp = lecturas?.salmo_responsorial?.respuesta || '';
+    const isPsalmEnglish =
+      rawPsalmCita.length > 0 &&
+      !/^salmo\b/i.test(rawPsalmCita.trim()) &&
+      !/^del\b/i.test(rawPsalmCita.trim());
 
-  // 1. Marian Feasts & Memorials
-  if (cel.includes('maría') || cel.includes('virgen') || cel.includes('guadalupe') || cel.includes('asunción') || cel.includes('rosario') || cel.includes('carmen') || cel.includes('dolores') || cel.includes('reina')) {
-    const isGuadalupe = cel.includes('guadalupe');
+    const salmoDefault = isPsalmEnglish
+      ? `${rawPsalmCita}${rawPsalmResp ? ` · ${rawPsalmResp}` : ''}`
+      : cat === 'navidad'
+        ? 'Psalm 98 · All the ends of the earth have seen the saving power of God'
+        : cat === 'adviento'
+          ? 'Psalm 25 · To you, O Lord, I lift my soul'
+          : cat === 'cuaresma'
+            ? 'Psalm 51 · Be merciful, O Lord, for we have sinned'
+            : cat === 'pascua'
+              ? 'Psalm 118 · This is the day the Lord has made; let us rejoice and be glad'
+              : 'Responsorial Psalm of the Day (Lectionary)';
+
+    const aleluyaEn =
+      cat === 'cuaresma'
+        ? 'Praise to you, Lord Jesus Christ, King of endless glory'
+        : cat === 'navidad'
+          ? 'Alleluia · A holy day has dawned upon us'
+          : cat === 'pascua'
+            ? 'Paschal Alleluia · Christ, our paschal lamb, has been sacrificed'
+            : 'Alleluia (Gospel Acclamation)';
+
+    const enKey: keyof typeof POOLS_EN.entrada = cat === 'martires' ? 'ordinario' : cat;
+    const isGloriaAllowed = cat !== 'adviento' && cat !== 'cuaresma';
+    const entradaEn = pickByDate(POOLS_EN.entrada[enKey], dateKey, 1);
+    const salidaPool = POOLS_EN.salida[enKey];
+    let salida = Array.isArray(salidaPool) ? pickByDate(salidaPool, dateKey, 4) : salidaPool;
+    if (Array.isArray(salidaPool) && salida === entradaEn) {
+      salida = salidaPool.find((item) => item !== entradaEn) || salida;
+    }
+
     return {
-      entrada: isGuadalupe ? 'La Guadalupana (Desde el cielo una hermosa mañana)' : pickByDate(POOLS.entrada.mariano, dateKey, 1),
-      kyrie: POOLS.kyrie.general,
-      gloria: POOLS.gloria.general,
-      salmo: lecturas?.salmo_responsorial ? `${lecturas.salmo_responsorial.cita} - ${lecturas.salmo_responsorial.respuesta}` : 'Salmo 44 - De pie a tu derecha está la reina',
-      aleluya: 'Aleluya Tradicional Gregoriano',
-      ofertorio: pickByDate(POOLS.ofertorio.mariano, dateKey, 2),
-      santo: POOLS.santo.general,
-      paz: 'Paz en la Tierra',
-      cordero: POOLS.cordero.general,
-      comunion: pickByDate(POOLS.comunion.mariano, dateKey, 3),
-      salida: isGuadalupe ? 'La Guadalupana (Desde el cielo una hermosa mañana)' : POOLS.salida.mariano_general,
-      mariano: 'Junto a Ti, María'
+      entrada: entradaEn,
+      kyrie: POOLS_EN.kyrie,
+      gloria: isGloriaAllowed ? POOLS_EN.gloria.general : '',
+      salmo: salmoDefault,
+      aleluya: aleluyaEn,
+      ofertorio: pickByDate(POOLS_EN.ofertorio[enKey], dateKey, 2),
+      santo: POOLS_EN.santo,
+      paz: cat === 'navidad' ? 'Silent Night, Holy Night' : 'Sign of Peace',
+      cordero: POOLS_EN.cordero,
+      comunion: pickByDate(POOLS_EN.comunion[enKey], dateKey, 3),
+      salida,
+      mariano:
+        cat === 'pascua'
+          ? 'Regina Caeli (Queen of Heaven)'
+          : 'Hail, Holy Queen Enthroned Above (Salve Regina)',
     };
   }
 
-  // 2. Lent / Cuaresma / Holy Week
-  if (t.includes('cuaresma') || t.includes('semana santa') || c === 'morado' && (t.includes('ceniza') || t.includes('cuaresma'))) {
-    return {
-      entrada: pickByDate(POOLS.entrada.cuaresma, dateKey, 1),
-      kyrie: POOLS.kyrie.cuaresma,
-      gloria: '', // Omitted in Lent
-      salmo: lecturas?.salmo_responsorial ? `${lecturas.salmo_responsorial.cita} - ${lecturas.salmo_responsorial.respuesta}` : 'Salmo 50 - Misericordia, Señor, hemos pecado',
-      aleluya: 'Honor y gloria a ti, Señor Jesús',
-      ofertorio: pickByDate(POOLS.ofertorio.cuaresma, dateKey, 2),
-      santo: POOLS.santo.general,
-      paz: 'La paz esté con nosotros',
-      cordero: POOLS.cordero.general,
-      comunion: pickByDate(POOLS.comunion.cuaresma, dateKey, 3),
-      salida: POOLS.salida.cuaresma,
-      mariano: 'Dolorosa de pie junto a la Cruz'
-    };
+  // Español (CEM México)
+  const salmoEs = lecturas?.salmo_responsorial
+    ? `${lecturas.salmo_responsorial.cita} · ${lecturas.salmo_responsorial.respuesta}`
+    : cat === 'navidad'
+      ? 'Salmo 97 · Los confines de la tierra han visto la salvación'
+      : cat === 'adviento'
+        ? 'Salmo 24 · A ti, Señor, levanto mi alma'
+        : cat === 'cuaresma'
+          ? 'Salmo 50 · Misericordia, Señor, hemos pecado'
+          : cat === 'pascua'
+            ? 'Salmo 117 · Éste es el día en que actuó el Señor'
+            : 'Salmo Responsorial del Leccionario';
+
+  const aleluyaEs =
+    cat === 'cuaresma'
+      ? 'Honor y gloria a ti, Señor Jesús'
+      : cat === 'navidad'
+        ? 'Aleluya · Hoy nos ha nacido el Salvador'
+        : cat === 'pascua'
+          ? 'Aleluya Pascual (El Señor resucitó)'
+          : 'Aleluya Tradicional Gregoriano';
+
+  const isGuadalupe = cel.includes('guadalupe');
+  const esKey: keyof typeof POOLS_ES.ofertorio = cat === 'martires' ? 'ordinario' : cat;
+  const isGloriaAllowed = cat !== 'adviento' && cat !== 'cuaresma';
+
+  const entrada =
+    cat === 'mariano' && isGuadalupe
+      ? 'La Guadalupana (Desde el cielo una hermosa mañana)'
+      : pickByDate(POOLS_ES.entrada[cat], dateKey, 1);
+
+  let salida =
+    cat === 'navidad'
+      ? pickByDate(POOLS_ES.salida.navidad, dateKey, 4)
+      : cat === 'mariano'
+        ? isGuadalupe
+          ? POOLS_ES.salida.mariano_guadalupe
+          : POOLS_ES.salida.mariano_general
+        : cat === 'adviento'
+          ? POOLS_ES.salida.adviento
+          : cat === 'cuaresma'
+            ? POOLS_ES.salida.cuaresma
+            : cat === 'pascua'
+              ? POOLS_ES.salida.pascua
+              : pickByDate(POOLS_ES.salida.ordinario, dateKey, 4);
+
+  if (cat === 'navidad' && salida === entrada) {
+    salida = POOLS_ES.salida.navidad.find((item) => item !== entrada) || salida;
   }
 
-  // 3. Easter / Pascua
-  if (t.includes('pascua') || t.includes('octava') || t.includes('pentecostés')) {
-    return {
-      entrada: pickByDate(POOLS.entrada.pascua, dateKey, 1),
-      kyrie: POOLS.kyrie.pascua,
-      gloria: POOLS.gloria.general,
-      salmo: lecturas?.salmo_responsorial ? `${lecturas.salmo_responsorial.cita} - ${lecturas.salmo_responsorial.respuesta}` : 'Salmo 117 - Éste es el día en que actuó el Señor',
-      aleluya: 'Aleluya Pascual (El Señor resucitó)',
-      ofertorio: pickByDate(POOLS.ofertorio.pascua, dateKey, 2),
-      santo: POOLS.santo.solemne,
-      paz: 'La paz esté con nosotros',
-      cordero: POOLS.cordero.pascual,
-      comunion: pickByDate(POOLS.comunion.pascua, dateKey, 3),
-      salida: POOLS.salida.pascua,
-      mariano: 'Reina del Cielo, alégrate (Regina Coeli)'
-    };
-  }
-
-  // 4. Advent / Adviento
-  if (t.includes('adviento')) {
-    return {
-      entrada: pickByDate(POOLS.entrada.adviento, dateKey, 1),
-      kyrie: POOLS.kyrie.general,
-      gloria: '', // Omitted in Advent
-      salmo: lecturas?.salmo_responsorial ? `${lecturas.salmo_responsorial.cita} - ${lecturas.salmo_responsorial.respuesta}` : 'Salmo 24 - A ti, Señor, levanto mi alma',
-      aleluya: 'Aleluya - Preparen el camino del Señor',
-      ofertorio: pickByDate(POOLS.ofertorio.adviento, dateKey, 2),
-      santo: POOLS.santo.general,
-      paz: 'Paz en la Tierra',
-      cordero: POOLS.cordero.general,
-      comunion: pickByDate(POOLS.comunion.adviento, dateKey, 3),
-      salida: POOLS.salida.adviento,
-      mariano: 'Santa María de la Esperanza'
-    };
-  }
-
-  // 5. Christmas / Navidad / Epifanía
-  if (t.includes('navidad') || t.includes('epifanía') || cel.includes('navidad') || cel.includes('sagrada familia')) {
-    return {
-      entrada: pickByDate(POOLS.entrada.navidad, dateKey, 1),
-      kyrie: POOLS.kyrie.general,
-      gloria: POOLS.gloria.villancico,
-      salmo: lecturas?.salmo_responsorial ? `${lecturas.salmo_responsorial.cita} - ${lecturas.salmo_responsorial.respuesta}` : 'Salmo 97 - Los confines de la tierra han visto la salvación',
-      aleluya: 'Aleluya - Les anuncio una gran alegría',
-      ofertorio: pickByDate(POOLS.ofertorio.navidad, dateKey, 2),
-      santo: POOLS.santo.general,
-      paz: 'Noche de Paz',
-      cordero: POOLS.cordero.general,
-      comunion: pickByDate(POOLS.comunion.navidad, dateKey, 3),
-      salida: POOLS.salida.navidad,
-      mariano: 'Madre del Redentor'
-    };
-  }
-
-  // 6. Martyrs & Apostles (Red vestments)
-  if (c === 'rojo' || cel.includes('mártir') || cel.includes('apóstol') || cel.includes('san bartolomé') || cel.includes('san lorenzo')) {
-    return {
-      entrada: pickByDate(POOLS.entrada.martires, dateKey, 1),
-      kyrie: POOLS.kyrie.general,
-      gloria: POOLS.gloria.mejia,
-      salmo: lecturas?.salmo_responsorial ? `${lecturas.salmo_responsorial.cita} - ${lecturas.salmo_responsorial.respuesta}` : 'Salmo Responsorial del Leccionario',
-      aleluya: 'Aleluya Tradicional Gregoriano',
-      ofertorio: pickByDate(POOLS.ofertorio.martires, dateKey, 2),
-      santo: POOLS.santo.general,
-      paz: 'La paz esté con nosotros',
-      cordero: POOLS.cordero.general,
-      comunion: pickByDate(POOLS.comunion.martires, dateKey, 3),
-      salida: POOLS.salida.martires,
-      mariano: 'Junto a Ti, María'
-    };
-  }
-
-  // 7. Good Shepherd / Pastors / Doctors (e.g. Ezequiel 34 / Salmo 22 / San Juan Eudes / San Bernardo / San Agustín / San Pío X)
-  if (
-    cel.includes('pastor') || cel.includes('obispo') || cel.includes('presbítero') || cel.includes('doctor') ||
-    cel.includes('eudes') || cel.includes('bernardo') || cel.includes('agustín') || cel.includes('pío x') ||
-    lecturasText.includes('pastor') || lecturasText.includes('oveja') || lecturasText.includes('rebaño')
-  ) {
-    return {
-      entrada: pickByDate(POOLS.entrada.pastores_vocacion, dateKey, 1),
-      kyrie: POOLS.kyrie.general,
-      gloria: c === 'blanco' ? POOLS.gloria.general : '',
-      salmo: lecturas?.salmo_responsorial ? `${lecturas.salmo_responsorial.cita} - ${lecturas.salmo_responsorial.respuesta}` : 'Salmo 22 - El Señor es mi pastor, nada me falta',
-      aleluya: 'Aleluya Tradicional Gregoriano',
-      ofertorio: pickByDate(POOLS.ofertorio.pastores, dateKey, 2),
-      santo: POOLS.santo.general,
-      paz: 'Paz en la Tierra',
-      cordero: POOLS.cordero.general,
-      comunion: pickByDate(POOLS.comunion.pastor_guia, dateKey, 3),
-      salida: POOLS.salida.pastores,
-      mariano: 'Junto a Ti, María'
-    };
-  }
-
-  // 8. Ordinary Time (Dynamic Daily Rotation)
-  const isWhite = c === 'blanco';
   return {
-    entrada: pickByDate(POOLS.entrada.ordinario, dateKey, 1),
-    kyrie: POOLS.kyrie.general,
-    gloria: isWhite ? POOLS.gloria.general : '',
-    salmo: lecturas?.salmo_responsorial ? `${lecturas.salmo_responsorial.cita} - ${lecturas.salmo_responsorial.respuesta}` : 'Salmo Responsorial del Día',
-    aleluya: 'Aleluya Tradicional Gregoriano',
-    ofertorio: pickByDate(POOLS.ofertorio.ordinario, dateKey, 2),
-    santo: POOLS.santo.general,
-    paz: 'Paz en la Tierra',
-    cordero: POOLS.cordero.general,
-    comunion: pickByDate(POOLS.comunion.ordinario, dateKey, 3),
-    salida: pickByDate(POOLS.salida.ordinario, dateKey, 4),
-    mariano: 'Santa María del Camino'
+    entrada,
+    kyrie:
+      cat === 'cuaresma'
+        ? POOLS_ES.kyrie.cuaresma
+        : cat === 'pascua'
+          ? POOLS_ES.kyrie.pascua
+          : POOLS_ES.kyrie.general,
+    gloria: isGloriaAllowed
+      ? cat === 'navidad'
+        ? POOLS_ES.gloria.navidad
+        : POOLS_ES.gloria.general
+      : '',
+    salmo: salmoEs,
+    aleluya: aleluyaEs,
+    ofertorio: pickByDate(POOLS_ES.ofertorio[esKey], dateKey, 2),
+    santo: POOLS_ES.santo.general,
+    paz: cat === 'navidad' ? 'Noche de Paz (Stille Nacht)' : 'La paz esté con nosotros',
+    cordero: POOLS_ES.cordero.general,
+    comunion: pickByDate(POOLS_ES.comunion[esKey], dateKey, 3),
+    salida,
+    mariano:
+      cat === 'navidad'
+        ? 'Buenos Días, Paloma Blanca'
+        : cat === 'pascua'
+          ? 'Reina del Cielo, alégrate (Regina Coeli)'
+          : 'Oh María, Madre Mía',
   };
 }

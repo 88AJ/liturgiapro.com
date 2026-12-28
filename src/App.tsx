@@ -259,6 +259,14 @@ export function App() {
           antifona_comunion: enPropers.antifona_comunion,
           oracion_comunion: enPropers.oracion_comunion,
           liturgia_palabra: mergedWord,
+          cantos_sugeridos: getSuggestedChantsForDay(
+            perfectedDay.tiempo_liturgico,
+            perfectedDay.color,
+            usccbDay?.titulo_celebracion || perfectedDay.titulo_celebracion || '',
+            mergedWord,
+            selectedDate,
+            'en'
+          ),
         },
         ceremonieroAudit: audit,
       };

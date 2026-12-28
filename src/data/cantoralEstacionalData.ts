@@ -28,12 +28,41 @@ export const SEASON_FILTERS: SeasonMeta[] = [
   { id: 'todos', es: 'Todo el Repertorio', en: 'Full Repertoire', color: 'Blanco' },
 ];
 
-export function detectSeasonFromLiturgicalTime(tiempo?: string): SeasonFilterId {
-  const t = (tiempo || '').toLowerCase();
-  if (t.includes('navidad') || t.includes('epifan') || t.includes('bautismo del señor')) return 'navidad';
-  if (t.includes('adviento')) return 'adviento';
-  if (t.includes('cuaresma') || t.includes('semana santa') || t.includes('pasión') || t.includes('triduo')) return 'cuaresma';
-  if (t.includes('pascua') || t.includes('pentecost') || t.includes('ascensi')) return 'pascua';
+export function detectSeasonFromLiturgicalTime(tiempo?: string, celebracion?: string): SeasonFilterId {
+  const t = `${tiempo || ''} ${celebracion || ''}`.toLowerCase();
+  if (
+    t.includes('navidad') ||
+    t.includes('christmas') ||
+    t.includes('epifan') ||
+    t.includes('epiphany') ||
+    t.includes('bautismo del señor') ||
+    t.includes('baptism of the lord') ||
+    t.includes('sagrada familia') ||
+    t.includes('holy family')
+  ) {
+    return 'navidad';
+  }
+  if (t.includes('adviento') || t.includes('advent')) return 'adviento';
+  if (
+    t.includes('cuaresma') ||
+    t.includes('lent') ||
+    t.includes('semana santa') ||
+    t.includes('holy week') ||
+    t.includes('pasión') ||
+    t.includes('passion') ||
+    t.includes('triduo') ||
+    t.includes('triduum')
+  ) {
+    return 'cuaresma';
+  }
+  if (
+    t.includes('pascua') ||
+    t.includes('easter') ||
+    t.includes('pentecost') ||
+    t.includes('ascensi')
+  ) {
+    return 'pascua';
+  }
   return 'ordinario';
 }
 
@@ -42,25 +71,69 @@ export function matchCantoSeason(c: Cantico, season: SeasonFilterId): boolean {
   const t = (c.tiempo || '').toLowerCase();
   const m = (c.momento || '').toLowerCase();
   const isOrdinarioMisa =
-    m === 'kyrie' || m === 'santo' || m === 'cordero' || (m === 'gloria' && season !== 'adviento' && season !== 'cuaresma');
+    m.includes('kyrie') ||
+    m.includes('santo') ||
+    m.includes('sanctus') ||
+    m.includes('cordero') ||
+    m.includes('agnus') ||
+    ((m.includes('gloria') || m.includes('glory')) && season !== 'adviento' && season !== 'cuaresma');
 
-  if (t.includes('todos los tiempos') && isOrdinarioMisa) return true;
+  if ((t.includes('todos los tiempos') || t.includes('all seasons')) && isOrdinarioMisa) return true;
 
   switch (season) {
     case 'navidad':
-      return t.includes('navidad') || t.includes('epifan') || (m === 'gloria' && t.includes('solemnidades'));
+      return (
+        t.includes('navidad') ||
+        t.includes('christmas') ||
+        t.includes('epifan') ||
+        t.includes('epiphany') ||
+        ((m.includes('gloria') || m.includes('glory')) &&
+          (t.includes('solemnidades') || t.includes('solemnities') || t.includes('sundays')))
+      );
     case 'adviento':
-      return t.includes('adviento');
+      return t.includes('adviento') || t.includes('advent');
     case 'cuaresma':
-      return t.includes('cuaresma') || t.includes('semana santa') || t.includes('peniten');
+      return (
+        t.includes('cuaresma') ||
+        t.includes('lent') ||
+        t.includes('semana santa') ||
+        t.includes('holy week') ||
+        t.includes('peniten') ||
+        t.includes('passion')
+      );
     case 'pascua':
-      return t.includes('pascua') || t.includes('pentecost') || (m === 'gloria' && t.includes('solemnidades'));
+      return (
+        t.includes('pascua') ||
+        t.includes('easter') ||
+        t.includes('pentecost') ||
+        ((m.includes('gloria') || m.includes('glory')) &&
+          (t.includes('solemnidades') || t.includes('solemnities') || t.includes('sundays')))
+      );
     case 'ordinario':
-      return t.includes('ordinario') || t.includes('todos los tiempos') || t.includes('eucarist');
+      return (
+        t.includes('ordinario') ||
+        t.includes('ordinary') ||
+        t.includes('todos los tiempos') ||
+        t.includes('all seasons') ||
+        t.includes('eucarist') ||
+        t.includes('eucharist')
+      );
     case 'mariano':
-      return t.includes('mariano') || t.includes('guadalupe') || m === 'mariano';
+      return (
+        t.includes('mariano') ||
+        t.includes('marian') ||
+        t.includes('guadalupe') ||
+        m.includes('mariano') ||
+        m.includes('marian')
+      );
     case 'exequias':
-      return t.includes('exequias') || t.includes('difunto');
+      return (
+        t.includes('exequias') ||
+        t.includes('difunto') ||
+        t.includes('funeral') ||
+        t.includes('requiem') ||
+        t.includes('all souls')
+      );
     default:
       return true;
   }

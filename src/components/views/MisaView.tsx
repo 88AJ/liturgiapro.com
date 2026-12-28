@@ -26,6 +26,12 @@ import { getColorHex } from '../../utils/calendar';
 import { requestMoniciones, requestHomilia, fetchOfficialLiturgicalDay } from '../../utils/liturgicalAiClient';
 import { isDayGeneric } from '../../utils/liturgicalCache';
 import { CANTICOS_LIST } from '../../data/liturgyData';
+import {
+  CANTICOS_ESTACIONALES,
+  detectSeasonFromLiturgicalTime,
+  matchCantoSeason,
+} from '../../data/cantoralEstacionalData';
+import { CANTICOS_ENGLISH } from '../../data/cantoralEnglishData';
 import { getSuggestedChantsForDay } from '../../utils/musicSelector';
 import {
   getLectionaryIntroduction,
@@ -233,11 +239,106 @@ export const MisaView: React.FC<MisaViewProps> = ({
   const [changingMomento, setChangingMomento] = useState<keyof SchemaCantosMisa | null>(null);
   const [musicSearchTerm, setMusicSearchTerm] = useState('');
   const [transposeSemi, setTransposeSemi] = useState<number>(0);
+  const [customCantosEs, setCustomCantosEs] = useState<Partial<SchemaCantosMisa>>({});
+  const [customCantosEn, setCustomCantosEn] = useState<Partial<SchemaCantosMisa>>({});
 
-  const currentCantos: SchemaCantosMisa = day.cantos_sugeridos || getSuggestedChantsForDay(
-    day.tiempo_liturgico,
-    day.color,
-    day.titulo_celebracion || day.celebracion || ''
+  useEffect(() => {
+    setCustomCantosEs({});
+    setCustomCantosEn({});
+  }, [day.fecha]);
+
+  const daySeasonId = useMemo(
+    () => detectSeasonFromLiturgicalTime(day.tiempo_liturgico, day.titulo_celebracion || day.celebracion),
+    [day.tiempo_liturgico, day.titulo_celebracion, day.celebracion]
+  );
+
+  const activeCatalog = useMemo<Cantico[]>(() => {
+    if (lang === 'en') return CANTICOS_ENGLISH;
+    const seen = new Set<string>();
+    const merged: Cantico[] = [];
+    for (const c of [...CANTICOS_ESTACIONALES, ...CANTICOS_LIST]) {
+      const key = c.titulo.toLowerCase().trim();
+      if (!seen.has(key)) {
+        seen.add(key);
+        merged.push(c);
+      }
+    }
+    return merged;
+  }, [lang]);
+
+  const sortedPickerCatalog = useMemo<Cantico[]>(() => {
+    const momentoHints: Record<string, string[]> = {
+      entrada: ['entrada', 'entrance', 'introito', 'procesión', 'processional'],
+      kyrie: ['kyrie', 'piedad', 'penitencial', 'mercy'],
+      gloria: ['gloria', 'glory'],
+      salmo: ['salmo', 'psalm', 'meditación', 'meditation'],
+      aleluya: ['aleluya', 'alleluia', 'aclamación', 'acclamation'],
+      ofertorio: ['ofertorio', 'offertory', 'dones', 'gifts', 'preparation'],
+      santo: ['santo', 'sanctus', 'holy'],
+      cordero: ['cordero', 'agnus', 'lamb', 'paz', 'peace'],
+      comunion: ['comunión', 'comunion', 'communion', 'adoración', 'adoration'],
+      salida: ['salida', 'final', 'recessional', 'mariano', 'marian', 'despedida'],
+      mariano: ['mariano', 'marian', 'maría', 'mary', 'salida', 'recessional'],
+    };
+
+    const hints = changingMomento ? momentoHints[changingMomento] || [] : [];
+
+    return [...activeCatalog].sort((a, b) => {
+      const aSeason = matchCantoSeason(a, daySeasonId) ? 1 : 0;
+      const bSeason = matchCantoSeason(b, daySeasonId) ? 1 : 0;
+      if (aSeason !== bSeason) return bSeason - aSeason;
+
+      if (hints.length > 0) {
+        const aMom = (a.momento || '').toLowerCase();
+        const bMom = (b.momento || '').toLowerCase();
+        const aHit = hints.some((h) => aMom.includes(h)) ? 1 : 0;
+        const bHit = hints.some((h) => bMom.includes(h)) ? 1 : 0;
+        if (aHit !== bHit) return bHit - aHit;
+      }
+
+      return a.titulo.localeCompare(b.titulo);
+    });
+  }, [activeCatalog, daySeasonId, changingMomento]);
+
+  const transposeModalText = (text: string, semitones: number): string => {
+    if (!semitones) return text;
+    const notes = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+    const flatMap: Record<string, string> = { Db: 'C#', Eb: 'D#', Gb: 'F#', Ab: 'G#', Bb: 'A#' };
+    return text.replace(/\[([A-G][#b]?)(m|maj7|m7|7|sus4|dim|aug|add9)?(\/[A-G][#b]?)?\]/g, (_match, root, suffix = '', bass = '') => {
+      const normRoot = flatMap[root] || root;
+      const idx = notes.indexOf(normRoot);
+      if (idx === -1) return _match;
+      const newRoot = notes[(idx + semitones + 120) % 12];
+      let newBass = '';
+      if (bass) {
+        const bassNote = bass.slice(1);
+        const normBass = flatMap[bassNote] || bassNote;
+        const bIdx = notes.indexOf(normBass);
+        newBass = bIdx !== -1 ? `/${notes[(bIdx + semitones + 120) % 12]}` : bass;
+      }
+      return `[${newRoot}${suffix}${newBass}]`;
+    });
+  };
+
+  const suggestedCantos = useMemo<SchemaCantosMisa>(
+    () =>
+      getSuggestedChantsForDay(
+        day.tiempo_liturgico,
+        day.color,
+        day.titulo_celebracion || day.celebracion || '',
+        day.liturgia_palabra,
+        day.fecha,
+        lang === 'en' ? 'en' : 'es'
+      ),
+    [day.tiempo_liturgico, day.color, day.titulo_celebracion, day.celebracion, day.liturgia_palabra, day.fecha, lang]
+  );
+
+  const currentCantos: SchemaCantosMisa = useMemo(
+    () => ({
+      ...suggestedCantos,
+      ...(lang === 'en' ? customCantosEn : customCantosEs),
+    }),
+    [suggestedCantos, lang, customCantosEn, customCantosEs]
   );
 
   const colorStyle = getColorHex(day.color);
@@ -252,9 +353,11 @@ export const MisaView: React.FC<MisaViewProps> = ({
     if (!name) return;
     setTransposeSemi(0);
     const cleanName = name.toLowerCase().split('(')[0].trim();
-    const found = CANTICOS_LIST.find(c => 
-      c.titulo.toLowerCase().includes(cleanName) || 
-      cleanName.includes(c.titulo.toLowerCase())
+    const found = activeCatalog.find(
+      (c) =>
+        c.titulo.toLowerCase() === name.toLowerCase() ||
+        c.titulo.toLowerCase().includes(cleanName) ||
+        cleanName.includes(c.titulo.toLowerCase().split('(')[0].trim())
     );
     if (found) {
       setSelectedCantoModal(found);
@@ -262,23 +365,38 @@ export const MisaView: React.FC<MisaViewProps> = ({
       setSelectedCantoModal({
         id: 'canto-custom',
         titulo: name,
-        momento: 'Momento Litúrgico',
-        tiempo: day.tiempo_liturgico,
-        tonalidad: 'Tono tradicional',
-        letra: `Canto litúrgico oficial sugerido para la celebración.\n\nConsulte el Cantoral Litúrgico o presione "Escuchar en YouTube" para escuchar la melodía y acordes.`
+        momento: lang === 'en' ? 'Liturgical Moment' : 'Momento Litúrgico',
+        tiempo: lang === 'en' ? translateSeasonEn(day.tiempo_liturgico) : day.tiempo_liturgico,
+        tonalidad: lang === 'en' ? 'Traditional key' : 'Tono tradicional',
+        youtubeQuery: lang === 'en' ? `${name} catholic choir hymn` : `${name} canto catolico misa`,
+        letra:
+          lang === 'en'
+            ? `Official liturgical chant suggested for today's celebration.\n\nConsult the Liturgical Hymnal or press "Listen on YouTube" for choir audio and organ/guitar chords.`
+            : `Canto litúrgico oficial sugerido para la celebración.\n\nConsulte el Cantoral Litúrgico o presione "Escuchar en YouTube" para escuchar la melodía y acordes.`,
       });
     }
   };
 
   const handleUpdateCantoForMomento = (momento: keyof SchemaCantosMisa, nuevoTitulo: string) => {
-    const updatedCantos = { ...currentCantos, [momento]: nuevoTitulo };
-    const updatedDay: LiturgicalDay = {
-      ...day,
-      cantos_sugeridos: updatedCantos
-    };
-    onUpdateDay(updatedDay);
+    const trimmed = nuevoTitulo.trim();
+    if (!trimmed) return;
+    if (lang === 'en') {
+      setCustomCantosEn((prev) => ({ ...prev, [momento]: trimmed }));
+    } else {
+      setCustomCantosEs((prev) => ({ ...prev, [momento]: trimmed }));
+      const updatedCantos = { ...currentCantos, [momento]: trimmed };
+      onUpdateDay({
+        ...day,
+        cantos_sugeridos: updatedCantos,
+      });
+    }
     setChangingMomento(null);
-    showToast(`✓ Canto de ${momento} actualizado a: ${nuevoTitulo}`);
+    setMusicSearchTerm('');
+    showToast(
+      lang === 'en'
+        ? `✓ Chant updated to: ${trimmed}`
+        : `✓ Canto de ${momento} actualizado a: ${trimmed}`
+    );
   };
 
   // Call Gemini for Moniciones & Peticiones
@@ -394,18 +512,36 @@ ${day.oracion_comunion || ''}`;
       : ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
   const monthName = monthNames[parseInt(dateParts[1] || '1', 10) - 1] || monthNames[0];
 
-  const musicMomentsList: { key: keyof SchemaCantosMisa; label: string; badge: string }[] = [
-    { key: 'entrada', label: 'Canto de Entrada', badge: 'Ritos Iniciales' },
-    { key: 'kyrie', label: 'Kyrie / Piedad', badge: 'Acto Penitencial' },
-    ...(day.gloria ? [{ key: 'gloria' as keyof SchemaCantosMisa, label: 'Himno de Gloria', badge: 'Alabanza' }] : []),
-    { key: 'salmo', label: 'Salmo Responsorial', badge: 'Palabra' },
-    { key: 'aleluya', label: 'Aclamación (Aleluya)', badge: 'Evangelio' },
-    { key: 'ofertorio', label: 'Presentación de Dones', badge: 'Ofertorio' },
-    { key: 'santo', label: 'Aclamación del Santo', badge: 'Eucaristía' },
-    { key: 'cordero', label: 'Cordero de Dios', badge: 'Fracción del Pan' },
-    { key: 'comunion', label: 'Canto de Comunión', badge: 'Banquete Sagrado' },
-    { key: 'salida', label: 'Canto Final / Mariano', badge: 'Despedida' }
-  ];
+  const musicMomentsList: { key: keyof SchemaCantosMisa; label: string; badge: string }[] =
+    lang === 'en'
+      ? [
+          { key: 'entrada', label: 'Entrance Hymn', badge: 'Introductory Rites' },
+          { key: 'kyrie', label: 'Kyrie / Penitential Act', badge: 'Lord, Have Mercy' },
+          ...(includeGloria
+            ? [{ key: 'gloria' as keyof SchemaCantosMisa, label: 'Gloria in Excelsis', badge: 'Hymn of Praise' }]
+            : []),
+          { key: 'salmo', label: 'Responsorial Psalm', badge: 'Liturgy of the Word' },
+          { key: 'aleluya', label: 'Gospel Acclamation', badge: 'Before the Gospel' },
+          { key: 'ofertorio', label: 'Preparation of the Gifts', badge: 'Offertory' },
+          { key: 'santo', label: 'Sanctus (Holy, Holy, Holy)', badge: 'Eucharistic Prayer' },
+          { key: 'cordero', label: 'Agnus Dei (Lamb of God)', badge: 'Fraction Rite' },
+          { key: 'comunion', label: 'Communion Hymn', badge: 'Communion Procession' },
+          { key: 'salida', label: 'Recessional / Marian Hymn', badge: 'Concluding Rites' },
+        ]
+      : [
+          { key: 'entrada', label: 'Canto de Entrada', badge: 'Ritos Iniciales' },
+          { key: 'kyrie', label: 'Kyrie / Piedad', badge: 'Acto Penitencial' },
+          ...(includeGloria
+            ? [{ key: 'gloria' as keyof SchemaCantosMisa, label: 'Himno de Gloria', badge: 'Alabanza' }]
+            : []),
+          { key: 'salmo', label: 'Salmo Responsorial', badge: 'Palabra' },
+          { key: 'aleluya', label: 'Aclamación (Aleluya)', badge: 'Evangelio' },
+          { key: 'ofertorio', label: 'Presentación de Dones', badge: 'Ofertorio' },
+          { key: 'santo', label: 'Aclamación del Santo', badge: 'Eucaristía' },
+          { key: 'cordero', label: 'Cordero de Dios', badge: 'Fracción del Pan' },
+          { key: 'comunion', label: 'Canto de Comunión', badge: 'Banquete Sagrado' },
+          { key: 'salida', label: 'Canto Final / Mariano', badge: 'Despedida' },
+        ];
 
   // Call Gemini / Librarian for official CEM lectionary texts
   const handleSyncWithLibrarian = async () => {
@@ -591,7 +727,11 @@ ${day.oracion_comunion || ''}`;
                         </span>
                         <span className="rubric text-xs">· {m.badge}</span>
                       </div>
-                      <p className="font-serif text-[19.5px] font-semibold text-[#1A1A1A] leading-snug">
+                      <p
+                        className={`font-serif text-[19.5px] font-semibold leading-snug ${
+                          isVigiliaMode ? 'text-[#F6EBD4]' : 'text-[#1A1A1A]'
+                        }`}
+                      >
                         {cantoTitulo || (
                           <span className="rubric text-base font-normal">
                             {lang === 'en' ? 'Omitted by rubric' : 'Omitido en la rúbrica'}
@@ -2151,178 +2291,303 @@ ${day.oracion_comunion || ''}`;
 
       {/* MODAL: VER ACORDES Y LETRA DEL CANTO */}
       {selectedCantoModal && (
-        <div className="fixed inset-0 z-50 bg-[#2D2926]/70 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-[#FDFBF7] max-w-2xl w-full rounded-md border border-[#D9D1C3] shadow-2xl p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto font-sans animate-in zoom-in-95 duration-150">
-            <div className="flex items-start justify-between border-b border-[#D9D1C3] pb-4">
+        <div className="fixed inset-0 z-50 bg-[#1A1512]/75 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-[#FAF8F5] max-w-2xl w-full rounded-sm border border-[#B89758]/60 shadow-2xl p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto font-sans animate-in zoom-in-95 duration-150">
+            <div className="flex items-start justify-between border-b border-[#E0D8CC] pb-4">
               <div className="space-y-1">
-                <div className="flex items-center gap-2">
-                  <span className="px-2 py-0.5 rounded-xs bg-[#800020]/10 text-[#800020] font-bold text-[10px] uppercase tracking-wider">
-                    {selectedCantoModal.momento || 'Canto Litúrgico'}
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="px-2 py-0.5 rounded-xs bg-[#9E1B1B]/10 text-[#9E1B1B] font-bold text-[10px] uppercase tracking-wider">
+                    {selectedCantoModal.momento || (lang === 'en' ? 'Liturgical Hymn' : 'Canto Litúrgico')}
                   </span>
-                  <span className="text-xs text-[#666]">
+                  <span className="text-xs text-[#6B5D4D] italic font-serif">
                     {selectedCantoModal.tiempo}
                   </span>
                 </div>
-                <h2 className="font-serif text-2xl font-bold text-[#2D2926]">
+                <h2 className="font-serif text-2xl font-bold text-[#1A1A1A]">
                   {selectedCantoModal.titulo}
                 </h2>
                 {selectedCantoModal.autor && (
-                  <p className="text-xs text-[#555] italic">
-                    Autor: {selectedCantoModal.autor}
+                  <p className="text-xs text-[#6B5D4D] italic font-serif">
+                    {lang === 'en' ? 'Composer' : 'Autor'}: {selectedCantoModal.autor}
                   </p>
                 )}
               </div>
 
               <button
                 onClick={() => setSelectedCantoModal(null)}
-                className="p-1 rounded-sm text-[#777] hover:text-[#2D2926] hover:bg-[#EAE5DC] transition"
+                className="p-1 rounded-sm text-[#777] hover:text-[#1A1A1A] hover:bg-[#EAE5DC] transition cursor-pointer"
+                aria-label={lang === 'en' ? 'Close' : 'Cerrar'}
               >
                 <X size={20} />
               </button>
             </div>
 
             {/* Chords & Transposition Bar */}
-            <div className="bg-[#F0EDE6] p-3.5 rounded-sm border border-[#D9D1C3] flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div className="bg-[#F2EFE9] p-3.5 rounded-sm border border-[#E0D8CC] flex flex-wrap items-center justify-between gap-3 text-xs">
               <div className="flex items-center gap-2">
-                <span className="font-bold text-[#800020]">Tonalidad:</span>
-                <span className="font-mono font-semibold text-[#2D2926]">
-                  {selectedCantoModal.tonalidad || 'Re Mayor (D)'}
+                <span className="font-bold text-[#9E1B1B]">
+                  {lang === 'en' ? 'Key:' : 'Tonalidad:'}
+                </span>
+                <span className="font-mono font-semibold text-[#1A1A1A]">
+                  {selectedCantoModal.tonalidad || (lang === 'en' ? 'D Major (D)' : 'Re Mayor (D)')}
                 </span>
                 {transposeSemi !== 0 && (
-                  <span className="text-[#800020] font-bold">
-                    ({transposeSemi > 0 ? `+${transposeSemi}` : transposeSemi} semitonos)
+                  <span className="text-[#9E1B1B] font-bold">
+                    ({transposeSemi > 0 ? `+${transposeSemi}` : transposeSemi}{' '}
+                    {lang === 'en' ? 'semitones' : 'semitonos'})
                   </span>
                 )}
               </div>
 
               <div className="flex items-center gap-2">
-                <span className="text-[#666]">Transportar:</span>
+                <span className="text-[#6B5D4D]">
+                  {lang === 'en' ? 'Transpose:' : 'Transportar:'}
+                </span>
                 <button
-                  onClick={() => setTransposeSemi(prev => prev - 1)}
-                  className="w-6 h-6 rounded-xs bg-[#FDFBF7] border border-[#D9D1C3] hover:bg-[#EAE5DC] font-bold text-center"
+                  type="button"
+                  onClick={() => setTransposeSemi((prev) => prev - 1)}
+                  className="w-6 h-6 rounded-xs bg-[#FAF8F5] border border-[#D9D1C3] hover:bg-[#EAE5DC] font-bold text-center text-[#1A1A1A] cursor-pointer"
                 >
                   -
                 </button>
                 <button
-                  onClick={() => setTransposeSemi(prev => prev + 1)}
-                  className="w-6 h-6 rounded-xs bg-[#FDFBF7] border border-[#D9D1C3] hover:bg-[#EAE5DC] font-bold text-center"
+                  type="button"
+                  onClick={() => setTransposeSemi((prev) => prev + 1)}
+                  className="w-6 h-6 rounded-xs bg-[#FAF8F5] border border-[#D9D1C3] hover:bg-[#EAE5DC] font-bold text-center text-[#1A1A1A] cursor-pointer"
                 >
                   +
                 </button>
                 {transposeSemi !== 0 && (
                   <button
+                    type="button"
                     onClick={() => setTransposeSemi(0)}
-                    className="text-[10px] text-[#800020] underline ml-1"
+                    className="text-[10px] text-[#9E1B1B] underline ml-1 cursor-pointer"
                   >
-                    Reset
+                    {lang === 'en' ? 'Reset' : 'Restablecer'}
                   </button>
                 )}
               </div>
             </div>
 
             {/* Lyrics with Chords */}
-            <div className="bg-[#FAF8F5] p-6 rounded-sm border border-[#D9D1C3] font-mono text-sm leading-relaxed whitespace-pre-line text-[#2D2926]">
-              {selectedCantoModal.letra}
+            <div className="bg-[#FAF8F5] p-6 rounded-sm border border-[#E0D8CC] font-mono text-sm leading-relaxed whitespace-pre-line text-[#1A1A1A]">
+              {transposeModalText(selectedCantoModal.letra, transposeSemi)}
             </div>
 
             {/* Footer Buttons */}
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 border-t border-[#D9D1C3]">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 border-t border-[#E0D8CC]">
               <a
                 href={`https://www.youtube.com/results?search_query=${encodeURIComponent(
-                  selectedCantoModal.youtubeQuery || `${selectedCantoModal.titulo} canto catolico`
+                  selectedCantoModal.youtubeQuery ||
+                    (lang === 'en'
+                      ? `${selectedCantoModal.titulo} catholic choir hymn`
+                      : `${selectedCantoModal.titulo} canto catolico misa`)
                 )}`}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-1.5 px-4 py-2 rounded-sm text-xs font-bold bg-[#CC0000] text-white hover:bg-[#990000] transition w-full sm:w-auto justify-center"
+                className="flex items-center gap-1.5 px-4 py-2 rounded-sm text-xs font-bold bg-[#9E1B1B] text-[#FAF8F5] hover:bg-[#7A1313] transition w-full sm:w-auto justify-center"
               >
                 <Play size={13} fill="currentColor" />
-                <span>Escuchar en YouTube</span>
+                <span>{lang === 'en' ? 'Listen on YouTube' : 'Escuchar en YouTube'}</span>
                 <ExternalLink size={12} />
               </a>
 
               <button
+                type="button"
                 onClick={() => setSelectedCantoModal(null)}
-                className="px-5 py-2 rounded-sm text-xs font-bold bg-[#2D2926] text-[#F9F7F2] hover:bg-[#1A1715] transition w-full sm:w-auto text-center"
+                className="px-5 py-2 rounded-sm text-xs font-bold bg-[#1A1A1A] text-[#FAF8F5] hover:bg-[#2D2926] transition w-full sm:w-auto text-center cursor-pointer"
               >
-                Cerrar
+                {lang === 'en' ? 'Close' : 'Cerrar'}
               </button>
             </div>
           </div>
         </div>
       )}
 
-      {/* MODAL: CAMBIAR CANTO */}
-      {changingMomento && (
-        <div className="fixed inset-0 z-50 bg-[#2D2926]/70 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-[#FDFBF7] max-w-xl w-full rounded-md border border-[#D9D1C3] shadow-2xl p-6 space-y-4 max-h-[85vh] flex flex-col font-sans animate-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between border-b border-[#D9D1C3] pb-3">
-              <div>
-                <h3 className="font-serif text-xl font-bold text-[#2D2926]">
-                  Seleccionar Canto para: <span className="text-[#800020] capitalize">{changingMomento}</span>
-                </h3>
-                <p className="text-xs text-[#666]">
-                  Elija un himno del cantoral litúrgico o busque por título
-                </p>
+      {/* MODAL: CAMBIAR CANTO (Bilingüe ES / EN con buscador estacional y YouTube) */}
+      {changingMomento && (() => {
+        const activeMomentObj = musicMomentsList.find((item) => item.key === changingMomento);
+        const queryNorm = musicSearchTerm.trim().toLowerCase();
+        const filteredPickerSongs = sortedPickerCatalog.filter((c) => {
+          if (!queryNorm) return true;
+          return (
+            c.titulo.toLowerCase().includes(queryNorm) ||
+            c.letra.toLowerCase().includes(queryNorm) ||
+            (c.momento && c.momento.toLowerCase().includes(queryNorm)) ||
+            (c.tiempo && c.tiempo.toLowerCase().includes(queryNorm)) ||
+            (c.autor && c.autor.toLowerCase().includes(queryNorm))
+          );
+        });
+
+        return (
+          <div className="fixed inset-0 z-50 bg-[#1A1512]/75 backdrop-blur-xs flex items-center justify-center p-4">
+            <div className="bg-[#FAF8F5] max-w-xl w-full rounded-sm border border-[#B89758]/60 shadow-2xl p-6 space-y-4 max-h-[85vh] flex flex-col font-sans animate-in zoom-in-95 duration-150">
+              <div className="flex items-center justify-between border-b border-[#E0D8CC] pb-3">
+                <div>
+                  <h3 className="font-serif text-xl font-bold text-[#1A1A1A]">
+                    {lang === 'en' ? 'Select Hymn for:' : 'Seleccionar Canto para:'}{' '}
+                    <span className="text-[#9E1B1B]">
+                      {activeMomentObj ? activeMomentObj.label : changingMomento}
+                    </span>
+                  </h3>
+                  <p className="text-xs text-[#6B5D4D] italic font-serif">
+                    {lang === 'en'
+                      ? `Showing ${activeCatalog.length} Catholic hymns in English · ${translateSeasonEn(day.tiempo_liturgico)} prioritized first`
+                      : `Mostrando ${activeCatalog.length} cantos del repertorio · ${day.tiempo_liturgico} priorizado primero`}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setChangingMomento(null);
+                    setMusicSearchTerm('');
+                  }}
+                  className="p-1 text-[#777] hover:text-[#1A1A1A] cursor-pointer"
+                  aria-label={lang === 'en' ? 'Close' : 'Cerrar'}
+                >
+                  <X size={18} />
+                </button>
               </div>
-              <button
-                onClick={() => setChangingMomento(null)}
-                className="p-1 text-[#777] hover:text-[#2D2926]"
-              >
-                <X size={18} />
-              </button>
-            </div>
 
-            {/* Search Input */}
-            <div className="relative">
-              <Search size={14} className="absolute left-3 top-3 text-[#777]" />
-              <input
-                type="text"
-                placeholder="Buscar canto por título, letra o autor..."
-                value={musicSearchTerm}
-                onChange={(e) => setMusicSearchTerm(e.target.value)}
-                className="w-full pl-9 pr-3 py-2 text-xs bg-[#F0EDE6] border border-[#D9D1C3] rounded-sm focus:outline-none focus:border-[#800020]"
-              />
-            </div>
-
-            {/* Songs List */}
-            <div className="flex-1 overflow-y-auto space-y-2 pr-1">
-              {CANTICOS_LIST
-                .filter(c => 
-                  c.titulo.toLowerCase().includes(musicSearchTerm.toLowerCase()) ||
-                  c.letra.toLowerCase().includes(musicSearchTerm.toLowerCase()) ||
-                  (c.autor && c.autor.toLowerCase().includes(musicSearchTerm.toLowerCase()))
-                )
-                .map((c) => (
-                  <div
-                    key={c.id}
-                    className="p-3 bg-[#F5F2EB] hover:bg-[#EAE5DC] border border-[#D9D1C3] rounded-sm transition flex items-center justify-between gap-3 cursor-pointer"
-                    onClick={() => handleUpdateCantoForMomento(changingMomento, c.titulo)}
+              {/* Search Input */}
+              <div className="relative">
+                <Search size={14} className="absolute left-3 top-2.5 text-[#777]" />
+                <input
+                  type="text"
+                  placeholder={
+                    lang === 'en'
+                      ? 'Search hymn by title, lyrics, season, or composer...'
+                      : 'Buscar canto por título, letra, tiempo o autor...'
+                  }
+                  value={musicSearchTerm}
+                  onChange={(e) => setMusicSearchTerm(e.target.value)}
+                  className="w-full pl-9 pr-8 py-2 text-xs text-[#1A1A1A] bg-[#F2EFE9] border border-[#E0D8CC] rounded-sm focus:outline-none focus:border-[#9E1B1B]"
+                />
+                {musicSearchTerm && (
+                  <button
+                    type="button"
+                    onClick={() => setMusicSearchTerm('')}
+                    className="absolute right-2.5 top-2.5 text-[#777] hover:text-[#1A1A1A] cursor-pointer"
+                    aria-label={lang === 'en' ? 'Clear search' : 'Limpiar búsqueda'}
                   >
-                    <div>
-                      <p className="font-serif font-bold text-sm text-[#2D2926]">{c.titulo}</p>
-                      <p className="text-[11px] text-[#666]">
-                        {c.momento} • {c.tonalidad} {c.autor ? `• ${c.autor}` : ''}
-                      </p>
-                    </div>
+                    <X size={13} />
+                  </button>
+                )}
+              </div>
 
-                    <button className="px-2.5 py-1 bg-[#800020] text-[#F9F7F2] text-xs font-bold rounded-xs shrink-0">
-                      Elegir
-                    </button>
+              {/* Direct custom title & YouTube search row when typing */}
+              {musicSearchTerm.trim().length > 1 && (
+                <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-[#F2EFE9] border border-[#B89758]/40 rounded-sm text-xs">
+                  <button
+                    type="button"
+                    onClick={() => handleUpdateCantoForMomento(changingMomento, musicSearchTerm.trim())}
+                    className="text-left font-serif font-semibold text-[#9E1B1B] hover:underline cursor-pointer"
+                  >
+                    {lang === 'en'
+                      ? `+ Use custom title: "${musicSearchTerm.trim()}"`
+                      : `+ Usar título personalizado: «${musicSearchTerm.trim()}»`}
+                  </button>
+                  <a
+                    href={`https://www.youtube.com/results?search_query=${encodeURIComponent(
+                      lang === 'en'
+                        ? `${musicSearchTerm.trim()} catholic hymn choir`
+                        : `${musicSearchTerm.trim()} canto catolico misa`
+                    )}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#9E1B1B] hover:underline"
+                  >
+                    <Play size={11} fill="currentColor" />
+                    <span>{lang === 'en' ? 'YouTube' : 'Buscar en YouTube'}</span>
+                    <ExternalLink size={10} />
+                  </a>
+                </div>
+              )}
+
+              {/* Songs List */}
+              <div className="flex-1 overflow-y-auto space-y-2 pr-1">
+                {filteredPickerSongs.length === 0 ? (
+                  <div className="py-8 text-center space-y-3">
+                    <p className="font-serif italic text-sm text-[#6B5D4D]">
+                      {lang === 'en'
+                        ? `No hymns found in the catalog for "${musicSearchTerm}".`
+                        : `No se encontraron cantos en el repertorio para «${musicSearchTerm}».`}
+                    </p>
+                    <a
+                      href={`https://www.youtube.com/results?search_query=${encodeURIComponent(
+                        lang === 'en'
+                          ? `${musicSearchTerm} catholic hymn`
+                          : `${musicSearchTerm} canto catolico`
+                      )}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn-missal inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded text-xs"
+                    >
+                      <Play size={12} fill="currentColor" />
+                      <span>
+                        {lang === 'en'
+                          ? `Search "${musicSearchTerm}" on YouTube`
+                          : `Buscar «${musicSearchTerm}» en YouTube`}
+                      </span>
+                      <ExternalLink size={11} />
+                    </a>
                   </div>
-                ))}
-            </div>
+                ) : (
+                  filteredPickerSongs.map((c) => {
+                    const isSeasonProper = matchCantoSeason(c, daySeasonId);
+                    return (
+                      <div
+                        key={c.id}
+                        className="p-3 bg-[#F2EFE9] hover:bg-[#EAE4D9] border border-[#E0D8CC] rounded-sm transition flex items-center justify-between gap-3 cursor-pointer"
+                        onClick={() => handleUpdateCantoForMomento(changingMomento, c.titulo)}
+                      >
+                        <div className="min-w-0">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            {isSeasonProper && (
+                              <span
+                                className="text-[10px] font-bold uppercase tracking-wider text-[#9E1B1B]"
+                                title={lang === 'en' ? 'Proper for today’s season' : 'Propio del tiempo litúrgico'}
+                              >
+                                ✠ {lang === 'en' ? 'Season' : 'Propio'}
+                              </span>
+                            )}
+                            <p className="font-serif font-bold text-sm text-[#1A1A1A] truncate">{c.titulo}</p>
+                          </div>
+                          <p className="text-[11px] text-[#6B5D4D]">
+                            {c.momento} · {c.tiempo}
+                            {c.tonalidad ? ` · ${c.tonalidad}` : ''}
+                            {c.autor ? ` · ${c.autor}` : ''}
+                          </p>
+                        </div>
 
-            <div className="pt-2 border-t border-[#D9D1C3] flex justify-end">
-              <button
-                onClick={() => setChangingMomento(null)}
-                className="px-4 py-1.5 text-xs text-[#555] hover:text-[#2D2926]"
-              >
-                Cancelar
-              </button>
+                        <button
+                          type="button"
+                          className="px-2.5 py-1 bg-[#9E1B1B] text-[#FAF8F5] text-xs font-bold rounded-xs shrink-0 cursor-pointer"
+                        >
+                          {lang === 'en' ? 'Select' : 'Elegir'}
+                        </button>
+                      </div>
+                    );
+                  })
+                )}
+              </div>
+
+              <div className="pt-2 border-t border-[#E0D8CC] flex justify-end">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setChangingMomento(null);
+                    setMusicSearchTerm('');
+                  }}
+                  className="px-4 py-1.5 text-xs text-[#6B5D4D] hover:text-[#1A1A1A] cursor-pointer"
+                >
+                  {lang === 'en' ? 'Cancel' : 'Cancelar'}
+                </button>
+              </div>
             </div>
           </div>
-        </div>
-      )}
+        );
+      })()}
 
     </div>
   );

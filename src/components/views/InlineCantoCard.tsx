@@ -2,6 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { Music, ChevronDown, ChevronUp, RefreshCw, Volume2 } from 'lucide-react';
 import { Cantico, SchemaCantosMisa } from '../../types/liturgia';
 import { CANTICOS_LIST } from '../../data/liturgyData';
+import { CANTICOS_ESTACIONALES } from '../../data/cantoralEstacionalData';
+import { CANTICOS_ENGLISH } from '../../data/cantoralEnglishData';
 
 interface InlineCantoCardProps {
   momentoLabel: string;
@@ -28,11 +30,13 @@ export const InlineCantoCard: React.FC<InlineCantoCardProps> = ({
 
   if (!cantoTitle) return null;
 
-  // Resolve matching song from catalog
+  // Resolve matching song from full ES + EN catalogs
+  const allCatalogs = [...CANTICOS_ESTACIONALES, ...CANTICOS_ENGLISH, ...CANTICOS_LIST];
   const cleanTitle = cantoTitle.toLowerCase().split('(')[0].trim();
-  const matchedCanto: Cantico = CANTICOS_LIST.find(c => 
+  const matchedCanto: Cantico = allCatalogs.find(c => 
+    c.titulo.toLowerCase() === cantoTitle.toLowerCase() ||
     c.titulo.toLowerCase().includes(cleanTitle) || 
-    cleanTitle.includes(c.titulo.toLowerCase())
+    cleanTitle.includes(c.titulo.toLowerCase().split('(')[0].trim())
   ) || {
     id: `canto-${momentoKey}`,
     titulo: cantoTitle,
