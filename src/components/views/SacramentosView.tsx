@@ -12,6 +12,10 @@ import {
   Sliders,
   Wine,
   Church,
+  Sun,
+  HandHeart,
+  BookMarked,
+  Shirt,
 } from 'lucide-react';
 import {
   SacramentoType,
@@ -37,6 +41,12 @@ import {
   ReconciliacionParams,
   OrdenParams,
 } from './SacramentosInlineRites';
+import {
+  SantisimoRiteBody,
+  ComunionEnfermosRiteBody,
+  BendicionalRiteBody,
+  RevestirseRiteBody,
+} from './BendicionalRites';
 import { IlluminatedMissalFrame } from '../sacred/IlluminatedMissalFrame';
 import { GothicArabicRosette, getLiturgicalLuxTheme } from '../sacred/SacredOrnaments';
 
@@ -176,6 +186,50 @@ const SACRAMENTOS_META: RiteMeta[] = [
     subtitleEn: 'Roman Pontifical · Ministry of the Altar',
     color: 'Blanco',
     icon: Award,
+  },
+  {
+    id: 'santisimo',
+    labelEs: 'Santísimo',
+    labelEn: 'Benediction',
+    titleEs: 'Exposición y Bendición con el Santísimo',
+    titleEn: 'Exposition & Benediction',
+    subtitleEs: 'Culto Eucarístico fuera de la Misa · Hora Santa',
+    subtitleEn: 'Eucharistic Worship Outside Mass · Holy Hour',
+    color: 'Blanco',
+    icon: Sun,
+  },
+  {
+    id: 'comunion_enfermos',
+    labelEs: 'Comunión Enfermos',
+    labelEn: 'Communion Sick',
+    titleEs: 'Comunión a los Enfermos',
+    titleEn: 'Communion of the Sick',
+    subtitleEs: 'Pastoral de Enfermos · Visita a Casa u Hospital',
+    subtitleEn: 'Pastoral Care of the Sick · Home or Hospital',
+    color: 'Blanco',
+    icon: HandHeart,
+  },
+  {
+    id: 'bendicional',
+    labelEs: 'Bendicional',
+    labelEn: 'Blessings',
+    titleEs: 'Bendicional Parroquial',
+    titleEn: 'Book of Blessings',
+    subtitleEs: 'De Benedictionibus · Casas, Familias y Objetos',
+    subtitleEn: 'De Benedictionibus · Homes, Families & Articles',
+    color: 'Verde',
+    icon: BookMarked,
+  },
+  {
+    id: 'revestirse',
+    labelEs: 'Revestirse',
+    labelEn: 'Vesting Prayers',
+    titleEs: 'Oraciones para Revestirse',
+    titleEn: 'Sacristy Vesting Prayers',
+    subtitleEs: 'Sacristía · Preparación del Celebrante (ES / EN / LA)',
+    subtitleEn: 'Sacristy · Celebrant Preparation (ES / EN / LA)',
+    color: 'Blanco',
+    icon: Shirt,
   },
 ];
 
@@ -334,6 +388,9 @@ export const SacramentosView: React.FC<SacramentosViewProps> = ({
       case 'orden':
         setOrdenData((prev) => ({ ...prev, nombreParroquia: parish }));
         break;
+      default:
+        setBautismoData((prev) => ({ ...prev, nombreParroquia: parish }));
+        break;
     }
   };
 
@@ -357,6 +414,8 @@ export const SacramentosView: React.FC<SacramentosViewProps> = ({
         return reconciliacionData.nombreParroquia;
       case 'orden':
         return ordenData.nombreParroquia;
+      default:
+        return bautismoData.nombreParroquia;
     }
   })();
 
@@ -923,6 +982,22 @@ export const SacramentosView: React.FC<SacramentosViewProps> = ({
 
           {activeSacramento === 'orden' && (
             <OrdenRiteBody data={ordenData} lang={lang} vigilia={isVigiliaMode} />
+          )}
+
+          {activeSacramento === 'santisimo' && (
+            <SantisimoRiteBody lang={lang} vigilia={isVigiliaMode} parishName={currentParishValue} />
+          )}
+
+          {activeSacramento === 'comunion_enfermos' && (
+            <ComunionEnfermosRiteBody lang={lang} vigilia={isVigiliaMode} parishName={currentParishValue} />
+          )}
+
+          {activeSacramento === 'bendicional' && (
+            <BendicionalRiteBody lang={lang} vigilia={isVigiliaMode} parishName={currentParishValue} />
+          )}
+
+          {activeSacramento === 'revestirse' && (
+            <RevestirseRiteBody lang={lang} vigilia={isVigiliaMode} parishName={currentParishValue} />
           )}
         </div>
       </IlluminatedMissalFrame>

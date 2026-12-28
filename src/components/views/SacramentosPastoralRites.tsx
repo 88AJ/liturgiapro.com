@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { MissalDivider, MissalParagraph, RubricatedText } from '../sacred/SacredOrnaments';
 import { DialogueLine, OurFatherBlock } from './SacramentosInlineRites';
+import { RiteSummaryNav } from './BendicionalRites';
 
 export interface UncionParams {
   nombreEnfermo: string;
@@ -34,15 +35,16 @@ export const UncionRiteBody: React.FC<{ data: UncionParams } & CommonProps> = ({
   lang,
   vigilia,
 }) => {
+  const [unMode, setUnMode] = useState<'uncion' | 'moribundo'>('uncion');
   const sick = data.nombreEnfermo.trim() || 'N.';
   const parish = data.nombreParroquia.trim() || (lang === 'en' ? 'Pastoral Care of the Sick' : 'Pastoral de los Enfermos');
   const isEn = lang === 'en';
 
   return (
     <div className="space-y-9">
-      <header className="text-center space-y-2 pb-5 border-b border-[#B89758]/40">
+      <header className="text-center space-y-2 pb-4 border-b border-[#B89758]/40">
         <p className="font-cinzel text-[11px] font-bold uppercase tracking-[0.22em] text-[#9E1B1B]">
-          ✠ {isEn ? 'Anointing of the Sick & Viaticum' : 'Ritual de la Unción de los Enfermos y Viático'}
+          ✠ {isEn ? 'Anointing of the Sick & Commendation of the Dying' : 'Ritual de la Unción de los Enfermos y Moribundos'}
         </p>
         <h2 className="font-cinzel-decorative text-2xl sm:text-3xl font-bold text-[#1A1A1A]">
           <RubricatedText
@@ -52,8 +54,90 @@ export const UncionRiteBody: React.FC<{ data: UncionParams } & CommonProps> = ({
         <p className="text-xs font-sans text-[#6E6357]">{parish}</p>
       </header>
 
+      <div className="no-print flex flex-wrap items-center justify-center gap-1.5 font-sans">
+        {(
+          [
+            { id: 'uncion', es: 'Unción y Viático', en: 'Anointing & Viaticum' },
+            { id: 'moribundo', es: 'Encomendación del Moribundo (Indulgencia)', en: 'Commendation of the Dying (Apostolic Pardon)' },
+          ] as const
+        ).map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            onClick={() => setUnMode(tab.id)}
+            className={`px-3 py-1.5 rounded-lg text-[11px] font-bold border transition cursor-pointer ${
+              unMode === tab.id
+                ? 'bg-[#9E1B1B] text-[#FAF8F5] border-[#9E1B1B]'
+                : 'bg-transparent text-[#9E1B1B] border-[#9E1B1B]/35 hover:bg-[#9E1B1B]/10'
+            }`}
+          >
+            {isEn ? tab.en : tab.es}
+          </button>
+        ))}
+      </div>
+
+      {unMode === 'moribundo' && (
+        <section className="space-y-5">
+          <MissalDivider
+            symbol="✠"
+            label={isEn ? 'Apostolic Pardon & Commendation of the Dying' : 'Indulgencia Plenaria y Encomendación del Moribundo'}
+            vigilia={vigilia}
+          />
+          <p className="rubric">
+            {isEn
+              ? '1. Apostolic Pardon (Plenary Indulgence at the hour of death — imparted by a priest):'
+              : '1. Indulgencia Plenaria in articulo mortis (impartida por el sacerdote):'}
+          </p>
+          <div className="py-2.5 pl-4 border-l-2 border-[#9E1B1B]">
+            <p className="priest-voice font-semibold leading-[1.72]">
+              <RubricatedText
+                text={
+                  isEn
+                    ? 'Through the holy mysteries of our redemption, may almighty God release you from all punishments in this life and in the life to come. May he open to you the gates of paradise and welcome you to everlasting joy. ✠'
+                    : 'Por los santos misterios de nuestra redención, Dios todopoderoso te libre de toda pena en esta vida y en la futura, te abra las puertas del paraíso y te conduzca al gozo eterno. ✠'
+                }
+              />
+            </p>
+          </div>
+          <p className="rubric pt-1">
+            {isEn ? '2. Proficiscere (Prayer of Commendation at the moment of passing):' : '2. Proficiscere (Encomendación del alma al salir de este mundo):'}
+          </p>
+          <MissalParagraph
+            text={
+              isEn
+                ? `Go forth, Christian soul (${sick}), from this world in the name of God the almighty Father, who created you, in the name of Jesus Christ, Son of the living God, who suffered for you, in the name of the Holy Spirit, who was poured out upon you. May you live in peace this day, may your home be with God in Zion, with Mary, the Virgin Mother of God, with Joseph, and all the Angels and Saints.`
+                : `Alma cristiana (${sick}), al salir de este mundo, marcha en el nombre de Dios Padre todopoderoso, que te creó; en el nombre de Jesucristo, Hijo de Dios vivo, que padeció por ti; en el nombre del Espíritu Santo, que sobre ti fue derramado. Hoy sea tu lugar en la paz y tu morada junto a Dios en Sión, con santa María, Virgen Madre de Dios, con san José y todos los ángeles y santos.`
+            }
+            className="priest-voice missal-prose"
+          />
+          <p className="rubric pt-1">
+            {isEn ? '3. Prayer immediately after death:' : '3. Oración inmediatamente después de expirar:'}
+          </p>
+          <DialogueLine
+            priest={isEn ? 'Saints of God, come to his (her) aid! Come to meet him (her), angels of the Lord!' : 'Santos de Dios, salgan a su encuentro; vengan a su encuentro, ángeles del Señor.'}
+            response={isEn ? 'Receive his (her) soul and present him (her) to God the Most High.' : 'Reciban su alma y preséntenla ante el Altísimo.'}
+          />
+          <DialogueLine
+            priest={isEn ? 'Eternal rest grant unto him (her), O Lord.' : 'Dale, Señor, el descanso eterno.'}
+            response={isEn ? 'And let perpetual light shine upon him (her).' : 'Y brille para él (ella) la luz perpetua.'}
+          />
+        </section>
+      )}
+
+      {unMode === 'uncion' && (
+        <>
+          <RiteSummaryNav
+            items={[
+              { id: 'un-inicio', label: isEn ? 'I. Greeting' : 'I. Saludo' },
+              { id: 'un-palabra', label: isEn ? 'II. Word & Litany' : 'II. Palabra y Letanía' },
+              { id: 'un-oleo', label: isEn ? 'III. Oil' : 'III. Óleo' },
+              { id: 'un-uncion', label: isEn ? 'IV. Anointing' : 'IV. Unción' },
+              { id: 'un-viatico', label: isEn ? 'V. Viaticum' : 'V. Viático y Bendición' },
+            ]}
+          />
+
       {/* I. Ritos Iniciales, Aspersión y Acto Penitencial */}
-      <section className="space-y-4">
+      <section id="un-inicio" className="space-y-4 scroll-mt-24">
         <MissalDivider
           symbol="✠"
           label={isEn ? 'I. Introductory Rites & Penitential Act' : 'I. Ritos Iniciales y Acto Penitencial'}
@@ -94,7 +178,7 @@ export const UncionRiteBody: React.FC<{ data: UncionParams } & CommonProps> = ({
       </section>
 
       {/* II. Liturgia de la Palabra y Letanía */}
-      <section className="space-y-4">
+      <section id="un-palabra" className="space-y-4 scroll-mt-24">
         <MissalDivider
           symbol="❖"
           label={isEn ? 'II. Liturgy of the Word & Litany' : 'II. Palabra de Dios y Letanía'}
@@ -143,7 +227,7 @@ export const UncionRiteBody: React.FC<{ data: UncionParams } & CommonProps> = ({
       </section>
 
       {/* III. Imposición de Manos y Acción de Gracias sobre el Óleo */}
-      <section className="space-y-4">
+      <section id="un-oleo" className="space-y-4 scroll-mt-24">
         <MissalDivider
           symbol="❖"
           label={isEn ? 'III. Laying on of Hands & Prayer over the Oil' : 'III. Imposición de Manos y Oración sobre el Óleo'}
@@ -165,7 +249,7 @@ export const UncionRiteBody: React.FC<{ data: UncionParams } & CommonProps> = ({
       </section>
 
       {/* IV. Sagrada Unción */}
-      <section className="space-y-4">
+      <section id="un-uncion" className="space-y-4 scroll-mt-24">
         <MissalDivider
           symbol="✠"
           label={isEn ? 'IV. Sacred Anointing' : 'IV. Sagrada Unción'}
@@ -211,7 +295,7 @@ export const UncionRiteBody: React.FC<{ data: UncionParams } & CommonProps> = ({
       </section>
 
       {/* V. Oración Conclusiva, Padre Nuestro, Viático y Bendición */}
-      <section className="space-y-4">
+      <section id="un-viatico" className="space-y-4 scroll-mt-24">
         <MissalDivider
           symbol="❖"
           label={isEn ? 'V. Concluding Prayer, Viaticum & Blessing' : 'V. Oración Conclusiva, Viático y Bendición'}
@@ -272,6 +356,8 @@ export const UncionRiteBody: React.FC<{ data: UncionParams } & CommonProps> = ({
           response={isEn ? 'Amen.' : 'Amén.'}
         />
       </section>
+        </>
+      )}
     </div>
   );
 };
@@ -287,6 +373,7 @@ export const ReconciliacionRiteBody: React.FC<{ data: ReconciliacionParams } & C
   const isEn = lang === 'en';
   const parish = data.nombreParroquia.trim() || (lang === 'en' ? 'Order of Penance' : 'Ordo Paenitentiae');
   const [scriptureKey, setScriptureKey] = useState<'lc15' | '1jn1' | 'ez33'>('lc15');
+  const [recMode, setRecMode] = useState<'individual' | 'comunitaria'>('individual');
 
   const scriptures = {
     lc15: {
@@ -326,6 +413,61 @@ export const ReconciliacionRiteBody: React.FC<{ data: ReconciliacionParams } & C
         </h2>
         <p className="text-xs font-sans text-[#6E6357]">{parish}</p>
       </header>
+
+      <div className="no-print flex flex-wrap items-center justify-center gap-1.5 font-sans">
+        {(
+          [
+            { id: 'individual', es: 'Forma A · Confesión Individual', en: 'Form A · Individual Confession' },
+            { id: 'comunitaria', es: 'Forma B · Celebración Comunitaria', en: 'Form B · Communal Penance Service' },
+          ] as const
+        ).map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            onClick={() => setRecMode(tab.id)}
+            className={`px-3 py-1.5 rounded-lg text-[11px] font-bold border transition cursor-pointer ${
+              recMode === tab.id
+                ? 'bg-[#9E1B1B] text-[#FAF8F5] border-[#9E1B1B]'
+                : 'bg-transparent text-[#9E1B1B] border-[#9E1B1B]/35 hover:bg-[#9E1B1B]/10'
+            }`}
+          >
+            {isEn ? tab.en : tab.es}
+          </button>
+        ))}
+      </div>
+
+      {recMode === 'comunitaria' && (
+        <section className="space-y-5">
+          <MissalDivider
+            symbol="✠"
+            label={isEn ? 'Communal Celebration with Individual Confession (Form B)' : 'Celebración Penitencial Comunitaria (Forma B)'}
+            vigilia={vigilia}
+          />
+          <p className="rubric">
+            {isEn
+              ? 'Ideal for Advent and Lent parish penance services. Structure: 1. Entrance Hymn & Opening Collect · 2. Liturgy of the Word & Homily · 3. Guided Examination of Conscience · 4. General Confession (I Confess) & Our Father · 5. Individual Confession & Absolution with available priests · 6. Thanksgiving Hymn & Final Blessing.'
+              : 'Ideal para celebraciones penitenciales parroquiales en Adviento y Cuaresma. Esquema: 1. Canto y Oración Colecta · 2. Liturgia de la Palabra y Homilía · 3. Examen de conciencia guiado · 4. Yo confieso comunitario y Padre Nuestro · 5. Confesión y absolución individual con los sacerdotes disponibles · 6. Acción de gracias y Bendición final.'}
+          </p>
+          <MissalParagraph
+            text={
+              isEn
+                ? 'Hear our prayers, O Lord, and look kindly upon your community gathered in repentance. Grant us sincere sorrow for our sins, courage to confess them with humility, and the joy of walking renewed in your mercy. Through Christ our Lord.'
+                : 'Escucha, Señor, las súplicas de tu pueblo reunido con corazón humilde y penitente; concédenos un verdadero arrepentimiento, la valentía de confesar con sinceridad nuestras faltas y la alegría de caminar renovados en tu misericordia. Por Jesucristo, nuestro Señor.'
+            }
+            className="priest-voice missal-prose"
+          />
+          <p className="assembly-response pl-4"><span className="rubric mr-1.5 not-italic">℟.</span>{isEn ? 'Amen.' : 'Amén.'}</p>
+          <OurFatherBlock lang={lang} />
+          <p className="rubric">
+            {isEn
+              ? 'Penitents now approach the priests individually for Confession and Absolution (using the canonical Formula of Absolution in Form A).'
+              : 'Los fieles se acercan ahora a los sacerdotes disponibles para la confesión y absolución individual (empleando la Fórmula Canónica de la Forma A).'}
+          </p>
+        </section>
+      )}
+
+      {recMode === 'individual' && (
+        <>
 
       <section className="space-y-4">
         <MissalDivider
@@ -458,6 +600,8 @@ export const ReconciliacionRiteBody: React.FC<{ data: ReconciliacionParams } & C
           {isEn ? 'The Lord has freed you from your sins. Go in peace.' : 'El Señor ha perdonado tus pecados. Vete en paz.'}
         </p>
       </section>
+        </>
+      )}
     </div>
   );
 };

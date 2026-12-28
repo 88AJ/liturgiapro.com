@@ -4,6 +4,7 @@ import { ArabesqueDivider } from '../sacred/SacredOrnaments';
 import { IlluminatedMissalFrame } from '../sacred/IlluminatedMissalFrame';
 import { EucharisticPrayerRenderer } from '../sacred/EucharisticPrayerRenderer';
 import { PLEGARIA_EUCARISTICA_DATA, CanonKey } from '../../data/plegariasEucaristicas';
+import { OrdinarioFormulasSecretasTab, OrdinarioPrefaciosTab } from './OrdinarioFormulasTab';
 
 interface OrdinarioViewProps {
   onOpenImpresor: () => void;
@@ -15,6 +16,7 @@ export const OrdinarioView: React.FC<OrdinarioViewProps> = ({ defaultLang = 'es'
     defaultLang === 'en' ? 'en' : 'es'
   );
   const [selectedCanon, setSelectedCanon] = useState<CanonKey>('canon1');
+  const [sectionTab, setSectionTab] = useState<'plegarias' | 'formulas' | 'prefacios'>('plegarias');
 
   useEffect(() => {
     setDisplayLanguage(defaultLang === 'en' ? 'en' : 'es');
@@ -34,12 +36,12 @@ export const OrdinarioView: React.FC<OrdinarioViewProps> = ({ defaultLang = 'es'
             Missale Romanum · CEM México · USCCB · Editio Typica Tertia
           </span>
           <h1 className="font-cinzel-decorative text-2xl sm:text-4xl font-bold leading-tight text-[#FFF9EA]">
-            {displayLanguage === 'en' ? 'Eucharistic Prayers' : 'Plegarias Eucarísticas'}
+            {displayLanguage === 'en' ? 'Order of Mass & Canons' : 'Ordinario y Plegarias'}
           </h1>
           <p className="text-xs sm:text-sm text-[#E7D7B7] font-sans mt-1.5">
             {displayLanguage === 'en'
-              ? 'All four Eucharistic Prayers with complete Roman Missal rubrics in English, Spanish, and Latin.'
-              : 'Las cuatro Plegarias Eucarísticas íntegras con todas las rúbricas oficiales del Misal Romano.'}
+              ? 'All 4 Eucharistic Prayers, Priest’s Quiet Prayers, Alternative Formulas (“Or:”), Sprinkling Rite, and Prefaces.'
+              : 'Las 4 Plegarias Eucarísticas, Oraciones Secretas, Fórmulas «O bien:», Aspersión Dominical y Catálogo de Prefacios.'}
           </p>
         </div>
 
@@ -80,45 +82,90 @@ export const OrdinarioView: React.FC<OrdinarioViewProps> = ({ defaultLang = 'es'
         </div>
       </div>
 
-      {/* Selector de Plegaria Eucarística */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-1 no-print">
-        {(['canon1', 'canon2', 'canon3', 'canon4'] as const).map((c) => (
+      {/* Selector de Sección del Ordinario */}
+      <div className="flex flex-wrap items-center gap-2 no-print font-sans">
+        {(
+          [
+            { id: 'plegarias', es: 'Plegarias Eucarísticas (I–IV)', en: 'Eucharistic Prayers (I–IV)' },
+            { id: 'formulas', es: 'Oraciones Secretas · O bien · Aspersión', en: 'Quiet Prayers · Alternatives · Sprinkling' },
+            { id: 'prefacios', es: 'Catálogo de Prefacios', en: 'Prefaces Catalog' },
+          ] as const
+        ).map((tab) => (
           <button
-            key={c}
+            key={tab.id}
             type="button"
-            onClick={() => setSelectedCanon(c)}
-            className={`btn-missal px-3.5 py-1.5 rounded-sm text-xs whitespace-nowrap ${
-              selectedCanon === c ? 'btn-missal-active' : ''
+            onClick={() => setSectionTab(tab.id)}
+            className={`px-3.5 py-2 rounded-lg text-xs font-extrabold uppercase tracking-wider border transition cursor-pointer ${
+              sectionTab === tab.id
+                ? 'bg-[#9E1B1B] text-[#FAF8F5] border-[#9E1B1B] shadow-xs'
+                : 'bg-[#FAF8F5] text-[#9E1B1B] border-[#9E1B1B]/35 hover:bg-[#9E1B1B]/10'
             }`}
           >
-            {displayLanguage === 'en'
-              ? PLEGARIA_EUCARISTICA_DATA[c].shortLabel.en
-              : displayLanguage === 'la'
-                ? PLEGARIA_EUCARISTICA_DATA[c].shortLabel.la
-                : PLEGARIA_EUCARISTICA_DATA[c].shortLabel.es}
+            {displayLanguage === 'en' ? tab.en : tab.es}
           </button>
         ))}
       </div>
 
-      {/* Hoja del Ordinario — Solo las Plegarias Eucarísticas completas con sus rúbricas (sin repetir Ritos Iniciales) */}
+      {/* Selector de Plegaria Eucarística */}
+      {sectionTab === 'plegarias' && (
+        <div className="flex items-center gap-2 overflow-x-auto pb-1 no-print">
+          {(['canon1', 'canon2', 'canon3', 'canon4'] as const).map((c) => (
+            <button
+              key={c}
+              type="button"
+              onClick={() => setSelectedCanon(c)}
+              className={`btn-missal px-3.5 py-1.5 rounded-sm text-xs whitespace-nowrap ${
+                selectedCanon === c ? 'btn-missal-active' : ''
+              }`}
+            >
+              {displayLanguage === 'en'
+                ? PLEGARIA_EUCARISTICA_DATA[c].shortLabel.en
+                : displayLanguage === 'la'
+                  ? PLEGARIA_EUCARISTICA_DATA[c].shortLabel.la
+                  : PLEGARIA_EUCARISTICA_DATA[c].shortLabel.es}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {/* Hoja del Ordinario */}
       <IlluminatedMissalFrame
         showArch={true}
         archTitle={
-          displayLanguage === 'en'
-            ? prayer.title.en
-            : displayLanguage === 'la'
-              ? prayer.title.la
-              : prayer.title.es
+          sectionTab === 'formulas'
+            ? displayLanguage === 'en'
+              ? 'Quiet Prayers & Alternative Formulas'
+              : 'Oraciones Secretas y Fórmulas «O bien:»'
+            : sectionTab === 'prefacios'
+              ? displayLanguage === 'en'
+                ? 'Roman Missal Prefaces'
+                : 'Catálogo de Prefacios'
+              : displayLanguage === 'en'
+                ? prayer.title.en
+                : displayLanguage === 'la'
+                  ? prayer.title.la
+                  : prayer.title.es
         }
         archSubtitle={
-          displayLanguage === 'en'
-            ? prayer.usage.en
-            : displayLanguage === 'la'
-              ? prayer.usage.la
-              : prayer.usage.es
+          sectionTab === 'formulas'
+            ? displayLanguage === 'en'
+              ? 'Roman Missal · Greetings, Sprinkling, Penitential Forms, Altar Prayers & Dismissals'
+              : 'Misal Romano · Saludos, Aspersión, 3 Formas Penitenciales, Oraciones Secretas y Despedidas'
+            : sectionTab === 'prefacios'
+              ? 'Missale Romanum · CEM México · USCCB'
+              : displayLanguage === 'en'
+                ? prayer.usage.en
+                : displayLanguage === 'la'
+                  ? prayer.usage.la
+                  : prayer.usage.es
         }
-        animKey={`ordinario-${selectedCanon}-${displayLanguage}`}
+        animKey={`ordinario-${sectionTab}-${selectedCanon}-${displayLanguage}`}
       >
+        {sectionTab === 'formulas' ? (
+          <OrdinarioFormulasSecretasTab lang={displayLanguage === 'en' ? 'en' : 'es'} />
+        ) : sectionTab === 'prefacios' ? (
+          <OrdinarioPrefaciosTab lang={displayLanguage === 'en' ? 'en' : 'es'} />
+        ) : (
         <section className="space-y-6">
           <ArabesqueDivider
             label={
@@ -149,6 +196,7 @@ export const OrdinarioView: React.FC<OrdinarioViewProps> = ({ defaultLang = 'es'
             <EucharisticPrayerRenderer canon={selectedCanon} lang={displayLanguage} />
           )}
         </section>
+        )}
       </IlluminatedMissalFrame>
     </div>
   );

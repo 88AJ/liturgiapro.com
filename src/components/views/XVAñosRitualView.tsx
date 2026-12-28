@@ -22,24 +22,7 @@ export const XVAñosRitualView: React.FC<XVAñosRitualViewProps> = ({ data }) =>
   const fecha = data.fecha || new Date().toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' });
 
   return (
-    <div className="space-y-12 font-serif text-[#2D2926]">
-      {/* Action Bar */}
-      <div className="flex items-center justify-between bg-[#F0EDE6] p-4 rounded-md border border-[#D9D1C3] no-print">
-        <div className="flex items-center gap-2">
-          <Sparkles className="text-[#800020]" size={20} />
-          <span className="font-sans font-bold text-xs uppercase tracking-widest text-[#800020]">
-            Esquema Oficial de Misa de Acción de Gracias • XV Años (11 Páginas)
-          </span>
-        </div>
-        <button
-          onClick={handlePrint}
-          className="flex items-center gap-2 bg-[#800020] text-white px-4 py-2 rounded-sm text-xs font-sans font-semibold tracking-wider uppercase hover:bg-[#600018] transition shadow-xs cursor-pointer"
-        >
-          <Printer size={15} />
-          <span>Imprimir Guion XV Años (PDF)</span>
-        </button>
-      </div>
-
+    <div className="space-y-10 font-serif text-[#1A1A1A]">
       {/* ========================================================================= */}
       {/* PÁGINA 1: PORTADA LITÚRGICA                                               */}
       {/* ========================================================================= */}

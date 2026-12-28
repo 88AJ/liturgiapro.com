@@ -20,28 +20,11 @@ export const MatrimonioRitualView: React.FC<MatrimonioRitualViewProps> = ({ data
   const musicos = data.nombreMusicos || 'Coro Parroquial';
 
   return (
-    <div className="space-y-12 font-serif text-[#2D2926]">
-      {/* Action Bar */}
-      <div className="flex items-center justify-between bg-[#F0EDE6] p-4 rounded-md border border-[#D9D1C3] no-print">
-        <div className="flex items-center gap-2">
-          <Heart className="text-[#800020]" size={20} />
-          <span className="font-sans font-bold text-xs uppercase tracking-widest text-[#800020]">
-            Esquema Canónico Completo de Boda Católica (23 Páginas)
-          </span>
-        </div>
-        <button
-          onClick={handlePrint}
-          className="flex items-center gap-2 bg-[#800020] text-white px-4 py-2 rounded-sm text-xs font-sans font-semibold tracking-wider uppercase hover:bg-[#600018] transition shadow-xs cursor-pointer"
-        >
-          <Printer size={15} />
-          <span>Imprimir Guion Nupcial (PDF)</span>
-        </button>
-      </div>
-
+    <div className="space-y-10 font-serif text-[#1A1A1A]">
       {/* ========================================================================= */}
       {/* PÁGINA 1: PORTADA LITÚRGICA                                               */}
       {/* ========================================================================= */}
-      <div className="border border-[#D9D1C3] bg-[#FDFBF7] p-8 sm:p-14 text-center rounded-sm shadow-xs space-y-6">
+      <div className="border-b border-[#B89758]/40 pb-8 text-center space-y-5">
         <div className="space-y-2">
           <h1 className="font-serif font-bold text-2xl sm:text-3xl text-[#2D2926] tracking-tight">
             Boda de {esposo} y {esposa}

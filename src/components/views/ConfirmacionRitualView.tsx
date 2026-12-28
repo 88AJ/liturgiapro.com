@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ConfirmacionParams } from '../../types/liturgia';
 import { Sparkles, Printer, Globe, BookOpen, Flame, Users, CheckCircle, Cross } from 'lucide-react';
 
@@ -8,6 +8,10 @@ interface ConfirmacionRitualViewProps {
 
 export const ConfirmacionRitualView: React.FC<ConfirmacionRitualViewProps> = ({ data }) => {
   const [langMode, setLangMode] = useState<'bilingue' | 'espanol' | 'ingles'>(data.idiomaModo || 'bilingue');
+
+  useEffect(() => {
+    if (data.idiomaModo) setLangMode(data.idiomaModo);
+  }, [data.idiomaModo]);
 
   const handlePrint = () => {
     window.print();
@@ -32,64 +36,35 @@ export const ConfirmacionRitualView: React.FC<ConfirmacionRitualViewProps> = ({ 
   const showEN = langMode === 'bilingue' || langMode === 'ingles';
 
   return (
-    <div className="space-y-12 font-serif text-[#2D2926]">
-      {/* Action Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 bg-[#F0EDE6] p-4 rounded-md border border-[#D9D1C3] no-print">
-        <div className="flex items-center gap-3">
-          <Flame className="text-[#800020]" size={22} />
-          <div>
-            <span className="font-sans font-bold text-xs uppercase tracking-widest text-[#800020] block">
-              Pontifical Romanum • Rito de la Confirmación (56 Páginas)
-            </span>
-            <span className="text-xs text-[#666] font-sans">
-              Esquema Canónico Bilingüe (Inglés / Español) para Misa Pontifical
-            </span>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-3">
-          {/* Language Selector */}
-          <div className="flex items-center bg-white border border-[#D9D1C3] rounded-sm p-0.5 text-xs font-sans">
-            <button
-              onClick={() => setLangMode('bilingue')}
-              className={`px-3 py-1.5 rounded-xs transition cursor-pointer font-semibold ${
-                langMode === 'bilingue' ? 'bg-[#800020] text-white' : 'text-[#444] hover:bg-gray-100'
-              }`}
-            >
-              Bilingüe (2 Col)
-            </button>
-            <button
-              onClick={() => setLangMode('espanol')}
-              className={`px-3 py-1.5 rounded-xs transition cursor-pointer font-semibold ${
-                langMode === 'espanol' ? 'bg-[#800020] text-white' : 'text-[#444] hover:bg-gray-100'
-              }`}
-            >
-              Español
-            </button>
-            <button
-              onClick={() => setLangMode('ingles')}
-              className={`px-3 py-1.5 rounded-xs transition cursor-pointer font-semibold ${
-                langMode === 'ingles' ? 'bg-[#800020] text-white' : 'text-[#444] hover:bg-gray-100'
-              }`}
-            >
-              English
-            </button>
-          </div>
-
+    <div className="space-y-10 font-serif text-[#1A1A1A]">
+      {/* Selector limpio de idioma (Bilingüe / Español / English) */}
+      <div className="flex flex-wrap items-center justify-center gap-2 pb-3 border-b border-[#B89758]/35 no-print font-sans text-xs">
+        {(
+          [
+            { id: 'bilingue', label: 'Bilingüe (2 Col)' },
+            { id: 'espanol', label: 'Solo Español' },
+            { id: 'ingles', label: 'English Only' },
+          ] as const
+        ).map((opt) => (
           <button
-            onClick={handlePrint}
-            className="flex items-center gap-2 bg-[#800020] text-white px-4 py-2 rounded-sm text-xs font-sans font-semibold tracking-wider uppercase hover:bg-[#600018] transition shadow-xs cursor-pointer"
+            key={opt.id}
+            type="button"
+            onClick={() => setLangMode(opt.id)}
+            className={`px-3 py-1.5 rounded-lg font-bold border transition cursor-pointer ${
+              langMode === opt.id
+                ? 'bg-[#9E1B1B] text-[#FAF8F5] border-[#9E1B1B]'
+                : 'bg-transparent text-[#9E1B1B] border-[#9E1B1B]/35 hover:bg-[#9E1B1B]/10'
+            }`}
           >
-            <Printer size={15} />
-            <span>Imprimir Guion Pontifical (PDF)</span>
+            {opt.label}
           </button>
-        </div>
+        ))}
       </div>
 
       {/* ========================================================================= */}
       {/* PÁGINA 1: PORTADA SACRA PONTIFICAL                                        */}
       {/* ========================================================================= */}
-      <div className="border border-[#D9D1C3] bg-[#FDFBF7] p-8 sm:p-14 text-center rounded-sm shadow-xs space-y-6">
+      <div className="border-b border-[#B89758]/40 pb-8 text-center space-y-5">
         <div className="space-y-2">
           <h2 className="font-cinzel text-xl sm:text-2xl font-bold tracking-widest text-[#2D2926] uppercase">
             {parroquia}

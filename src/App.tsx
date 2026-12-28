@@ -61,6 +61,10 @@ const SACRAMENT_VIEWS: SacramentoType[] = [
   'orden',
   'xvanos',
   'exequias',
+  'santisimo',
+  'comunion_enfermos',
+  'bendicional',
+  'revestirse',
 ];
 
 export function App() {

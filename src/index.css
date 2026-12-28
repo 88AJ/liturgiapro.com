@@ -610,6 +610,15 @@
   box-shadow: none !important;
 }
 
+.ritual-missal-canvas .border.border-\[\#D9D1C3\],
+.ritual-missal-canvas .border-2.border-\[\#800020\] {
+  border-width: 0 !important;
+  border-left: 2px solid rgba(158, 27, 27, 0.45) !important;
+  border-radius: 0 !important;
+  padding-left: 1rem !important;
+  padding-right: 0 !important;
+}
+
 .ritual-missal-canvas .border-\[\#D9D1C3\],
 .ritual-missal-canvas .border-\[\#800020\] {
   border-color: rgba(158, 27, 27, 0.28) !important;

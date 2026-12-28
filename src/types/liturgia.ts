@@ -123,16 +123,20 @@ export interface SchemaCantosMisa {
   mariano?: string;
 }
 
-export type SacramentoType = 
-  | 'bautismo' 
+export type SacramentoType =
+  | 'bautismo'
   | 'primeracomunion'
-  | 'confirmacion' 
-  | 'matrimonio' 
-  | 'reconciliacion' 
-  | 'uncion' 
-  | 'orden' 
-  | 'xvanos' 
-  | 'exequias';
+  | 'confirmacion'
+  | 'matrimonio'
+  | 'reconciliacion'
+  | 'uncion'
+  | 'orden'
+  | 'xvanos'
+  | 'exequias'
+  | 'santisimo'
+  | 'comunion_enfermos'
+  | 'bendicional'
+  | 'revestirse';
 
 export interface PrimeraComunionParams {
   nombreParroquia: string;

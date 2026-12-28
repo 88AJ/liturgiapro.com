@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { BautismoParams, ExequiasParams } from '../../types/liturgia';
 import { MissalDivider, MissalParagraph, RubricatedText } from '../sacred/SacredOrnaments';
+import { RiteSummaryNav } from './BendicionalRites';
 export {
   UncionRiteBody,
   ReconciliacionRiteBody,
@@ -44,6 +45,7 @@ export const BautismoRiteBody: React.FC<{ data: BautismoParams } & CommonProps> 
   lang,
   vigilia,
 }) => {
+  const [mode, setMode] = useState<'ordinario' | 'peligro' | 'ya_bautizado'>('ordinario');
   const child = data.nombreBebe.trim() || 'N.';
   const parents = data.nombrePadres.trim() || (lang === 'en' ? 'the parents' : 'los padres');
   const godparents = data.nombrePadrinos.trim() || (lang === 'en' ? 'the godparents' : 'los padrinos');
@@ -53,7 +55,7 @@ export const BautismoRiteBody: React.FC<{ data: BautismoParams } & CommonProps> 
 
   return (
     <div className="space-y-9">
-      <header className="text-center space-y-2 pb-5 border-b border-[#B89758]/40">
+      <header className="text-center space-y-2 pb-4 border-b border-[#B89758]/40">
         <p className="font-cinzel text-[11px] font-bold uppercase tracking-[0.22em] text-[#9E1B1B]">
           ✠ {isEn ? 'Order of Baptism of Children' : 'Ritual del Bautismo de Niños'}
         </p>
@@ -67,8 +69,126 @@ export const BautismoRiteBody: React.FC<{ data: BautismoParams } & CommonProps> 
         </p>
       </header>
 
+      {/* Selector de Capítulos Oficiales del Ritual de Bautismo */}
+      <div className="no-print flex flex-wrap items-center justify-center gap-1.5 font-sans">
+        {(
+          [
+            { id: 'ordinario', es: 'Rito Ordinario (Uno / Varios)', en: 'Ordinary Rite (One / Several)' },
+            { id: 'peligro', es: 'En Peligro de Muerte (Urgencia)', en: 'In Danger of Death (Emergency)' },
+            { id: 'ya_bautizado', es: 'Niño ya Bautizado (Cap. IV)', en: 'Bringing Already Baptized Child' },
+          ] as const
+        ).map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            onClick={() => setMode(tab.id)}
+            className={`px-3 py-1.5 rounded-lg text-[11px] font-bold border transition cursor-pointer ${
+              mode === tab.id
+                ? 'bg-[#9E1B1B] text-[#FAF8F5] border-[#9E1B1B]'
+                : 'bg-transparent text-[#9E1B1B] border-[#9E1B1B]/35 hover:bg-[#9E1B1B]/10'
+            }`}
+          >
+            {isEn ? tab.en : tab.es}
+          </button>
+        ))}
+      </div>
+
+      {mode === 'peligro' && (
+        <section className="space-y-5">
+          <MissalDivider
+            symbol="✠"
+            label={isEn ? 'Emergency Baptism in Danger of Death' : 'Bautismo en Peligro de Muerte (Urgencia)'}
+            vigilia={vigilia}
+          />
+          <p className="rubric">
+            {isEn
+              ? 'In imminent danger of death, any person with the right intention may baptize using natural water. When a priest or deacon is present and time permits, brief invocations precede the pouring of water:'
+              : 'En peligro inminente de muerte, cualquier persona con la debida intención puede bautizar con agua natural. Si hay sacerdote o diácono y el tiempo lo permite, se dicen breves invocaciones antes de derramar el agua:'}
+          </p>
+          <DialogueLine
+            priest={isEn ? `Lord Jesus Christ, look with mercy upon ${child} and grant him (her) new life through Baptism.` : `Señor Jesucristo, mira con bondad a ${child} y concédele la vida nueva por el Bautismo.`}
+            response={isEn ? 'Lord, have mercy.' : 'Señor, ten piedad.'}
+          />
+          <div className="py-3 pl-4 border-l-2 border-[#9E1B1B] space-y-2">
+            <p className="rubric">
+              {isEn
+                ? 'Pouring natural water over the child’s head three times (once if urgency is extreme):'
+                : 'Derramando agua natural sobre la cabeza del niño(a) tres veces (o una si la urgencia es extrema):'}
+            </p>
+            <p className="text-[19px] sm:text-[21px] font-cinzel font-bold text-[#9E1B1B] leading-snug">
+              <RubricatedText
+                text={
+                  isEn
+                    ? `${child}, I BAPTIZE YOU IN THE NAME OF THE FATHER, ✠ AND OF THE SON, ✠ AND OF THE HOLY SPIRIT. ✠`
+                    : `${child}, YO TE BAUTIZO EN EL NOMBRE DEL PADRE, ✠ Y DEL HIJO, ✠ Y DEL ESPÍRITU SANTO. ✠`
+                }
+              />
+            </p>
+          </div>
+          <p className="rubric">
+            {isEn
+              ? 'If the child survives, he or she should later be brought to the church for the Rite of Reception (Chapter IV) so the explanatory rites may be completed and the Baptism recorded in the parish register.'
+              : 'Si el niño(a) sobrevive, se llevará después al templo para el Rito de Recepción (Capítulo IV), completando los ritos explicativos y asentando el acta en el libro parroquial.'}
+          </p>
+        </section>
+      )}
+
+      {mode === 'ya_bautizado' && (
+        <section className="space-y-5">
+          <MissalDivider
+            symbol="✠"
+            label={isEn ? 'Rite of Bringing a Baptized Child to the Church (Ch. IV)' : 'Recepción de un Niño ya Bautizado (Cap. IV)'}
+            vigilia={vigilia}
+          />
+          <p className="rubric">
+            {isEn
+              ? 'Used when a child was previously baptized in danger of death. The Baptism itself is NOT repeated; the Church formally welcomes the child, proclaims the Word, anoints with Sacred Chrism, presents the White Garment and Lighted Candle, and imparts the Final Blessing:'
+              : 'Se emplea cuando el niño(a) ya fue válidamente bautizado(a) en peligro de muerte. El Bautismo NO se repite: la comunidad acoge al niño(a), proclama la Palabra, unge con el Santo Crisma, entrega la Vestidura Blanca y el Cirio, e imparte la Bendición Final:'}
+          </p>
+          <DialogueLine
+            priest={
+              isEn
+                ? `In the name of the Church, I acknowledge that ${child} has already been validly baptized in water and the Holy Spirit. Now we welcome him (her) joyfully into the Christian community.`
+                : `En nombre de la Iglesia, reconocemos que ${child} ya fue válidamente bautizado(a) en el agua y el Espíritu Santo. Ahora lo(a) recibimos con alegría en nuestra comunidad cristiana.`
+            }
+            response={isEn ? 'Thanks be to God.' : 'Demos gracias a Dios.'}
+          />
+          <MissalParagraph
+            text={
+              isEn
+                ? 'Almighty God, the Father of our Lord Jesus Christ, who freed you from sin and gave you new birth by water and the Holy Spirit, now anoints you with the Chrism of salvation, that you may remain always a member of Christ, Priest, Prophet, and King, unto eternal life.'
+                : 'Dios todopoderoso, Padre de nuestro Señor Jesucristo, que te libró del pecado y te dio nueva vida por el agua y el Espíritu Santo, te unge ahora con el Crisma de la salvación, para que permanezcas siempre como miembro de Cristo, sacerdote, profeta y rey, para la vida eterna.'
+            }
+            className="priest-voice missal-prose"
+          />
+          <DialogueLine
+            priest={isEn ? 'Receive the white garment and the light of Christ, entrusted to your parents and godparents.' : 'Recibe la vestidura blanca y la luz de Cristo, confiadas al cuidado de tus padres y padrinos.'}
+            response={isEn ? 'Amen.' : 'Amén.'}
+          />
+          <OurFatherBlock lang={lang} />
+          <DialogueLine
+            priest={isEn ? 'May almighty God bless all of you, the Father, and the Son, ✠ and the Holy Spirit.' : 'La bendición de Dios todopoderoso, ✠ Padre, Hijo y Espíritu Santo, descienda sobre ustedes.'}
+            response={isEn ? 'Amen.' : 'Amén.'}
+          />
+        </section>
+      )}
+
+      {mode === 'ordinario' && (
+        <>
+          <RiteSummaryNav
+            items={[
+              { id: 'bau-acogida', label: isEn ? 'I. Reception' : 'I. Acogida' },
+              { id: 'bau-palabra', label: isEn ? 'II. Word' : 'II. Palabra' },
+              { id: 'bau-letania', label: isEn ? 'III. Litany' : 'III. Letanía' },
+              { id: 'bau-agua', label: isEn ? 'V. Water & Faith' : 'V. Agua y Fe' },
+              { id: 'bau-bautismo', label: isEn ? 'VI. Baptism' : 'VI. Bautismo' },
+              { id: 'bau-explicativos', label: isEn ? 'VII. Chrism & Light' : 'VII. Crisma y Luz' },
+              { id: 'bau-bendicion', label: isEn ? 'VIII. Blessing' : 'VIII. Bendición' },
+            ]}
+          />
+
       {/* I. Rito de Acogida */}
-      <section className="space-y-4">
+      <section id="bau-acogida" className="space-y-4 scroll-mt-24">
         <MissalDivider
           symbol="✠"
           label={isEn ? 'I. Reception of the Child' : 'I. Rito de Acogida'}
@@ -133,7 +253,7 @@ export const BautismoRiteBody: React.FC<{ data: BautismoParams } & CommonProps> 
       </section>
 
       {/* II. Liturgia de la Palabra */}
-      <section className="space-y-4">
+      <section id="bau-palabra" className="space-y-4 scroll-mt-24">
         <MissalDivider
           symbol="❖"
           label={isEn ? 'II. Celebration of God’s Word' : 'II. Liturgia de la Palabra'}
@@ -176,7 +296,7 @@ export const BautismoRiteBody: React.FC<{ data: BautismoParams } & CommonProps> 
       </section>
 
       {/* III. Preces y Letanía de los Santos */}
-      <section className="space-y-4">
+      <section id="bau-letania" className="space-y-4 scroll-mt-24">
         <MissalDivider
           symbol="❖"
           label={isEn ? 'III. Intercessions & Litany of the Saints' : 'III. Preces y Letanía de los Santos'}
@@ -282,7 +402,7 @@ export const BautismoRiteBody: React.FC<{ data: BautismoParams } & CommonProps> 
       </section>
 
       {/* V. Bendición del Agua, Renuncias y Profesión de Fe */}
-      <section className="space-y-4">
+      <section id="bau-agua" className="space-y-4 scroll-mt-24">
         <MissalDivider
           symbol="✠"
           label={isEn ? 'V. Blessing of the Water & Profession of Faith' : 'V. Bendición del Agua y Profesión de Fe'}
@@ -356,7 +476,7 @@ export const BautismoRiteBody: React.FC<{ data: BautismoParams } & CommonProps> 
       </section>
 
       {/* VI. Bautismo */}
-      <section className="space-y-4">
+      <section id="bau-bautismo" className="space-y-4 scroll-mt-24">
         <MissalDivider
           symbol="✠"
           label={isEn ? 'VI. Baptism' : 'VI. Rito del Bautismo'}
@@ -393,7 +513,7 @@ export const BautismoRiteBody: React.FC<{ data: BautismoParams } & CommonProps> 
       </section>
 
       {/* VII. Ritos Explicativos */}
-      <section className="space-y-4">
+      <section id="bau-explicativos" className="space-y-4 scroll-mt-24">
         <MissalDivider
           symbol="❖"
           label={isEn ? 'VII. Explanatory Rites' : 'VII. Ritos Explicativos'}
@@ -454,7 +574,7 @@ export const BautismoRiteBody: React.FC<{ data: BautismoParams } & CommonProps> 
       </section>
 
       {/* VIII. Padre Nuestro y Triple Bendición Final */}
-      <section className="space-y-4">
+      <section id="bau-bendicion" className="space-y-4 scroll-mt-24">
         <MissalDivider
           symbol="✠"
           label={isEn ? 'VIII. Lord’s Prayer & Solemn Final Blessing' : 'VIII. Padre Nuestro y Triple Bendición Final'}
@@ -499,6 +619,8 @@ export const BautismoRiteBody: React.FC<{ data: BautismoParams } & CommonProps> 
           />
         </div>
       </section>
+        </>
+      )}
     </div>
   );
 };
@@ -511,6 +633,7 @@ export const ExequiasRiteBody: React.FC<{ data: ExequiasParams } & CommonProps> 
   lang,
   vigilia,
 }) => {
+  const [exMode, setExMode] = useState<'misa' | 'velatorio' | 'nino'>('misa');
   const deceased = data.nombreDifunto.trim() || 'N.';
   const family = data.nombreFamiliares.trim() || (lang === 'en' ? 'the bereaved family' : 'sus familiares');
   const parish = data.nombreParroquia.trim() || (lang === 'en' ? 'the Parish' : 'la Parroquia');
@@ -544,8 +667,116 @@ export const ExequiasRiteBody: React.FC<{ data: ExequiasParams } & CommonProps> 
         </p>
       </header>
 
+      {/* Selector de Estaciones y Variantes del Ordo Exsequiarum */}
+      <div className="no-print flex flex-wrap items-center justify-center gap-1.5 font-sans">
+        {(
+          [
+            { id: 'misa', es: 'Misa Exequial y Sepultura', en: 'Funeral Mass & Committal' },
+            { id: 'velatorio', es: 'Vigilia / Velatorio (Estación I)', en: 'Vigil / Wake Service' },
+            { id: 'nino', es: 'Exequias de un Niño', en: 'Funeral of a Child' },
+          ] as const
+        ).map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            onClick={() => setExMode(tab.id)}
+            className={`px-3 py-1.5 rounded-lg text-[11px] font-bold border transition cursor-pointer ${
+              exMode === tab.id
+                ? 'bg-[#9E1B1B] text-[#FAF8F5] border-[#9E1B1B]'
+                : 'bg-transparent text-[#9E1B1B] border-[#9E1B1B]/35 hover:bg-[#9E1B1B]/10'
+            }`}
+          >
+            {isEn ? tab.en : tab.es}
+          </button>
+        ))}
+      </div>
+
+      {exMode === 'velatorio' && (
+        <section className="space-y-5">
+          <MissalDivider
+            symbol="✠"
+            label={isEn ? 'Vigil for the Deceased (Home or Funeral Parlor)' : 'Vigilia / Velatorio por el Difunto (Casa o Funeraria)'}
+            vigilia={vigilia}
+          />
+          <DialogueLine
+            priest={isEn ? '✠ In the name of the Father, and of the Son, and of the Holy Spirit.' : '✠ En el nombre del Padre, y del Hijo, y del Espíritu Santo.'}
+            response={isEn ? 'Amen.' : 'Amén.'}
+          />
+          <DialogueLine
+            priest={isEn ? 'The grace of our Lord Jesus Christ, and the love of God, and the communion of the Holy Spirit be with you all.' : 'La gracia de nuestro Señor Jesucristo, el amor del Padre y la comunión del Espíritu Santo estén con todos ustedes.'}
+            response={isEn ? 'And with your spirit.' : 'Y con tu espíritu.'}
+          />
+          <p className="missal-small-caps text-sm font-semibold text-[#9E1B1B] pt-1">
+            {isEn ? 'Psalm 130 (De Profundis)' : 'Salmo 129 (De Profundis)'}
+          </p>
+          <p className="assembly-response font-semibold">
+            <span className="rubric mr-1.5 not-italic">℟.</span>
+            {isEn ? 'With the Lord there is mercy, and fullness of redemption.' : 'Del Señor viene la misericordia y la redención copiosa.'}
+          </p>
+          <p className="priest-voice whitespace-pre-line pl-2 leading-[1.7]">
+            {isEn
+              ? 'Out of the depths I cry to you, O Lord; Lord, hear my voice!\nLet your ears be attentive to my voice in supplication.\nMy soul waits for the Lord more than sentinels wait for the dawn.'
+              : 'Desde lo hondo a ti grito, Señor; Señor, escucha mi voz;\nestén tus oídos atentos a la voz de mi súplica.\nMi alma espera en el Señor más que el centinela la aurora.'}{' '}
+            <span className="rubric not-italic font-semibold">℟.</span>
+          </p>
+          <MissalParagraph
+            text={
+              isEn
+                ? `Lord, hear our prayers for your servant ${deceased}. Welcome him (her) into the peace of your kingdom, and comfort ${family} in this hour of grief. Through Christ our Lord.`
+                : `Escucha, Señor, nuestras súplicas por tu siervo(a) ${deceased}. Recíbelo(a) en la paz de tu reino y consuela a ${family} en esta hora de dolor. Por Jesucristo, nuestro Señor.`
+            }
+            className="priest-voice missal-prose"
+          />
+          <OurFatherBlock lang={lang} />
+          <DialogueLine
+            priest={isEn ? 'Eternal rest grant unto him (her), O Lord.' : 'Dale, Señor, el descanso eterno.'}
+            response={isEn ? 'And let perpetual light shine upon him (her).' : 'Y brille para él (ella) la luz perpetua.'}
+          />
+        </section>
+      )}
+
+      {exMode === 'nino' && (
+        <section className="space-y-5">
+          <MissalDivider
+            symbol="✠"
+            label={isEn ? 'Funeral of a Baptized Child (White Vestments)' : 'Exequias de un Niño (Ornamentos Blancos)'}
+            vigilia={vigilia}
+          />
+          <p className="rubric">
+            {isEn
+              ? 'White vestments are worn as a sign of innocence and resurrection hope. Gospel: Mk 10:13–16 (“Let the children come to me”).'
+              : 'Se usan ornamentos blancos como signo de inocencia bautismal y esperanza pascual. Evangelio propio: Mc 10, 13-16 («Dejen que los niños se acerquen a mí»).'}
+          </p>
+          <MissalParagraph
+            text={
+              isEn
+                ? `O God, you know the deep grief of ${family} at the passing of their beloved child ${deceased}. Since we believe he (she) now dwells safely in your embrace, strengthen their hearts with your tenderness until we are all reunited in your eternal joy. Through Christ our Lord.`
+                : `Oh Dios, que conoces el profundo dolor de ${family} por la partida de su pequeño(a) ${deceased}: ya que creemos firmemente que ahora descansa seguro(a) en tus brazos, fortalece con tu ternura a sus padres y seres queridos hasta el día del reencuentro eterno. Por Jesucristo, nuestro Señor.`
+            }
+            className="priest-voice missal-prose"
+          />
+          <p className="assembly-response pl-4"><span className="rubric mr-1.5 not-italic">℟.</span>{isEn ? 'Amen.' : 'Amén.'}</p>
+          <OurFatherBlock lang={lang} />
+          <DialogueLine
+            priest={isEn ? 'May the angels lead you into paradise; may the martyrs receive you at your coming.' : 'Al paraíso te lleven los ángeles; a tu llegada te reciban los mártires y te introduzcan en la ciudad santa de Jerusalén.'}
+            response={isEn ? 'Amen.' : 'Amén.'}
+          />
+        </section>
+      )}
+
+      {exMode === 'misa' && (
+        <>
+          <RiteSummaryNav
+            items={[
+              { id: 'ex-acogida', label: isEn ? 'I. Reception' : 'I. Acogida' },
+              { id: 'ex-palabra', label: isEn ? 'II. Word & Ps 23' : 'II. Palabra y Sal 22' },
+              { id: 'ex-adios', label: isEn ? 'III. Farewell' : 'III. Último Adiós' },
+              { id: 'ex-sepulcro', label: isEn ? 'IV. Committal' : 'IV. Sepulcro' },
+            ]}
+          />
+
       {/* I. Acogida y Oración Colecta */}
-      <section className="space-y-4">
+      <section id="ex-acogida" className="space-y-4 scroll-mt-24">
         <MissalDivider
           symbol="✠"
           label={isEn ? 'I. Reception of the Body & Opening Prayer' : 'I. Acogida del Cuerpo y Oración Colecta'}
@@ -591,7 +822,7 @@ export const ExequiasRiteBody: React.FC<{ data: ExequiasParams } & CommonProps> 
       </section>
 
       {/* II. Liturgia de la Palabra */}
-      <section className="space-y-5">
+      <section id="ex-palabra" className="space-y-5 scroll-mt-24">
         <MissalDivider
           symbol="❖"
           label={isEn ? 'II. Liturgy of the Word' : 'II. Liturgia de la Palabra'}
@@ -697,7 +928,7 @@ export const ExequiasRiteBody: React.FC<{ data: ExequiasParams } & CommonProps> 
       </section>
 
       {/* III. Último Adiós y Encomendación */}
-      <section className="space-y-4">
+      <section id="ex-adios" className="space-y-4 scroll-mt-24">
         <MissalDivider
           symbol="✠"
           label={isEn ? 'III. Final Commendation & Farewell' : 'III. Último Adiós y Encomendación'}
@@ -755,7 +986,7 @@ export const ExequiasRiteBody: React.FC<{ data: ExequiasParams } & CommonProps> 
 
       {/* IV. Rito en el Sepulcro / Urna */}
       {data.incluyeSepulcro && (
-        <section className="space-y-4">
+        <section id="ex-sepulcro" className="space-y-4 scroll-mt-24">
           <MissalDivider
             symbol="❖"
             label={isEn ? 'IV. Rite of Committal (Cemetery / Columbarium)' : 'IV. Rito de Sepultura / Depósito de Urna'}
@@ -790,6 +1021,8 @@ export const ExequiasRiteBody: React.FC<{ data: ExequiasParams } & CommonProps> 
             />
           </div>
         </section>
+      )}
+        </>
       )}
     </div>
   );
