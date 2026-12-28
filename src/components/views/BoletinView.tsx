@@ -41,7 +41,10 @@ interface SembrandoData {
   edicion: {
     anio: number;
     numero?: number;
+    frecuencia?: string;
     mes_anio: string;
+    fecha?: string;
+    fecha_etiqueta?: string;
     periodo_texto: string;
     domingo_fecha: string;
     domingo_etiqueta: string;
@@ -539,7 +542,7 @@ export const BoletinView: React.FC<BoletinViewProps> = ({
       `${parish.parroquia} (Allende, N.L.)`,
       `${sembrando.edicion.domingo_etiqueta} · ${sembrando.edicion.titulo_liturgico}`,
       '',
-      'Lee la carta de tus sacerdotes, la oración del mes, noticias de la Iglesia y los horarios oficiales de Misas y avisos de esta semana:',
+      'Lee la carta de tus sacerdotes, las lecturas de hoy, la oración del mes, noticias de la Iglesia y los horarios oficiales de Misas y avisos:',
       STANDALONE_SHARE_URL,
     ].join('\n');
     window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
@@ -660,7 +663,7 @@ export const BoletinView: React.FC<BoletinViewProps> = ({
         {/* Contenido principal del Hero */}
         <div className="relative z-10 max-w-5xl w-full mx-auto px-5 sm:px-8 pb-8 sm:pb-11 pt-8 sm:pt-10">
           <p className="text-[11px] sm:text-xs font-serif uppercase tracking-[0.22em] text-[#f3d69a] font-semibold [text-shadow:0_1px_8px_rgba(0,0,0,0.85)]">
-            Boletín Parroquial Semanal · {sembrando.edicion.mes_anio}
+            Boletín Parroquial Diario · {sembrando.edicion.mes_anio}
           </p>
 
           <h1 className="sembrando-fancy text-[clamp(2.2rem,10vw,5.2rem)] font-bold leading-[0.95] mt-2.5 uppercase tracking-wide text-white [text-shadow:0_6px_26px_rgba(0,0,0,0.65)]">
@@ -668,7 +671,7 @@ export const BoletinView: React.FC<BoletinViewProps> = ({
           </h1>
 
           <p className="font-serif text-lg sm:text-2xl font-semibold text-[#f3d69a] mt-2.5 leading-snug [text-shadow:0_2px_10px_rgba(0,0,0,0.85)]">
-            {sembrando.edicion.domingo_etiqueta} · {sembrando.edicion.titulo_liturgico}
+            {sembrando.edicion.fecha_etiqueta || sembrando.edicion.domingo_etiqueta} · {sembrando.edicion.titulo_liturgico}
           </p>
 
           <p className="font-serif text-sm sm:text-lg max-w-2xl mt-2 text-[#f1e7d4]/95 leading-relaxed [text-shadow:0_1px_8px_rgba(0,0,0,0.85)]">
@@ -753,8 +756,8 @@ export const BoletinView: React.FC<BoletinViewProps> = ({
           color={sembrando.edicion.color_liturgico}
           showArch={true}
           archTitle={sembrando.pagina1.etiqueta}
-          archSubtitle={`${sembrando.edicion.domingo_etiqueta} · ${sembrando.edicion.titulo_liturgico}`}
-          animKey={`sembrando-${sembrando.edicion.domingo_fecha}`}
+          archSubtitle={`${sembrando.edicion.fecha_etiqueta || sembrando.edicion.domingo_etiqueta} · ${sembrando.edicion.titulo_liturgico}`}
+          animKey={`sembrando-${sembrando.edicion.fecha || sembrando.edicion.domingo_fecha}`}
           className="max-w-4xl"
         >
           {/* Cabecera impresa (visible únicamente al imprimir) */}

@@ -11,7 +11,7 @@ on:
         required: false
         default: '3'
       regenerar_sembrando:
-        description: 'Regenerar el boletín semanal Sembrando aunque ya exista para este domingo (true/false)'
+        description: 'Forzar regeneración completa del boletín diario Sembrando hoy (true/false)'
         required: false
         default: 'false'
 
@@ -52,7 +52,7 @@ jobs:
           echo "start=${START_DATE}" >> "$GITHUB_ENV"
           echo "end=${END_DATE}" >> "$GITHUB_ENV"
 
-      - name: Compilar Liturgia y Boletín Semanal «Sembrando»
+      - name: Compilar Liturgia y Boletín Diario «Sembrando»
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |

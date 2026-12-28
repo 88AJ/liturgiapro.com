@@ -1,16 +1,20 @@
 """
-Generador automático del Boletín Parroquial «Sembrando» (4 páginas)
+Generador diario inteligente del Boletín Parroquial «Sembrando»
 Parroquia San Pedro Apóstol · Allende, Nuevo León · Arquidiócesis de Monterrey
 
-Fuentes automáticas semanales:
-  - Página 1: Carta a la Comunidad (lecturas del domingo vigente, firmada por los tres sacerdotes)
-              + Nuestra Oración (Intención mensual del Papa / Iglesia en México)
-  - Página 2: «Reflexionemos» (Conferencia del Episcopado Mexicano — cem.org.mx + canal WhatsApp CEM)
-              + «Cuestiones» (Pastoral Siglo XXI — pastoralsiglo21.org / arquidiocesismty.org + Facebook)
-  - Página 3: «Actualidad» y «Pastoral» (Arquidiócesis de Monterrey — arquidiocesismty.org)
-  - Página 4: «¡Sonríe!» (humor blanco parroquial que rota automáticamente)
-              (Los Servicios, Avisos Parroquiales y Subsidios PDF se leen en vivo de
-               public/parroquias/san-pedro-allende.json, avisos.json y subsidios.json)
+Actualización diaria automática (5:00 a.m. hora de Allende):
+  - Carta a la Comunidad + Nuestra Oración: se actualizan TODOS LOS DÍAS con las
+    lecturas exactas del día (public/data/misal_oficial.json · CEM México) y la
+    intención mensual del Papa / Iglesia en México. Firmada colectivamente por
+    los tres sacerdotes de la parroquia.
+  - «Reflexionemos» (CEM), «Cuestiones» (Pastoral Siglo XXI), «Actualidad» y
+    «Pastoral» (Arquidiócesis de Monterrey): revisa los portales todos los días;
+    si existe un artículo nuevo respecto a lo ya publicado, actualiza esa sección
+    con la nota nueva; si NO hay nada nuevo, conserva intacto el artículo más
+    reciente ya publicado.
+  - «¡Sonríe!»: renueva 2 chistes blancos familiares cada día.
+  - Horarios, Avisos y Subsidios PDF se leen en vivo desde public/parroquias/*.json
+    con expiración automática de avisos vencidos.
 """
 
 import argparse
@@ -31,10 +35,24 @@ CEM_WHATSAPP_URL = "https://whatsapp.com/channel/0029Vb7Jt3MCBtxCuMqSKq3f"
 PASTORAL_SIGLO21_FB_URL = "https://www.facebook.com/PastoralSiglo21/"
 ARQUI_MTY_URL = "https://www.arquidiocesismty.org/"
 
+ROOT_FALLBACK_URLS = {
+    "",
+    "https://cem.org.mx",
+    "https://cem.org.mx/",
+    "https://pastoralsiglo21.org",
+    "https://pastoralsiglo21.org/",
+    "https://www.pastoralsiglo21.org",
+    "https://www.pastoralsiglo21.org/",
+    "https://arquidiocesismty.org",
+    "https://arquidiocesismty.org/",
+    "https://www.arquidiocesismty.org",
+    "https://www.arquidiocesismty.org/",
+}
+
 HEADERS = {
     "User-Agent": (
-        "Mozilla/5.0 (compatible; SembrandoBoletinBot/1.0; "
-        "+https://liturgiapro.com/#allende)"
+        "Mozilla/5.0 (compatible; SembrandoBoletinBot/2.0; "
+        "+https://liturgiapro.com/sembrando/)"
     ),
     "Accept": "application/rss+xml, application/xml, text/xml, text/html;q=0.9, */*;q=0.8",
 }
@@ -92,17 +110,20 @@ MESES_ES = [
     "diciembre",
 ]
 
-
-def get_target_sunday(ref_date: datetime) -> datetime:
-    """Devuelve el domingo vigente de la edición (hoy si es domingo, o el próximo domingo)."""
-    days_ahead = (6 - ref_date.weekday()) % 7
-    return ref_date + timedelta(days=days_ahead)
+DIAS_SEMANA_ES = [
+    "Lunes",
+    "Martes",
+    "Miércoles",
+    "Jueves",
+    "Viernes",
+    "Sábado",
+    "Domingo",
+]
 
 
 def get_liturgical_cycle(dt: datetime) -> str:
     """Calcula el ciclo dominical romano (A, B o C) a partir del 1.er Domingo de Adviento."""
     christmas = datetime(dt.year, 12, 25)
-    # 4.° domingo de Adviento es el domingo anterior o igual al 24 de diciembre
     days_since_sunday = (christmas.weekday() + 1) % 7
     fourth_advent = christmas - timedelta(days=days_since_sunday if days_since_sunday != 0 else 7)
     first_advent = fourth_advent - timedelta(days=21)
@@ -112,6 +133,14 @@ def get_liturgical_cycle(dt: datetime) -> str:
 
 def format_spanish_date(dt: datetime) -> str:
     return f"{dt.day} de {MESES_ES[dt.month]} de {dt.year}"
+
+
+def format_spanish_day_label(dt: datetime) -> str:
+    return f"{DIAS_SEMANA_ES[dt.weekday()]} {format_spanish_date(dt)}"
+
+
+def normalize_url(url: str) -> str:
+    return (url or "").strip().rstrip("/")
 
 
 def clean_html_text(raw: str, max_chars: int = 900) -> str:
@@ -124,7 +153,7 @@ def clean_html_text(raw: str, max_chars: int = 900) -> str:
     return text[:max_chars]
 
 
-def fetch_rss_items(feed_urls: list[str], limit: int = 4) -> list[dict]:
+def fetch_rss_items(feed_urls: list[str], limit: int = 5) -> list[dict]:
     """Lee artículos recientes de feeds WordPress/RSS con tolerancia a fallos."""
     for url in feed_urls:
         try:
@@ -133,7 +162,6 @@ def fetch_rss_items(feed_urls: list[str], limit: int = 4) -> list[dict]:
                 continue
             root = ET.fromstring(resp.content)
             items = []
-            # RSS 2.0
             for item in root.findall(".//item")[:limit]:
                 title = (item.findtext("title") or "").strip()
                 link = (item.findtext("link") or "").strip()
@@ -157,7 +185,7 @@ def fetch_rss_items(feed_urls: list[str], limit: int = 4) -> list[dict]:
     return []
 
 
-def fetch_html_headlines(page_url: str, domain_hint: str, limit: int = 4) -> list[dict]:
+def fetch_html_headlines(page_url: str, domain_hint: str, limit: int = 5) -> list[dict]:
     """Respaldo HTML ligero si el RSS del sitio estuviera deshabilitado."""
     try:
         resp = requests.get(page_url, headers=HEADERS, timeout=12)
@@ -194,13 +222,13 @@ def gather_official_sources() -> dict:
     """Recolecta artículos recientes de CEM, Pastoral Siglo XXI y Arquidiócesis de Monterrey."""
     cem_items = fetch_rss_items(
         ["https://cem.org.mx/feed/", "https://cem.org.mx/category/comunicados/feed/"],
-        limit=4,
-    ) or fetch_html_headlines("https://cem.org.mx/", "cem.org.mx", limit=4)
+        limit=5,
+    ) or fetch_html_headlines("https://cem.org.mx/", "cem.org.mx", limit=5)
 
     ps21_items = fetch_rss_items(
         ["https://pastoralsiglo21.org/feed/", "https://www.pastoralsiglo21.org/feed/"],
-        limit=4,
-    ) or fetch_html_headlines("https://pastoralsiglo21.org/", "pastoralsiglo21.org", limit=4)
+        limit=5,
+    ) or fetch_html_headlines("https://pastoralsiglo21.org/", "pastoralsiglo21.org", limit=5)
 
     arqui_items = fetch_rss_items(
         ["https://www.arquidiocesismty.org/feed/", "https://arquidiocesismty.org/feed/"],
@@ -218,11 +246,26 @@ def gather_official_sources() -> dict:
     }
 
 
-def load_sunday_liturgy(sunday_key: str, db: dict | None = None) -> dict:
-    """Obtiene los datos litúrgicos del domingo priorizando siempre public/data/misal_oficial.json (CEM)."""
-    merged: dict = {"fecha": sunday_key}
+def pick_new_article(items: list[dict], prev_url: str, exclude_urls: set[str] | None = None) -> dict | None:
+    """Devuelve el artículo más reciente si tiene una URL real distinta a la ya publicada."""
+    prev_norm = normalize_url(prev_url)
+    excluded = {normalize_url(u) for u in (exclude_urls or set())}
+    for item in items:
+        cand_url = normalize_url(item.get("url", ""))
+        if not cand_url or cand_url in ROOT_FALLBACK_URLS or cand_url in excluded:
+            continue
+        if cand_url == prev_norm:
+            # El más reciente ya es el que está publicado -> no hay artículo nuevo
+            return None
+        return item
+    return None
 
-    dia_path = os.path.join("public", "data", "dias", f"{sunday_key}.json")
+
+def load_day_liturgy(day_key: str, db: dict | None = None) -> dict:
+    """Obtiene los datos litúrgicos exactos del día priorizando public/data/misal_oficial.json (CEM)."""
+    merged: dict = {"fecha": day_key}
+
+    dia_path = os.path.join("public", "data", "dias", f"{day_key}.json")
     if os.path.exists(dia_path):
         try:
             with open(dia_path, "r", encoding="utf-8") as f:
@@ -230,17 +273,16 @@ def load_sunday_liturgy(sunday_key: str, db: dict | None = None) -> dict:
         except Exception:
             pass
 
-    if db and sunday_key in db:
-        merged.update(db[sunday_key])
+    if db and day_key in db:
+        merged.update(db[day_key])
 
-    # Fuente única de verdad para lecturas proclamadas: misal_oficial.json
     oficial_path = os.path.join("public", "data", "misal_oficial.json")
     if os.path.exists(oficial_path):
         try:
             with open(oficial_path, "r", encoding="utf-8") as f:
                 oficial_all = json.load(f)
-            if sunday_key in oficial_all:
-                of_day = oficial_all[sunday_key]
+            if day_key in oficial_all:
+                of_day = oficial_all[day_key]
                 merged.update(of_day)
                 lp = of_day.get("liturgia_palabra") or {}
                 citas_parts = []
@@ -280,43 +322,101 @@ def parse_json_response(raw_text: str) -> dict:
     return json.loads(cleaned)
 
 
+def call_gemini_json(client, prompt: str) -> dict | None:
+    for model_name in ("gemini-2.5-flash", "gemini-2.5-pro"):
+        try:
+            response = client.models.generate_content(
+                model=model_name,
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    response_mime_type="application/json",
+                    temperature=0.55,
+                ),
+            )
+            parsed = parse_json_response(response.text)
+            print(f"Sección de «Sembrando» generada con {model_name}.")
+            return parsed
+        except Exception as exc:
+            print(f"Aviso generando «Sembrando» con {model_name}: {exc}")
+    return None
+
+
 def compile_sembrando(client, ref_date: datetime, db: dict | None = None, force: bool = False) -> dict | None:
-    """Compila la edición semanal de «Sembrando» (4 páginas) para el domingo vigente."""
-    sunday_dt = get_target_sunday(ref_date)
-    sunday_key = sunday_dt.strftime("%Y-%m-%d")
+    """
+    Compila la edición diaria inteligente de «Sembrando»:
+    - Renueva Carta a la Comunidad + Nuestra Oración + ¡Sonríe! cada día según las lecturas de HOY.
+    - Revisa CEM, Pastoral Siglo XXI y Arquidiócesis de Monterrey todos los días:
+      * Si hay artículo nuevo, actualiza únicamente esa sección.
+      * Si NO hay artículo nuevo, conserva intacto lo más reciente publicado.
+    """
+    day_key = ref_date.strftime("%Y-%m-%d")
     out_path = os.path.join("public", "parroquias", "sembrando.json")
 
-    if not force and os.path.exists(out_path):
+    existing: dict = {}
+    if os.path.exists(out_path):
         try:
-            with open(out_path, "r", encoding="utf-8") as existing_f:
-                existing = json.load(existing_f)
-            if existing.get("edicion", {}).get("domingo_fecha") == sunday_key:
-                print(
-                    f"Boletín «Sembrando» ya está actualizado para el domingo {sunday_key}; "
-                    "se conserva la edición vigente (usa --force para regenerar)."
-                )
-                return existing
+            with open(out_path, "r", encoding="utf-8") as ef:
+                existing = json.load(ef)
         except Exception:
-            pass
+            existing = {}
+
+    prev_edicion = existing.get("edicion", {})
+    prev_fecha = prev_edicion.get("fecha") or prev_edicion.get("domingo_fecha") or ""
+    same_day = prev_fecha == day_key
 
     print(f"\n=============================================")
-    print(f"COMPILANDO BOLETÍN «SEMBRANDO» PARA DOMINGO: {sunday_key}")
+    print(f"BOLETÍN DIARIO «SEMBRANDO» · {day_key} ({format_spanish_day_label(ref_date)})")
     print(f"=============================================")
 
     sources = gather_official_sources()
-    liturgia = load_sunday_liturgy(sunday_key, db)
-    pope_intention = get_pope_intention_for_date(sunday_dt)
 
-    week_end = sunday_dt + timedelta(days=6)
-    periodo_texto = (
-        f"Semana del {sunday_dt.day} de {MESES_ES[sunday_dt.month]} al "
-        f"{week_end.day} de {MESES_ES[week_end.month]} de {week_end.year}"
+    prev_p2 = existing.get("pagina2", {})
+    prev_p3 = existing.get("pagina3", {})
+    prev_cem_url = (prev_p2.get("reflexionemos") or {}).get("enlace_articulo", "")
+    prev_ps21_url = (prev_p2.get("cuestiones") or {}).get("enlace_articulo", "")
+    prev_act_url = (prev_p3.get("actualidad") or {}).get("enlace_articulo", "")
+    prev_past_url = (prev_p3.get("pastoral") or {}).get("enlace_articulo", "")
+
+    has_existing_p2_ref = bool((prev_p2.get("reflexionemos") or {}).get("parrafos"))
+    has_existing_p2_cues = bool((prev_p2.get("cuestiones") or {}).get("parrafos"))
+    has_existing_p3_act = bool((prev_p3.get("actualidad") or {}).get("parrafos"))
+    has_existing_p3_past = bool((prev_p3.get("pastoral") or {}).get("parrafos"))
+
+    new_cem = pick_new_article(sources["cem"], "" if (force or not has_existing_p2_ref) else prev_cem_url)
+    new_ps21 = pick_new_article(sources["pastoral_siglo21"], "" if (force or not has_existing_p2_cues) else prev_ps21_url)
+    new_act = pick_new_article(sources["arquidiocesis_mty"], "" if (force or not has_existing_p3_act) else prev_act_url)
+    exclude_for_past = {new_act["url"]} if new_act else {prev_act_url}
+    new_past = pick_new_article(
+        sources["arquidiocesis_mty"],
+        "" if (force or not has_existing_p3_past) else prev_past_url,
+        exclude_urls=exclude_for_past,
     )
 
-    titulo_liturgico = liturgia.get("titulo_celebracion") or f"Domingo {format_spanish_date(sunday_dt)}"
+    need_daily_refresh = force or (not same_day) or (not existing.get("pagina1", {}).get("carta_parrafos"))
+    any_new_article = any([new_cem, new_ps21, new_act, new_past])
+
+    if not need_daily_refresh and not any_new_article:
+        print(
+            f"Boletín «Sembrando» ya está al día para {day_key} y no hay artículos nuevos; "
+            "se conserva la edición vigente."
+        )
+        return existing
+
+    print(
+        f"Estado de actualización -> Carta diaria: {need_daily_refresh} | "
+        f"CEM nuevo: {bool(new_cem)} | PS21 nuevo: {bool(new_ps21)} | "
+        f"Arqui Actualidad nueva: {bool(new_act)} | Arqui Pastoral nueva: {bool(new_past)}"
+    )
+
+    liturgia = load_day_liturgy(day_key, db)
+    pope_intention = get_pope_intention_for_date(ref_date)
+
+    day_label = format_spanish_day_label(ref_date)
+    titulo_liturgico = liturgia.get("titulo_celebracion") or day_label
     citas_lecturas = liturgia.get("citas_lecturas") or "Según el Leccionario Romano de México (CEM)"
-    color_liturgico = liturgia.get("color") or "Blanco"
-    ciclo = liturgia.get("ciclo") or get_liturgical_cycle(sunday_dt)
+    color_liturgico = liturgia.get("color") or "Verde"
+    ciclo = liturgia.get("ciclo") or get_liturgical_cycle(ref_date)
+    es_domingo = ref_date.weekday() == 6
 
     lp = liturgia.get("liturgia_palabra") or {}
     p1_txt = ((lp.get("primera_lectura") or {}).get("texto") or "")[:900]
@@ -328,50 +428,58 @@ def compile_sembrando(client, ref_date: datetime, db: dict | None = None, force:
     ev_txt = ((lp.get("evangelio") or {}).get("texto") or "")[:1200]
     ev_cita = (lp.get("evangelio") or {}).get("cita") or ""
 
-    prompt = f"""
-Eres el editor del boletín parroquial semanal «Sembrando» de la Parroquia San Pedro Apóstol en Allende, Nuevo León (Arquidiócesis de Monterrey, Año Jubilar 250 Años 1777–2027).
+    # Construir solo las secciones que requieren redacción nueva en esta corrida
+    requested_sections = []
+    if need_daily_refresh:
+        requested_sections.append("pagina1 (Carta a la Comunidad de HOY + Nuestra Oración del mes)")
+        requested_sections.append("sonrie (2 chistes blancos familiares para hoy)")
+    if new_cem or not has_existing_p2_ref:
+        requested_sections.append("reflexionemos (basado en el artículo nuevo de CEM)")
+    if new_ps21 or not has_existing_p2_cues:
+        requested_sections.append("cuestiones (basado en el artículo nuevo de Pastoral Siglo XXI)")
+    if new_act or not has_existing_p3_act:
+        requested_sections.append("actualidad (basado en el artículo nuevo de Arquidiócesis de Monterrey)")
+    if new_past or not has_existing_p3_past:
+        requested_sections.append("pastoral (basado en el segundo artículo nuevo de Arquidiócesis de Monterrey)")
 
-DATOS DE ESTA EDICIÓN:
-- Domingo de la edición: {sunday_key} ({format_spanish_date(sunday_dt)})
-- Celebración litúrgica: {titulo_liturgico} ({ciclo} · Color {color_liturgico})
-- Lecturas exactas proclamadas este domingo: {citas_lecturas}
+    prompt = f"""
+Eres el editor del boletín parroquial diario «Sembrando» de la Parroquia San Pedro Apóstol en Allende, Nuevo León (Arquidiócesis de Monterrey, Año Jubilar 250 Años 1777–2027).
+
+FECHA DE HOY: {day_key} ({day_label}) · {'DOMINGO' if es_domingo else 'DÍA FERIAL / FIESTA'}
+CELEBRACIÓN LITÚRGICA: {titulo_liturgico} ({ciclo} · Color {color_liturgico})
+LECTURAS EXACTAS PROCLAMADAS HOY: {citas_lecturas}
   * Primera Lectura ({p1_cita}): {p1_txt}
   * Salmo ({sal_cita}): R. {sal_resp}
   * Segunda Lectura ({p2_cita}): {p2_txt}
   * Evangelio ({ev_cita}): {ev_txt}
-- Intención oficial del mes: {json.dumps(pope_intention, ensure_ascii=False)}
+INTENCIÓN DEL MES: {json.dumps(pope_intention, ensure_ascii=False)}
 
-REGLA CANÓNICA INQUEBRANTABLE:
-- En la Carta a la Comunidad comenta EXCLUSIVAMENTE las lecturas exactas entregadas arriba. NUNCA menciones ni sustituyas por lecturas de otro ciclo litúrgico (por ejemplo, no menciones Sirácide ni Colosenses si las lecturas entregadas son Génesis y Hebreos).
+SECCIONES A REDACTAR HOY:
+{json.dumps(requested_sections, ensure_ascii=False)}
 
-ARTÍCULOS RECIENTES RECOLECTADOS DE FUENTES OFICIALES (usa SOLO datos reales de estos resúmenes; si alguna lista viene vacía, redacta una reflexión fiel a la Iglesia en México / Arquidiócesis de Monterrey y al tiempo litúrgico actual sin inventar enlaces ni fechas falsas):
-- CEM (Conferencia del Episcopado Mexicano): {json.dumps(sources["cem"], ensure_ascii=False)[:3200]}
-- Pastoral Siglo XXI (periódico oficial de la Arquidiócesis de Monterrey): {json.dumps(sources["pastoral_siglo21"], ensure_ascii=False)[:3200]}
-- Arquidiócesis de Monterrey (arquidiocesismty.org): {json.dumps(sources["arquidiocesis_mty"], ensure_ascii=False)[:4200]}
+ARTÍCULOS NUEVOS DETECTADOS HOY (usa EXCLUSIVAMENTE estos datos reales; si una fuente viene como null, NO incluyas esa clave en tu JSON):
+- nuevo_cem: {json.dumps(new_cem, ensure_ascii=False)}
+- nuevo_pastoral_siglo21: {json.dumps(new_ps21, ensure_ascii=False)}
+- nuevo_arqui_actualidad: {json.dumps(new_act, ensure_ascii=False)}
+- nuevo_arqui_pastoral: {json.dumps(new_past, ensure_ascii=False)}
 
-REGLAS EDITORIALES ESTRICTAS:
-1. Español de México cálido, claro, pastoral y cercano para familias de Allende, N.L. Cero tono robótico, cero latín innecesario, cero emojis.
-2. PÁGINA 1 — «Carta a la Comunidad»:
-   - NUNCA pongas "Nuestro Párroco" ni hables en primera persona singular ("yo"), porque en la parroquia sirven tres sacerdotes (Párroco y dos Vicarios). Habla siempre en primera persona plural ("nosotros", "tus sacerdotes") como una carta pastoral cercana a los cristianos de San Pedro Apóstol comentando las lecturas de este domingo.
-   - 3 a 4 párrafos claros y humanos (260 a 340 palabras en total), con título atractivo y firma colectiva: "Con afecto y bendición, tus sacerdotes de la Parroquia San Pedro Apóstol".
-   - Incluye «Nuestra Oración» basada en la intención del mes del Papa / México proporcionada arriba (una oración breve de 2 a 3 párrafos cortos cerrando con "Amén.").
-3. PÁGINA 2 — «Reflexionemos» (CEM) y «Cuestiones» (Pastoral Siglo XXI / Arquidiócesis de Monterrey):
-   - En «Reflexionemos»: toma el mensaje o comunicado más pertinente de la CEM (o de la Arquidiócesis si CEM vino vacío) y preséntalo en 3 párrafos claros de lectura familiar (180 a 230 palabras). Conserva el enlace real `url` si vino en la lista; si no, usa "https://cem.org.mx/".
-   - En «Cuestiones»: formula una pregunta clara de fe o vida cristiana inspirada en Pastoral Siglo XXI o en la Arquidiócesis de Monterrey (ej. "¿Cómo vivir...?" o "¿Qué significa...?") y respóndela con claridad catequética en 3 párrafos breves (180 a 230 palabras). Conserva el enlace real si vino en la lista; si no, usa "https://www.arquidiocesismty.org/".
-4. PÁGINA 3 — «Actualidad» y «Pastoral» (Arquidiócesis de Monterrey):
-   - En «Actualidad»: sintetiza una noticia o comunicado reciente de `arquidiocesismty.org` en 3 párrafos breves (170 a 220 palabras) y conserva su `url` real (o "https://www.arquidiocesismty.org/").
-   - En «Pastoral»: sintetiza un segundo tema pastoral de la Arquidiócesis de Monterrey (o sobre la solemnidad/fiesta próxima y el Año Jubilar 250 Años) en 3 párrafos breves (170 a 220 palabras) y conserva su `url` real (o "https://www.arquidiocesismty.org/").
-5. PÁGINA 4 — «¡Sonríe!»:
-   - Entrega exactamente 2 chistes blancos, cortos, simpáticos y familiares aptos para toda la comunidad parroquial.
+REGLAS EDITORIALES INQUEBRANTABLES:
+1. Español de México cálido, claro, pastoral y cercano para familias de Allende, N.L. Cero tono robótico, cero emojis.
+2. En «Carta a la Comunidad»: comenta EXCLUSIVAMENTE las lecturas exactas de HOY entregadas arriba. NUNCA menciones lecturas de otro día o ciclo. NUNCA pongas "Nuestro Párroco" ni hables en primera persona singular ("yo"), porque en la parroquia sirven tres sacerdotes (Párroco y dos Vicarios); habla en primera persona plural ("nosotros", "tus sacerdotes").
+   - {'Por ser Domingo, redacta 3 a 4 párrafos (260 a 340 palabras).' if es_domingo else 'Por ser día entre semana, redacta 2 a 3 párrafos breves y sustanciosos (180 a 240 palabras) para acompañar la jornada de hoy.'}
+   - Firma exacta: "Con afecto y bendición, tus sacerdotes · Parroquia San Pedro Apóstol".
+   - Incluye «oracion_mes» con 2 párrafos cortos cerrando con "Amén.".
+3. Para cualquier artículo nuevo presente (reflexionemos, cuestiones, actualidad, pastoral), redacta 3 párrafos claros (170 a 220 palabras) y conserva EXACTAMENTE el `url` real entregado en `enlace_articulo`.
+4. En «sonrie» entrega exactamente 2 chistes blancos cortos y familiares.
 
-Responde ÚNICAMENTE con un objeto JSON válido con esta estructura exacta:
+Devuelve ÚNICAMENTE un JSON válido con las claves que correspondan (omite cualquier sección de artículos que no se haya pedido):
 {{
   "pagina1": {{
     "etiqueta": "Carta a la Comunidad",
     "titulo_carta": "...",
     "subtitulo_liturgico": "{titulo_liturgico}",
     "citas_lecturas": "{citas_lecturas}",
-    "carta_parrafos": ["...", "...", "...", "..."],
+    "carta_parrafos": ["...", "..."],
     "firma": "Con afecto y bendición, tus sacerdotes · Parroquia San Pedro Apóstol",
     "oracion_mes": {{
       "etiqueta": "Nuestra Oración",
@@ -381,116 +489,141 @@ Responde ÚNICAMENTE con un objeto JSON válido con esta estructura exacta:
       "parrafos": ["...", "..."]
     }}
   }},
-  "pagina2": {{
-    "reflexionemos": {{
-      "etiqueta": "Reflexionemos",
-      "fuente": "Iglesia en México · CEM",
-      "titulo": "...",
-      "parrafos": ["...", "...", "..."],
-      "enlace_articulo": "https://cem.org.mx/",
-      "enlace_canal": "{CEM_WHATSAPP_URL}",
-      "texto_canal": "Canal oficial de WhatsApp CEM"
-    }},
-    "cuestiones": {{
-      "etiqueta": "Cuestiones",
-      "fuente": "Pastoral Siglo XXI · Arquidiócesis de Monterrey",
-      "pregunta": "...",
-      "parrafos": ["...", "...", "..."],
-      "enlace_articulo": "https://pastoralsiglo21.org/",
-      "enlace_canal": "{PASTORAL_SIGLO21_FB_URL}",
-      "texto_canal": "Pastoral Siglo XXI en Facebook"
-    }}
+  "reflexionemos": {{
+    "etiqueta": "Reflexionemos",
+    "fuente": "Iglesia en México · CEM",
+    "titulo": "...",
+    "parrafos": ["...", "...", "..."],
+    "enlace_articulo": "{(new_cem or {}).get('url', 'https://cem.org.mx/')}",
+    "enlace_canal": "{CEM_WHATSAPP_URL}",
+    "texto_canal": "Seguir canal de WhatsApp de la CEM"
   }},
-  "pagina3": {{
-    "actualidad": {{
-      "etiqueta": "Actualidad",
-      "fuente": "Arquidiócesis de Monterrey",
-      "titulo": "...",
-      "parrafos": ["...", "...", "..."],
-      "enlace_articulo": "{ARQUI_MTY_URL}"
-    }},
-    "pastoral": {{
-      "etiqueta": "Pastoral",
-      "fuente": "Arquidiócesis de Monterrey",
-      "titulo": "...",
-      "parrafos": ["...", "...", "..."],
-      "enlace_articulo": "{ARQUI_MTY_URL}"
-    }}
+  "cuestiones": {{
+    "etiqueta": "Cuestiones",
+    "fuente": "Pastoral Siglo XXI · Arquidiócesis de Monterrey",
+    "pregunta": "...",
+    "parrafos": ["...", "...", "..."],
+    "enlace_articulo": "{(new_ps21 or {}).get('url', 'https://pastoralsiglo21.org/')}",
+    "enlace_canal": "{PASTORAL_SIGLO21_FB_URL}",
+    "texto_canal": "Seguir Pastoral Siglo XXI en Facebook"
   }},
-  "pagina4": {{
-    "sonrie": {{
-      "etiqueta": "¡Sonríe!",
-      "chistes": ["...", "..."]
-    }}
+  "actualidad": {{
+    "etiqueta": "Actualidad",
+    "fuente": "Arquidiócesis de Monterrey",
+    "titulo": "...",
+    "parrafos": ["...", "...", "..."],
+    "enlace_articulo": "{(new_act or {}).get('url', ARQUI_MTY_URL)}"
+  }},
+  "pastoral": {{
+    "etiqueta": "Pastoral",
+    "fuente": "Arquidiócesis de Monterrey",
+    "titulo": "...",
+    "parrafos": ["...", "...", "..."],
+    "enlace_articulo": "{(new_past or {}).get('url', ARQUI_MTY_URL)}"
+  }},
+  "sonrie": {{
+    "etiqueta": "¡Sonríe!",
+    "chistes": ["...", "..."]
   }}
 }}
 """
 
-    generated = None
-    for model_name in ("gemini-2.5-flash", "gemini-2.5-pro"):
-        try:
-            response = client.models.generate_content(
-                model=model_name,
-                contents=prompt,
-                config=types.GenerateContentConfig(
-                    response_mime_type="application/json",
-                    temperature=0.55,
-                ),
-            )
-            generated = parse_json_response(response.text)
-            print(f"Boletín «Sembrando» generado con {model_name}.")
-            break
-        except Exception as exc:
-            print(f"Aviso generando «Sembrando» con {model_name}: {exc}")
-
+    generated = call_gemini_json(client, prompt)
     if not generated:
         print("Error: no se pudo generar «Sembrando» en esta corrida; se conserva el archivo previo.")
-        return None
+        return existing or None
+
+    # Fusionar inteligentemente: solo reemplazar lo nuevo y conservar lo reciente intacto
+    merged_p1 = (
+        generated.get("pagina1")
+        if (need_daily_refresh and generated.get("pagina1"))
+        else existing.get("pagina1", {})
+    )
+    merged_ref = (
+        generated.get("reflexionemos")
+        if ((new_cem or not has_existing_p2_ref) and generated.get("reflexionemos"))
+        else prev_p2.get("reflexionemos", {})
+    )
+    merged_cues = (
+        generated.get("cuestiones")
+        if ((new_ps21 or not has_existing_p2_cues) and generated.get("cuestiones"))
+        else prev_p2.get("cuestiones", {})
+    )
+    merged_act = (
+        generated.get("actualidad")
+        if ((new_act or not has_existing_p3_act) and generated.get("actualidad"))
+        else prev_p3.get("actualidad", {})
+    )
+    merged_past = (
+        generated.get("pastoral")
+        if ((new_past or not has_existing_p3_past) and generated.get("pastoral"))
+        else prev_p3.get("pastoral", {})
+    )
+    merged_sonrie = (
+        generated.get("sonrie")
+        if (need_daily_refresh and generated.get("sonrie"))
+        else existing.get("pagina4", {}).get("sonrie", {})
+    )
 
     payload = {
         "nombre": "Sembrando",
-        "subtitulo": "Boletín Parroquial · Parroquia San Pedro Apóstol, Allende, N.L.",
+        "subtitulo": "Boletín Parroquial Diario · Parroquia San Pedro Apóstol, Allende, N.L.",
         "compilado_en": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "edicion": {
-            "anio": sunday_dt.year,
-            "mes_anio": f"{MESES_ES[sunday_dt.month].upper()} DE {sunday_dt.year}",
-            "periodo_texto": periodo_texto,
-            "domingo_fecha": sunday_key,
-            "domingo_etiqueta": f"Domingo {format_spanish_date(sunday_dt)}",
+            "frecuencia": "diaria",
+            "anio": ref_date.year,
+            "mes_anio": f"{MESES_ES[ref_date.month].upper()} DE {ref_date.year}",
+            "fecha": day_key,
+            "fecha_etiqueta": day_label,
+            "periodo_texto": day_label,
+            "domingo_fecha": day_key,
+            "domingo_etiqueta": day_label,
             "titulo_liturgico": titulo_liturgico,
             "color_liturgico": color_liturgico,
             "ciclo": ciclo,
             "citas_lecturas": citas_lecturas,
         },
-        "pagina1": generated.get("pagina1", {}),
-        "pagina2": generated.get("pagina2", {}),
-        "pagina3": generated.get("pagina3", {}),
-        "pagina4": generated.get("pagina4", {}),
+        "pagina1": merged_p1,
+        "pagina2": {
+            "reflexionemos": merged_ref,
+            "cuestiones": merged_cues,
+        },
+        "pagina3": {
+            "actualidad": merged_act,
+            "pastoral": merged_past,
+        },
+        "pagina4": {
+            "sonrie": merged_sonrie,
+        },
     }
 
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2, ensure_ascii=False)
 
-    archive_dir = os.path.join("public", "parroquias", "ediciones")
-    os.makedirs(archive_dir, exist_ok=True)
-    archive_path = os.path.join(archive_dir, f"sembrando-{sunday_key}.json")
-    with open(archive_path, "w", encoding="utf-8") as af:
-        json.dump(payload, af, indent=2, ensure_ascii=False)
+    # Archivar snapshot histórico los domingos o el día 1 de cada mes
+    if es_domingo or ref_date.day == 1:
+        archive_dir = os.path.join("public", "parroquias", "ediciones")
+        os.makedirs(archive_dir, exist_ok=True)
+        archive_path = os.path.join(archive_dir, f"sembrando-{day_key}.json")
+        with open(archive_path, "w", encoding="utf-8") as af:
+            json.dump(payload, af, indent=2, ensure_ascii=False)
+        print(f"Boletín «Sembrando» guardado en {out_path} y archivado en {archive_path}")
+    else:
+        print(f"Boletín diario «Sembrando» actualizado en {out_path}")
 
-    print(f"Boletín «Sembrando» guardado en {out_path} y archivado en {archive_path}")
     return payload
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Compilador automático del Boletín Sembrando")
+    parser = argparse.ArgumentParser(description="Compilador diario inteligente del Boletín Sembrando")
     parser.add_argument(
         "--date",
         type=str,
         default=datetime.now().strftime("%Y-%m-%d"),
-        help="Fecha de referencia YYYY-MM-DD (toma el domingo vigente)",
+        help="Fecha YYYY-MM-DD a compilar (por defecto hoy)",
     )
-    parser.add_argument("--force", action="store_true", help="Regenera aunque la edición del domingo ya exista")
+    parser.add_argument("--force", action="store_true", help="Fuerza la regeneración completa aunque ya exista hoy")
     args = parser.parse_args()
 
     ref_date = datetime.strptime(args.date, "%Y-%m-%d")
