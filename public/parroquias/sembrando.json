@@ -1,30 +1,30 @@
 {
   "nombre": "Sembrando",
   "subtitulo": "Boletín Parroquial Diario · Parroquia San Pedro Apóstol, Allende, N.L.",
-  "compilado_en": "2026-12-29T18:30:01Z",
+  "compilado_en": "2026-12-30T18:14:59Z",
   "edicion": {
     "frecuencia": "diaria",
     "anio": 2026,
     "mes_anio": "DICIEMBRE DE 2026",
-    "fecha": "2026-12-29",
-    "fecha_etiqueta": "Martes 29 de diciembre de 2026",
-    "periodo_texto": "Martes 29 de diciembre de 2026",
-    "domingo_fecha": "2026-12-29",
-    "domingo_etiqueta": "Martes 29 de diciembre de 2026",
-    "titulo_liturgico": "QUINTA FERIA DENTRO DE LA OCTAVA DE NAVIDAD o Conmemoración de SANTO TOMÁS BECKET, Obispo y Mártir",
+    "fecha": "2026-12-30",
+    "fecha_etiqueta": "Miércoles 30 de diciembre de 2026",
+    "periodo_texto": "Miércoles 30 de diciembre de 2026",
+    "domingo_fecha": "2026-12-30",
+    "domingo_etiqueta": "Miércoles 30 de diciembre de 2026",
+    "titulo_liturgico": "SEXTA FERIA DENTRO DE LA OCTAVA DE NAVIDAD",
     "color_liturgico": "Blanco",
     "ciclo": "Ciclo B",
-    "citas_lecturas": "De la primera carta del apóstol san Juan 2, 3-11 · Salmo 95 · Del santo Evangelio según san Lucas 2, 22-35"
+    "citas_lecturas": "De la primera carta del apóstol san Juan 2, 12-17 · Salmo 95 · Del santo Evangelio según san Lucas 2, 36-40"
   },
   "pagina1": {
     "etiqueta": "Carta a la Comunidad",
-    "titulo_carta": "Palabra y bendición para hoy · QUINTA FERIA DENTRO DE LA OCTAVA DE NAVIDAD o Conmemoración de SANTO TOMÁS BECKET, Obispo y Mártir",
-    "subtitulo_liturgico": "QUINTA FERIA DENTRO DE LA OCTAVA DE NAVIDAD o Conmemoración de SANTO TOMÁS BECKET, Obispo y Mártir",
-    "citas_lecturas": "De la primera carta del apóstol san Juan 2, 3-11 · Salmo 95 · Del santo Evangelio según san Lucas 2, 22-35",
+    "titulo_carta": "Palabra y bendición para hoy · SEXTA FERIA DENTRO DE LA OCTAVA DE NAVIDAD",
+    "subtitulo_liturgico": "SEXTA FERIA DENTRO DE LA OCTAVA DE NAVIDAD",
+    "citas_lecturas": "De la primera carta del apóstol san Juan 2, 12-17 · Salmo 95 · Del santo Evangelio según san Lucas 2, 36-40",
     "carta_parrafos": [
-      "Querida comunidad de la Parroquia San Pedro Apóstol: en este Martes 29 de diciembre de 2026, al celebrar QUINTA FERIA DENTRO DE LA OCTAVA DE NAVIDAD o Conmemoración de SANTO TOMÁS BECKET, Obispo y Mártir, la Palabra de Dios vuelve a iluminar nuestra jornada desde el altar y hasta cada hogar de Allende.",
-      "La Primera Lectura (De la primera carta del apóstol san Juan 2, 3-11) nos recuerda con claridad: «Queridos hermanos: En esto tenemos una prueba de que conocemos a Dios, en que cumplimos sus mandamientos. El que dice: “Yo lo conozco”, pero no cumple sus mandamientos, es un mentiroso y la verdad no está en él.» Es una invitación concreta a caminar hoy en la fe, con el corazón atento a la gracia que el Señor derrama en lo cotidiano.",
-      "En el Evangelio (Del santo Evangelio según san Lucas 2, 22-35), contemplamos cómo el Señor acompaña y guía a los suyos: «Transcurrido el tiempo de la purificación de María, según la ley de Moisés, ella y José llevaron al niño a Jerusalén para presentarlo al Señor, de acuerdo con lo escrito en la ley: Todo primogénito varón será consagrado al Señor, y también para ofrecer, como dice la ley,» Que esta Palabra sostenga a nuestras familias, renueve nuestra esperanza en este Año Jubilar de los 250 Años de la Arquidiócesis de Monterrey y nos anime a vivir el día con caridad y paz."
+      "Querida comunidad de la Parroquia San Pedro Apóstol: en este Miércoles 30 de diciembre de 2026, al celebrar SEXTA FERIA DENTRO DE LA OCTAVA DE NAVIDAD, la Palabra de Dios vuelve a iluminar nuestra jornada desde el altar y hasta cada hogar de Allende.",
+      "La Primera Lectura (De la primera carta del apóstol san Juan 2, 12-17) nos recuerda con claridad: «Les escribo a ustedes, hijitos, porque han sido perdonados sus pecados en el nombre de Jesús. Les escribo a ustedes, padres, porque conocen al que existe desde el principio. Les escribo a ustedes, jóvenes, porque han vencido al demonio.» Es una invitación concreta a caminar hoy en la fe, con el corazón atento a la gracia que el Señor derrama en lo cotidiano.",
+      "En el Evangelio (Del santo Evangelio según san Lucas 2, 36-40), contemplamos cómo el Señor acompaña y guía a los suyos: «En aquel tiempo, había una profetisa, Ana, hija de Fanuel, de la tribu de Aser. Era una mujer muy anciana. De joven, había vivido siete años casada y tenía ya ochenta y cuatro años de edad. No se apartaba del templo ni de día ni de noche, sirviendo a Dios con ayunos y oraciones.» Que esta Palabra sostenga a nuestras familias, renueve nuestra esperanza en este Año Jubilar de los 250 Años de la Arquidiócesis de Monterrey y nos anime a vivir el día con caridad y paz."
     ],
     "firma": "Con afecto y bendición, tus sacerdotes · Parroquia San Pedro Apóstol",
     "oracion_mes": {
@@ -92,8 +92,8 @@
     "sonrie": {
       "etiqueta": "¡Sonríe!",
       "chistes": [
-        "La maestra de catecismo pregunta: —¿Qué significa «Amén»? Y levanta la mano Sofía: —¡Que ya se acabó la oración y ya podemos comer pastel!",
-        "—Vecino, ¿fue a la Misa de 8 hoy? —Sí, y llegué tan temprano que hasta el café del atrio estaba todavía haciendo oración para calentarse."
+        "—Abuelito, ¿por qué en la Misa siempre rezan por las vocaciones? —Porque sin padres, ¿quién nos va a recordar los domingos que no nos peleemos en el estacionamiento al salir de Misa?",
+        "En catecismo pregunta la catequista: —A ver, niños, ¿quién sabe qué hizo Moisés al cruzar el Mar Rojo? Y responde Carlitos muy seguro: —¡Secarse los tenis, maestra!"
       ]
     }
   }

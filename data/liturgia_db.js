@@ -12659,5 +12659,10 @@ window.liturgiaData = {
       "Jesucristo, «Palabra» eterna de Dios por quien el mundo mismo fue hecho, se encarna en la naturaleza humana. A partir de entonces esta naturaleza quedará transformada radicalmente, como nos lo recuerda hoy el célebre Prólogo del Evangelio de san Juan. El «Hijo de Dios» se ha hecho también «Hijo del hombre» y vive entre los humanos que –gracias a la fe en Él– pueden «llegar a ser hijos de Dios». Así podrán alcanzar la felicidad en una «vida eterna». Sólo de esta manera podrán unirse, ya desde ahora, a quien es «el Alfa y la Omega, el principio y el fin» de todas las cosas. (Cfr. Jn 1, 12 y 17, 3; Ap 22, 13)."
     ],
     "monicion_entrada": "Fue elegido Papa inmediatamente después de la paz constantiniana y gobernó la Iglesia romana durante 21 años (314-335). Le tocó presenciar la difusión del cristianismo en todas las clases sociales. Pero asistió también, sin poder hacer nada, a la crisis desencadenada por el sacerdote de Alejandría, Arrio, que negaba la divinidad de Cristo. Por medio de sus legados, estuvo presente en el Concilio de Nicea, primer concilio ecuménico (325)."
+  },
+  "2027-01-01": {
+    "fecha": "2027-01-01",
+    "liturgia_palabra": {},
+    "liturgia_eucaristica": {}
   }
 };
