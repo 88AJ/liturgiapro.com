@@ -12664,5 +12664,10 @@ window.liturgiaData = {
     "fecha": "2027-01-01",
     "liturgia_palabra": {},
     "liturgia_eucaristica": {}
+  },
+  "2027-01-02": {
+    "fecha": "2027-01-02",
+    "liturgia_palabra": {},
+    "liturgia_eucaristica": {}
   }
 };

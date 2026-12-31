@@ -1,30 +1,30 @@
 {
   "nombre": "Sembrando",
   "subtitulo": "Boletín Parroquial Diario · Parroquia San Pedro Apóstol, Allende, N.L.",
-  "compilado_en": "2026-12-30T18:14:59Z",
+  "compilado_en": "2026-12-31T18:23:07Z",
   "edicion": {
     "frecuencia": "diaria",
     "anio": 2026,
     "mes_anio": "DICIEMBRE DE 2026",
-    "fecha": "2026-12-30",
-    "fecha_etiqueta": "Miércoles 30 de diciembre de 2026",
-    "periodo_texto": "Miércoles 30 de diciembre de 2026",
-    "domingo_fecha": "2026-12-30",
-    "domingo_etiqueta": "Miércoles 30 de diciembre de 2026",
-    "titulo_liturgico": "SEXTA FERIA DENTRO DE LA OCTAVA DE NAVIDAD",
+    "fecha": "2026-12-31",
+    "fecha_etiqueta": "Jueves 31 de diciembre de 2026",
+    "periodo_texto": "Jueves 31 de diciembre de 2026",
+    "domingo_fecha": "2026-12-31",
+    "domingo_etiqueta": "Jueves 31 de diciembre de 2026",
+    "titulo_liturgico": "SÉPTIMA FERIA DENTRO DE LA OCTAVA DE NAVIDAD, o Conmemoración de SAN SILVESTRE I, Papa",
     "color_liturgico": "Blanco",
     "ciclo": "Ciclo B",
-    "citas_lecturas": "De la primera carta del apóstol san Juan 2, 12-17 · Salmo 95 · Del santo Evangelio según san Lucas 2, 36-40"
+    "citas_lecturas": "De la primera carta del apóstol san Juan 2, 18-21 · Salmo 95 · Del santo Evangelio según san Juan 1, 1-18"
   },
   "pagina1": {
     "etiqueta": "Carta a la Comunidad",
-    "titulo_carta": "Palabra y bendición para hoy · SEXTA FERIA DENTRO DE LA OCTAVA DE NAVIDAD",
-    "subtitulo_liturgico": "SEXTA FERIA DENTRO DE LA OCTAVA DE NAVIDAD",
-    "citas_lecturas": "De la primera carta del apóstol san Juan 2, 12-17 · Salmo 95 · Del santo Evangelio según san Lucas 2, 36-40",
+    "titulo_carta": "Palabra y bendición para hoy · SÉPTIMA FERIA DENTRO DE LA OCTAVA DE NAVIDAD, o Conmemoración de SAN SILVESTRE I, Papa",
+    "subtitulo_liturgico": "SÉPTIMA FERIA DENTRO DE LA OCTAVA DE NAVIDAD, o Conmemoración de SAN SILVESTRE I, Papa",
+    "citas_lecturas": "De la primera carta del apóstol san Juan 2, 18-21 · Salmo 95 · Del santo Evangelio según san Juan 1, 1-18",
     "carta_parrafos": [
-      "Querida comunidad de la Parroquia San Pedro Apóstol: en este Miércoles 30 de diciembre de 2026, al celebrar SEXTA FERIA DENTRO DE LA OCTAVA DE NAVIDAD, la Palabra de Dios vuelve a iluminar nuestra jornada desde el altar y hasta cada hogar de Allende.",
-      "La Primera Lectura (De la primera carta del apóstol san Juan 2, 12-17) nos recuerda con claridad: «Les escribo a ustedes, hijitos, porque han sido perdonados sus pecados en el nombre de Jesús. Les escribo a ustedes, padres, porque conocen al que existe desde el principio. Les escribo a ustedes, jóvenes, porque han vencido al demonio.» Es una invitación concreta a caminar hoy en la fe, con el corazón atento a la gracia que el Señor derrama en lo cotidiano.",
-      "En el Evangelio (Del santo Evangelio según san Lucas 2, 36-40), contemplamos cómo el Señor acompaña y guía a los suyos: «En aquel tiempo, había una profetisa, Ana, hija de Fanuel, de la tribu de Aser. Era una mujer muy anciana. De joven, había vivido siete años casada y tenía ya ochenta y cuatro años de edad. No se apartaba del templo ni de día ni de noche, sirviendo a Dios con ayunos y oraciones.» Que esta Palabra sostenga a nuestras familias, renueve nuestra esperanza en este Año Jubilar de los 250 Años de la Arquidiócesis de Monterrey y nos anime a vivir el día con caridad y paz."
+      "Querida comunidad de la Parroquia San Pedro Apóstol: en este Jueves 31 de diciembre de 2026, al celebrar SÉPTIMA FERIA DENTRO DE LA OCTAVA DE NAVIDAD, o Conmemoración de SAN SILVESTRE I, Papa, la Palabra de Dios vuelve a iluminar nuestra jornada desde el altar y hasta cada hogar de Allende.",
+      "La Primera Lectura (De la primera carta del apóstol san Juan 2, 18-21) nos recuerda con claridad: «Hijos míos: Esta es la última hora. Han oído ustedes que iba a venir el anticristo; pues bien, muchos anticristos han aparecido ya, por lo cual nos damos cuenta de que es la última hora. De entre ustedes salieron,» Es una invitación concreta a caminar hoy en la fe, con el corazón atento a la gracia que el Señor derrama en lo cotidiano.",
+      "En el Evangelio (Del santo Evangelio según san Juan 1, 1-18), contemplamos cómo el Señor acompaña y guía a los suyos: «En el principio ya existía aquel que es la Palabra, y aquel que es la Palabra estaba con Dios y era Dios. Ya en el principio él estaba con Dios. Todas las cosas vinieron a la existencia por él y sin él nada empezó de cuanto existe. Él era la vida,» Que esta Palabra sostenga a nuestras familias, renueve nuestra esperanza en este Año Jubilar de los 250 Años de la Arquidiócesis de Monterrey y nos anime a vivir el día con caridad y paz."
     ],
     "firma": "Con afecto y bendición, tus sacerdotes · Parroquia San Pedro Apóstol",
     "oracion_mes": {
@@ -42,11 +42,11 @@
     "reflexionemos": {
       "etiqueta": "Reflexionemos",
       "fuente": "Iglesia en México · CEM",
-      "titulo": "Ante el ataque militar contra unas instalaciones del puerto de La Habana, ocurrido en la madrugada de hoy",
+      "titulo": "Mensaje de la Conferencia del Episcopado Mexicano con motivo del Año Nuevo 2027",
       "parrafos": [
-        "Ante el ataque militar contra unas instalaciones del puerto de La Habana, ocurrido en la madrugada de hoy"
+        "Mensaje de la Conferencia del Episcopado Mexicano con motivo del Año Nuevo 2027"
       ],
-      "enlace_articulo": "https://cem.org.mx/ante-el-ataque-militar-contra-unas-instalaciones-del-puerto-de-la-habana-ocurrido-en-la-madrugada-de-hoy/",
+      "enlace_articulo": "https://cem.org.mx/mensaje-de-la-conferencia-del-episcopado-mexicano-con-motivo-del-ano-nuevo-2027/",
       "enlace_canal": "https://whatsapp.com/channel/0029Vb7Jt3MCBtxCuMqSKq3f",
       "texto_canal": "Seguir canal de WhatsApp de la CEM"
     },
@@ -92,8 +92,8 @@
     "sonrie": {
       "etiqueta": "¡Sonríe!",
       "chistes": [
-        "—Abuelito, ¿por qué en la Misa siempre rezan por las vocaciones? —Porque sin padres, ¿quién nos va a recordar los domingos que no nos peleemos en el estacionamiento al salir de Misa?",
-        "En catecismo pregunta la catequista: —A ver, niños, ¿quién sabe qué hizo Moisés al cruzar el Mar Rojo? Y responde Carlitos muy seguro: —¡Secarse los tenis, maestra!"
+        "Un feligrés le dice al sacristán: —Qué bonito canta el coro hoy, parece que estamos en el cielo. —Sí, señor, y si siguen afinando dos minutos más, ¡vamos a llegar antes de tiempo!",
+        "—Oye, ¿cuál es tu propósito para este Año Nuevo? —Aprender a escuchar con más paciencia. —¿Y cuál es el segundo? —¿Eh? Perdón, ¿qué me dijiste?"
       ]
     }
   }
