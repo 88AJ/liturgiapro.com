@@ -1,39 +1,37 @@
 {
   "nombre": "Sembrando",
   "subtitulo": "Boletín Parroquial Diario · Parroquia San Pedro Apóstol, Allende, N.L.",
-  "compilado_en": "2026-12-31T18:23:07Z",
+  "compilado_en": "2027-01-01T18:43:01Z",
   "edicion": {
     "frecuencia": "diaria",
-    "anio": 2026,
-    "mes_anio": "DICIEMBRE DE 2026",
-    "fecha": "2026-12-31",
-    "fecha_etiqueta": "Jueves 31 de diciembre de 2026",
-    "periodo_texto": "Jueves 31 de diciembre de 2026",
-    "domingo_fecha": "2026-12-31",
-    "domingo_etiqueta": "Jueves 31 de diciembre de 2026",
-    "titulo_liturgico": "SÉPTIMA FERIA DENTRO DE LA OCTAVA DE NAVIDAD, o Conmemoración de SAN SILVESTRE I, Papa",
-    "color_liturgico": "Blanco",
+    "anio": 2027,
+    "mes_anio": "ENERO DE 2027",
+    "fecha": "2027-01-01",
+    "fecha_etiqueta": "Viernes 1 de enero de 2027",
+    "periodo_texto": "Viernes 1 de enero de 2027",
+    "domingo_fecha": "2027-01-01",
+    "domingo_etiqueta": "Viernes 1 de enero de 2027",
+    "titulo_liturgico": "Viernes 1 de enero de 2027",
+    "color_liturgico": "Verde",
     "ciclo": "Ciclo B",
-    "citas_lecturas": "De la primera carta del apóstol san Juan 2, 18-21 · Salmo 95 · Del santo Evangelio según san Juan 1, 1-18"
+    "citas_lecturas": "Según el Leccionario Romano de México (CEM)"
   },
   "pagina1": {
     "etiqueta": "Carta a la Comunidad",
-    "titulo_carta": "Palabra y bendición para hoy · SÉPTIMA FERIA DENTRO DE LA OCTAVA DE NAVIDAD, o Conmemoración de SAN SILVESTRE I, Papa",
-    "subtitulo_liturgico": "SÉPTIMA FERIA DENTRO DE LA OCTAVA DE NAVIDAD, o Conmemoración de SAN SILVESTRE I, Papa",
-    "citas_lecturas": "De la primera carta del apóstol san Juan 2, 18-21 · Salmo 95 · Del santo Evangelio según san Juan 1, 1-18",
+    "titulo_carta": "Palabra y bendición para hoy · Viernes 1 de enero de 2027",
+    "subtitulo_liturgico": "Viernes 1 de enero de 2027",
+    "citas_lecturas": "Según el Leccionario Romano de México (CEM)",
     "carta_parrafos": [
-      "Querida comunidad de la Parroquia San Pedro Apóstol: en este Jueves 31 de diciembre de 2026, al celebrar SÉPTIMA FERIA DENTRO DE LA OCTAVA DE NAVIDAD, o Conmemoración de SAN SILVESTRE I, Papa, la Palabra de Dios vuelve a iluminar nuestra jornada desde el altar y hasta cada hogar de Allende.",
-      "La Primera Lectura (De la primera carta del apóstol san Juan 2, 18-21) nos recuerda con claridad: «Hijos míos: Esta es la última hora. Han oído ustedes que iba a venir el anticristo; pues bien, muchos anticristos han aparecido ya, por lo cual nos damos cuenta de que es la última hora. De entre ustedes salieron,» Es una invitación concreta a caminar hoy en la fe, con el corazón atento a la gracia que el Señor derrama en lo cotidiano.",
-      "En el Evangelio (Del santo Evangelio según san Juan 1, 1-18), contemplamos cómo el Señor acompaña y guía a los suyos: «En el principio ya existía aquel que es la Palabra, y aquel que es la Palabra estaba con Dios y era Dios. Ya en el principio él estaba con Dios. Todas las cosas vinieron a la existencia por él y sin él nada empezó de cuanto existe. Él era la vida,» Que esta Palabra sostenga a nuestras familias, renueve nuestra esperanza en este Año Jubilar de los 250 Años de la Arquidiócesis de Monterrey y nos anime a vivir el día con caridad y paz."
+      "Querida comunidad de la Parroquia San Pedro Apóstol: en este Viernes 1 de enero de 2027, al celebrar Viernes 1 de enero de 2027, la Palabra de Dios vuelve a iluminar nuestra jornada desde el altar y hasta cada hogar de Allende."
     ],
     "firma": "Con afecto y bendición, tus sacerdotes · Parroquia San Pedro Apóstol",
     "oracion_mes": {
       "etiqueta": "Nuestra Oración",
-      "origen": "Intención del Papa · Diciembre 2026 (Red Mundial de Oración)",
-      "titulo": "Por las familias monoparentales",
-      "intencion": "Oremos por las familias que experimentan la ausencia de una madre o un padre, para que encuentren apoyo y acompañamiento en la Iglesia, y ayuda y fortaleza en la fe durante los tiempos difíciles.",
+      "origen": "Intención del Papa · Enero 2027 (Red Mundial de Oración)",
+      "titulo": "Por el descubrimiento de la fuerza de la oración",
+      "intencion": "Oremos para que todos en la Iglesia descubramos el poder de la oración como encuentro personal con el Señor, que transforma nuestro corazón y el mundo.",
       "parrafos": [
-        "Señor Jesús, unimos hoy nuestra oración a la intención de toda la Iglesia: por las familias monoparentales.",
+        "Señor Jesús, unimos hoy nuestra oración a la intención de toda la Iglesia: por el descubrimiento de la fuerza de la oración.",
         "Bendice a las familias de nuestra parroquia y nuestras capillas en Allende, y danos un corazón fiel para servirte con alegría. Amén."
       ]
     }
@@ -53,13 +51,12 @@
     "cuestiones": {
       "etiqueta": "Cuestiones",
       "fuente": "Pastoral Siglo XXI · Arquidiócesis de Monterrey",
-      "pregunta": "¿Cómo mantener a Cristo en el centro del hogar al cerrar el año?",
+      "pregunta": "ARZOBISPO DE MONTERREY SE REÚNE CON EL GOBERNADOR DE NUEVO LEÓN POR NAVIDAD",
       "parrafos": [
-        "El semanario arquidiocesano Pastoral Siglo XXI nos recuerda en estas fiestas una verdad sencilla y profunda: «La Navidad es Él». Entre compras, reuniones y agendas apretadas, es fácil quedarnos en lo externo y olvidar que el corazón del tiempo navideño es el encuentro personal y familiar con Jesucristo.",
-        "Un signo concreto que la Iglesia propone para las casas es reunir a la familia unos minutos frente al nacimiento antes de la cena o al despedir el año: dar gracias juntos por los dones recibidos, pedir perdón por lo que lastimó durante el año y poner el 2027 en manos de Dios.",
-        "La fe se transmite sobre todo en gestos pequeños y constantes: rezar antes de comer, bendecir a los hijos al salir de casa y participar juntos en la Eucaristía dominical."
+        "En un ambiente de cordialidad y fraternidad, el arzobispo de Monterrey, monseñor Rogelio Cabrera López, se reunió con el gobernador de Nuevo León, Samuel García Sepúlveda, en Palacio de Gobierno, para expresarle sus mejores deseos con motivo de las fiestas navideñas. El arzobispo estuvo acompañado por sus obispos auxiliares y el vicario general, monseñor Alfonso Villarreal.",
+        "Durante el encuentro, monseñor Cabrera López entregó al gobernador una réplica a escala de la Cruz Monumental, acompañada de un libro sobre la explanada del Memorial, como un gesto de amistad y cercanía en esta temporada de Navidad. La entrada ARZOBISPO DE MONTERREY SE REÚNE CON EL GOBERNADOR DE NUEVO LEÓN POR NAVIDAD se publicó primero en Pastoral Siglo 21 ."
       ],
-      "enlace_articulo": "https://pastoralsiglo21.org/",
+      "enlace_articulo": "https://pastoralsiglo21.org/arzobispo-de-monterrey-se-reune-con-el-gobernador-de-nuevo-leon-por-navidad-2/",
       "enlace_canal": "https://www.facebook.com/PastoralSiglo21/",
       "texto_canal": "Seguir Pastoral Siglo XXI en Facebook"
     }

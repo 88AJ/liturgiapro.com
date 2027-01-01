@@ -1,0 +1,97 @@
+{
+  "nombre": "Sembrando",
+  "subtitulo": "Boletín Parroquial Diario · Parroquia San Pedro Apóstol, Allende, N.L.",
+  "compilado_en": "2027-01-01T18:43:01Z",
+  "edicion": {
+    "frecuencia": "diaria",
+    "anio": 2027,
+    "mes_anio": "ENERO DE 2027",
+    "fecha": "2027-01-01",
+    "fecha_etiqueta": "Viernes 1 de enero de 2027",
+    "periodo_texto": "Viernes 1 de enero de 2027",
+    "domingo_fecha": "2027-01-01",
+    "domingo_etiqueta": "Viernes 1 de enero de 2027",
+    "titulo_liturgico": "Viernes 1 de enero de 2027",
+    "color_liturgico": "Verde",
+    "ciclo": "Ciclo B",
+    "citas_lecturas": "Según el Leccionario Romano de México (CEM)"
+  },
+  "pagina1": {
+    "etiqueta": "Carta a la Comunidad",
+    "titulo_carta": "Palabra y bendición para hoy · Viernes 1 de enero de 2027",
+    "subtitulo_liturgico": "Viernes 1 de enero de 2027",
+    "citas_lecturas": "Según el Leccionario Romano de México (CEM)",
+    "carta_parrafos": [
+      "Querida comunidad de la Parroquia San Pedro Apóstol: en este Viernes 1 de enero de 2027, al celebrar Viernes 1 de enero de 2027, la Palabra de Dios vuelve a iluminar nuestra jornada desde el altar y hasta cada hogar de Allende."
+    ],
+    "firma": "Con afecto y bendición, tus sacerdotes · Parroquia San Pedro Apóstol",
+    "oracion_mes": {
+      "etiqueta": "Nuestra Oración",
+      "origen": "Intención del Papa · Enero 2027 (Red Mundial de Oración)",
+      "titulo": "Por el descubrimiento de la fuerza de la oración",
+      "intencion": "Oremos para que todos en la Iglesia descubramos el poder de la oración como encuentro personal con el Señor, que transforma nuestro corazón y el mundo.",
+      "parrafos": [
+        "Señor Jesús, unimos hoy nuestra oración a la intención de toda la Iglesia: por el descubrimiento de la fuerza de la oración.",
+        "Bendice a las familias de nuestra parroquia y nuestras capillas en Allende, y danos un corazón fiel para servirte con alegría. Amén."
+      ]
+    }
+  },
+  "pagina2": {
+    "reflexionemos": {
+      "etiqueta": "Reflexionemos",
+      "fuente": "Iglesia en México · CEM",
+      "titulo": "Mensaje de la Conferencia del Episcopado Mexicano con motivo del Año Nuevo 2027",
+      "parrafos": [
+        "Mensaje de la Conferencia del Episcopado Mexicano con motivo del Año Nuevo 2027"
+      ],
+      "enlace_articulo": "https://cem.org.mx/mensaje-de-la-conferencia-del-episcopado-mexicano-con-motivo-del-ano-nuevo-2027/",
+      "enlace_canal": "https://whatsapp.com/channel/0029Vb7Jt3MCBtxCuMqSKq3f",
+      "texto_canal": "Seguir canal de WhatsApp de la CEM"
+    },
+    "cuestiones": {
+      "etiqueta": "Cuestiones",
+      "fuente": "Pastoral Siglo XXI · Arquidiócesis de Monterrey",
+      "pregunta": "ARZOBISPO DE MONTERREY SE REÚNE CON EL GOBERNADOR DE NUEVO LEÓN POR NAVIDAD",
+      "parrafos": [
+        "En un ambiente de cordialidad y fraternidad, el arzobispo de Monterrey, monseñor Rogelio Cabrera López, se reunió con el gobernador de Nuevo León, Samuel García Sepúlveda, en Palacio de Gobierno, para expresarle sus mejores deseos con motivo de las fiestas navideñas. El arzobispo estuvo acompañado por sus obispos auxiliares y el vicario general, monseñor Alfonso Villarreal.",
+        "Durante el encuentro, monseñor Cabrera López entregó al gobernador una réplica a escala de la Cruz Monumental, acompañada de un libro sobre la explanada del Memorial, como un gesto de amistad y cercanía en esta temporada de Navidad. La entrada ARZOBISPO DE MONTERREY SE REÚNE CON EL GOBERNADOR DE NUEVO LEÓN POR NAVIDAD se publicó primero en Pastoral Siglo 21 ."
+      ],
+      "enlace_articulo": "https://pastoralsiglo21.org/arzobispo-de-monterrey-se-reune-con-el-gobernador-de-nuevo-leon-por-navidad-2/",
+      "enlace_canal": "https://www.facebook.com/PastoralSiglo21/",
+      "texto_canal": "Seguir Pastoral Siglo XXI en Facebook"
+    }
+  },
+  "pagina3": {
+    "actualidad": {
+      "etiqueta": "Actualidad",
+      "fuente": "Arquidiócesis de Monterrey",
+      "titulo": "Inicia el Año Jubilar por los 250 Años de la Arquidiócesis (1777–2027)",
+      "parrafos": [
+        "Del 15 de diciembre de 2026 al 15 de diciembre de 2027 nuestra Iglesia local vive un acontecimiento histórico: el Año Jubilar por el 250 Aniversario de su erección canónica, convocado por nuestro Arzobispo Mons. Rogelio Cabrera López bajo el lema «Agradecer, celebrar y renovar».",
+        "Tras las aperturas solemnes en Linares, la Catedral Metropolitana de Monterrey y la Basílica de Nuestra Señora del Roble, todas las parroquias y capillas iniciamos juntos este tiempo de gracia el pasado 20 de diciembre, haciendo memoria agradecida de dos siglos y medio de fe en nuestra tierra.",
+        "La Penitenciaría Apostólica concedió además el don de la Indulgencia Plenaria para los fieles que cumplan las disposiciones habituales de la Iglesia (confesión sacramental, comunión eucarística y oración por las intenciones del Papa) durante este Año Jubilar."
+      ],
+      "enlace_articulo": "https://www.arquidiocesismty.org/"
+    },
+    "pastoral": {
+      "etiqueta": "Pastoral",
+      "fuente": "Arquidiócesis de Monterrey",
+      "titulo": "Agradecer, celebrar y renovar también con nuestra generosidad",
+      "parrafos": [
+        "En sintonía con este aniversario, la Arquidiócesis de Monterrey impulsa la Campaña del Diezmo 2026–2027 con el lema «Con tu Diezmo seguimos avanzando, 250 aniversario de la Arquidiócesis de Monterrey», signo concreto de gratitud y corresponsabilidad con la misión evangelizadora.",
+        "El aporte anual del diezmo —equivalente a un día de salario al año— sostiene la formación de los seminaristas, el acompañamiento a sacerdotes mayores, la caridad con los más necesitados y las tareas pastorales en comunidades con menores recursos.",
+        "Además, este próximo viernes 1 de enero celebramos la Solemnidad de Santa María, Madre de Dios y la Jornada Mundial de la Paz: una invitación hermosa a comenzar el año participando en la Santa Misa de precepto y pidiendo a nuestra Madre del Roble que guíe el camino de nuestra parroquia."
+      ],
+      "enlace_articulo": "https://www.arquidiocesismty.org/"
+    }
+  },
+  "pagina4": {
+    "sonrie": {
+      "etiqueta": "¡Sonríe!",
+      "chistes": [
+        "Un feligrés le dice al sacristán: —Qué bonito canta el coro hoy, parece que estamos en el cielo. —Sí, señor, y si siguen afinando dos minutos más, ¡vamos a llegar antes de tiempo!",
+        "—Oye, ¿cuál es tu propósito para este Año Nuevo? —Aprender a escuchar con más paciencia. —¿Y cuál es el segundo? —¿Eh? Perdón, ¿qué me dijiste?"
+      ]
+    }
+  }
+}
