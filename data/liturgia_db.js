@@ -12672,11 +12672,21 @@ window.liturgiaData = {
   },
   "2027-01-02": {
     "fecha": "2027-01-02",
-    "liturgia_palabra": {},
+    "liturgia_palabra": {
+      "primera_lectura": {
+        "cita_en": "",
+        "texto_en": ""
+      }
+    },
     "liturgia_eucaristica": {}
   },
   "2027-01-03": {
     "fecha": "2027-01-03",
+    "liturgia_palabra": {},
+    "liturgia_eucaristica": {}
+  },
+  "2027-01-04": {
+    "fecha": "2027-01-04",
     "liturgia_palabra": {},
     "liturgia_eucaristica": {}
   }

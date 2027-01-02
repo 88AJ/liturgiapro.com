@@ -1,28 +1,28 @@
 {
   "nombre": "Sembrando",
   "subtitulo": "Boletín Parroquial Diario · Parroquia San Pedro Apóstol, Allende, N.L.",
-  "compilado_en": "2027-01-01T18:43:01Z",
+  "compilado_en": "2027-01-02T17:15:39Z",
   "edicion": {
     "frecuencia": "diaria",
     "anio": 2027,
     "mes_anio": "ENERO DE 2027",
-    "fecha": "2027-01-01",
-    "fecha_etiqueta": "Viernes 1 de enero de 2027",
-    "periodo_texto": "Viernes 1 de enero de 2027",
-    "domingo_fecha": "2027-01-01",
-    "domingo_etiqueta": "Viernes 1 de enero de 2027",
-    "titulo_liturgico": "Viernes 1 de enero de 2027",
+    "fecha": "2027-01-02",
+    "fecha_etiqueta": "Sábado 2 de enero de 2027",
+    "periodo_texto": "Sábado 2 de enero de 2027",
+    "domingo_fecha": "2027-01-02",
+    "domingo_etiqueta": "Sábado 2 de enero de 2027",
+    "titulo_liturgico": "Sábado 2 de enero de 2027",
     "color_liturgico": "Verde",
     "ciclo": "Ciclo B",
     "citas_lecturas": "Según el Leccionario Romano de México (CEM)"
   },
   "pagina1": {
     "etiqueta": "Carta a la Comunidad",
-    "titulo_carta": "Palabra y bendición para hoy · Viernes 1 de enero de 2027",
-    "subtitulo_liturgico": "Viernes 1 de enero de 2027",
+    "titulo_carta": "Palabra y bendición para hoy · Sábado 2 de enero de 2027",
+    "subtitulo_liturgico": "Sábado 2 de enero de 2027",
     "citas_lecturas": "Según el Leccionario Romano de México (CEM)",
     "carta_parrafos": [
-      "Querida comunidad de la Parroquia San Pedro Apóstol: en este Viernes 1 de enero de 2027, al celebrar Viernes 1 de enero de 2027, la Palabra de Dios vuelve a iluminar nuestra jornada desde el altar y hasta cada hogar de Allende."
+      "Querida comunidad de la Parroquia San Pedro Apóstol: en este Sábado 2 de enero de 2027, al celebrar Sábado 2 de enero de 2027, la Palabra de Dios vuelve a iluminar nuestra jornada desde el altar y hasta cada hogar de Allende."
     ],
     "firma": "Con afecto y bendición, tus sacerdotes · Parroquia San Pedro Apóstol",
     "oracion_mes": {
@@ -89,8 +89,8 @@
     "sonrie": {
       "etiqueta": "¡Sonríe!",
       "chistes": [
-        "Un feligrés le dice al sacristán: —Qué bonito canta el coro hoy, parece que estamos en el cielo. —Sí, señor, y si siguen afinando dos minutos más, ¡vamos a llegar antes de tiempo!",
-        "—Oye, ¿cuál es tu propósito para este Año Nuevo? —Aprender a escuchar con más paciencia. —¿Y cuál es el segundo? —¿Eh? Perdón, ¿qué me dijiste?"
+        "Llega un niño con su abuelito después de la Misa de 10 y le pregunta: —Abuelito, ¿por qué en la Iglesia siempre dicen «en el nombre del Padre»? —Porque si empezáramos en el nombre del abuelo, ¡no terminaríamos de contar historias hasta el lunes!",
+        "—Padre, ¿se puede rezar mientras uno maneja? —Claro que sí, hijo, siempre y cuando no cierres los ojos en el semáforo."
       ]
     }
   }
